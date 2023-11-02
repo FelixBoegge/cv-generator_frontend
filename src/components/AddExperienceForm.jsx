@@ -41,7 +41,6 @@ const AddExperienceForm = ({key, id, onExperienceInputChange}) => {
     <div>
       {/*<form onSubmit={handleCreateExperience}>*/}
       <form>
-        <h2>Company information</h2>
         <label>Company name:</label>
         <input
           type="text"
@@ -82,8 +81,6 @@ const AddExperienceForm = ({key, id, onExperienceInputChange}) => {
           name="keySkills"
           value={experienceData.keySkills}
           onChange={handleInputChange} />
-        <br/>
-        {/*<input type="submit" value="Create Experience" />*/}
       </form>
     </div>
   )

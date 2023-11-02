@@ -17,8 +17,6 @@ const FDMTrainingFormComponent = () => {
 
   return (
     <div>
-      FDMTrainingFormComponent
-      
       <label>start Date:
         <DateDropdown/>
       </label>

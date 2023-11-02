@@ -5,7 +5,7 @@ import axios from "axios";
 import AddExperienceForm from "../components/AddExperienceForm";
 import Education from "../components/Education";
 import FDMTraingFormComponent from "../components/FDMTrainingFormComponent";
-import SkillSetComponent from "./SkillSetComponent";
+import SkillComponent from "./SkillComponent";
 
 const CVFormComponent = () => {
   const apiPath = "http://localhost:8088/api/v1/cv-template";
@@ -18,11 +18,14 @@ const CVFormComponent = () => {
   const [profilePicture, setProfilePicture] = useState(null);
   const [experienceInputs, setExperienceInputs] = useState({});
   const [educationInputs, setEducationInputs] = useState({});
+  const [skillInputs, setSkillInputs] = useState({});
 
   const [experienceComponents, setExperienceComponents] = useState([<AddExperienceForm key={1} />]);
   const [experienceCounter, setExperienceCounter] = useState(2);
   const [educationComponents, setEducationComponents] = useState([<Education key={1} />]);
   const [educationCounter, setEducationCounter] = useState(2);
+  const [skillComponents, setSkillComponents] = useState([<SkillComponent key={1} />]);
+  const [skillCounter, setSkillCounter] = useState(2);
 
   const addExperienceComponent = () => {
     const newExperienceComponents = [...experienceComponents, <AddExperienceForm key={experienceCounter} />];
@@ -35,6 +38,12 @@ const CVFormComponent = () => {
     setEducationComponents(newEducationComponents);
     setEducationCounter(educationCounter + 1);
   }
+
+  const addSkillComponent = () => {
+    const newSkillComponents = [...skillComponents, <SkillComponent key={skillCounter} />];
+    setSkillComponents(newSkillComponents);
+    setSkillCounter(skillCounter + 1);
+  };
 
   const handleExperienceInputChange = (experienceId, value) => {
     setExperienceInputs((prevInputs) => ({
@@ -57,6 +66,7 @@ const CVFormComponent = () => {
   return (
     <div>
       <form onSubmit={CVSubmit}>
+        <h2>Personal Information</h2>
         <div id="location-role-container">
 
           <div id="location">
@@ -74,13 +84,13 @@ const CVFormComponent = () => {
               <input
                 type="radio"
                 value="technical"
-                name="technical"
+                name="stream"
                 onChange={event => setStream(event.target.value)}
               /> Technical
               <input
                 type="radio"
                 value="business"
-                name="business"
+                name="stream"
                 onChange={event => setStream(event.target.value)}
               /> Business
             </div>
@@ -114,6 +124,7 @@ const CVFormComponent = () => {
         <hr/>
 
         <div id="experience-container">
+          <h2>Experiences</h2>
           {experienceComponents}
           <button className="button" onClick={addExperienceComponent}>add Experience</button>
         </div>
@@ -121,6 +132,7 @@ const CVFormComponent = () => {
         <hr/>
 
         <div id="education-container">
+          <h2>Education</h2>
         {educationComponents}
           <button className="button" onClick={addEducationComponent}>add Education</button>
         </div>
@@ -128,13 +140,16 @@ const CVFormComponent = () => {
         <hr/>
 
         <div id="fdmtraining-container">
+          <h2>FDM Training</h2>
           <FDMTraingFormComponent />
         </div>
 
         <hr/>
 
         <div id="skills-container">
-          <SkillSetComponent />
+          <h2>Additonal Skills</h2>
+          {skillComponents}
+          <button className="button" onClick={addSkillComponent}>add Skill</button>
         </div>
 
         <hr/>
