@@ -5,7 +5,6 @@ const FDMTrainingFormComponent = () => {
   const [month, setMonth] = useState("January");
 
   const [year, setYear] = useState("1980");
-  
 
   const handleChangeMonth = (event) => {
     setMonth(event.target.value);
@@ -17,12 +16,13 @@ const FDMTrainingFormComponent = () => {
 
   return (
     <div>
-      <label>start Date:
-        <DateDropdown/>
-      </label>
-      <label>end Date:
-        <DateDropdown/>
-      </label>
+      <div className="input-container">
+        <label>Start date:</label>
+        <DateDropdown />
+
+        <label>End date:</label>
+        <DateDropdown />
+      </div>
     </div>
   );
 };

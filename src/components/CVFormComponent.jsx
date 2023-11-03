@@ -6,6 +6,7 @@ import AddExperienceForm from "../components/AddExperienceForm";
 import Education from "../components/Education";
 import FDMTraingFormComponent from "../components/FDMTrainingFormComponent";
 import SkillComponent from "./SkillComponent";
+import "../styles/style.css";
 
 const CVFormComponent = () => {
   const apiPath = "http://localhost:8088/api/v1/cv-template";
@@ -20,27 +21,42 @@ const CVFormComponent = () => {
   const [educationInputs, setEducationInputs] = useState({});
   const [skillInputs, setSkillInputs] = useState({});
 
-  const [experienceComponents, setExperienceComponents] = useState([<AddExperienceForm key={1} />]);
+  const [experienceComponents, setExperienceComponents] = useState([
+    <AddExperienceForm key={1} />,
+  ]);
   const [experienceCounter, setExperienceCounter] = useState(2);
-  const [educationComponents, setEducationComponents] = useState([<Education key={1} />]);
+  const [educationComponents, setEducationComponents] = useState([
+    <Education key={1} />,
+  ]);
   const [educationCounter, setEducationCounter] = useState(2);
-  const [skillComponents, setSkillComponents] = useState([<SkillComponent key={1} />]);
+  const [skillComponents, setSkillComponents] = useState([
+    <SkillComponent key={1} />,
+  ]);
   const [skillCounter, setSkillCounter] = useState(2);
 
   const addExperienceComponent = () => {
-    const newExperienceComponents = [...experienceComponents, <AddExperienceForm key={experienceCounter} />];
+    const newExperienceComponents = [
+      ...experienceComponents,
+      <AddExperienceForm key={experienceCounter} />,
+    ];
     setExperienceComponents(newExperienceComponents);
     setExperienceCounter(experienceCounter + 1);
-  }
+  };
 
   const addEducationComponent = () => {
-    const newEducationComponents = [...educationComponents, <Education key={educationCounter} />];
+    const newEducationComponents = [
+      ...educationComponents,
+      <Education key={educationCounter} />,
+    ];
     setEducationComponents(newEducationComponents);
     setEducationCounter(educationCounter + 1);
-  }
+  };
 
   const addSkillComponent = () => {
-    const newSkillComponents = [...skillComponents, <SkillComponent key={skillCounter} />];
+    const newSkillComponents = [
+      ...skillComponents,
+      <SkillComponent key={skillCounter} />,
+    ];
     setSkillComponents(newSkillComponents);
     setSkillCounter(skillCounter + 1);
   };
@@ -53,25 +69,27 @@ const CVFormComponent = () => {
     console.log(experienceInputs.companyName);
   };
 
-
   const CVSubmit = (event) => {
     event.preventDefault();
     axios
       .post(apiPath, {})
-      .then(response => navigate("/success"))
-      .catch(error => console.error("CV data could not be submitted to backend"))
+      .then((response) => navigate("/success"))
+      .catch((error) =>
+        console.error("CV data could not be submitted to backend")
+      );
   };
-
 
   return (
     <div>
       <form onSubmit={CVSubmit}>
         <h2>Personal Information</h2>
-        <div id="location-role-container">
-
+        <div id="location-role-container" className="input-container">
           <div id="location">
             <label>Location:</label>
-            <select name="location" onChange={event => setLocation(event.target.value)}>
+            <select
+              name="location"
+              onChange={(event) => setLocation(event.target.value)}
+            >
               <option value="germany">Germany</option>
               <option value="international">International</option>
               <option value="poland">Poland</option>
@@ -85,82 +103,91 @@ const CVFormComponent = () => {
                 type="radio"
                 value="technical"
                 name="stream"
-                onChange={event => setStream(event.target.value)}
-              /> Technical
+                onChange={(event) => setStream(event.target.value)}
+              />{" "}
+              Technical
               <input
                 type="radio"
                 value="business"
                 name="stream"
-                onChange={event => setStream(event.target.value)}
-              /> Business
+                onChange={(event) => setStream(event.target.value)}
+              />{" "}
+              Business
             </div>
           </div>
-
         </div>
 
-        <div id="personal-info-container">
+        <div id="personal-info-container" className="input-container">
           <input
             type="text"
             id="first-name"
             name="firstName"
             value={firstName}
             placeholder="First Name"
-            onChange={event => setFirstName(event.target.value)} />
+            onChange={(event) => setFirstName(event.target.value)}
+          />
           <input
             type="text"
             id="last-name"
             name="lastName"
             value={lastName}
             placeholder="Last Name"
-            onChange={event => setLastName(event.target.value)} />
+            onChange={(event) => setLastName(event.target.value)}
+          />
           <input
             type="file"
             id="profile-picture"
             name="profilePicture"
             value={profilePicture}
-            onChange={event => setProfilePicture(event.target.value)} />
+            onChange={(event) => setProfilePicture(event.target.value)}
+          />
         </div>
 
-        <hr/>
+        <hr />
 
         <div id="experience-container">
           <h2>Experiences</h2>
           {experienceComponents}
-          <button className="button" onClick={addExperienceComponent}>add Experience</button>
+          <button className="button" onClick={addExperienceComponent}>
+            Add experience
+          </button>
         </div>
 
-        <hr/>
+        <hr />
 
         <div id="education-container">
           <h2>Education</h2>
-        {educationComponents}
-          <button className="button" onClick={addEducationComponent}>add Education</button>
+          {educationComponents}
+          <button className="button" onClick={addEducationComponent}>
+            Add education
+          </button>
         </div>
 
-        <hr/>
+        <hr />
 
         <div id="fdmtraining-container">
           <h2>FDM Training</h2>
           <FDMTraingFormComponent />
         </div>
 
-        <hr/>
+        <hr />
 
         <div id="skills-container">
           <h2>Additonal Skills</h2>
           {skillComponents}
-          <button className="button" onClick={addSkillComponent}>add Skill</button>
+          <button className="button" onClick={addSkillComponent}>
+            Add skill
+          </button>
         </div>
 
-        <hr/>
+        <hr />
 
         <div id="submit">
-          <input type="submit" value="upload data" />
+          <input type="submit" value="Upload data" className="upload-button" />
         </div>
-
       </form>
     </div>
-  )
-}
+  );
+};
 
 export default CVFormComponent;

@@ -1,0 +1,68 @@
+/* Main title of whole app */
+
+h1 {
+    margin-left: 20px;
+}
+
+/* Section titles */
+
+h2 {
+    margin-left: 20px;
+}
+
+/* To give paragraphs and spacing + line elements */
+
+.input-container {
+    margin-left: 20px;
+    margin-bottom: 5px;
+}
+  
+.date-inputs {
+    display: flex;
+    align-items: center; 
+    gap: 60px; 
+}
+
+.input-container label {
+    margin-right: 10px;
+
+}
+
+/* Personal information section */
+
+#personal-info-container.input-container {
+    margin-left: 20px;
+}
+
+#personal-info-container input {
+    margin-right: 20px;
+}
+
+/* Main button - upload */
+
+.upload-button {
+    cursor: pointer;
+    padding: 10px;
+    margin-left: 20px;
+    border: 1px solid grey;
+    border-radius: 5px;
+    background-color: lightgrey;
+}
+  
+.upload-button:hover {
+    background-color: grey;
+}
+
+/* Anothers buttons */
+
+.button {
+    cursor: pointer;
+    padding: 5px;
+    margin-left: 20px;
+    border: 1px solid grey;
+    border-radius: 5px;
+}
+
+.button:hover {
+    background-color: lightgray;
+}

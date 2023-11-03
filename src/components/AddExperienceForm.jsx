@@ -2,8 +2,8 @@ import { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
-const AddExperienceForm = ({key, id, onExperienceInputChange}) => { 
-  const apiPath = "http://localhost:8088/api/v1/experience"; 
+const AddExperienceForm = ({ key, id, onExperienceInputChange }) => {
+  const apiPath = "http://localhost:8088/api/v1/experience";
   const navigate = useNavigate();
 
   const [experienceData, setExperienceData] = useState({
@@ -12,13 +12,13 @@ const AddExperienceForm = ({key, id, onExperienceInputChange}) => {
     endDate: "",
     jobTitle: "",
     jobDescription: "",
-    keySkills: ""
+    keySkills: "",
   });
 
   const handleInputChange = (event) => {
-    const {name, value} = event.target;
-    setExperienceData({...experienceData, [name]: value});
-  }
+    const { name, value } = event.target;
+    setExperienceData({ ...experienceData, [name]: value });
+  };
 
   /*const handleCreateExperience = (event) => {
     event.preventDefault();
@@ -35,55 +35,74 @@ const AddExperienceForm = ({key, id, onExperienceInputChange}) => {
       .catch(error => console.error("Experience could not be created"))
   };*/
 
-
-
   return (
     <div>
       {/*<form onSubmit={handleCreateExperience}>*/}
       <form>
-        <label>Company name:</label>
-        <input
-          type="text"
-          name="companyName"
-          value={experienceData.companyName}
-          onChange={handleInputChange} />
-        <br/>
-        <label>Start Date:</label>
-        <input
-          type="date"
-          name="startDate"
-          value={experienceData.startDate}
-          onChange={handleInputChange} />
-        <br/>
-        <label>End Date:</label>
-        <input
-          type="date"
-          name="endDate"
-          value={experienceData.endDate}
-          onChange={handleInputChange} />
-        <br/>
-        <label>Job Title:</label>
-        <input
-          type="text"
-          name="jobTitle"
-          value={experienceData.jobTitle}
-          onChange={handleInputChange} />
-        <br/>
-        <label>Short Description:</label>
-        <textarea
-          name="jobDescription"
-          value={experienceData.jobDescription}
-          onChange={handleInputChange} />
-        <br/>
-        <label>Key Skills:</label>
-        <input
-          type="text"
-          name="keySkills"
-          value={experienceData.keySkills}
-          onChange={handleInputChange} />
+        <div className="input-container">
+          <label>Company name:</label>
+          <input
+            type="text"
+            name="companyName"
+            value={experienceData.companyName}
+            onChange={handleInputChange}
+          />
+        </div>
+
+        <div className="input-container date-inputs">
+          <div>
+            <label>Start date:</label>
+            <input
+              type="date"
+              name="startDate"
+              value={experienceData.startDate}
+              onChange={handleInputChange}
+            />
+          </div>
+
+          <div>
+            <label>End date:</label>
+            <input
+              type="date"
+              name="endDate"
+              value={experienceData.endDate}
+              onChange={handleInputChange}
+            />
+          </div>
+        </div>
+
+        <div className="input-container">
+          <label>Job title:</label>
+          <input
+            type="text"
+            name="jobTitle"
+            value={experienceData.jobTitle}
+            onChange={handleInputChange}
+          />
+        </div>
+
+        <div className="input-container">
+          <label>Short description:</label>
+          <br />
+          <textarea
+            name="jobDescription"
+            value={experienceData.jobDescription}
+            onChange={handleInputChange}
+          />
+        </div>
+
+        <div className="input-container">
+          <label>Key skills:</label>
+          <input
+            type="text"
+            name="keySkills"
+            value={experienceData.keySkills}
+            onChange={handleInputChange}
+          />
+        </div>
       </form>
     </div>
-  )
-}
+  );
+};
 
-export default AddExperienceForm; 
+export default AddExperienceForm;
