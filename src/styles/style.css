@@ -13,8 +13,11 @@ h2 {
 /* To give paragraphs and spacing + line elements */
 
 .input-container {
+    padding: 5px;
     margin-left: 20px;
     margin-bottom: 5px;
+    background-color: lightgray;
+    border: black solid 1px;
 }
   
 .date-inputs {

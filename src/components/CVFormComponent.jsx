@@ -2,8 +2,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
-import AddExperienceForm from "../components/AddExperienceForm";
-import Education from "../components/Education";
+import AddExperienceForm from "./ExperienceFormComponent";
+import Education from "./EducationFormComponent";
 import FDMTraingFormComponent from "../components/FDMTrainingFormComponent";
 import SkillComponent from "./SkillComponent";
 import "../styles/style.css";
@@ -16,6 +16,8 @@ const CVFormComponent = () => {
   const [stream, setStream] = useState("");
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
+  const [profileText, setProfileText] = useState("");
+  const [hobbyText, setHobbyText] = useState("");
   const [profilePicture, setProfilePicture] = useState(null);
   const [experienceInputs, setExperienceInputs] = useState({});
   const [educationInputs, setEducationInputs] = useState({});
@@ -83,7 +85,7 @@ const CVFormComponent = () => {
     <div>
       <form onSubmit={CVSubmit}>
         <h2>Personal Information</h2>
-        <div id="location-role-container" className="input-container">
+        <div id="personal-info-container" className="input-container">
           <div id="location">
             <label>Location:</label>
             <select
@@ -101,46 +103,61 @@ const CVFormComponent = () => {
             <div>
               <input
                 type="radio"
-                value="technical"
+                value={stream}
                 name="stream"
                 onChange={(event) => setStream(event.target.value)}
               />{" "}
               Technical
               <input
                 type="radio"
-                value="business"
+                value={stream}
                 name="stream"
                 onChange={(event) => setStream(event.target.value)}
               />{" "}
               Business
             </div>
           </div>
-        </div>
 
-        <div id="personal-info-container" className="input-container">
-          <input
-            type="text"
-            id="first-name"
-            name="firstName"
-            value={firstName}
-            placeholder="First Name"
-            onChange={(event) => setFirstName(event.target.value)}
-          />
-          <input
-            type="text"
-            id="last-name"
-            name="lastName"
-            value={lastName}
-            placeholder="Last Name"
-            onChange={(event) => setLastName(event.target.value)}
-          />
-          <input
-            type="file"
-            id="profile-picture"
-            name="profilePicture"
-            value={profilePicture}
-            onChange={(event) => setProfilePicture(event.target.value)}
-          />
+          <div id="name">
+            <input
+              type="text"
+              id="first-name"
+              name="firstName"
+              value={firstName}
+              placeholder="First Name"
+              onChange={(event) => setFirstName(event.target.value)}
+            />
+            <input
+              type="text"
+              id="last-name"
+              name="lastName"
+              value={lastName}
+              placeholder="Last Name"
+              onChange={(event) => setLastName(event.target.value)}
+            />
+          </div>
+        
+          <div id="profile">
+            <label>
+              Profile:
+              <br />
+              <textarea
+                value={profileText}
+                onChange={(event) => setProfileText(event.target.value)}
+              />
+            </label>
+          </div>
+
+          <div>
+            <input
+              type="file"
+              id="profile-picture"
+              name="profilePicture"
+              value={profilePicture}
+              onChange={(event) => setProfilePicture(event.target.value)}
+            />
+          </div>
+
         </div>
 
         <hr />
@@ -161,13 +178,6 @@ const CVFormComponent = () => {
           <button className="button" onClick={addEducationComponent}>
             Add education
           </button>
-        </div>
-
-        <hr />
-
-        <div id="fdmtraining-container">
-          <h2>FDM Training</h2>
-          <FDMTraingFormComponent />
         </div>
 
         <hr />

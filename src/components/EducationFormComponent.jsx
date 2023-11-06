@@ -32,22 +32,33 @@ const Education = () => {
 
   return (
     <div>
-      <div>
-        <div className="input-container">
-          <label>Degree Name:</label>
-          <input type="text" name="degreeName" />
+      <div className="input-container">
+        <div id="degree">
+          <label>Degree:</label>
+          <input type="text" name="degree" />
         </div>
-      </div>
 
-      <div>
-        <div className="input-container">
+        <div id="study-title">
+          <label>Study Title:</label>
+          <input type="text" name="studyTitle" />
+        </div>
+    
+        <div id="university-name">
           <label>University Name:</label>
           <input type="text" name="universityName" />
         </div>
-      </div>
 
-      <div>
-        <div className="input-container date-inputs">
+        <div id="university-place">
+          <label>Place of study:</label>
+          <input type="text" name="universityPlace" />
+        </div>
+
+        <div id="thesis-title">
+          <label>Thesis Title:</label>
+          <input type="text" name="thesisTitle" />
+        </div>
+
+        <div id="date-inputs">
           <label>
             Start date:
             <DateDropdown />
@@ -58,22 +69,10 @@ const Education = () => {
             <DateDropdown />
           </label>
         </div>
-      </div>
-
-      <div>
-        <div className="input-container">
+    
+        <div id="moduls">
           <label>
-            Description of thesis:
-            <br />
-            <textarea value={textareaThesis} onChange={handleChangeThesis} />
-          </label>
-        </div>
-      </div>
-
-      <div>
-        <div className="input-container">
-          <label>
-            List of important modules:
+            Key modules:
             <br />
             <textarea
               value={textareaKeyModules}
@@ -81,6 +80,7 @@ const Education = () => {
             />
           </label>
         </div>
+        
       </div>
     </div>
   );
