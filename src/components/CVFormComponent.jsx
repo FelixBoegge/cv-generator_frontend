@@ -2,65 +2,135 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
-import AddExperienceForm from "./ExperienceFormComponent";
-import Education from "./EducationFormComponent";
-import FDMTraingFormComponent from "../components/FDMTrainingFormComponent";
-import SkillComponent from "./SkillComponent";
+import ExperienceFormComponent from "./ExperienceFormComponent";
+import EducationFormComponent from "./EducationFormComponent";
+import SkillFormComponent from "./SkillFormComponent";
+import CertificateFormComponent from "./CertificateFormComponent";
+import LanguageFormComponent from "./LanguageFormComponent";
+import InterestFormComponent from "./InterestFormComponent";
+import HobbyFormComponent from "./HobbyFormComponent";
+
 import "../styles/style.css";
 
 const CVFormComponent = () => {
   const apiPath = "http://localhost:8088/api/v1/cv-template";
   const navigate = useNavigate();
 
-  const [location, setLocation] = useState("");
-  const [stream, setStream] = useState("");
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [profileText, setProfileText] = useState("");
-  const [hobbyText, setHobbyText] = useState("");
-  const [profilePicture, setProfilePicture] = useState(null);
+  const [cvData, setCvData] = useState({
+    location: "",
+    stream: "",
+    firstName: "",
+    lastName: "",
+    profileText: "",
+    profilePicture: null,
+  });
+
+  // child component inputs ________________________________________________________________________________
   const [experienceInputs, setExperienceInputs] = useState({});
   const [educationInputs, setEducationInputs] = useState({});
   const [skillInputs, setSkillInputs] = useState({});
+  const [certificateInputs, setCertificateInputs] = useState({});
+  const [languageInputs, setLanguageInputs] = useState({});
+  const [interestInputs, setInterestInputs] = useState({});
+  const [hobbyInputs, setHobbyInputs] = useState({});
 
-  const [experienceComponents, setExperienceComponents] = useState([
-    <AddExperienceForm key={1} />,
-  ]);
+  // child components and counters _________________________________________________________________________
+  const [experienceComponents, setExperienceComponents] = useState([<ExperienceFormComponent key={1} />]);
   const [experienceCounter, setExperienceCounter] = useState(2);
-  const [educationComponents, setEducationComponents] = useState([
-    <Education key={1} />,
-  ]);
+
+  const [educationComponents, setEducationComponents] = useState([<EducationFormComponent key={1} />]);
   const [educationCounter, setEducationCounter] = useState(2);
-  const [skillComponents, setSkillComponents] = useState([
-    <SkillComponent key={1} />,
-  ]);
+
+  const [skillComponents, setSkillComponents] = useState([<SkillFormComponent key={1} />]);
   const [skillCounter, setSkillCounter] = useState(2);
 
+  const [certificateComponents, setCertificateComponents] = useState([<CertificateFormComponent key={1} />]);
+  const [certificateCounter, setCertificateCounter] = useState(2);
+
+  const [languageComponents, setLanguageComponents] = useState([<LanguageFormComponent key={1} />]);
+  const [languageCounter, setLanguageCounter] = useState(2);
+
+  const [interestComponents, setInterestComponents] = useState([<InterestFormComponent key={1} />]);
+  const [interestCounter, setInterestCounter] = useState(2);
+
+  const [hobbyComponents, setHobbyComponents] = useState([<HobbyFormComponent key={1} />]);
+  const [hobbyCounter, setHobbyCounter] = useState(2);
+
+  // handle add components _________________________________________________________________________________
+  // experience component
   const addExperienceComponent = () => {
     const newExperienceComponents = [
       ...experienceComponents,
-      <AddExperienceForm key={experienceCounter} />,
+      <ExperienceFormComponent key={experienceCounter} />,
     ];
     setExperienceComponents(newExperienceComponents);
     setExperienceCounter(experienceCounter + 1);
   };
 
+  // education component
   const addEducationComponent = () => {
     const newEducationComponents = [
       ...educationComponents,
-      <Education key={educationCounter} />,
+      <EducationFormComponent key={educationCounter} />,
     ];
     setEducationComponents(newEducationComponents);
     setEducationCounter(educationCounter + 1);
   };
 
+  // skill component
   const addSkillComponent = () => {
     const newSkillComponents = [
       ...skillComponents,
-      <SkillComponent key={skillCounter} />,
+      <SkillFormComponent key={skillCounter} />,
     ];
     setSkillComponents(newSkillComponents);
     setSkillCounter(skillCounter + 1);
+  };
+
+  // certificate component
+  const addCertificateComponent = () => {
+    const newCertificateComponents = [
+      ...certificateComponents,
+      <CertificateFormComponent key={certificateCounter} />,
+    ];
+    setCertificateComponents(newCertificateComponents);
+    setCertificateCounter(certificateCounter + 1);
+  };
+
+  // language component
+  const addLanguageComponent = () => {
+    const newLanguageComponents = [
+      ...languageComponents,
+      <LanguageFormComponent key={languageCounter} />,
+    ];
+    setLanguageComponents(newLanguageComponents);
+    setLanguageCounter(languageCounter + 1);
+  };
+
+  // interest component
+  const addInterestComponent = () => {
+    const newInterestComponents = [
+      ...interestComponents,
+      <InterestFormComponent key={interestCounter} />,
+    ];
+    setInterestComponents(newInterestComponents);
+    setInterestCounter(interestCounter + 1);
+  };
+
+  // hobby component
+  const addHobbyComponent = () => {
+    const newHobbyComponents = [
+      ...hobbyComponents,
+      <HobbyFormComponent key={hobbyCounter} />,
+    ];
+    setHobbyComponents(newHobbyComponents);
+    setHobbyCounter(hobbyCounter + 1);
+  };
+
+  // handle input changes _________________________________________________________________________________
+  const handleCvInputChange = (event) => {
+    const { name, value } = event.target;
+    setCvData({ ...cvData, [name]: value });
   };
 
   const handleExperienceInputChange = (experienceId, value) => {
@@ -68,9 +138,16 @@ const CVFormComponent = () => {
       ...prevInputs,
       [experienceId]: value,
     }));
-    console.log(experienceInputs.companyName);
   };
 
+  const handleEducationInputChange = (educationId, value) => {
+    setEducationInputs((prevInputs) => ({
+      ...prevInputs,
+      [educationId]: value,
+    }));
+  };
+
+  // submit full CV ______________________________________________________________________________________
   const CVSubmit = (event) => {
     event.preventDefault();
     axios
@@ -81,87 +158,88 @@ const CVFormComponent = () => {
       );
   };
 
+
   return (
     <div>
       <form onSubmit={CVSubmit}>
         <h2>Personal Information</h2>
         <div id="personal-info-container" className="input-container">
+          {/* ___________________________________ market ________________________________ */}
           <div id="location">
             <label>Location:</label>
             <select
               name="location"
-              onChange={(event) => setLocation(event.target.value)}
+              onChange={handleCvInputChange}
             >
               <option value="germany">Germany</option>
               <option value="international">International</option>
               <option value="poland">Poland</option>
             </select>
           </div>
-
+          {/* __________________________________ stream _________________________________ */}
           <div id="stream">
             <label>Stream:</label>
             <div>
               <input
                 type="radio"
-                value={stream}
                 name="stream"
-                onChange={(event) => setStream(event.target.value)}
+                value={cvData.stream}
+                onChange={handleCvInputChange}
               />{" "}
               Technical
               <input
                 type="radio"
-                value={stream}
                 name="stream"
-                onChange={(event) => setStream(event.target.value)}
+                value={cvData.stream}
+                onChange={handleCvInputChange}
               />{" "}
               Business
             </div>
           </div>
-
+          {/* ___________________________________ name __________________________________ */}
           <div id="name">
             <input
               type="text"
-              id="first-name"
               name="firstName"
-              value={firstName}
+              value={cvData.firstName}
               placeholder="First Name"
-              onChange={(event) => setFirstName(event.target.value)}
+              onChange={handleCvInputChange}
             />
             <input
               type="text"
-              id="last-name"
               name="lastName"
-              value={lastName}
+              value={cvData.lastName}
               placeholder="Last Name"
-              onChange={(event) => setLastName(event.target.value)}
+              onChange={handleCvInputChange}
             />
           </div>
-        
+          {/* _______________________________ profile text ______________________________ */}
           <div id="profile">
             <label>
               Profile:
               <br />
               <textarea
-                value={profileText}
-                onChange={(event) => setProfileText(event.target.value)}
+                name="profileText"
+                value={cvData.profileText}
+                onChange={handleCvInputChange}
               />
             </label>
           </div>
-
+          {/* _____________________________ profile picture _____________________________ */}
           <div>
             <input
               type="file"
               id="profile-picture"
               name="profilePicture"
-              value={profilePicture}
-              onChange={(event) => setProfilePicture(event.target.value)}
+              value={cvData.profilePicture}
+              onChange={handleCvInputChange}
             />
           </div>
 
         </div>
 
         <hr />
-
+        {/* ______________________________ experience form ______________________________ */}
         <div id="experience-container">
           <h2>Experiences</h2>
           {experienceComponents}
@@ -171,7 +249,7 @@ const CVFormComponent = () => {
         </div>
 
         <hr />
-
+        {/* _______________________________ education form ______________________________ */}
         <div id="education-container">
           <h2>Education</h2>
           {educationComponents}
@@ -181,12 +259,52 @@ const CVFormComponent = () => {
         </div>
 
         <hr />
-
-        <div id="skills-container">
-          <h2>Additonal Skills</h2>
+        {/* _________________________________ skill form ________________________________ */}
+        <div id="skill-container">
+          <h2>Skills</h2>
           {skillComponents}
           <button className="button" onClick={addSkillComponent}>
             Add skill
+          </button>
+        </div>
+
+        <hr />
+        {/* ______________________________ certificate form _____________________________ */}
+        <div id="certificate-container">
+          <h2>Certificates</h2>
+          {certificateComponents}
+          <button className="button" onClick={addCertificateComponent}>
+            Add certifiate
+          </button>
+        </div>
+
+        <hr />
+        {/* _______________________________ language form _______________________________ */}
+        <div id="language-container">
+          <h2>Languages</h2>
+          {languageComponents}
+          <button className="button" onClick={addLanguageComponent}>
+            Add language
+          </button>
+        </div>
+
+        <hr />
+        {/* _______________________________ interest form _______________________________ */}
+        <div id="interest-container">
+          <h2>Interests</h2>
+          {interestComponents}
+          <button className="button" onClick={addInterestComponent}>
+            Add interest
+          </button>
+        </div>
+
+        <hr />
+        {/* _________________________________ hobby form ________________________________ */}
+        <div id="hobby-container">
+          <h2>Hobbies</h2>
+          {hobbyComponents}
+          <button className="button" onClick={addHobbyComponent}>
+            Add hobby
           </button>
         </div>
 

@@ -1,33 +1,23 @@
 import { useState } from "react";
-import DateDropdown from "./DateDropdown";
+import { useNavigate } from "react-router-dom";
 
-const Education = () => {
-  const [month, setMonth] = useState("January");
+const EducationFormComponent = () => {
+  const navigate = useNavigate();
 
-  const [year, setYear] = useState("1980");
+  const [educationData, setEducationData] = useState({
+    degree: "",
+    studyTitle: "",
+    universityName: "",
+    universityPlace: "",
+    thesisTitle: "",
+    startDate: "",
+    endDate: "",
+    keyModules: "",
+  });
 
-  const [textareaThesis, setTextareaThesis] = useState(
-    "Details about the thesis"
-  );
-
-  const [textareaKeyModules, setTextareaKeyModules] = useState(
-    "Details about the key modules"
-  );
-
-  const handleChangeMonth = (event) => {
-    setMonth(event.target.value);
-  };
-
-  const handleChangeYear = (event) => {
-    setYear(event.target.value);
-  };
-
-  const handleChangeThesis = (event) => {
-    setTextareaThesis(event.target.value);
-  };
-
-  const handleChangeKeyModules = (event) => {
-    setTextareaKeyModules(event.target.value);
+  const handleInputChange = (event) => {
+    const { name, value } = event.target;
+    setEducationData({ ...educationData, [name]: value });
   };
 
   return (
@@ -35,55 +25,84 @@ const Education = () => {
       <div className="input-container">
         <div id="degree">
           <label>Degree:</label>
-          <input type="text" name="degree" />
+          <input
+            type="text"
+            name="degree"
+            value={educationData.degree}
+            onChange={handleInputChange}/>
         </div>
 
         <div id="study-title">
           <label>Study Title:</label>
-          <input type="text" name="studyTitle" />
+          <input
+            type="text"
+            name="studyTitle"
+            value={educationData.studyTitle}
+            onChange={handleInputChange}
+          />
         </div>
     
         <div id="university-name">
           <label>University Name:</label>
-          <input type="text" name="universityName" />
+          <input
+            type="text"
+            name="universityName"
+            value={educationData.universityName}
+            onChange={handleInputChange}
+          />
         </div>
 
         <div id="university-place">
           <label>Place of study:</label>
-          <input type="text" name="universityPlace" />
+          <input
+            type="text"
+            name="universityPlace"
+            value={educationData.universityPlace}
+            onChange={handleInputChange}
+          />
         </div>
 
         <div id="thesis-title">
           <label>Thesis Title:</label>
-          <input type="text" name="thesisTitle" />
+          <input
+            type="text"
+            name="thesisTitle"
+            value={educationData.thesisTitle}
+            onChange={handleInputChange}
+          />
         </div>
 
-        <div id="date-inputs">
-          <label>
-            Start date:
-            <DateDropdown />
-          </label>
-
-          <label>
-            End date:
-            <DateDropdown />
-          </label>
+        <div id="start-date">
+          <label>Start date:</label>
+          <input
+            type="month"
+            name="startDate"
+            value={educationData.startDate}
+            onChange={handleInputChange}
+          />
         </div>
-    
+
+        <div id="end-date">
+          <label>End date:</label>
+          <input
+            type="month"
+            name="endDate"
+            value={educationData.endDate}
+            onChange={handleInputChange}
+          />
+        </div>
+
         <div id="moduls">
-          <label>
-            Key modules:
-            <br />
-            <textarea
-              value={textareaKeyModules}
-              onChange={handleChangeKeyModules}
-            />
-          </label>
+          <label>Key modules:</label>
+          <input
+            value={educationData.keyModules}
+            onChange={handleInputChange}
+          />
         </div>
-        
+
       </div>
     </div>
   );
 };
 
-export default Education;
+export default EducationFormComponent;
