@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-const EducationFormComponent = () => {
-  const navigate = useNavigate();
+const EducationFormComponent = ({ educationId, onEducationFormChange }) => {
 
   const [educationData, setEducationData] = useState({
     degree: "",
@@ -16,9 +15,15 @@ const EducationFormComponent = () => {
   });
 
   const handleInputChange = (event) => {
-    const { name, value } = event.target;
-    setEducationData({ ...educationData, [name]: value });
+    const {name, value} = event.target;
+    setEducationData({ ...educationData, [name]: value});
+    onEducationFormChange(educationId, educationData);
   };
+
+  //const handleInputChange = (event) => {
+  //  const { name, value } = event.target;
+  //  setEducationData({ ...educationData, [name]: value });
+  //};
 
   return (
     <div>
@@ -95,6 +100,8 @@ const EducationFormComponent = () => {
         <div id="moduls">
           <label>Key modules:</label>
           <input
+            type="text"
+            name="modules"
             value={educationData.keyModules}
             onChange={handleInputChange}
           />

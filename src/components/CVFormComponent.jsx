@@ -16,6 +16,7 @@ const CVFormComponent = () => {
   const apiPath = "http://localhost:8088/api/v1/cv-template";
   const navigate = useNavigate();
 
+  // CV data
   const [cvData, setCvData] = useState({
     location: "",
     stream: "",
@@ -25,20 +26,69 @@ const CVFormComponent = () => {
     profilePicture: null,
   });
 
-  // child component inputs ________________________________________________________________________________
-  const [experienceInputs, setExperienceInputs] = useState({});
-  const [educationInputs, setEducationInputs] = useState({});
-  const [skillInputs, setSkillInputs] = useState({});
-  const [certificateInputs, setCertificateInputs] = useState({});
-  const [languageInputs, setLanguageInputs] = useState({});
-  const [interestInputs, setInterestInputs] = useState({});
-  const [hobbyInputs, setHobbyInputs] = useState({});
+  // child component data __________________________________________________________________________________
+  const [experienceData, setExperienceData] = useState({});
+  const [educationData, setEducationData] = useState({});
+  const [skillData, setSkillData] = useState({});
+  const [certificateData, setCertificateData] = useState({});
+  const [languageData, setLanguageData] = useState({});
+  const [interestData, setInterestData] = useState({});
+  const [hobbyData, setHobbyData] = useState({});
+
+   // handle input changes _________________________________________________________________________________
+   // CV data
+   const handleCvInputChange = (event) => {
+    const { name, value } = event.target;
+    setCvData({ ...cvData, [name]: value });
+  };
+
+  // experience data
+  const handleExperienceInputChange = (experienceId, newExperienceValue) => {
+    setExperienceData((experienceData) => ({
+      experienceData,
+      [experienceId]: newExperienceValue,
+    }));
+  };
+
+  // education data
+  const handleEducationInputChange = (educationId, newEducationValue) => {
+    setEducationData((educationData) => {
+      const newEducation = [...educationData];
+      newEducation[educationId] = newEducationValue;
+      return newEducation;
+    });
+  };
+
+  /* TO-DO
+      handle input changes for
+      - skill data
+      - certificate data
+      - language data
+      - interest data
+      - hobby data*/
+
+  // submit full CV ________________________________________________________________________________________
+  // TO-DO: construct reqeuest body
+  const CVSubmit = (event) => {
+    event.preventDefault();
+    axios
+      .post(apiPath, {})
+      .then((response) => navigate("/success"))
+      .catch((error) =>
+        console.error("CV data could not be submitted to backend")
+      );
+  };
+
+  const printData = (event) => {
+    event.preventDefault();
+    console.log(experienceData);
+  }
 
   // child components and counters _________________________________________________________________________
-  const [experienceComponents, setExperienceComponents] = useState([<ExperienceFormComponent key={1} />]);
+  const [experienceComponents, setExperienceComponents] = useState([<ExperienceFormComponent key={1} onExperienceFormChange={handleExperienceInputChange}/>]);
   const [experienceCounter, setExperienceCounter] = useState(2);
 
-  const [educationComponents, setEducationComponents] = useState([<EducationFormComponent key={1} />]);
+  const [educationComponents, setEducationComponents] = useState([<EducationFormComponent key={1} onEducationFormChange={handleEducationInputChange}/>]);
   const [educationCounter, setEducationCounter] = useState(2);
 
   const [skillComponents, setSkillComponents] = useState([<SkillFormComponent key={1} />]);
@@ -61,7 +111,7 @@ const CVFormComponent = () => {
   const addExperienceComponent = () => {
     const newExperienceComponents = [
       ...experienceComponents,
-      <ExperienceFormComponent key={experienceCounter} />,
+      <ExperienceFormComponent key={experienceCounter} onExperienceFormChange={handleExperienceInputChange} />,
     ];
     setExperienceComponents(newExperienceComponents);
     setExperienceCounter(experienceCounter + 1);
@@ -71,7 +121,7 @@ const CVFormComponent = () => {
   const addEducationComponent = () => {
     const newEducationComponents = [
       ...educationComponents,
-      <EducationFormComponent key={educationCounter} />,
+      <EducationFormComponent key={educationCounter} onEducationFormChange={handleEducationInputChange}/>,
     ];
     setEducationComponents(newEducationComponents);
     setEducationCounter(educationCounter + 1);
@@ -127,41 +177,10 @@ const CVFormComponent = () => {
     setHobbyCounter(hobbyCounter + 1);
   };
 
-  // handle input changes _________________________________________________________________________________
-  const handleCvInputChange = (event) => {
-    const { name, value } = event.target;
-    setCvData({ ...cvData, [name]: value });
-  };
-
-  const handleExperienceInputChange = (experienceId, value) => {
-    setExperienceInputs((prevInputs) => ({
-      ...prevInputs,
-      [experienceId]: value,
-    }));
-  };
-
-  const handleEducationInputChange = (educationId, value) => {
-    setEducationInputs((prevInputs) => ({
-      ...prevInputs,
-      [educationId]: value,
-    }));
-  };
-
-  // submit full CV ______________________________________________________________________________________
-  const CVSubmit = (event) => {
-    event.preventDefault();
-    axios
-      .post(apiPath, {})
-      .then((response) => navigate("/success"))
-      .catch((error) =>
-        console.error("CV data could not be submitted to backend")
-      );
-  };
-
-
+  // form document _________________________________________________________________________________________
   return (
     <div>
-      <form onSubmit={CVSubmit}>
+      <form onSubmit={printData}>
         <h2>Personal Information</h2>
         <div id="personal-info-container" className="input-container">
           {/* ___________________________________ market ________________________________ */}

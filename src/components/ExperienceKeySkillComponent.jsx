@@ -1,7 +1,13 @@
 import { useState } from "react";
 
-const ExperienceKeySkillComponent = () => {
+const ExperienceKeySkillComponent = ({ experienceKeySkillId, onExperienceKeySkillFormChange }) => {
   const [keySkill, setKeySkill] = useState("");
+
+  // handle experience key skill input changes
+  const handleInputChange = (event) => {
+    setKeySkill(event.target.value);
+    onExperienceKeySkillFormChange(experienceKeySkillId, keySkill);
+  };
 
   return (
      <div>
@@ -12,7 +18,7 @@ const ExperienceKeySkillComponent = () => {
           name="keySkill"
           value={keySkill}
           placeholder="key skill"
-          onChange={(event) => setKeySkill(event.target.value)}
+          onChange={handleInputChange}
         />
       </form>
     </div>

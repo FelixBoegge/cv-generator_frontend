@@ -1,40 +1,51 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 
 import ExperienceKeySkillComponent from "./ExperienceKeySkillComponent";
 
-const ExperienceFormComponent = ({ key, onExperienceInputChange }) => {
-  const navigate = useNavigate();
+const ExperienceFormComponent = ({ experinceId, onExperienceFormChange }) => {
+  // experience key skill data
+  const [experienceKeySkillData, setExperienceKeySkillData] = useState({});
 
-  const [experienceKeySkillsInputs, setExperienceKeySkillsInputs] = useState({});
+  // experience data
   const [experienceData, setExperienceData] = useState({
+    jobTitle: "",
     companyName: "",
     companyPlace: "",
     startDate: "",
     endDate: "",
-    jobTitle: "",
-    jobDescription: "",
-    keySkills: "",
+    keySkills: experienceKeySkillData,
   });
 
-  const [experienceKeySkillsComponents, setExperienceKeySkillsComponents] = useState([<ExperienceKeySkillComponent key={1} />]);
+  // handle experience input changes
+  const handleInputChange = (event) => {
+    const { name, value } = event.target;
+    setExperienceData({ ...experienceData, [name]: value });
+    onExperienceFormChange(experinceId, experienceData);
+  };
+
+  // handle experience key skill (child component) changes
+  const handleExperienceKeySkillInputChange = (experienceKeySkillId, newExperienceKeySkillValue) => {
+    setExperienceKeySkillData((experienceKeySkillData) => ({
+      experienceKeySkillData,
+      [experienceKeySkillId]: newExperienceKeySkillValue,
+    }));
+  };
+
+  // experience key skill component and counter
+  const [experienceKeySkillsComponents, setExperienceKeySkillsComponents] = useState([<ExperienceKeySkillComponent key={1} onExperienceKeySkillFormChange={handleExperienceKeySkillInputChange}/>]);
   const [experienceKeySkillsCounter, setExperienceKeySkillsCounter] = useState(2);
 
+  // handle add experience key skill component
   const addExperienceKeySkillComponent = () => {
     const newExperienceKeySkillComponents = [
       ...experienceKeySkillsComponents,
-      <ExperienceKeySkillComponent key={experienceKeySkillsCounter} />,
+      <ExperienceKeySkillComponent key={experienceKeySkillsCounter} onExperienceKeySkillFormChange={handleExperienceKeySkillInputChange}/>,
     ];
     setExperienceKeySkillsComponents(newExperienceKeySkillComponents);
     setExperienceKeySkillsCounter(experienceKeySkillsCounter + 1);
   };
 
-  const handleInputChange = (event) => {
-    const { name, value } = event.target;
-    setExperienceData({ ...experienceData, [name]: value });
-  };
-
-
+  // form document
   return (
     <div>
       <div className="input-container">
@@ -64,7 +75,7 @@ const ExperienceFormComponent = ({ key, onExperienceInputChange }) => {
           <input
             type="text"
             name="companyPlace"
-            value={experienceData.companyName}
+            value={experienceData.companyPlace}
             onChange={handleInputChange}
           />
         </div>
