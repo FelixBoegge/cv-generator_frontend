@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const LanguageFormComponent = () => {
+const LanguageFormComponent = (props) => {
   const [languageData, setLanguageData] = useState({
     language: "",
     level: "",
@@ -11,30 +11,36 @@ const LanguageFormComponent = () => {
     setLanguageData({ ...languageData, [name]: value });
   };
 
-  return (
-    <div>
-    <form>
-      <div className="input-container">
-        <input
-          type="text"
-          id="language"
-          name="language"
-          value={languageData.language}
-          placeholder="language"
-          onChange={handleInputChange}
-        />
+  // upon add language button click, current values will be added to languageList in the CVFormComponent
+  // and fields are cleared
+  const sendLanguageData = () => {
+    props.callback(languageData);
+    setLanguageData((prevLanguageData) => ({
+      ...prevLanguageData,
+      language: "",
+      level: "",
+    }));
+  };
 
-        <label>Level:</label>
-        <select name="language-level" onChange={handleInputChange}>
-          <option value={languageData.level}>Native</option>
-          <option value={languageData.level}>Proficient</option>
-          <option value={languageData.level}>Advanced</option>
-          <option value={languageData.level}>Intermediate</option>
-          <option value={languageData.level}>Beginner</option>
-        </select>
-      </div>
-    </form>
-  </div>
+  return (
+    <div className="input-container">
+      <input
+        type="text"
+        id="language"
+        name="language"
+        value={languageData.language}
+        placeholder="language"
+        onChange={handleInputChange}
+      />
+      <select name="level" onChange={handleInputChange}>
+        <option value="Native">Native</option>
+        <option value="Proficient">Proficient</option>
+        <option value="Advanced">Advanced</option>
+        <option value="Intermediate">Intermediate</option>
+        <option value="Beginner">Beginner</option>
+      </select>
+      <button onClick={sendLanguageData}>add Language</button>
+    </div>
   )
 }
 

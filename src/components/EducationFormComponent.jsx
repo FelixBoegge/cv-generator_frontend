@@ -1,8 +1,12 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 
-const EducationFormComponent = ({ educationId, onEducationFormChange }) => {
+import EducationKeyModuleComponent from "./EducationKeyModuleComponent";
 
+const EducationFormComponent = (props) => {
+  // education key modules data
+  const [educationKeyModuleList, setEducationKeyModuleList] = useState([]);
+
+  // education data
   const [educationData, setEducationData] = useState({
     degree: "",
     studyTitle: "",
@@ -11,20 +15,44 @@ const EducationFormComponent = ({ educationId, onEducationFormChange }) => {
     thesisTitle: "",
     startDate: "",
     endDate: "",
-    keyModules: "",
+    keyModules: [],
   });
 
+  // handle education input changes
   const handleInputChange = (event) => {
     const {name, value} = event.target;
     setEducationData({ ...educationData, [name]: value});
-    onEducationFormChange(educationId, educationData);
   };
 
-  //const handleInputChange = (event) => {
-  //  const { name, value } = event.target;
-  //  setEducationData({ ...educationData, [name]: value });
-  //};
+  // add EducationKeyModule to Education
+  const addEducationKeyModulelToList = (newKeyModule) => {
+    setEducationKeyModuleList([...educationKeyModuleList, newKeyModule]);
+  };
 
+  // upon add education button click, current values will be added to educationList in the CVFormComponent
+  // and fields are cleared
+  const sendEducationData = () => {
+    setEducationData((prevData) => ({
+      ...prevData,
+      keyModules: educationKeyModuleList,
+    }));
+
+    props.callback(educationData);
+    setEducationKeyModuleList([]);
+    setEducationData((prevEducationData) => ({
+      ...prevEducationData,
+      degree: "",
+      studyTitle: "",
+      universityName: "",
+      universityPlace: "",
+      thesisTitle: "",
+      startDate: "",
+      endDate: "",
+      keyModules: [],
+    }));
+  };
+
+  // form document
   return (
     <div>
       <div className="input-container">
@@ -97,14 +125,19 @@ const EducationFormComponent = ({ educationId, onEducationFormChange }) => {
           />
         </div>
 
-        <div id="moduls">
-          <label>Key modules:</label>
-          <input
-            type="text"
-            name="modules"
-            value={educationData.keyModules}
-            onChange={handleInputChange}
-          />
+        <div id="key-modules">
+          <ul>
+            {educationKeyModuleList.map((keyModule) => (
+              <li key={keyModule.id}>{keyModule}</li>
+            ))}
+          </ul>
+          <EducationKeyModuleComponent callback={addEducationKeyModulelToList} />
+
+         
+        </div>
+
+        <div>
+          <button onClick={sendEducationData}>add Education</button>
         </div>
 
       </div>

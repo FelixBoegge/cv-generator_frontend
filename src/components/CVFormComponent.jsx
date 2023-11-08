@@ -16,7 +16,16 @@ const CVFormComponent = () => {
   const apiPath = "http://localhost:8088/api/v1/cv-template";
   const navigate = useNavigate();
 
-  // CV data
+  // child component data _____________________________________________________________________________
+  const [experienceList, setExperienceList] = useState([]);
+  const [educationList, setEducationList] = useState([]);
+  const [skillList, setSkillList] = useState([]);
+  const [certificateList, setCertificateList] = useState([]);
+  const [languageList, setLanguageList] = useState([]);
+  const [interestList, setInterestList] = useState([]);
+  const [hobbyList, setHobbyList] = useState([]);
+
+  // CV data __________________________________________________________________________________________
   const [cvData, setCvData] = useState({
     location: "",
     stream: "",
@@ -24,55 +33,64 @@ const CVFormComponent = () => {
     lastName: "",
     profileText: "",
     profilePicture: null,
+    experience: [],
+    education: [],
+    skills: [],
+    certificates: [],
+    languages: [],
+    interests: [],
+    hobbies: [],
   });
-
-  // child component data __________________________________________________________________________________
-  const [experienceData, setExperienceData] = useState({});
-  const [educationData, setEducationData] = useState({});
-  const [skillData, setSkillData] = useState({});
-  const [certificateData, setCertificateData] = useState({});
-  const [languageData, setLanguageData] = useState({});
-  const [interestData, setInterestData] = useState({});
-  const [hobbyData, setHobbyData] = useState({});
-
-   // handle input changes _________________________________________________________________________________
-   // CV data
+  
+   // handle input changes ____________________________________________________________________________
    const handleCvInputChange = (event) => {
     const { name, value } = event.target;
     setCvData({ ...cvData, [name]: value });
   };
 
-  // experience data
-  const handleExperienceInputChange = (experienceId, newExperienceValue) => {
-    setExperienceData((experienceData) => ({
-      experienceData,
-      [experienceId]: newExperienceValue,
+  // add data of child components to lists in parent component ________________________________________
+  const addExperienceToList = (newExperience) => {
+    setExperienceList([...experienceList, newExperience]);
+    setCvData((prevData) => ({
+      ...prevData,
+      experience: experienceList,
     }));
   };
 
-  // education data
-  const handleEducationInputChange = (educationId, newEducationValue) => {
-    setEducationData((educationData) => {
-      const newEducation = [...educationData];
-      newEducation[educationId] = newEducationValue;
-      return newEducation;
-    });
+  const addEducationToList = (newEducation) => {
+    setEducationList([...educationList, newEducation]);
   };
 
-  /* TO-DO
-      handle input changes for
-      - skill data
-      - certificate data
-      - language data
-      - interest data
-      - hobby data*/
+  const addSkillToList = (newSkill) => {
+    setSkillList([...skillList, newSkill]);
+    setCvData((prevData) => ({
+      ...prevData,
+      skills: skillList,
+    }));
+  };
 
-  // submit full CV ________________________________________________________________________________________
-  // TO-DO: construct reqeuest body
+  const addCertificateToList = (newCertificate) => {
+    setCertificateList([...certificateList, newCertificate]);
+  };
+
+  const addLanguageToList = (newLanguage) => {
+    setLanguageList([...languageList, newLanguage]);
+  };
+
+  const addInterestToList = (newInterest) => {
+    setInterestList([...interestList, newInterest]);
+  };
+
+  const addHobbyToList = (newHobby) => {
+    setHobbyList([...hobbyList, newHobby]);
+  };
+
+
+  // submit full CV ___________________________________________________________________________________
   const CVSubmit = (event) => {
     event.preventDefault();
     axios
-      .post(apiPath, {})
+      .post(apiPath, {cvData})
       .then((response) => navigate("/success"))
       .catch((error) =>
         console.error("CV data could not be submitted to backend")
@@ -81,103 +99,12 @@ const CVFormComponent = () => {
 
   const printData = (event) => {
     event.preventDefault();
-    console.log(experienceData);
+    console.log("List of experiences in CV: " + experienceList);
+    console.log(experienceList);
+    console.log(cvData);
   }
 
-  // child components and counters _________________________________________________________________________
-  const [experienceComponents, setExperienceComponents] = useState([<ExperienceFormComponent key={1} onExperienceFormChange={handleExperienceInputChange}/>]);
-  const [experienceCounter, setExperienceCounter] = useState(2);
-
-  const [educationComponents, setEducationComponents] = useState([<EducationFormComponent key={1} onEducationFormChange={handleEducationInputChange}/>]);
-  const [educationCounter, setEducationCounter] = useState(2);
-
-  const [skillComponents, setSkillComponents] = useState([<SkillFormComponent key={1} />]);
-  const [skillCounter, setSkillCounter] = useState(2);
-
-  const [certificateComponents, setCertificateComponents] = useState([<CertificateFormComponent key={1} />]);
-  const [certificateCounter, setCertificateCounter] = useState(2);
-
-  const [languageComponents, setLanguageComponents] = useState([<LanguageFormComponent key={1} />]);
-  const [languageCounter, setLanguageCounter] = useState(2);
-
-  const [interestComponents, setInterestComponents] = useState([<InterestFormComponent key={1} />]);
-  const [interestCounter, setInterestCounter] = useState(2);
-
-  const [hobbyComponents, setHobbyComponents] = useState([<HobbyFormComponent key={1} />]);
-  const [hobbyCounter, setHobbyCounter] = useState(2);
-
-  // handle add components _________________________________________________________________________________
-  // experience component
-  const addExperienceComponent = () => {
-    const newExperienceComponents = [
-      ...experienceComponents,
-      <ExperienceFormComponent key={experienceCounter} onExperienceFormChange={handleExperienceInputChange} />,
-    ];
-    setExperienceComponents(newExperienceComponents);
-    setExperienceCounter(experienceCounter + 1);
-  };
-
-  // education component
-  const addEducationComponent = () => {
-    const newEducationComponents = [
-      ...educationComponents,
-      <EducationFormComponent key={educationCounter} onEducationFormChange={handleEducationInputChange}/>,
-    ];
-    setEducationComponents(newEducationComponents);
-    setEducationCounter(educationCounter + 1);
-  };
-
-  // skill component
-  const addSkillComponent = () => {
-    const newSkillComponents = [
-      ...skillComponents,
-      <SkillFormComponent key={skillCounter} />,
-    ];
-    setSkillComponents(newSkillComponents);
-    setSkillCounter(skillCounter + 1);
-  };
-
-  // certificate component
-  const addCertificateComponent = () => {
-    const newCertificateComponents = [
-      ...certificateComponents,
-      <CertificateFormComponent key={certificateCounter} />,
-    ];
-    setCertificateComponents(newCertificateComponents);
-    setCertificateCounter(certificateCounter + 1);
-  };
-
-  // language component
-  const addLanguageComponent = () => {
-    const newLanguageComponents = [
-      ...languageComponents,
-      <LanguageFormComponent key={languageCounter} />,
-    ];
-    setLanguageComponents(newLanguageComponents);
-    setLanguageCounter(languageCounter + 1);
-  };
-
-  // interest component
-  const addInterestComponent = () => {
-    const newInterestComponents = [
-      ...interestComponents,
-      <InterestFormComponent key={interestCounter} />,
-    ];
-    setInterestComponents(newInterestComponents);
-    setInterestCounter(interestCounter + 1);
-  };
-
-  // hobby component
-  const addHobbyComponent = () => {
-    const newHobbyComponents = [
-      ...hobbyComponents,
-      <HobbyFormComponent key={hobbyCounter} />,
-    ];
-    setHobbyComponents(newHobbyComponents);
-    setHobbyCounter(hobbyCounter + 1);
-  };
-
-  // form document _________________________________________________________________________________________
+  // form document ____________________________________________________________________________________
   return (
     <div>
       <form onSubmit={printData}>
@@ -202,14 +129,14 @@ const CVFormComponent = () => {
               <input
                 type="radio"
                 name="stream"
-                value={cvData.stream}
+                value="Technical"
                 onChange={handleCvInputChange}
               />{" "}
               Technical
               <input
                 type="radio"
                 name="stream"
-                value={cvData.stream}
+                value="Business"
                 onChange={handleCvInputChange}
               />{" "}
               Business
@@ -261,70 +188,112 @@ const CVFormComponent = () => {
         {/* ______________________________ experience form ______________________________ */}
         <div id="experience-container">
           <h2>Experiences</h2>
-          {experienceComponents}
-          <button className="button" onClick={addExperienceComponent}>
-            Add experience
-          </button>
+          <ul>
+            {experienceList.map((experience) => (
+              <li key={experience.id}>
+                <div>
+                  {experience.jobTitle} at {experience.companyName} in {experience.companyPlace}
+                  <br />
+                  {experience.startDate} - {experience.endDate}
+                  {experience.keySkills.map((keySkill) => (
+                    keySkill
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ul>
+          <ExperienceFormComponent callback={addExperienceToList} />
         </div>
 
         <hr />
         {/* _______________________________ education form ______________________________ */}
         <div id="education-container">
           <h2>Education</h2>
-          {educationComponents}
-          <button className="button" onClick={addEducationComponent}>
-            Add education
-          </button>
+          <ul>
+            {educationList.map((education) => (
+              <li key={education.id}>
+                {education.degree} {education.studyTitle} at {education.universityName} in {education.universityPlace}
+                <br />
+                Thesis: {education.thesisTitle}
+                <br />
+                {education.startDate} - {education.endDate}
+                {education.keyModules.map((keyModule) => (
+                  keyModule
+                ))}
+              </li>
+            ))}
+          </ul>
+          <EducationFormComponent callback={addEducationToList} />
         </div>
 
         <hr />
         {/* _________________________________ skill form ________________________________ */}
         <div id="skill-container">
           <h2>Skills</h2>
-          {skillComponents}
-          <button className="button" onClick={addSkillComponent}>
-            Add skill
-          </button>
+          <ul>
+            {skillList.map((skill) => (
+              <li key={skill.id}>
+                {skill}
+              </li>
+            ))}
+          </ul>
+          <SkillFormComponent callback={addSkillToList} />
         </div>
 
         <hr />
         {/* ______________________________ certificate form _____________________________ */}
         <div id="certificate-container">
           <h2>Certificates</h2>
-          {certificateComponents}
-          <button className="button" onClick={addCertificateComponent}>
-            Add certifiate
-          </button>
+          <ul>
+            {certificateList.map((certificate) => (
+              <li key={certificate.id}>
+                {certificate}
+              </li>
+            ))}
+          </ul>
+          <CertificateFormComponent callback={addCertificateToList} />
         </div>
 
         <hr />
         {/* _______________________________ language form _______________________________ */}
         <div id="language-container">
           <h2>Languages</h2>
-          {languageComponents}
-          <button className="button" onClick={addLanguageComponent}>
-            Add language
-          </button>
+          <ul>
+            {languageList.map((language) => (
+              <li key={language.id}>
+                {language.language} - {language.level}
+              </li>
+            ))}
+          </ul>
+          <LanguageFormComponent callback={addLanguageToList} />
         </div>
 
         <hr />
         {/* _______________________________ interest form _______________________________ */}
         <div id="interest-container">
           <h2>Interests</h2>
-          {interestComponents}
-          <button className="button" onClick={addInterestComponent}>
-            Add interest
-          </button>
+          <ul>
+            {interestList.map((interest) => (
+              <li key={interest.id}>
+                {interest}
+              </li>
+            ))}
+          </ul>
+          <InterestFormComponent callback={addInterestToList} />
         </div>
 
         <hr />
         {/* _________________________________ hobby form ________________________________ */}
         <div id="hobby-container">
           <h2>Hobbies</h2>
-          {hobbyComponents}
-          <button className="button" onClick={addHobbyComponent}>
-            Add hobby
-          </button>
+          <ul>
+            {hobbyList.map((hobby) => (
+              <li key={hobby.id}>
+                {hobby}
+              </li>
+            ))}
+          </ul>
+          <HobbyFormComponent callback={addHobbyToList} />
         </div>
 
         <hr />

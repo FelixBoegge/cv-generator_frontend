@@ -2,9 +2,9 @@ import { useState } from "react";
 
 import ExperienceKeySkillComponent from "./ExperienceKeySkillComponent";
 
-const ExperienceFormComponent = ({ experinceId, onExperienceFormChange }) => {
+const ExperienceFormComponent = (props) => {
   // experience key skill data
-  const [experienceKeySkillData, setExperienceKeySkillData] = useState({});
+  const [experienceKeySkillList, setExperienceKeySkillList] = useState([]);
 
   // experience data
   const [experienceData, setExperienceData] = useState({
@@ -13,36 +13,42 @@ const ExperienceFormComponent = ({ experinceId, onExperienceFormChange }) => {
     companyPlace: "",
     startDate: "",
     endDate: "",
-    keySkills: experienceKeySkillData,
+    keySkills: experienceKeySkillList,
   });
 
   // handle experience input changes
   const handleInputChange = (event) => {
     const { name, value } = event.target;
     setExperienceData({ ...experienceData, [name]: value });
-    onExperienceFormChange(experinceId, experienceData);
   };
 
-  // handle experience key skill (child component) changes
-  const handleExperienceKeySkillInputChange = (experienceKeySkillId, newExperienceKeySkillValue) => {
-    setExperienceKeySkillData((experienceKeySkillData) => ({
-      experienceKeySkillData,
-      [experienceKeySkillId]: newExperienceKeySkillValue,
+  // add ExperienceKeySkill to Experience
+  const addExperienceKeySkillToList = (newKeySkill) => {
+    setExperienceKeySkillList([...experienceKeySkillList, newKeySkill]);
+    console.log("ex Key Skill List after adding latest keyskill: " + experienceKeySkillList);
+  };
+
+  // upon add experience button click, current values will be added to experienceList in the CVFormComponent
+  // and fields are cleared
+  const sendExperienceData = () => {
+    console.log("key skill list before sending experience to cv template: " + experienceKeySkillList);
+    setExperienceData((prevData) => ({
+      ...prevData,
+      keySkills: experienceKeySkillList,
     }));
-  };
+    console.log("key skill list after sending experience to cv template: " + experienceKeySkillList);
 
-  // experience key skill component and counter
-  const [experienceKeySkillsComponents, setExperienceKeySkillsComponents] = useState([<ExperienceKeySkillComponent key={1} onExperienceKeySkillFormChange={handleExperienceKeySkillInputChange}/>]);
-  const [experienceKeySkillsCounter, setExperienceKeySkillsCounter] = useState(2);
-
-  // handle add experience key skill component
-  const addExperienceKeySkillComponent = () => {
-    const newExperienceKeySkillComponents = [
-      ...experienceKeySkillsComponents,
-      <ExperienceKeySkillComponent key={experienceKeySkillsCounter} onExperienceKeySkillFormChange={handleExperienceKeySkillInputChange}/>,
-    ];
-    setExperienceKeySkillsComponents(newExperienceKeySkillComponents);
-    setExperienceKeySkillsCounter(experienceKeySkillsCounter + 1);
+    props.callback(experienceData);
+    setExperienceKeySkillList([]);
+    setExperienceData((prevExperienceData) => ({
+      ...prevExperienceData,
+      jobTitle: "",
+      companyName: "",
+      companyPlace: "",
+      startDate: "",
+      endDate: "",
+      keySkills: [],
+    }));
   };
 
   // form document
@@ -101,10 +107,16 @@ const ExperienceFormComponent = ({ experinceId, onExperienceFormChange }) => {
         </div>
 
         <div id="key-skills">
-          {experienceKeySkillsComponents}
-          <button className="button" onClick={addExperienceKeySkillComponent}>
-            Add key skill
-          </button>
+          <ul>
+            {experienceKeySkillList.map((keySkill) => (
+              <li key={keySkill.id}>{keySkill}</li>
+            ))}
+          </ul>
+          <ExperienceKeySkillComponent callback={addExperienceKeySkillToList}/>
+        </div>
+
+        <div>
+          <button onClick={sendExperienceData}>add Experience</button>
         </div>
 
       </div>
