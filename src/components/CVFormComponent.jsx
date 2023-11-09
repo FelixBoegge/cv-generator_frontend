@@ -41,9 +41,9 @@ const CVFormComponent = () => {
     interests: [],
     hobbies: [],
   });
-  
-   // handle input changes ____________________________________________________________________________
-   const handleCvInputChange = (event) => {
+
+  // handle input changes ____________________________________________________________________________
+  const handleCvInputChange = (event) => {
     const { name, value } = event.target;
     setCvData({ ...cvData, [name]: value });
   };
@@ -85,12 +85,11 @@ const CVFormComponent = () => {
     setHobbyList([...hobbyList, newHobby]);
   };
 
-
   // submit full CV ___________________________________________________________________________________
   const CVSubmit = (event) => {
     event.preventDefault();
     axios
-      .post(apiPath, {cvData})
+      .post(apiPath, { cvData })
       .then((response) => navigate("/success"))
       .catch((error) =>
         console.error("CV data could not be submitted to backend")
@@ -102,21 +101,32 @@ const CVFormComponent = () => {
     console.log("List of experiences in CV: " + experienceList);
     console.log(experienceList);
     console.log(cvData);
-  }
+  };
 
   // form document ____________________________________________________________________________________
   return (
     <div>
       <form onSubmit={printData}>
-        <h2>Personal Information</h2>
+        <div className="hint-info">
+          <h2>Personal Information</h2>
+          <div className="green-box">
+            <span className="white-icon">!</span>
+            <div className="hint-message">
+              In the "Personal information" section, it is mandatory to complete
+              all data *. <hr />*
+              <i>
+                If you choose the "Location: Poland" - only adding a photo is
+                optional for you - all other fields must be completed.
+              </i>
+            </div>
+          </div>
+        </div>
+
         <div id="personal-info-container" className="input-container">
           {/* ___________________________________ market ________________________________ */}
           <div id="location">
             <label>Location:</label>
-            <select
-              name="location"
-              onChange={handleCvInputChange}
-            >
+            <select name="location" onChange={handleCvInputChange}>
               <option value="germany">Germany</option>
               <option value="international">International</option>
               <option value="poland">Poland</option>
@@ -181,23 +191,32 @@ const CVFormComponent = () => {
               onChange={handleCvInputChange}
             />
           </div>
-
         </div>
 
         <hr />
         {/* ______________________________ experience form ______________________________ */}
         <div id="experience-container">
-          <h2>Experiences</h2>
+          <div className="hint-info">
+            <h2>Experiences</h2>
+            <div className="green-box">
+              <span className="white-icon">!</span>
+              <div className="hint-message">
+                In the "Experience" section, it is mandatory to complete all
+                data. You can add more positions of your experience using the
+                button "Add experience".
+              </div>
+            </div>
+          </div>
+
           <ul>
             {experienceList.map((experience) => (
               <li key={experience.id}>
                 <div>
-                  {experience.jobTitle} at {experience.companyName} in {experience.companyPlace}
+                  {experience.jobTitle} at {experience.companyName} in{" "}
+                  {experience.companyPlace}
                   <br />
                   {experience.startDate} - {experience.endDate}
-                  {experience.keySkills.map((keySkill) => (
-                    keySkill
-                  ))}
+                  {experience.keySkills.map((keySkill) => keySkill)}
                 </div>
               </li>
             ))}
@@ -208,18 +227,28 @@ const CVFormComponent = () => {
         <hr />
         {/* _______________________________ education form ______________________________ */}
         <div id="education-container">
-          <h2>Education</h2>
+          <div className="hint-info">
+            <h2>Education</h2>
+            <div className="green-box">
+              <span className="white-icon">!</span>
+              <div className="hint-message">
+                In the "Education" section, it is mandatory to complete all
+                data. You can add more positions of your education using the
+                button "Add education".
+              </div>
+            </div>
+          </div>
+
           <ul>
             {educationList.map((education) => (
               <li key={education.id}>
-                {education.degree} {education.studyTitle} at {education.universityName} in {education.universityPlace}
+                {education.degree} {education.studyTitle} at{" "}
+                {education.universityName} in {education.universityPlace}
                 <br />
                 Thesis: {education.thesisTitle}
                 <br />
                 {education.startDate} - {education.endDate}
-                {education.keyModules.map((keyModule) => (
-                  keyModule
-                ))}
+                {education.keyModules.map((keyModule) => keyModule)}
               </li>
             ))}
           </ul>
@@ -229,12 +258,21 @@ const CVFormComponent = () => {
         <hr />
         {/* _________________________________ skill form ________________________________ */}
         <div id="skill-container">
-          <h2>Skills</h2>
+          <div className="hint-info">
+            <h2>Skills</h2>
+            <div className="green-box">
+              <span className="white-icon">!</span>
+              <div className="hint-message">
+                In the "Skills" section, it is mandatory to fill in at least one
+                skill. Adding more skills you will do by pressing the "Add
+                skill" button.
+              </div>
+            </div>
+          </div>
+
           <ul>
             {skillList.map((skill) => (
-              <li key={skill.id}>
-                {skill}
-              </li>
+              <li key={skill.id}>{skill}</li>
             ))}
           </ul>
           <SkillFormComponent callback={addSkillToList} />
@@ -246,9 +284,7 @@ const CVFormComponent = () => {
           <h2>Certificates</h2>
           <ul>
             {certificateList.map((certificate) => (
-              <li key={certificate.id}>
-                {certificate}
-              </li>
+              <li key={certificate.id}>{certificate}</li>
             ))}
           </ul>
           <CertificateFormComponent callback={addCertificateToList} />
@@ -274,9 +310,7 @@ const CVFormComponent = () => {
           <h2>Interests</h2>
           <ul>
             {interestList.map((interest) => (
-              <li key={interest.id}>
-                {interest}
-              </li>
+              <li key={interest.id}>{interest}</li>
             ))}
           </ul>
           <InterestFormComponent callback={addInterestToList} />
@@ -288,9 +322,7 @@ const CVFormComponent = () => {
           <h2>Hobbies</h2>
           <ul>
             {hobbyList.map((hobby) => (
-              <li key={hobby.id}>
-                {hobby}
-              </li>
+              <li key={hobby.id}>{hobby}</li>
             ))}
           </ul>
           <HobbyFormComponent callback={addHobbyToList} />
