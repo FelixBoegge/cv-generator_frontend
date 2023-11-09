@@ -98,9 +98,8 @@ const CVFormComponent = () => {
 
   const printData = (event) => {
     event.preventDefault();
-    console.log("List of experiences in CV: " + experienceList);
-    console.log(experienceList);
-    console.log(cvData);
+    console.log("List of experiences in CV:", experienceList);
+    console.log("cvData:", cvData);
   };
 
   // form document ____________________________________________________________________________________
@@ -139,14 +138,14 @@ const CVFormComponent = () => {
               <input
                 type="radio"
                 name="stream"
-                value="Technical"
+                value="TECHNICAL"
                 onChange={handleCvInputChange}
               />{" "}
               Technical
               <input
                 type="radio"
                 name="stream"
-                value="Business"
+                value="BUSINESS"
                 onChange={handleCvInputChange}
               />{" "}
               Business

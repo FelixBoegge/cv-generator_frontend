@@ -13,7 +13,7 @@ const ExperienceFormComponent = (props) => {
     companyPlace: "",
     startDate: "",
     endDate: "",
-    keySkills: experienceKeySkillList,
+    keySkills: [],
   });
 
   // handle experience input changes
@@ -25,18 +25,20 @@ const ExperienceFormComponent = (props) => {
   // add ExperienceKeySkill to Experience
   const addExperienceKeySkillToList = (newKeySkill) => {
     setExperienceKeySkillList([...experienceKeySkillList, newKeySkill]);
-    console.log("ex Key Skill List after adding latest keyskill: " + experienceKeySkillList);
   };
+
 
   // upon add experience button click, current values will be added to experienceList in the CVFormComponent
   // and fields are cleared
   const sendExperienceData = () => {
-    console.log("key skill list before sending experience to cv template: " + experienceKeySkillList);
+    console.log("key skill list before adding to experienceData: ", experienceKeySkillList);
+    console.log("experienceData before keySkills are added: ", experienceData);
     setExperienceData((prevData) => ({
       ...prevData,
       keySkills: experienceKeySkillList,
     }));
-    console.log("key skill list after sending experience to cv template: " + experienceKeySkillList);
+    console.log("key skill list after adding to experienceData: ", experienceKeySkillList);
+    console.log("experienceData after keySkills were added: ", experienceData);
 
     props.callback(experienceData);
     setExperienceKeySkillList([]);
