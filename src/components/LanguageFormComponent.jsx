@@ -33,11 +33,11 @@ const LanguageFormComponent = (props) => {
         onChange={handleInputChange}
       />
       <select name="level" onChange={handleInputChange}>
-        <option value="Native">Native</option>
-        <option value="Proficient">Proficient</option>
-        <option value="Advanced">Advanced</option>
-        <option value="Intermediate">Intermediate</option>
-        <option value="Beginner">Beginner</option>
+        <option value="NATIVE">Native</option>
+        <option value="PROFICIENT">Proficient</option>
+        <option value="ADVANCED">Advanced</option>
+        <option value="INTERMEDIATE">Intermediate</option>
+        <option value="BEGINNER">Beginner</option>
       </select>
       <button onClick={sendLanguageData}>add Language</button>
     </div>
