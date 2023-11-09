@@ -69,3 +69,10 @@ h2 {
 .button:hover {
     background-color: lightgray;
 }
+
+/* Error message */
+
+.error-message {
+    color: red;
+    font-weight: bold;
+  }
