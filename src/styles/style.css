@@ -76,3 +76,58 @@ h2 {
     color: red;
     font-weight: bold;
   }
+
+  /* Hints for the user */
+
+  .hint-info {
+    display: flex;
+    align-items: center;
+    position: relative;
+  }
+  
+  .info-icon {
+    color: green;
+    font-size: 24px;
+    margin-left: 10px; /* Space between the exclamation mark and the text */
+  }
+  
+  .green-box {
+    width: 24px;
+    height: 24px;
+    background-color: green;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin-left: 10px; /* Spacing between the square and the text */
+  }
+  
+  .white-icon {
+    color: white;
+    font-size: 18px;
+    font-weight: bolder;
+  }
+  
+  .hint-message {
+    position: absolute;
+    background-color: lightgoldenrodyellow;
+    border: 1px solid black;
+    padding: 5px;
+    border-radius: 4px;
+    top: 20px; /* Position over green square */
+    transform: translateX(60%); 
+    opacity: 0; /* By default it is invisible */
+    transition: opacity 0.3s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .green-box:hover .hint-message {
+    opacity: 1; /* Wyświetlenie komunikatu po najechaniu na zielony kwadrat */
+  }
+  
+  
+  
+  
+
