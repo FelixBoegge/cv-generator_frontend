@@ -89,7 +89,7 @@ const CVFormComponent = () => {
       certificate: certificateList,
       language: languageList,
       interest: interestList,
-      hobbies: hobbyList
+      hobbies: hobbyList,
     };
 
     setCvData(tmpCVData);
@@ -104,7 +104,7 @@ const CVFormComponent = () => {
 
   const printData = (event) => {
     event.preventDefault();
-    
+
     let tmpCVData = {
       ...cvData,
       experience: experienceList,
@@ -113,11 +113,11 @@ const CVFormComponent = () => {
       certificate: certificateList,
       language: languageList,
       interest: interestList,
-      hobby: hobbyList
+      hobby: hobbyList,
     };
 
     console.log("cvData:", tmpCVData);
-  }
+  };
 
   // form document ____________________________________________________________________________________
   return (
@@ -219,7 +219,12 @@ const CVFormComponent = () => {
               <div className="hint-message">
                 In the "Experience" section, it is mandatory to complete all
                 data. You can add more positions of your experience using the
-                button "Add experience".
+                button "Add experience". <hr />
+                <i>
+                  In the "key skill" field, enter what responsibilities you had
+                  for the position. By clicking the "Add" button, you will add
+                  more items describing your work experience.
+                </i>
               </div>
             </div>
           </div>
@@ -250,7 +255,12 @@ const CVFormComponent = () => {
               <div className="hint-message">
                 In the "Education" section, it is mandatory to complete all
                 data. You can add more positions of your education using the
-                button "Add education".
+                button "Add education". <hr />{" "}
+                <i>
+                  In the "key modul" field, enter the specialization of your
+                  field of study. You can also add information about Erasmus, if
+                  you have one, by clicking the "Add" button.{" "}
+                </i>
               </div>
             </div>
           </div>
@@ -297,7 +307,21 @@ const CVFormComponent = () => {
         <hr />
         {/* ______________________________ certificate form _____________________________ */}
         <div id="certificate-container">
-          <h2>Certificates</h2>
+          <div className="hint-info">
+            <h2>Certificates</h2>
+            <div className="green-box">
+              <span className="white-icon">!</span>
+              <div className="hint-message">
+                In the "Certificates" section, enter the name of the certificate
+                you have. If you want to add more certificates press the "Add
+                certifiacte" button.
+                <hr />
+                <i>
+                  If you do not have any certificates leave this section empty.
+                </i>
+              </div>
+            </div>
+          </div>
           <ul>
             {certificateList.map((certificate) => (
               <li key={certificate.id}>{certificate}</li>
@@ -309,7 +333,21 @@ const CVFormComponent = () => {
         <hr />
         {/* _______________________________ language form _______________________________ */}
         <div id="language-container">
-          <h2>Languages</h2>
+          <div className="hint-info">
+            <h2>Languages</h2>
+            <div className="green-box">
+              <span className="white-icon">!</span>
+              <div className="hint-message">
+                In the "Languages" section, enter the name of the language you
+                know. It is mandatory to fill in at least one language. Select
+                the level of language proficiency from the provided list.
+                <hr />
+                <i>
+                  You will add more elements using the "Add Language" button.
+                </i>
+              </div>
+            </div>
+          </div>
           <ul>
             {languageList.map((language) => (
               <li key={language.id}>
@@ -323,7 +361,17 @@ const CVFormComponent = () => {
         <hr />
         {/* _______________________________ interest form _______________________________ */}
         <div id="interest-container">
-          <h2>Interests</h2>
+          <div className="hint-info">
+            <h2>Interests</h2>
+            <div className="green-box">
+              <span className="white-icon">!</span>
+              <div className="hint-message">
+                In the "Interests" section, it is mandatory to fill in at least
+                one interest. Adding more interests you will do by pressing the
+                "Add interest" button.
+              </div>
+            </div>
+          </div>
           <ul>
             {interestList.map((interest) => (
               <li key={interest.id}>{interest}</li>
@@ -335,7 +383,17 @@ const CVFormComponent = () => {
         <hr />
         {/* _________________________________ hobby form ________________________________ */}
         <div id="hobby-container">
-          <h2>Hobbies</h2>
+          <div className="hint-info">
+            <h2>Hobbies</h2>
+            <div className="green-box">
+              <span className="white-icon">!</span>
+              <div className="hint-message">
+                In the "Hobbies" section, it is mandatory to fill in at least
+                one hobby. Adding more hobbies you will do by pressing the "Add
+                hobby" button.
+              </div>
+            </div>
+          </div>
           <ul>
             {hobbyList.map((hobby) => (
               <li key={hobby.id}>{hobby}</li>
