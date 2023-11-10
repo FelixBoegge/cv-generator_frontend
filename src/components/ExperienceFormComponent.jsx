@@ -31,16 +31,14 @@ const ExperienceFormComponent = (props) => {
   // upon add experience button click, current values will be added to experienceList in the CVFormComponent
   // and fields are cleared
   const sendExperienceData = () => {
-    console.log("key skill list before adding to experienceData: ", experienceKeySkillList);
-    console.log("experienceData before keySkills are added: ", experienceData);
-    setExperienceData((prevData) => ({
-      ...prevData,
-      keySkills: experienceKeySkillList,
-    }));
-    console.log("key skill list after adding to experienceData: ", experienceKeySkillList);
-    console.log("experienceData after keySkills were added: ", experienceData);
+    
+    let tmpExperienceData = {
+      ...experienceData,
+      keySkills: experienceKeySkillList
+    };
+    setExperienceData(tmpExperienceData);
 
-    props.callback(experienceData);
+    props.callback(tmpExperienceData);
     setExperienceKeySkillList([]);
     setExperienceData((prevExperienceData) => ({
       ...prevExperienceData,

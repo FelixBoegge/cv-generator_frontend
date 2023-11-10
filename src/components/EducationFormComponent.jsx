@@ -32,12 +32,15 @@ const EducationFormComponent = (props) => {
   // upon add education button click, current values will be added to educationList in the CVFormComponent
   // and fields are cleared
   const sendEducationData = () => {
-    setEducationData((prevData) => ({
-      ...prevData,
-      keyModules: educationKeyModuleList,
-    }));
 
-    props.callback(educationData);
+    let tmpEducationData = {
+      ...educationData,
+      keyModules: educationKeyModuleList
+    };
+
+    setEducationData(tmpEducationData);
+
+    props.callback(tmpEducationData);
     setEducationKeyModuleList([]);
     setEducationData((prevEducationData) => ({
       ...prevEducationData,

@@ -36,10 +36,10 @@ const CVFormComponent = () => {
     experience: [],
     education: [],
     skills: [],
-    certificates: [],
-    languages: [],
-    interests: [],
-    hobbies: [],
+    certificate: [],
+    language: [],
+    interest: [],
+    hobby: [],
   });
   
    // handle input changes ____________________________________________________________________________
@@ -51,10 +51,6 @@ const CVFormComponent = () => {
   // add data of child components to lists in parent component ________________________________________
   const addExperienceToList = (newExperience) => {
     setExperienceList([...experienceList, newExperience]);
-    setCvData((prevData) => ({
-      ...prevData,
-      experience: experienceList,
-    }));
   };
 
   const addEducationToList = (newEducation) => {
@@ -63,10 +59,6 @@ const CVFormComponent = () => {
 
   const addSkillToList = (newSkill) => {
     setSkillList([...skillList, newSkill]);
-    setCvData((prevData) => ({
-      ...prevData,
-      skills: skillList,
-    }));
   };
 
   const addCertificateToList = (newCertificate) => {
@@ -89,6 +81,20 @@ const CVFormComponent = () => {
   // submit full CV ___________________________________________________________________________________
   const CVSubmit = (event) => {
     event.preventDefault();
+
+    let tmpCVData = {
+      ...cvData,
+      experience: experienceList,
+      education: educationList,
+      skill: skillList,
+      certificate: certificateList,
+      language: languageList,
+      interest: interestList,
+      hobbies: hobbyList
+    };
+
+    setCvData(tmpCVData);
+
     axios
       .post(apiPath, {cvData})
       .then((response) => navigate("/success"))
@@ -99,8 +105,17 @@ const CVFormComponent = () => {
 
   const printData = (event) => {
     event.preventDefault();
-    console.log("List of experiences in CV:", experienceList);
-    console.log("cvData:", cvData);
+    let tmpCVData = {
+      ...cvData,
+      experience: experienceList,
+      education: educationList,
+      skills: skillList,
+      certificate: certificateList,
+      language: languageList,
+      interest: interestList,
+      hobby: hobbyList
+    };
+    console.log("cvData:", tmpCVData);
   }
 
   // form document ____________________________________________________________________________________
