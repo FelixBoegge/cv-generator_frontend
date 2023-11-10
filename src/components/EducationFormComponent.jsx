@@ -31,7 +31,8 @@ const EducationFormComponent = (props) => {
 
   // upon add education button click, current values will be added to educationList in the CVFormComponent
   // and fields are cleared
-  const sendEducationData = () => {
+  const sendEducationData = (event) => {
+    event.preventDefault();
 
     let tmpEducationData = {
       ...educationData,

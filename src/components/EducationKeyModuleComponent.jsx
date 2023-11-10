@@ -10,7 +10,9 @@ const EducationKeyModuleComponent = (props) => {
 
   // upon add button click, current value will be added to educationKeyModuleList in the ExperienceFormComponent
   // and field is cleared
-  const passEducaitonKeyModuleData = () => {
+  const passEducaitonKeyModuleData = (event) => {
+    event.preventDefault();
+    
     props.callback(keyModule);
     setKeyModule("");
   };

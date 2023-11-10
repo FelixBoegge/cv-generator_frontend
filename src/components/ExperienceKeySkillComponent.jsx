@@ -10,7 +10,9 @@ const ExperienceKeySkillComponent = (props) => {
 
   // upon add button click, current value will be added to experienceKeySkillList in the ExperienceFormComponent
   // and field is cleared
-  const passExperienceKeySkillData = () => {
+  const passExperienceKeySkillData = (event) => {
+    event.preventDefault();
+    
     props.callback(keySkill);
     setKeySkill("");
   };

@@ -27,10 +27,10 @@ const CVFormComponent = () => {
 
   // CV data __________________________________________________________________________________________
   const [cvData, setCvData] = useState({
-    location: "",
-    stream: "",
     firstName: "",
     lastName: "",
+    location: "",
+    stream: "",
     profileText: "",
     profilePicture: null,
     experience: [],
@@ -39,7 +39,7 @@ const CVFormComponent = () => {
     certificate: [],
     language: [],
     interest: [],
-    hobby: [],
+    hobby: []
   });
 
   // handle input changes ____________________________________________________________________________
@@ -95,13 +95,19 @@ const CVFormComponent = () => {
     setCvData(tmpCVData);
 
     axios
-      .post(apiPath, { cvData })
+      .post (
+        apiPath,
+        JSON.stringify(tmpCVData),
+        {headers:
+          {'Content-Type': 'application/json'
+      }})
       .then((response) => navigate("/success"))
       .catch((error) =>
         console.error("CV data could not be submitted to backend")
       );
   };
 
+  /*
   const printData = (event) => {
     event.preventDefault();
 
@@ -117,7 +123,7 @@ const CVFormComponent = () => {
     };
 
     console.log("cvData:", tmpCVData);
-  };
+  };*/
 
   // form document ____________________________________________________________________________________
   return (
@@ -142,31 +148,27 @@ const CVFormComponent = () => {
           {/* ___________________________________ market ________________________________ */}
           <div id="location">
             <label>Location:</label>
-            <select name="location" onChange={handleCvInputChange}>
-              <option value="germany">Germany</option>
-              <option value="international">International</option>
-              <option value="poland">Poland</option>
+            <select
+              name="location"
+              value={cvData.location}
+              onChange={handleCvInputChange}>
+              <option value="">Select Location</option>
+              <option value="GERMANY">Germany</option>
+              <option value="INTERNATIONAL">International</option>
+              <option value="POLAND">Poland</option>
             </select>
           </div>
           {/* __________________________________ stream _________________________________ */}
           <div id="stream">
             <label>Stream:</label>
-            <div>
-              <input
-                type="radio"
-                name="stream"
-                value="TECHNICAL"
-                onChange={handleCvInputChange}
-              />{" "}
-              Technical
-              <input
-                type="radio"
-                name="stream"
-                value="BUSINESS"
-                onChange={handleCvInputChange}
-              />{" "}
-              Business
-            </div>
+            <select
+              name="stream"
+              value={cvData.stream}
+              onChange={handleCvInputChange}>
+              <option value="">Select Stream</option>
+              <option value="TECHNICAL">Technical</option>
+              <option value="BUSINESS">Business</option>
+            </select>
           </div>
           {/* ___________________________________ name __________________________________ */}
           <div id="name">

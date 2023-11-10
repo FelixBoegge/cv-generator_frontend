@@ -2,18 +2,20 @@ import { useState } from "react";
 import "../styles/style.css";
 
 const CertificateFormComponent = (props) => {
-  const [certificate, setCertificate] = useState("");
+  const [certificateName, setCertificateName] = useState("");
   const [error, setError] = useState("");
 
   // upon add certificate button click, current values will be added to certificateList in the CVFormComponent
   // and fields are cleared
-  const passCertificateData = () => {
-    if (certificate.trim() === "") {
+  const passCertificateData = (event) => {
+    event.preventDefault();
+    
+    if (certificateName.trim() === "") {
       setError("The certificate name must not be empty.");
     } else {
       setError(""); // Clear error if data is correct
-      props.callback(certificate);
-      setCertificate("");
+      props.callback(certificateName);
+      setCertificateName("");
     }
   };
 
@@ -23,10 +25,10 @@ const CertificateFormComponent = (props) => {
         type="text"
         id="certificate"
         name="certificate"
-        value={certificate}
+        value={certificateName}
         placeholder="certificate"
         onChange={(event) => {
-          setCertificate(event.target.value);
+          setCertificateName(event.target.value);
           setError("");
         }}
       />

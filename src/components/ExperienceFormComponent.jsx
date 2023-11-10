@@ -30,7 +30,8 @@ const ExperienceFormComponent = (props) => {
 
   // upon add experience button click, current values will be added to experienceList in the CVFormComponent
   // and fields are cleared
-  const sendExperienceData = () => {
+  const sendExperienceData = (event) => {
+    event.preventDefault();
 
     let tmpExperienceData = {
       ...experienceData,
