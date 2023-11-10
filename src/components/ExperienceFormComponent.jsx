@@ -13,7 +13,7 @@ const ExperienceFormComponent = (props) => {
     companyPlace: "",
     startDate: "",
     endDate: "",
-    keySkills: [],
+    positionsFeatures: [],
   });
 
   // handle experience input changes
@@ -31,7 +31,7 @@ const ExperienceFormComponent = (props) => {
   // upon add experience button click, current values will be added to experienceList in the CVFormComponent
   // and fields are cleared
   const sendExperienceData = () => {
-    
+
     let tmpExperienceData = {
       ...experienceData,
       keySkills: experienceKeySkillList
@@ -47,7 +47,7 @@ const ExperienceFormComponent = (props) => {
       companyPlace: "",
       startDate: "",
       endDate: "",
-      keySkills: [],
+      positionsFeatures: [],
     }));
   };
 

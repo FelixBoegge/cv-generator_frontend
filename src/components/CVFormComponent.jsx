@@ -35,7 +35,7 @@ const CVFormComponent = () => {
     profilePicture: null,
     experience: [],
     education: [],
-    skills: [],
+    competence: [],
     certificate: [],
     language: [],
     interest: [],
@@ -48,7 +48,7 @@ const CVFormComponent = () => {
     setCvData({ ...cvData, [name]: value });
   };
 
-  // add data of child components to lists in parent component ________________________________________
+  // add data of child components to lists in parent component _______________________________________
   const addExperienceToList = (newExperience) => {
     setExperienceList([...experienceList, newExperience]);
   };
@@ -109,20 +109,20 @@ const CVFormComponent = () => {
       ...cvData,
       experience: experienceList,
       education: educationList,
-      skills: skillList,
+      competence: skillList,
       certificate: certificateList,
       language: languageList,
       interest: interestList,
       hobby: hobbyList
     };
-    
+
     console.log("cvData:", tmpCVData);
   }
 
   // form document ____________________________________________________________________________________
   return (
     <div>
-      <form onSubmit={printData}>
+      <form onSubmit={CVSubmit}>
         <div className="hint-info">
           <h2>Personal Information</h2>
           <div className="green-box">

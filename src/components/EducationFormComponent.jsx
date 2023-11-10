@@ -37,7 +37,7 @@ const EducationFormComponent = (props) => {
       ...educationData,
       keyModules: educationKeyModuleList
     };
-
+    
     setEducationData(tmpEducationData);
 
     props.callback(tmpEducationData);
