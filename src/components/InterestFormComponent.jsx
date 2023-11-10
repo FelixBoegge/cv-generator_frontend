@@ -2,20 +2,31 @@ import { useState } from "react";
 import "../styles/style.css";
 
 const InterestFormComponent = (props) => {
-  const [interestName, setInterestName] = useState("");
+  const [interestData, setInterestData] = useState({
+    interestName: ""
+  });
   const [error, setError] = useState("");
+
+  // handle interest input changes
+  const handleInputChange = (event) => {
+    const { name, value } = event.target;
+    setInterestData({ [name]: value });
+    setError("");
+  };
 
   // upon add interest button click, current values will be added to interestList in the CVFormComponent
   // and fields are cleared
   const passInterestData = (event) => {
     event.preventDefault();
     
-    if (interestName.trim() === "") {
+    if (interestData.interestName.trim() === "") {
       setError("The interest name must not be empty.");
     } else {
       setError(""); // Clear error if data is correct
-      props.callback(interestName);
-      setInterestName("");
+      props.callback(interestData);
+      setInterestData({
+        interestName: ""
+      });
     }
   };
 
@@ -24,13 +35,10 @@ const InterestFormComponent = (props) => {
       <input
         type="text"
         id="interest"
-        name="interest"
-        value={interestName}
+        name="interestName"
+        value={interestData.interestName}
         placeholder="interest"
-        onChange={(event) => {
-          setInterestName(event.target.value);
-          setError("");
-        }}
+        onChange={handleInputChange}
       />
       {error && <p className="error-message">{error}</p>}
       {/* Display the error if it exists */}

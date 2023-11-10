@@ -89,7 +89,7 @@ const CVFormComponent = () => {
       certificate: certificateList,
       language: languageList,
       interest: interestList,
-      hobbies: hobbyList,
+      hobby: hobbyList,
     };
 
     setCvData(tmpCVData);
@@ -105,12 +105,26 @@ const CVFormComponent = () => {
       .catch((error) =>
         console.error("CV data could not be submitted to backend")
       );
-  };
+ 
 
-  /*
+    /*
+    axios
+      .post(
+        "http://localhost:8088/api/v1/hobby",
+        tmpCVData.interest[0],
+        {headers: {'Content-Type': 'application/json'}}
+      )
+      .then((response) => navigate("/success"))
+      .catch((error) =>
+        console.error(error.response.data));
+        */
+
+
+  };
+  
+  
   const printData = (event) => {
     event.preventDefault();
-
     let tmpCVData = {
       ...cvData,
       experience: experienceList,
@@ -123,12 +137,12 @@ const CVFormComponent = () => {
     };
 
     console.log("cvData:", tmpCVData);
-  };*/
+  };
 
   // form document ____________________________________________________________________________________
   return (
     <div>
-      <form onSubmit={CVSubmit}>
+      <form onSubmit={printData}>
         <div className="hint-info">
           <h2>Personal Information</h2>
           <div className="green-box">
@@ -300,7 +314,7 @@ const CVFormComponent = () => {
 
           <ul>
             {skillList.map((skill) => (
-              <li key={skill.id}>{skill}</li>
+              <li key={skill.id}>{skill.competenceName}</li>
             ))}
           </ul>
           <SkillFormComponent callback={addSkillToList} />
@@ -326,7 +340,7 @@ const CVFormComponent = () => {
           </div>
           <ul>
             {certificateList.map((certificate) => (
-              <li key={certificate.id}>{certificate}</li>
+              <li key={certificate.id}>{certificate.certificateName}</li>
             ))}
           </ul>
           <CertificateFormComponent callback={addCertificateToList} />
@@ -353,7 +367,7 @@ const CVFormComponent = () => {
           <ul>
             {languageList.map((language) => (
               <li key={language.id}>
-                {language.language} - {language.level}
+                {language.languageType} - {language.languageLevel.toLowerCase()}
               </li>
             ))}
           </ul>
@@ -376,7 +390,7 @@ const CVFormComponent = () => {
           </div>
           <ul>
             {interestList.map((interest) => (
-              <li key={interest.id}>{interest}</li>
+              <li key={interest.id}>{interest.interestName}</li>
             ))}
           </ul>
           <InterestFormComponent callback={addInterestToList} />
@@ -398,7 +412,7 @@ const CVFormComponent = () => {
           </div>
           <ul>
             {hobbyList.map((hobby) => (
-              <li key={hobby.id}>{hobby}</li>
+              <li key={hobby.id}>{hobby.hobbyName}</li>
             ))}
           </ul>
           <HobbyFormComponent callback={addHobbyToList} />

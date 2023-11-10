@@ -2,20 +2,31 @@ import { useState } from "react";
 import "../styles/style.css";
 
 const CertificateFormComponent = (props) => {
-  const [certificateName, setCertificateName] = useState("");
+  const [certificateData, setCertificateData] = useState({
+    certificateName: ""
+  });
   const [error, setError] = useState("");
+
+  // handle certificate input changes
+  const handleInputChange = (event) => {
+    const { name, value } = event.target;
+    setCertificateData({ [name]: value });
+    setError("");
+  };
 
   // upon add certificate button click, current values will be added to certificateList in the CVFormComponent
   // and fields are cleared
   const passCertificateData = (event) => {
     event.preventDefault();
     
-    if (certificateName.trim() === "") {
+    if (certificateData.certificateName.trim() === "") {
       setError("The certificate name must not be empty.");
     } else {
       setError(""); // Clear error if data is correct
-      props.callback(certificateName);
-      setCertificateName("");
+      props.callback(certificateData);
+      setCertificateData({
+        certificateName: ""
+      });
     }
   };
 
@@ -24,13 +35,10 @@ const CertificateFormComponent = (props) => {
       <input
         type="text"
         id="certificate"
-        name="certificate"
-        value={certificateName}
+        name="certificateName"
+        value={certificateData.certificateName}
         placeholder="certificate"
-        onChange={(event) => {
-          setCertificateName(event.target.value);
-          setError("");
-        }}
+        onChange={handleInputChange}
       />
       {error && <p className="error-message">{error}</p>}
       {/* Display the error if it exists */}

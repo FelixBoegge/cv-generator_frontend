@@ -8,6 +8,8 @@ const LanguageFormComponent = (props) => {
   });
   const [error, setError] = useState("");
 
+
+  
   const handleInputChange = (event) => {
     const { name, value } = event.target;
     setLanguageData({ ...languageData, [name]: value });
@@ -37,13 +39,13 @@ const LanguageFormComponent = (props) => {
       <input
         type="text"
         id="language"
-        name="language"
+        name="languageType"
         value={languageData.languageType}
         placeholder="language"
         onChange={handleInputChange}
       />
       <select
-        name="level"
+        name="languageLevel"
         value={languageData.languageLevel}
         onChange={handleInputChange}
       >

@@ -1,7 +1,18 @@
+import { useNavigate } from "react-router-dom";
 
 const SuccessPage = () => {
+  const navigate = useNavigate();
+
+  const goBack = () => {
+    navigate("/");
+  };
+
   return (
-    <h1>Successfully submitted CV data to backend!</h1>
+    <div>
+      <h1>Successfully submitted CV data to backend!</h1>
+      <button onClick={goBack}>back</button>
+    </div>
+   
   )
 }
 

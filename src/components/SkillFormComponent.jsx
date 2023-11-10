@@ -2,20 +2,31 @@ import { useState } from "react";
 import "../styles/style.css";
 
 const SkillFormComponent = (props) => {
-  const [competenceName, setCompetenceName] = useState("");
+  const [skillData, setSkillData] = useState({
+    competenceName: ""
+  });
   const [error, setError] = useState("");
+
+  // handle skill input changes
+  const handleInputChange = (event) => {
+    const { name, value } = event.target;
+    setSkillData({ [name]: value });
+    setError("");
+  };
 
   // upon add skill button click, current values will be added to skillList in the CVFormComponent
   // and fields are cleared
   const passSkillData = (event) => {
     event.preventDefault();
 
-    if (competenceName.trim() === "") {
+    if (skillData.competenceName.trim() === "") {
       setError("The skill name must not be empty.");
     } else {
       setError(""); // Clear error if data is correct
-      props.callback(competenceName);
-      setCompetenceName("");
+      props.callback(skillData);
+      setSkillData({
+        competenceName: ""
+      });
     }
   };
 
@@ -24,13 +35,10 @@ const SkillFormComponent = (props) => {
       <input
         type="text"
         id="skill"
-        name="skill"
-        value={competenceName}
+        name="competenceName"
+        value={skillData.competenceName}
         placeholder="skill"
-        onChange={(event) => {
-          setCompetenceName(event.target.value);
-          setError("");
-        }}
+        onChange={handleInputChange}
       />
       {error && <p className="error-message">{error}</p>}
       {/* Display the error if it exists */}
