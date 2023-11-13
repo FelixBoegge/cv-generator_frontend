@@ -7,7 +7,22 @@ h1 {
 /* Section titles */
 
 h2 {
-    margin-left: 20px;
+    margin: 0;
+    padding: 0;
+}
+
+label {
+  font-size: 1rem;
+  font-weight: bolder;
+}
+
+input, textarea, select {
+  margin-top: 0.2rem;
+  margin-bottom: 0.5rem;
+  box-sizing: border-box;
+  width: 100%;
+  font-size: 1rem;
+  border-radius: 5px;
 }
 
 /* To give paragraphs and spacing + line elements */
@@ -123,8 +138,9 @@ h2 {
     text-overflow: ellipsis;
   }
   
+  
   .green-box:hover .hint-message {
-    opacity: 1; /* Wyświetlenie komunikatu po najechaniu na zielony kwadrat */
+    opacity: 1; /* Show hint when hover over green exclamation mark icon */
   }
   
   

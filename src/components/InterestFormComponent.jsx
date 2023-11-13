@@ -1,6 +1,8 @@
 import { useState } from "react";
 import "../styles/style.css";
 
+import InputAtom from "./Atoms/InputAtom";
+
 const InterestFormComponent = (props) => {
   const [interestData, setInterestData] = useState({
     interestName: ""
@@ -18,7 +20,7 @@ const InterestFormComponent = (props) => {
   // and fields are cleared
   const passInterestData = (event) => {
     event.preventDefault();
-    
+
     if (interestData.interestName.trim() === "") {
       setError("The interest name must not be empty.");
     } else {
@@ -31,15 +33,10 @@ const InterestFormComponent = (props) => {
   };
 
   return (
-    <div className="input-container">
-      <input
-        type="text"
-        id="interest"
-        name="interestName"
-        value={interestData.interestName}
-        placeholder="interest"
-        onChange={handleInputChange}
-      />
+    <div>
+      <label>Add interersts
+        <InputAtom onChange={handleInputChange} type="text" name="interestName" value={interestData.interestName} placeholder="Suprise us!" id="interest" />
+      </label>
       {error && <p className="error-message">{error}</p>}
       {/* Display the error if it exists */}
       <button onClick={passInterestData}>add Interest</button>

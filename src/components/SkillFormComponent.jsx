@@ -1,6 +1,8 @@
 import { useState } from "react";
 import "../styles/style.css";
 
+import InputAtom from "./Atoms/InputAtom";
+
 const SkillFormComponent = (props) => {
   const [skillData, setSkillData] = useState({
     competenceName: ""
@@ -31,15 +33,10 @@ const SkillFormComponent = (props) => {
   };
 
   return (
-    <div className="input-container">
-      <input
-        type="text"
-        id="skill"
-        name="competenceName"
-        value={skillData.competenceName}
-        placeholder="skill"
-        onChange={handleInputChange}
-      />
+    <div>
+      <label>Add skills
+        <InputAtom onChange={handleInputChange} type="text" name="competenceName" value={skillData.competenceName} placeholder="e.g. Negotiation skills" id="skill" />
+      </label>
       {error && <p className="error-message">{error}</p>}
       {/* Display the error if it exists */}
       <button onClick={passSkillData}>add Skill</button>

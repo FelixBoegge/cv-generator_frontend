@@ -10,6 +10,8 @@ import LanguageFormComponent from "./LanguageFormComponent";
 import InterestFormComponent from "./InterestFormComponent";
 import HobbyFormComponent from "./HobbyFormComponent";
 
+import InputAtom, { FileInputAtom, TextAreaAtom } from "./Atoms/InputAtom";
+
 import "../styles/style.css";
 
 const CVFormComponent = () => {
@@ -95,17 +97,20 @@ const CVFormComponent = () => {
     setCvData(tmpCVData);
 
     axios
-      .post (
+      .post(
         apiPath,
         JSON.stringify(tmpCVData),
-        {headers:
-          {'Content-Type': 'application/json'
-      }})
+        {
+          headers:
+          {
+            'Content-Type': 'application/json'
+          }
+        })
       .then((response) => navigate("/success"))
       .catch((error) =>
         console.error("CV data could not be submitted to backend")
       );
- 
+
 
     /*
     axios
@@ -121,8 +126,8 @@ const CVFormComponent = () => {
 
 
   };
-  
-  
+
+
   const printData = (event) => {
     event.preventDefault();
     let tmpCVData = {
@@ -142,31 +147,41 @@ const CVFormComponent = () => {
   // form document ____________________________________________________________________________________
   return (
     <div>
-      <form onSubmit={printData}>
-        <div className="hint-info">
-          <h2>Personal Information</h2>
-          <div className="green-box">
-            <span className="white-icon">!</span>
-            <div className="hint-message">
-              In the "Personal information" section, it is mandatory to complete
-              all data *. <hr />*
-              <i>
-                If you choose the "Location: Poland" - only adding a photo is
-                optional for you - all other fields must be completed.
-              </i>
-            </div>
-          </div>
-        </div>
+      <form
+        onSubmit={printData}
+        encType="multipart/form-data">
 
         <div id="personal-info-container" className="input-container">
+
+          <div className="hint-info">
+            <h2>Personal Information</h2>
+            <div className="green-box">
+              <span className="white-icon">!</span>
+              <div className="hint-message">
+                In the "Personal information" section, it is mandatory to complete
+                all data *. <hr />*
+                <i>
+                  If you choose the "Location: Poland" - only adding a photo is
+                  optional for you - all other fields must be completed.
+                </i>
+              </div>
+            </div>
+          </div>
+
+          {/* _____________________________ profile picture _____________________________ */}
+          <div>
+            <label>Upload picture
+              <FileInputAtom id="profile-picture" onChange={handleCvInputChange} type="file" accept="image/*" name="profilePicture" value={cvData.profilePicture} />
+            </label>
+          </div>
           {/* ___________________________________ market ________________________________ */}
           <div id="location">
-            <label>Location:</label>
+            <label>Location</label>
             <select
               name="location"
               value={cvData.location}
               onChange={handleCvInputChange}>
-              <option value="">Select Location</option>
+              <option value="">Select</option>
               <option value="GERMANY">Germany</option>
               <option value="INTERNATIONAL">International</option>
               <option value="POLAND">Poland</option>
@@ -174,60 +189,36 @@ const CVFormComponent = () => {
           </div>
           {/* __________________________________ stream _________________________________ */}
           <div id="stream">
-            <label>Stream:</label>
+            <label>Stream</label>
             <select
               name="stream"
               value={cvData.stream}
               onChange={handleCvInputChange}>
-              <option value="">Select Stream</option>
+              <option value="">Select</option>
               <option value="TECHNICAL">Technical</option>
               <option value="BUSINESS">Business</option>
             </select>
           </div>
           {/* ___________________________________ name __________________________________ */}
           <div id="name">
-            <input
-              type="text"
-              name="firstName"
-              value={cvData.firstName}
-              placeholder="First Name"
-              onChange={handleCvInputChange}
-            />
-            <input
-              type="text"
-              name="lastName"
-              value={cvData.lastName}
-              placeholder="Last Name"
-              onChange={handleCvInputChange}
-            />
+            <label>First Name
+              <InputAtom id="firstName" onChange={handleCvInputChange} type="text" name="firstName" value={cvData.firstName} placeholder="e.g. John" />
+            </label>
+            <label>Last Name
+              <InputAtom id="lastName" onChange={handleCvInputChange} type="text" name="lastName" value={cvData.lastName} placeholder="e.g. Doe" />
+            </label>
           </div>
           {/* _______________________________ profile text ______________________________ */}
           <div id="profile">
             <label>
-              Profile:
-              <br />
-              <textarea
-                name="profileText"
-                value={cvData.profileText}
-                onChange={handleCvInputChange}
-              />
+              Profile
+              <TextAreaAtom onChange={handleCvInputChange} name="profileText" value={cvData.profileText} placeholder="Write something about yourself" />
             </label>
-          </div>
-          {/* _____________________________ profile picture _____________________________ */}
-          <div>
-            <input
-              type="file"
-              id="profile-picture"
-              name="profilePicture"
-              value={cvData.profilePicture}
-              onChange={handleCvInputChange}
-            />
           </div>
         </div>
 
-        <hr />
         {/* ______________________________ experience form ______________________________ */}
-        <div id="experience-container">
+        <div id="experience-container" className="input-container">
           <div className="hint-info">
             <h2>Experiences</h2>
             <div className="green-box">
@@ -246,6 +237,7 @@ const CVFormComponent = () => {
           </div>
 
           <ul>
+            {/* Why isn't it in ExperienceFormComponent? */}
             {experienceList.map((experience) => (
               <li key={experience.id}>
                 <div>
@@ -261,9 +253,8 @@ const CVFormComponent = () => {
           <ExperienceFormComponent callback={addExperienceToList} />
         </div>
 
-        <hr />
         {/* _______________________________ education form ______________________________ */}
-        <div id="education-container">
+        <div id="education-container" className="input-container">
           <div className="hint-info">
             <h2>Education</h2>
             <div className="green-box">
@@ -282,6 +273,7 @@ const CVFormComponent = () => {
           </div>
 
           <ul>
+            {/* Why isn't it in EducationFormComponent? */}
             {educationList.map((education) => (
               <li key={education.id}>
                 {education.degree} {education.studyTitle} at{" "}
@@ -297,9 +289,9 @@ const CVFormComponent = () => {
           <EducationFormComponent callback={addEducationToList} />
         </div>
 
-        <hr />
         {/* _________________________________ skill form ________________________________ */}
-        <div id="skill-container">
+        <div id="skill-container"
+          className="input-container">
           <div className="hint-info">
             <h2>Skills</h2>
             <div className="green-box">
@@ -320,9 +312,9 @@ const CVFormComponent = () => {
           <SkillFormComponent callback={addSkillToList} />
         </div>
 
-        <hr />
         {/* ______________________________ certificate form _____________________________ */}
-        <div id="certificate-container">
+        <div id="certificate-container"
+          className="input-container">
           <div className="hint-info">
             <h2>Certificates</h2>
             <div className="green-box">
@@ -346,9 +338,9 @@ const CVFormComponent = () => {
           <CertificateFormComponent callback={addCertificateToList} />
         </div>
 
-        <hr />
         {/* _______________________________ language form _______________________________ */}
-        <div id="language-container">
+        <div id="language-container"
+          className="input-container">
           <div className="hint-info">
             <h2>Languages</h2>
             <div className="green-box">
@@ -374,9 +366,9 @@ const CVFormComponent = () => {
           <LanguageFormComponent callback={addLanguageToList} />
         </div>
 
-        <hr />
         {/* _______________________________ interest form _______________________________ */}
-        <div id="interest-container">
+        <div id="interest-container"
+          className="input-container">
           <div className="hint-info">
             <h2>Interests</h2>
             <div className="green-box">
@@ -396,9 +388,9 @@ const CVFormComponent = () => {
           <InterestFormComponent callback={addInterestToList} />
         </div>
 
-        <hr />
         {/* _________________________________ hobby form ________________________________ */}
-        <div id="hobby-container">
+        <div id="hobby-container"
+          className="input-container">
           <div className="hint-info">
             <h2>Hobbies</h2>
             <div className="green-box">
@@ -423,8 +415,8 @@ const CVFormComponent = () => {
         <div id="submit">
           <input type="submit" value="Upload data" className="upload-button" />
         </div>
-      </form>
-    </div>
+      </form >
+    </div >
   );
 };
 

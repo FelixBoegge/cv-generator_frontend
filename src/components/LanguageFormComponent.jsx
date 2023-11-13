@@ -1,6 +1,8 @@
 import { useState } from "react";
 import "../styles/style.css";
 
+import InputAtom from "./Atoms/InputAtom";
+
 const LanguageFormComponent = (props) => {
   const [languageData, setLanguageData] = useState({
     languageType: "",
@@ -9,7 +11,7 @@ const LanguageFormComponent = (props) => {
   const [error, setError] = useState("");
 
 
-  
+
   const handleInputChange = (event) => {
     const { name, value } = event.target;
     setLanguageData({ ...languageData, [name]: value });
@@ -35,27 +37,24 @@ const LanguageFormComponent = (props) => {
   };
 
   return (
-    <div className="input-container">
-      <input
-        type="text"
-        id="language"
-        name="languageType"
-        value={languageData.languageType}
-        placeholder="language"
-        onChange={handleInputChange}
-      />
-      <select
-        name="languageLevel"
-        value={languageData.languageLevel}
-        onChange={handleInputChange}
-      >
-        <option value="">Select level</option>
-        <option value="NATIVE">Native</option>
-        <option value="PROFICIENT">Proficient</option>
-        <option value="ADVANCED">Advanced</option>
-        <option value="INTERMEDIATE">Intermediate</option>
-        <option value="BEGINNER">Beginner</option>
-      </select>
+    <div>
+      <label>Add languages
+        <InputAtom onChange={handleInputChange} type="text" name="languageType" value={languageData.languageType} placeholder="e.g. english" id="language" />
+      </label>
+      <label>Level
+        <select
+          name="languageLevel"
+          value={languageData.languageLevel}
+          onChange={handleInputChange}
+        >
+          <option value="">Select</option>
+          <option value="NATIVE">Native</option>
+          <option value="PROFICIENT">Proficient</option>
+          <option value="ADVANCED">Advanced</option>
+          <option value="INTERMEDIATE">Intermediate</option>
+          <option value="BEGINNER">Beginner</option>
+        </select>
+      </label>
       <button onClick={sendLanguageData}>add Language</button>
       {error && <p className="error-message">{error}</p>}{" "}
       {/* Display the error if it exists */}
