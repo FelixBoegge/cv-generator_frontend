@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+import InputAtom from "./Atoms/InputAtom";
+
 const EducationKeyModuleComponent = (props) => {
   const [keyModule, setKeyModule] = useState("");
 
@@ -12,21 +14,16 @@ const EducationKeyModuleComponent = (props) => {
   // and field is cleared
   const passEducaitonKeyModuleData = (event) => {
     event.preventDefault();
-    
+
     props.callback(keyModule);
     setKeyModule("");
   };
 
   return (
     <div>
-      <input
-        type="text"
-        id="key-module"
-        name="keyModule"
-        value={keyModule}
-        placeholder="key module"
-        onChange={handleInputChange}
-      />
+      <label>Key module
+        <InputAtom onChange={handleInputChange} type="text" name="keyModule" value={keyModule} placeholder="e.g. key module" id="key-module" />
+      </label>
       <button onClick={passEducaitonKeyModuleData}>add</button>
     </div>
   )

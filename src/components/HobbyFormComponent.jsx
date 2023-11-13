@@ -1,6 +1,8 @@
 import { useState } from "react";
 import "../styles/style.css";
 
+import InputAtom from "./Atoms/InputAtom";
+
 const HobbyFormComponent = (props) => {
   const [hobbyData, setHobbyData] = useState({
     hobbyname: ""
@@ -18,7 +20,7 @@ const HobbyFormComponent = (props) => {
   // and fields are cleared
   const sendHobbyData = (event) => {
     event.preventDefault();
-    
+
     if (hobbyData.hobbyName.trim() === "") {
       setError("The hobby name must not be empty.");
     } else {
@@ -31,15 +33,10 @@ const HobbyFormComponent = (props) => {
   };
 
   return (
-    <div className="input-container">
-      <input
-        type="text"
-        id="hobby"
-        name="hobbyName"
-        value={hobbyData.hobbyName}
-        placeholder="hobby"
-        onChange={handleInputChange}
-      />
+    <div>
+      <label>Company name
+        <InputAtom onChange={handleInputChange} type="text" name="hobbyName" value={hobbyData.hobbyName} placeholder="Why there are interests and hobbies?" id="hobby" />
+      </label>
       {error && <p className="error-message">{error}</p>}
       {/* Display the error if it exists */}
       <button onClick={sendHobbyData}>add Hobby</button>

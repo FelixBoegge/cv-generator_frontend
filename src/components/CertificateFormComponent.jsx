@@ -1,6 +1,8 @@
 import { useState } from "react";
 import "../styles/style.css";
 
+import InputAtom from "./Atoms/InputAtom";
+
 const CertificateFormComponent = (props) => {
   const [certificateData, setCertificateData] = useState({
     certificateName: ""
@@ -18,7 +20,7 @@ const CertificateFormComponent = (props) => {
   // and fields are cleared
   const passCertificateData = (event) => {
     event.preventDefault();
-    
+
     if (certificateData.certificateName.trim() === "") {
       setError("The certificate name must not be empty.");
     } else {
@@ -31,15 +33,10 @@ const CertificateFormComponent = (props) => {
   };
 
   return (
-    <div className="input-container">
-      <input
-        type="text"
-        id="certificate"
-        name="certificateName"
-        value={certificateData.certificateName}
-        placeholder="certificate"
-        onChange={handleInputChange}
-      />
+    <div>
+      <label>Add certificates
+        <InputAtom onChange={handleInputChange} type="text" name="certificateName" value={certificateData.certificateName} placeholder="e.g. ???" id="certificate" />
+      </label>
       {error && <p className="error-message">{error}</p>}
       {/* Display the error if it exists */}
       <button onClick={passCertificateData}>add Certificate</button>

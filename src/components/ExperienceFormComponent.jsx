@@ -2,6 +2,8 @@ import { useState } from "react";
 
 import ExperienceKeySkillComponent from "./ExperienceKeySkillComponent";
 
+import InputAtom from "./Atoms/InputAtom";
+
 const ExperienceFormComponent = (props) => {
   // experience key skill data
   const [experienceKeySkillList, setExperienceKeySkillList] = useState([]);
@@ -55,72 +57,52 @@ const ExperienceFormComponent = (props) => {
   // form document
   return (
     <div>
-      <div className="input-container">
-
-        <div id="job-title">
-          <label>Job title:</label>
-          <input
-            type="text"
-            name="jobTitle"
-            value={experienceData.jobTitle}
-            onChange={handleInputChange}
-          />
-        </div>
-
-        <div id="company-name">
-          <label>Company name:</label>
-          <input
-            type="text"
-            name="companyName"
-            value={experienceData.companyName}
-            onChange={handleInputChange}
-          />
-        </div>
-
-        <div id="company-place">
-          <label>Company place:</label>
-          <input
-            type="text"
-            name="companyPlace"
-            value={experienceData.companyPlace}
-            onChange={handleInputChange}
-          />
-        </div>
-
-        <div id="start-date">
-          <label>Start date:</label>
-          <input
-            type="month"
-            name="startDate"
-            value={experienceData.startDate}
-            onChange={handleInputChange}
-          />
-        </div>
-
-        <div id="end-date">
-          <label>End date:</label>
-          <input
-            type="month"
-            name="endDate"
-            value={experienceData.endDate}
-            onChange={handleInputChange}
-          />
-        </div>
-
-        <div id="key-skills">
-          <ul>
-            {experienceKeySkillList.map((keySkill) => (
-              <li key={keySkill.id}>{keySkill}</li>
-            ))}
-          </ul>
-          <ExperienceKeySkillComponent callback={addExperienceKeySkillToList}/>
-        </div>
-
-        <div>
-          <button onClick={sendExperienceData}>add Experience</button>
-        </div>
-
+      <div id="job-title">
+        <label>Job title
+          <InputAtom onChange={handleInputChange} type="text" name="jobTitle" value={experienceData.jobTitle} placeholder="e.g. Junior frontend engineer" />
+        </label>
       </div>
+
+      <div id="company-name">
+        <label>Company name
+          <InputAtom onChange={handleInputChange} type="text" name="companyName" value={experienceData.companyName} placeholder="e.g. FDM Group" />
+        </label>
+      </div>
+
+      <div id="company-place">
+        <label>Company place
+          {/* NO IN WIREFRAME - delete? */}
+          <InputAtom onChange={handleInputChange} type="text" name="companyPlace" value={experienceData.companyPlace} placeholder="+++ DELETE THIS? +++ no in wireframe +++" />
+        </label>
+      </div>
+
+      <div id="start-date">
+        <label>Start date
+          {/* PROBLEM: can't use type month -> doesn't work on firefox */}
+          <InputAtom onChange={handleInputChange} type="date" name="startDate" value={experienceData.startDate} />
+        </label>
+      </div>
+
+      <div id="end-date">
+        <label>End date
+          {/* PROBLEM: can't use type month -> doesn't work on firefox */}
+          <InputAtom onChange={handleInputChange} type="date" name="endDate" value={experienceData.endDate} />
+        </label>
+      </div>
+
+      <div id="key-skills">
+        <ul>
+          {experienceKeySkillList.map((keySkill) => (
+            <li key={keySkill.id}>{keySkill}</li>
+          ))}
+        </ul>
+        <ExperienceKeySkillComponent callback={addExperienceKeySkillToList} />
+      </div>
+
+      <div>
+        <button onClick={sendExperienceData}>add Experience</button>
+      </div>
+
     </div>
   );
 };

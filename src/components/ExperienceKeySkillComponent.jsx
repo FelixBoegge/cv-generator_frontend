@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+import InputAtom from "./Atoms/InputAtom";
+
 const ExperienceKeySkillComponent = (props) => {
   const [keySkill, setKeySkill] = useState("");
 
@@ -12,21 +14,16 @@ const ExperienceKeySkillComponent = (props) => {
   // and field is cleared
   const passExperienceKeySkillData = (event) => {
     event.preventDefault();
-    
+
     props.callback(keySkill);
     setKeySkill("");
   };
 
   return (
     <div>
-      <input
-        type="text"
-        id="key-skill"
-        name="keySkill"
-        value={keySkill}
-        placeholder="key skill"
-        onChange={handleInputChange}
-      />
+      <label>Job title
+        <InputAtom onChange={handleInputChange} type="text" name="keySkill" value={keySkill} placeholder="e.g. JavaScript" />
+      </label>
       <button onClick={passExperienceKeySkillData}>add</button>
     </div>
   )
