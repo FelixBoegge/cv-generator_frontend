@@ -87,7 +87,7 @@ const CVFormComponent = () => {
       ...cvData,
       experience: experienceList,
       education: educationList,
-      skill: skillList,
+      competence: skillList,
       certificate: certificateList,
       language: languageList,
       interest: interestList,
@@ -282,6 +282,7 @@ const CVFormComponent = () => {
                 Thesis: {education.thesisTitle}
                 <br />
                 {education.startDate} - {education.endDate}
+                <br />
                 {education.keyModules.map((keyModule) => keyModule)}
               </li>
             ))}

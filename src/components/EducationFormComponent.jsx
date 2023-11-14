@@ -14,10 +14,10 @@ const EducationFormComponent = (props) => {
     studyTitle: "",
     universityName: "",
     universityPlace: "",
-    thesisTitle: "",
     startDate: "",
     endDate: "",
-    keyModules: [],
+    thesisTitle: "",
+    keyModules: []
   });
 
   // handle education input changes
@@ -51,10 +51,10 @@ const EducationFormComponent = (props) => {
       studyTitle: "",
       universityName: "",
       universityPlace: "",
-      thesisTitle: "",
       startDate: "",
       endDate: "",
-      keyModules: [],
+      thesisTitle: "",
+      keyModules: []
     }));
   };
 
