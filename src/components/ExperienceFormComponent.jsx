@@ -37,7 +37,7 @@ const ExperienceFormComponent = (props) => {
 
     let tmpExperienceData = {
       ...experienceData,
-      keySkills: experienceKeySkillList
+      positionsFeatures: experienceKeySkillList
     };
     setExperienceData(tmpExperienceData);
 

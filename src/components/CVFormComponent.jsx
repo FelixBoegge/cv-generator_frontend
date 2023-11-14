@@ -108,7 +108,7 @@ const CVFormComponent = () => {
         })
       .then((response) => navigate("/success"))
       .catch((error) =>
-        console.error("CV data could not be submitted to backend")
+        console.error("CV data could not be submitted to backend", tmpCVData)
       );
 
 
@@ -148,7 +148,7 @@ const CVFormComponent = () => {
   return (
     <div>
       <form
-        onSubmit={printData}
+        onSubmit={CVSubmit}
         encType="multipart/form-data">
 
         <div id="personal-info-container" className="input-container">
@@ -245,7 +245,14 @@ const CVFormComponent = () => {
                   {experience.companyPlace}
                   <br />
                   {experience.startDate} - {experience.endDate}
-                  {experience.keySkills.map((keySkill) => keySkill)}
+                  <br />
+                  <ul>
+                    {experience.positionsFeatures.map((feature) => (
+                      <li key={feature.id}>
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </li>
             ))}
@@ -283,7 +290,13 @@ const CVFormComponent = () => {
                 <br />
                 {education.startDate} - {education.endDate}
                 <br />
-                {education.keyModules.map((keyModule) => keyModule)}
+                <ul>
+                  {education.keyModules.map((keyModule) => (
+                    <li key={keyModule.id}>
+                      {keyModule}
+                    </li>
+                  ))}
+                </ul>
               </li>
             ))}
           </ul>
