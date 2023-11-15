@@ -100,7 +100,7 @@ const CVFormComponent = () => {
         })
       .then((response) => navigate("/success"))
       .catch((error) =>
-        console.error("CV data could not be submitted to backend", tmpCVData)
+        console.error("CV data could not be submitted to backend", error)
       );
   };
 

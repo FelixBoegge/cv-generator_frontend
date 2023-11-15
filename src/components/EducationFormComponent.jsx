@@ -7,6 +7,8 @@ import InputAtom from "./Atoms/InputAtom";
 const EducationFormComponent = (props) => {
   // education key modules data
   const [educationKeyModuleList, setEducationKeyModuleList] = useState([]);
+
+  // date displayed in input calender (can't handle our MM/yyyy format)
   const [formStartDate, setFormStartDate] = useState("");
   const [formEndDate, setFormEndDate] = useState("");
 
