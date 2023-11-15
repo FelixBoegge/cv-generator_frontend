@@ -7,6 +7,8 @@ import InputAtom from "./Atoms/InputAtom";
 const ExperienceFormComponent = (props) => {
   // experience key skill data
   const [experienceKeySkillList, setExperienceKeySkillList] = useState([]);
+  const [formStartDate, setFormStartDate] = useState("");
+  const [formEndDate, setFormEndDate] = useState("");
 
   // experience data
   const [experienceData, setExperienceData] = useState({
@@ -18,10 +20,30 @@ const ExperienceFormComponent = (props) => {
     positionsFeatures: [],
   });
 
+  // convert date format to desired MM/yyyy
+  const convertDate = (inputDate) => {
+    const dateObject = new Date(inputDate);
+    const month = dateObject.getMonth() +1;
+    const year = dateObject.getFullYear();
+    return `${month < 10 ? '0' : ''}${month}/${year}`;
+  };
+
   // handle experience input changes
   const handleInputChange = (event) => {
     const { name, value } = event.target;
     setExperienceData({ ...experienceData, [name]: value });
+  };
+
+  // handle experience date changes
+  const handleDateInputChange = (event) => {
+    const { name, value } = event.target;
+    setExperienceData({ ...experienceData, [name]: convertDate(value) });
+    if (name === 'startDate') {
+      setFormStartDate(value);
+    };
+    if (name === 'endDate') {
+      setFormEndDate(value);
+    };
   };
 
   // add ExperienceKeySkill to Experience
@@ -58,35 +80,35 @@ const ExperienceFormComponent = (props) => {
   return (
     <div>
       <div id="job-title">
-        <label>Job title
+        <label>Job Title
           <InputAtom onChange={handleInputChange} type="text" name="jobTitle" value={experienceData.jobTitle} placeholder="e.g. Junior frontend engineer" />
         </label>
       </div>
 
       <div id="company-name">
-        <label>Company name
+        <label>Company Name
           <InputAtom onChange={handleInputChange} type="text" name="companyName" value={experienceData.companyName} placeholder="e.g. FDM Group" />
         </label>
       </div>
 
       <div id="company-place">
-        <label>Company place
+        <label>Company Place
           {/* NO IN WIREFRAME - delete? */}
           <InputAtom onChange={handleInputChange} type="text" name="companyPlace" value={experienceData.companyPlace} placeholder="+++ DELETE THIS? +++ no in wireframe +++" />
         </label>
       </div>
 
       <div id="start-date">
-        <label>Start date
+        <label>Start Date
           {/* PROBLEM: can't use type month -> doesn't work on firefox */}
-          <InputAtom onChange={handleInputChange} type="date" name="startDate" value={experienceData.startDate} />
+          <InputAtom onChange={handleDateInputChange} type="date" name="startDate" value={formStartDate} />
         </label>
       </div>
 
       <div id="end-date">
-        <label>End date
+        <label>End Date
           {/* PROBLEM: can't use type month -> doesn't work on firefox */}
-          <InputAtom onChange={handleInputChange} type="date" name="endDate" value={experienceData.endDate} />
+          <InputAtom onChange={handleDateInputChange} type="date" name="endDate" value={formEndDate} />
         </label>
       </div>
 

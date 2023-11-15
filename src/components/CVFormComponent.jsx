@@ -8,7 +8,6 @@ import SkillFormComponent from "./SkillFormComponent";
 import CertificateFormComponent from "./CertificateFormComponent";
 import LanguageFormComponent from "./LanguageFormComponent";
 import InterestFormComponent from "./InterestFormComponent";
-import HobbyFormComponent from "./HobbyFormComponent";
 
 import InputAtom, { FileInputAtom, TextAreaAtom } from "./Atoms/InputAtom";
 
@@ -25,7 +24,6 @@ const CVFormComponent = () => {
   const [certificateList, setCertificateList] = useState([]);
   const [languageList, setLanguageList] = useState([]);
   const [interestList, setInterestList] = useState([]);
-  const [hobbyList, setHobbyList] = useState([]);
 
   // CV data __________________________________________________________________________________________
   const [cvData, setCvData] = useState({
@@ -40,8 +38,7 @@ const CVFormComponent = () => {
     competence: [],
     certificate: [],
     language: [],
-    interest: [],
-    hobby: []
+    interest: []
   });
 
   // handle input changes ____________________________________________________________________________
@@ -75,10 +72,6 @@ const CVFormComponent = () => {
     setInterestList([...interestList, newInterest]);
   };
 
-  const addHobbyToList = (newHobby) => {
-    setHobbyList([...hobbyList, newHobby]);
-  };
-
   // submit full CV ___________________________________________________________________________________
   const CVSubmit = (event) => {
     event.preventDefault();
@@ -90,8 +83,7 @@ const CVFormComponent = () => {
       competence: skillList,
       certificate: certificateList,
       language: languageList,
-      interest: interestList,
-      hobby: hobbyList,
+      interest: interestList
     };
 
     setCvData(tmpCVData);
@@ -110,25 +102,10 @@ const CVFormComponent = () => {
       .catch((error) =>
         console.error("CV data could not be submitted to backend", tmpCVData)
       );
-
-
-    /*
-    axios
-      .post(
-        "http://localhost:8088/api/v1/hobby",
-        tmpCVData.interest[0],
-        {headers: {'Content-Type': 'application/json'}}
-      )
-      .then((response) => navigate("/success"))
-      .catch((error) =>
-        console.error(error.response.data));
-        */
-
-
   };
 
 
-  const printData = (event) => {
+  /*const printData = (event) => {
     event.preventDefault();
     let tmpCVData = {
       ...cvData,
@@ -137,12 +114,11 @@ const CVFormComponent = () => {
       competence: skillList,
       certificate: certificateList,
       language: languageList,
-      interest: interestList,
-      hobby: hobbyList,
+      interest: interestList
     };
 
     console.log("cvData:", tmpCVData);
-  };
+  };*/
 
   // form document ____________________________________________________________________________________
   return (
@@ -170,7 +146,7 @@ const CVFormComponent = () => {
 
           {/* _____________________________ profile picture _____________________________ */}
           <div>
-            <label>Upload picture
+            <label>Upload Picture
               <FileInputAtom id="profile-picture" onChange={handleCvInputChange} type="file" accept="image/*" name="profilePicture" value={cvData.profilePicture} />
             </label>
           </div>
@@ -400,28 +376,6 @@ const CVFormComponent = () => {
             ))}
           </ul>
           <InterestFormComponent callback={addInterestToList} />
-        </div>
-
-        {/* _________________________________ hobby form ________________________________ */}
-        <div id="hobby-container"
-          className="input-container">
-          <div className="hint-info">
-            <h2>Hobbies</h2>
-            <div className="green-box">
-              <span className="white-icon">!</span>
-              <div className="hint-message">
-                In the "Hobbies" section, it is mandatory to fill in at least
-                one hobby. Adding more hobbies you will do by pressing the "Add
-                hobby" button.
-              </div>
-            </div>
-          </div>
-          <ul>
-            {hobbyList.map((hobby) => (
-              <li key={hobby.id}>{hobby.hobbyName}</li>
-            ))}
-          </ul>
-          <HobbyFormComponent callback={addHobbyToList} />
         </div>
 
         <hr />

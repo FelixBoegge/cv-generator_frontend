@@ -7,6 +7,8 @@ import InputAtom from "./Atoms/InputAtom";
 const EducationFormComponent = (props) => {
   // education key modules data
   const [educationKeyModuleList, setEducationKeyModuleList] = useState([]);
+  const [formStartDate, setFormStartDate] = useState("");
+  const [formEndDate, setFormEndDate] = useState("");
 
   // education data
   const [educationData, setEducationData] = useState({
@@ -20,10 +22,30 @@ const EducationFormComponent = (props) => {
     keyModules: []
   });
 
+  // convert date format to desired MM/yyyy
+  const convertDate = (inputDate) => {
+    const dateObject = new Date(inputDate);
+    const month = dateObject.getMonth() +1;
+    const year = dateObject.getFullYear();
+    return `${month < 10 ? '0' : ''}${month}/${year}`;
+  };
+
   // handle education input changes
   const handleInputChange = (event) => {
     const { name, value } = event.target;
     setEducationData({ ...educationData, [name]: value });
+  };
+
+  // handle education date changes
+  const handleDateInputChange = (event) => {
+    const { name, value } = event.target;
+    setEducationData({ ...educationData, [name]: convertDate(value) });
+    if (name === 'startDate') {
+      setFormStartDate(value);
+    };
+    if (name === 'endDate') {
+      setFormEndDate(value);
+    };
   };
 
   // add EducationKeyModule to Education
@@ -58,11 +80,12 @@ const EducationFormComponent = (props) => {
     }));
   };
 
+
   // form document
   return (
     <div>
       <div id="degree">
-        <label>Academic degree</label>
+        <label>Academic Degree</label>
         <InputAtom onChange={handleInputChange} type="text" name="degree" value={educationData.degree} placeholder="e.g. Master of science" />
       </div>
 
@@ -77,7 +100,7 @@ const EducationFormComponent = (props) => {
       </div>
 
       <div id="university-place">
-        <label>Place of study</label>
+        <label>Place of Study</label>
         {/* NO IN WIREFRAME - delete? */}
         <InputAtom onChange={handleInputChange} type="text" name="universityPlace" value={educationData.universityPlace} placeholder="+++ DELETE THIS? +++ no in wireframe +++" />
       </div>
@@ -88,15 +111,15 @@ const EducationFormComponent = (props) => {
       </div>
 
       <div id="start-date">
-        <label>Start date</label>
+        <label>Start Date</label>
         {/* PROBLEM: can't use type month -> doesn't work on firefox */}
-        <InputAtom onChange={handleInputChange} type="date" name="startDate" value={educationData.startDate} />
+        <InputAtom onChange={handleDateInputChange} type="date" name="startDate" value={formStartDate} />
       </div>
 
       <div id="end-date">
-        <label>End date</label>
+        <label>End Date</label>
         {/* PROBLEM: can't use type month -> doesn't work on firefox */}
-        <InputAtom onChange={handleInputChange} type="date" name="endDate" value={educationData.endDate} />
+        <InputAtom onChange={handleDateInputChange} type="date" name="endDate" value={formEndDate} />
       </div>
 
       <div id="key-modules">

@@ -38,9 +38,7 @@ const LanguageFormComponent = (props) => {
 
   return (
     <div>
-      <label>Add languages
-        <InputAtom onChange={handleInputChange} type="text" name="languageType" value={languageData.languageType} placeholder="e.g. english" id="language" />
-      </label>
+      <InputAtom onChange={handleInputChange} type="text" name="languageType" value={languageData.languageType} placeholder="e.g. english" id="language" />
       <label>Level
         <select
           name="languageLevel"
