@@ -1,7 +1,8 @@
 import { useState } from "react";
 
 import ExperienceKeySkillComponent from "./ExperienceKeySkillComponent";
-import InputAtom from "./Atoms/InputAtom";
+
+import FormInputMolecule from "./Molecules/FormInputMolecule";
 
 const ExperienceFormComponent = (props) => {
   // experience key skill data
@@ -34,7 +35,7 @@ const ExperienceFormComponent = (props) => {
   // convert date format to desired MM/yyyy
   const convertDate = (inputDate) => {
     const dateObject = new Date(inputDate);
-    const month = dateObject.getMonth() +1;
+    const month = dateObject.getMonth() + 1;
     const year = dateObject.getFullYear();
     return `${month < 10 ? '0' : ''}${month}/${year}`;
   };
@@ -87,7 +88,7 @@ const ExperienceFormComponent = (props) => {
       endDate: experienceData.endDate.trim() === "" ? "Provide an end date." : "",
       positionsFeatures: experienceData.positionsFeatures.length === 0 ? "Provide at least one key skill." : ""
     }));
-    
+
     if (Object.values(errorMessage).every(value => value === "")) {
       console.log(errorMessage);
       props.callback(tmpExperienceData);
@@ -107,74 +108,22 @@ const ExperienceFormComponent = (props) => {
   // form document ------------------------------------------------------------------------------------
   return (
     <div>
+      <FormInputMolecule id="jobTitle" onChange={handleInputChange} type="text" name="jobTitle" placeholder="Junior frontend engineer" value={experienceData.jobTitle} label="Job title" />
+      {errorMessage.jobTitle && <p className="error-message">{errorMessage.jobTitle}</p>}
 
-      {/*_______________________________ Job Title _____________________________*/}
-      <div id="job-title">
-        <label>Job Title
-          <InputAtom
-            onChange={handleInputChange}
-            type="text"
-            name="jobTitle"
-            value={experienceData.jobTitle}
-            placeholder="e.g. Junior frontend engineer"
-          />
-        </label>
-        {errorMessage.jobTitle && <p className="error-message">{errorMessage.jobTitle}</p>}
-      </div>
+      <FormInputMolecule id="companyName" onChange={handleInputChange} type="text" name="companyName" placeholder="FDM Group" value={experienceData.companyName} label="Company name" />
+      {errorMessage.companyName && <p className="error-message">{errorMessage.companyName}</p>}
 
-      {/*______________________________ Company Name ___________________________*/}
-      <div id="company-name">
-        <label>Company Name
-          <InputAtom
-            onChange={handleInputChange}
-            type="text"
-            name="companyName"
-            value={experienceData.companyName}
-            placeholder="e.g. FDM Group"
-          />
-        </label>
-        {errorMessage.companyName && <p className="error-message">{errorMessage.companyName}</p>}
-      </div>
+      <FormInputMolecule id="companyPlace" onChange={handleInputChange} type="text" name="companyPlace" placeholder="Crackow, Poland" value={experienceData.companyPlace} label="Company place" />
+      {errorMessage.companyPlace && <p className="error-message">{errorMessage.companyPlace}</p>}
 
-      {/*_____________________________ Company Place ___________________________*/}
-      <div id="company-place">
-        <label>Company Place
-          <InputAtom
-            onChange={handleInputChange}
-            type="text"
-            name="companyPlace"
-            value={experienceData.companyPlace}
-            placeholder="+++ DELETE THIS? +++ no in wireframe +++"
-          />
-        </label>
-        {errorMessage.companyPlace && <p className="error-message">{errorMessage.companyPlace}</p>}
-      </div>
+      {/* PROBLEM: can't use type month -> doesn't work on firefox */}
+      <FormInputMolecule id="startDate" onChange={handleInputChange} type="date" name="startDate" value={experienceData.startDate} label="Start date" />
+      {errorMessage.startDate && <p className="error-message">{errorMessage.startDate}</p>}
 
-      {/*_____________________________ Start Date ______________________________*/}
-      <div id="start-date">
-        <label>Start Date
-          <InputAtom
-            onChange={handleDateInputChange}
-            type="date"
-            name="startDate"
-            value={formStartDate}
-          />
-        </label>
-        {errorMessage.startDate && <p className="error-message">{errorMessage.startDate}</p>}
-      </div>
-
-      {/*______________________________ End Date _______________________________*/}
-      <div id="end-date">
-        <label>End Date
-          <InputAtom
-            onChange={handleDateInputChange}
-            type="date"
-            name="endDate"
-            value={formEndDate}
-          />
-        </label>
-        {errorMessage.endDate && <p className="error-message">{errorMessage.endDate}</p>}
-      </div>
+      {/* PROBLEM: can't use type month -> doesn't work on firefox */}
+      <FormInputMolecule id="endDate" onChange={handleInputChange} type="date" name="endDate" value={experienceData.endDate} label="End date" />
+      {errorMessage.endDate && <p className="error-message">{errorMessage.endDate}</p>}
 
       {/*____________________________ Key Skills _______________________________*/}
       <div id="key-skills">

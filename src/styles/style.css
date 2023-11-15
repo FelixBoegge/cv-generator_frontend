@@ -1,7 +1,8 @@
 /* Main title of whole app */
 
 h1 {
-    margin-left: 20px;
+    margin: 0;
+    padding: 0;
 }
 
 /* Section titles */

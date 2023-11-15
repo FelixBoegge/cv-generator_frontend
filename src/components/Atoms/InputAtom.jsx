@@ -6,55 +6,21 @@ const InputAtom = ({
     type,
     name,
     placeholder,
-    value
-}) => {
-    return (
-        <input
-            id={id}
-            onChange={onChange}
-            type={type}
-            name={name}
-            placeholder={placeholder}
-            value={value}
-        />
-    );
-};
-
-const FileInputAtom = ({
-    id,
-    onChange,
-    type,
-    accept,
-    name,
-    value
-}) => {
-    return (
-        <input
-            id={id}
-            onChange={onChange}
-            type={type}
-            accept={accept}
-            name={name}
-            value={value}
-        />
-    );
-};
-
-const TextAreaAtom = ({
-    onChange,
-    name,
-    placeholder,
     value,
+    accept
 }) => {
     return (
-        <textarea
+        <input
+            className="form-control"
+            id={id}
             onChange={onChange}
+            type={type}
             name={name}
-            placeholder={placeholder}
             value={value}
+            placeholder={placeholder}
+            accept={accept}
         />
     );
 };
 
 export default InputAtom;
-export { FileInputAtom, TextAreaAtom };

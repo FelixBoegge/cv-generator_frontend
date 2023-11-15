@@ -23,13 +23,13 @@ const EducationKeyModuleComponent = (props) => {
       setError("");
       props.callback(keyModule);
       setKeyModule("");
-    } 
+    }
   };
 
   return (
     <div>
-      <label>Key Modules
-        <InputAtom onChange={handleInputChange} type="text" name="keyModule" value={keyModule} placeholder="e.g. key module" id="key-module" />
+      <label>Key module
+        <InputAtom onChange={handleInputChange} type="text" name="keyModule" value={keyModule} placeholder="analitical chemistry" id="key-module" />
       </label>
       {error && <p className="error-message">{error}</p>}
       <button onClick={passEducaitonKeyModuleData}>add Module</button>

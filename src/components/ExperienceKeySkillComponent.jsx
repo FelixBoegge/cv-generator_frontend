@@ -28,8 +28,8 @@ const ExperienceKeySkillComponent = (props) => {
 
   return (
     <div>
-      <label>Key Skills
-        <InputAtom onChange={handleInputChange} type="text" name="keySkill" value={keySkill} placeholder="e.g. JavaScript" />
+      <label>Key skills
+        <InputAtom onChange={handleInputChange} type="text" name="keySkill" value={keySkill} placeholder="JavaScript" />
       </label>
       {error && <p className="error-message">{error}</p>}
       <button onClick={passExperienceKeySkillData}>add Skill</button>
