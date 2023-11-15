@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import EducationKeyModuleComponent from "./EducationKeyModuleComponent";
 
-import InputAtom from "./Atoms/InputAtom";
+import FormInputMolecule from "./Molecules/FormInputMolecule";
 
 const EducationFormComponent = (props) => {
   // education key modules data
@@ -61,43 +61,21 @@ const EducationFormComponent = (props) => {
   // form document
   return (
     <div>
-      <div id="degree">
-        <label>Academic degree</label>
-        <InputAtom onChange={handleInputChange} type="text" name="degree" value={educationData.degree} placeholder="e.g. Master of science" />
-      </div>
+      <FormInputMolecule id="degree" onChange={handleInputChange} type="text" name="degree" placeholder="Master of science" value={educationData.degree} label="Academic degree" />
 
-      <div id="study-title">
-        <label>Study Title</label>
-        <InputAtom onChange={handleInputChange} type="text" name="studyTitle" value={educationData.studyTitle} placeholder="e.g. Biotechnology" />
-      </div>
+      <FormInputMolecule id="studyTitle" onChange={handleInputChange} type="text" name="studyTitle" placeholder="Biotechnology" value={educationData.studyTitle} label="Study Title" />
 
-      <div id="university-name">
-        <label>University Name</label>
-        <InputAtom onChange={handleInputChange} type="text" name="universityName" value={educationData.universityName} placeholder="e.g. Oxford University" />
-      </div>
+      <FormInputMolecule id="universityName" onChange={handleInputChange} type="text" name="universityName" placeholder="University of Oxford" value={educationData.universityName} label="University Name" />
 
-      <div id="university-place">
-        <label>Place of study</label>
-        {/* NO IN WIREFRAME - delete? */}
-        <InputAtom onChange={handleInputChange} type="text" name="universityPlace" value={educationData.universityPlace} placeholder="+++ DELETE THIS? +++ no in wireframe +++" />
-      </div>
+      <FormInputMolecule id="universityPlace" onChange={handleInputChange} type="text" name="universityPlace" placeholder="Oxford, UK" value={educationData.universityPlace} label="Place of study" />
 
-      <div id="thesis-title">
-        <label>Thesis Title</label>
-        <InputAtom onChange={handleInputChange} type="text" name="thesisTitle" value={educationData.thesisTitle} placeholder="???" />
-      </div>
+      <FormInputMolecule id="thesisTitle" onChange={handleInputChange} type="text" name="thesisTitle" placeholder="Assessment of the impact of drought stress on the quality of onion seeds" value={educationData.thesisTitle} label="Thesis Title" />
 
-      <div id="start-date">
-        <label>Start date</label>
-        {/* PROBLEM: can't use type month -> doesn't work on firefox */}
-        <InputAtom onChange={handleInputChange} type="date" name="startDate" value={educationData.startDate} />
-      </div>
+      {/* PROBLEM: can't use type month -> doesn't work on firefox */}
+      <FormInputMolecule id="startDate" onChange={handleInputChange} type="date" name="startDate" value={educationData.startDate} label="Start date" />
 
-      <div id="end-date">
-        <label>End date</label>
-        {/* PROBLEM: can't use type month -> doesn't work on firefox */}
-        <InputAtom onChange={handleInputChange} type="date" name="endDate" value={educationData.endDate} />
-      </div>
+      {/* PROBLEM: can't use type month -> doesn't work on firefox */}
+      <FormInputMolecule id="endDate" onChange={handleInputChange} type="date" name="endDate" value={educationData.endDate} label="End date" />
 
       <div id="key-modules">
         <ul>

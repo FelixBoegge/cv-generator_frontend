@@ -34,8 +34,8 @@ const HobbyFormComponent = (props) => {
 
   return (
     <div>
-      <label>Company name
-        <InputAtom onChange={handleInputChange} type="text" name="hobbyName" value={hobbyData.hobbyName} placeholder="Why there are interests and hobbies?" id="hobby" />
+      <label>Add hobbiess
+        <InputAtom onChange={handleInputChange} type="text" name="hobbyName" value={hobbyData.hobbyName} placeholder="Suprise us!" id="hobby" />
       </label>
       {error && <p className="error-message">{error}</p>}
       {/* Display the error if it exists */}

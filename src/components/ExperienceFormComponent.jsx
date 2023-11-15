@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import ExperienceKeySkillComponent from "./ExperienceKeySkillComponent";
 
-import InputAtom from "./Atoms/InputAtom";
+import FormInputMolecule from "./Molecules/FormInputMolecule";
 
 const ExperienceFormComponent = (props) => {
   // experience key skill data
@@ -57,38 +57,17 @@ const ExperienceFormComponent = (props) => {
   // form document
   return (
     <div>
-      <div id="job-title">
-        <label>Job title
-          <InputAtom onChange={handleInputChange} type="text" name="jobTitle" value={experienceData.jobTitle} placeholder="e.g. Junior frontend engineer" />
-        </label>
-      </div>
+      <FormInputMolecule id="jobTitle" onChange={handleInputChange} type="text" name="jobTitle" placeholder="Junior frontend engineer" value={experienceData.jobTitle} label="Job title" />
 
-      <div id="company-name">
-        <label>Company name
-          <InputAtom onChange={handleInputChange} type="text" name="companyName" value={experienceData.companyName} placeholder="e.g. FDM Group" />
-        </label>
-      </div>
+      <FormInputMolecule id="companyName" onChange={handleInputChange} type="text" name="companyName" placeholder="FDM Group" value={experienceData.companyName} label="Job title" />
 
-      <div id="company-place">
-        <label>Company place
-          {/* NO IN WIREFRAME - delete? */}
-          <InputAtom onChange={handleInputChange} type="text" name="companyPlace" value={experienceData.companyPlace} placeholder="+++ DELETE THIS? +++ no in wireframe +++" />
-        </label>
-      </div>
+      <FormInputMolecule id="companyPlace" onChange={handleInputChange} type="text" name="companyPlace" placeholder="Crackow, Poland" value={experienceData.companyPlace} label="Company place" />
 
-      <div id="start-date">
-        <label>Start date
-          {/* PROBLEM: can't use type month -> doesn't work on firefox */}
-          <InputAtom onChange={handleInputChange} type="date" name="startDate" value={experienceData.startDate} />
-        </label>
-      </div>
+      {/* PROBLEM: can't use type month -> doesn't work on firefox */}
+      <FormInputMolecule id="startDate" onChange={handleInputChange} type="date" name="startDate" value={experienceData.startDate} label="Start date" />
 
-      <div id="end-date">
-        <label>End date
-          {/* PROBLEM: can't use type month -> doesn't work on firefox */}
-          <InputAtom onChange={handleInputChange} type="date" name="endDate" value={experienceData.endDate} />
-        </label>
-      </div>
+      {/* PROBLEM: can't use type month -> doesn't work on firefox */}
+      <FormInputMolecule id="endDate" onChange={handleInputChange} type="date" name="endDate" value={experienceData.endDate} label="End date" />
 
       <div id="key-skills">
         <ul>

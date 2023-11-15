@@ -22,7 +22,7 @@ const EducationKeyModuleComponent = (props) => {
   return (
     <div>
       <label>Key module
-        <InputAtom onChange={handleInputChange} type="text" name="keyModule" value={keyModule} placeholder="e.g. key module" id="key-module" />
+        <InputAtom onChange={handleInputChange} type="text" name="keyModule" value={keyModule} placeholder="analitical chemistry" id="key-module" />
       </label>
       <button onClick={passEducaitonKeyModuleData}>add</button>
     </div>
