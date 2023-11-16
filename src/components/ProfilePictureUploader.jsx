@@ -34,7 +34,7 @@ const ProfilePictureUploader = ({ onProfilePictureChange }) => {
     formData.append('profilePicture', selectedFile);
 
     try {
-      const response = await axios.post('API_ENDPOINT_URL', formData, {
+      const response = await axios.post('/api/v1/profile-picture/upload', formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },
@@ -61,7 +61,6 @@ const ProfilePictureUploader = ({ onProfilePictureChange }) => {
         </div>
       )}
 
-      <button onClick={handleUpload}>Upload Picture</button>
     </div>
   );
 };

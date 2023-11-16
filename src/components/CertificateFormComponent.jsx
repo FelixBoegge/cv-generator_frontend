@@ -1,7 +1,8 @@
 import { useState } from "react";
 import "../styles/style.css";
 
-import InputAtom from "./Atoms/InputAtom";
+import FormInputMolecule from "./Molecules/FormInputMolecule";
+import ButtonAtom from "./Atoms/ButtonAtom";
 
 const CertificateFormComponent = (props) => {
   const [certificateData, setCertificateData] = useState({
@@ -34,20 +35,17 @@ const CertificateFormComponent = (props) => {
 
   return (
     <div>
-      <label>Add certificates
-        <InputAtom
-          onChange={handleInputChange}
-          type="text"
-          name="certificateName"
-          value={certificateData.certificateName}
-          placeholder="Protection of buildings from moisture, biological corrosion and fire"
-          id="certificate"
-        />
-      </label>
-
-      <button onClick={passCertificateData}>add Certificate</button>
-
-      {error && <p className="error-message">{error}</p>}
+      <FormInputMolecule
+        id="certificate"
+        onChange={handleInputChange}
+        type="text"
+        name="certificateName"
+        placeholder="Protection of buildings from moisture, biological corrosion and fire"
+        value={certificateData.certificateName}
+        label="Add certificates"
+        errorMessage={error}
+      />
+      <ButtonAtom textOnButton="Add certificate" onClick={passCertificateData} look="btn btn-primary" />
     </div>
   );
 };

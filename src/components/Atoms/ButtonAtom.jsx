@@ -1,26 +1,20 @@
 import React from "react";
 
-import "../../styles/"
-
 const ButtonAtom = ({
-    type,
     textOnButton,
-    size,
+    look,
+    type,
+    onClick
 }) => {
     return (
         <button
-            className="button"
+            className={look}
+            onClick={onClick}
             type={type}
         >
             {textOnButton}
         </button>
     );
-};
-
-ButtonAtom.defaultProps = {
-    className: "btn btn-outline-success m-2",
-    type: "submit",
-    textOnButton: "Button",
 };
 
 export default ButtonAtom;
