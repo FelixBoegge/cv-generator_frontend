@@ -8,6 +8,7 @@ import SkillFormComponent from "./SkillFormComponent";
 import CertificateFormComponent from "./CertificateFormComponent";
 import LanguageFormComponent from "./LanguageFormComponent";
 import InterestFormComponent from "./InterestFormComponent";
+import ProfilePictureUploader from "./ProfilePictureUploader";
 
 import InputAtom, { FileInputAtom, TextAreaAtom } from "./Atoms/InputAtom";
 
@@ -24,6 +25,8 @@ const CVFormComponent = () => {
   const [certificateList, setCertificateList] = useState([]);
   const [languageList, setLanguageList] = useState([]);
   const [interestList, setInterestList] = useState([]);
+  const [selectedProfilePicture, setSelectedProfilePicture] = useState(null);
+  
 
   // CV data __________________________________________________________________________________________
   const [cvData, setCvData] = useState({
@@ -45,6 +48,12 @@ const CVFormComponent = () => {
   const handleCvInputChange = (event) => {
     const { name, value } = event.target;
     setCvData({ ...cvData, [name]: value });
+    
+if (type === 'file' && name === 'profilePicture') {
+    const file = event.target.files[0];
+    setSelectedProfilePicture(file);
+  }
+
   };
 
   // add data of child components to lists in parent component _______________________________________
@@ -83,7 +92,8 @@ const CVFormComponent = () => {
       competence: skillList,
       certificate: certificateList,
       language: languageList,
-      interest: interestList
+      interest: interestList,
+      profilePicture: selectedProfilePicture
     };
 
     setCvData(tmpCVData);
@@ -146,10 +156,10 @@ const CVFormComponent = () => {
 
           {/* _____________________________ profile picture _____________________________ */}
           <div>
-            <label>Upload Picture
-              <FileInputAtom id="profile-picture" onChange={handleCvInputChange} type="file" accept="image/*" name="profilePicture" value={cvData.profilePicture} />
-            </label>
+            <ProfilePictureUploader onProfilePictureChange={setSelectedProfilePicture} />
           </div>
+
+
           {/* ___________________________________ market ________________________________ */}
           <div id="location">
             <label>Location</label>
