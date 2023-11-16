@@ -2,6 +2,9 @@ import { useState } from "react";
 import "../styles/style.css";
 
 import InputAtom from "./Atoms/InputAtom";
+import ButtonAtom from "./Atoms/ButtonAtom";
+import SelectAtom from "./Atoms/SelectAtom";
+import LabelAtom from "./Atoms/LabelAtom";
 
 const LanguageFormComponent = (props) => {
   const [languageData, setLanguageData] = useState({
@@ -38,34 +41,19 @@ const LanguageFormComponent = (props) => {
 
   return (
     <div>
-      <label>Add languages
-        <InputAtom
-          onChange={handleInputChange}
-          type="text"
-          name="languageType"
-          value={languageData.languageType}
-          placeholder="english"
-          id="language"
-        />
-      </label>
-      
-      <label>Level
-        <select
-          name="languageLevel"
-          value={languageData.languageLevel}
-          onChange={handleInputChange}
-        >
-          <option value="">Select</option>
-          <option value="NATIVE">Native</option>
-          <option value="PROFICIENT">Proficient</option>
-          <option value="ADVANCED">Advanced</option>
-          <option value="INTERMEDIATE">Intermediate</option>
-          <option value="BEGINNER">Beginner</option>
-        </select>
-      </label>
 
-      <button onClick={sendLanguageData}>add Language</button>
 
+      <LabelAtom boundTo="languageType" label="Language" />
+      <InputAtom onChange={handleInputChange} type="text" name="languageType" value={languageData.languageType} placeholder="english" id="languageType" />
+      <LabelAtom boundTo="languageLevel" label="Level" />
+      <SelectAtom
+        id="languageLevel"
+        name="languageLevel"
+        value={languageData.languageLevel}
+        onChange={handleInputChange}
+        options={["Native", "Proficient", "Advanced", "Intermediate", "Beginner"]}
+      />
+      <ButtonAtom textOnButton="Add language" onClick={sendLanguageData} look="btn btn-primary" />
       {error && <p className="error-message">{error}</p>}{" "}
     </div>
   );

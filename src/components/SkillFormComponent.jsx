@@ -1,8 +1,8 @@
 import { useState } from "react";
 import "../styles/style.css";
 
-import InputAtom from "./Atoms/InputAtom";
 import FormInputMolecule from "./Molecules/FormInputMolecule";
+import ButtonAtom from "./Atoms/ButtonAtom";
 
 const SkillFormComponent = (props) => {
   const [skillData, setSkillData] = useState({
@@ -35,20 +35,17 @@ const SkillFormComponent = (props) => {
 
   return (
     <div>
-      <label>Add skills
-        <InputAtom
-          onChange={handleInputChange}
-          type="text"
-          name="competenceName"
-          value={skillData.competenceName}
-          placeholder="Negotiation skills"
-          id="skill"
-        />
-      </label>
-
-      <button onClick={passSkillData}>add Skill</button>
-
-      {error && <p className="error-message">{error}</p>}
+      <FormInputMolecule
+        id="competenceName"
+        onChange={handleInputChange}
+        type="text"
+        name="competenceName"
+        placeholder="Negotiation skills"
+        value={skillData.competenceName}
+        label="Add skills"
+        errorMessage={error}
+      />
+      <ButtonAtom textOnButton="Add skill" onClick={passSkillData} look="btn btn-primary" />
     </div>
   );
 };

@@ -15,6 +15,7 @@ import H2TitleAtom from "./Atoms/H2TitleAtom";
 import LabelAtom from "./Atoms/LabelAtom";
 import FormInputMolecule from "./Molecules/FormInputMolecule";
 import SelectAtom from "./Atoms/SelectAtom";
+import ButtonAtom from "./Atoms/ButtonAtom";
 
 const CVFormComponent = () => {
   const apiPath = "http://localhost:8088/api/v1/cv-template";
@@ -206,6 +207,7 @@ const CVFormComponent = () => {
             placeholder="John"
             value={cvData.firstName}
             label="First Name"
+            errorMessage={null}
           />
 
           {/*_____________________________________________ Last Name ______________________________________________*/}
@@ -217,6 +219,7 @@ const CVFormComponent = () => {
             placeholder="Doe"
             value={cvData.lastName}
             label="Last Name"
+            errorMessage={null}
           />
 
           {/*___________________________________________ Profile Text _____________________________________________*/}
@@ -228,6 +231,7 @@ const CVFormComponent = () => {
             placeholder="Write something about yourself"
             value={cvData.profileText}
             textarea={true}
+            errorMessage={null}
           />
         </div>
 
@@ -414,8 +418,8 @@ const CVFormComponent = () => {
         </div>
 
         {/*_____________________________________________ Submit __________________________________________________*/}
-        <div id="submit">
-          <input type="submit" value="Upload data" className="upload-button" />
+        <div className="d-grid gap-2">
+          <ButtonAtom textOnButton="Upload data" type="submit" look="btn btn-primary btn-lg" />
         </div>
       </form >
     </div >

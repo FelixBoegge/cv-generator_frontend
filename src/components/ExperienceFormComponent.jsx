@@ -3,6 +3,7 @@ import { useState } from "react";
 import ExperienceKeySkillComponent from "./ExperienceKeySkillComponent";
 
 import FormInputMolecule from "./Molecules/FormInputMolecule";
+import ButtonAtom from "./Atoms/ButtonAtom";
 
 const ExperienceFormComponent = (props) => {
   // experience key skill data
@@ -92,10 +93,10 @@ const ExperienceFormComponent = (props) => {
     // pass experience data to cv template
     //if (Object.values(errorMessage).every(value => value === "")) {
     if (experienceData.jobTitle !== "" &&
-        experienceData.companyName !== "" &&
-        experienceData.companyPlace !== "" &&
-        experienceData.startDate !== "" &&
-        experienceData.endDate !== "") {
+      experienceData.companyName !== "" &&
+      experienceData.companyPlace !== "" &&
+      experienceData.startDate !== "" &&
+      experienceData.endDate !== "") {
       console.log(errorMessage);
       props.callback(tmpExperienceData);
       setExperienceKeySkillList([]);
@@ -158,7 +159,7 @@ const ExperienceFormComponent = (props) => {
         onChange={handleDateInputChange}
         type="month"
         name="startDate"
-        placeholder="yyyy-MM"
+        placeholder="yyyy-mm"
         value={formStartDate}
         label="Start date"
         errorMessage={errorMessage.startDate}
@@ -170,7 +171,7 @@ const ExperienceFormComponent = (props) => {
         onChange={handleDateInputChange}
         type="month"
         name="endDate"
-        placeholder="yyyy-MM"
+        placeholder="yyyy-mm"
         value={formEndDate}
         label="End date"
         errorMessage={errorMessage.endDate}
@@ -188,9 +189,7 @@ const ExperienceFormComponent = (props) => {
       </div>
 
       {/*_____________________ Submit Experience __________________________________*/}
-      <div>
-        <button onClick={sendExperienceData}>add Experience</button>
-      </div>
+      <ButtonAtom textOnButton="Add expirience" onClick={sendExperienceData} look="btn btn-primary" />
 
     </div>
   );

@@ -1,7 +1,8 @@
 import { useState } from "react";
 import "../styles/style.css";
 
-import InputAtom from "./Atoms/InputAtom";
+import FormInputMolecule from "./Molecules/FormInputMolecule";
+import ButtonAtom from "./Atoms/ButtonAtom";
 
 const InterestFormComponent = (props) => {
   const [interestData, setInterestData] = useState({
@@ -34,20 +35,17 @@ const InterestFormComponent = (props) => {
 
   return (
     <div>
-      <label>Add interests
-        <InputAtom
-          onChange={handleInputChange}
-          type="text"
-          name="interestName"
-          value={interestData.interestName}
-          placeholder="Suprise us!"
-          id="interest"
-        />
-        </label>
-
-      <button onClick={passInterestData}>add Interest</button>
-      
-      {error && <p className="error-message">{error}</p>}
+      <FormInputMolecule
+        id="interestName"
+        onChange={handleInputChange}
+        type="text"
+        name="interestName"
+        placeholder="Suprise us!"
+        value={interestData.interestName}
+        label="Hobbies and interests:"
+        errorMessage={error}
+      />
+      <ButtonAtom textOnButton="Add interest" onClick={passInterestData} look="btn btn-primary" />
     </div>
   );
 };

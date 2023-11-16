@@ -1,6 +1,7 @@
 import { useState } from "react";
 
-import InputAtom from "./Atoms/InputAtom";
+import FormInputMolecule from "./Molecules/FormInputMolecule";
+import ButtonAtom from "./Atoms/ButtonAtom";
 
 const EducationKeyModuleComponent = (props) => {
   const [keyModule, setKeyModule] = useState("");
@@ -28,11 +29,17 @@ const EducationKeyModuleComponent = (props) => {
 
   return (
     <div>
-      <label>Key module
-        <InputAtom onChange={handleInputChange} type="text" name="keyModule" value={keyModule} placeholder="analitical chemistry" id="key-module" />
-      </label>
-      {error && <p className="error-message">{error}</p>}
-      <button onClick={passEducaitonKeyModuleData}>add Module</button>
+      <FormInputMolecule
+        id="keyModule"
+        onChange={handleInputChange}
+        type="text"
+        name="keyModule"
+        placeholder="analitical chemistry"
+        value={keyModule}
+        label="Key module"
+        errorMessage={error}
+      />
+      <ButtonAtom textOnButton="Add module" onClick={passEducaitonKeyModuleData} look="btn btn-success" />
     </div>
   )
 }
