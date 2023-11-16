@@ -146,10 +146,10 @@ const CVFormComponent = () => {
             <div className="green-box">
               <span className="white-icon">!</span>
               <div className="hint-message">
-                In the "Personal information" section, it is mandatory to complete
-                all data *. <hr />*
+                In the "Personal information" section, it is mandatory to complete all data *. <hr />*
                 <i>
                   If you choose the "Location: Poland" - only adding a photo is
+                  <br />
                   optional for you - all other fields must be completed.
                 </i>
               </div>
@@ -243,11 +243,11 @@ const CVFormComponent = () => {
               <span className="white-icon">!</span>
               <div className="hint-message">
                 In the "Experience" section, it is mandatory to complete all
-                data. You can add more positions of your experience using the
+                data. <br /> You can add more positions of your experience using the
                 button "Add experience". <hr />
                 <i>
                   In the "key skill" field, enter what responsibilities you had
-                  for the position. By clicking the "Add" button, you will add
+                  for the position. <br /> By clicking the "Add" button, you will add
                   more items describing your work experience.
                 </i>
               </div>
@@ -285,13 +285,10 @@ const CVFormComponent = () => {
             <div className="green-box">
               <span className="white-icon">!</span>
               <div className="hint-message">
-                In the "Education" section, it is mandatory to complete all
-                data. You can add more positions of your education using the
-                button "Add education". <hr />{" "}
+                In the "Education" section, it is mandatory to complete all data. <br /> You can add more positions of your education using the button "Add education". <hr />{" "}
                 <i>
                   In the "key modul" field, enter the specialization of your
-                  field of study. You can also add information about Erasmus, if
-                  you have one, by clicking the "Add" button.{" "}
+                  field of study. <br /> You can also add information about Erasmus, if you have one, by clicking the "Add" button.{" "}
                 </i>
               </div>
             </div>
@@ -329,7 +326,7 @@ const CVFormComponent = () => {
               <span className="white-icon">!</span>
               <div className="hint-message">
                 In the "Skills" section, it is mandatory to fill in at least one
-                skill. Adding more skills you will do by pressing the "Add
+                skill. <br /> Adding more skills you will do by pressing the "Add
                 skill" button.
               </div>
             </div>
@@ -351,8 +348,7 @@ const CVFormComponent = () => {
               <span className="white-icon">!</span>
               <div className="hint-message">
                 In the "Certificates" section, enter the name of the certificate
-                you have. If you want to add more certificates press the "Add
-                certifiacte" button.
+                you have. <br /> If you want to add more certificates press the "Add certifiacte" button.
                 <hr />
                 <i>
                   If you do not have any certificates leave this section empty.
@@ -377,8 +373,7 @@ const CVFormComponent = () => {
               <span className="white-icon">!</span>
               <div className="hint-message">
                 In the "Languages" section, enter the name of the language you
-                know. It is mandatory to fill in at least one language. Select
-                the level of language proficiency from the provided list.
+                know. <br /> It is mandatory to fill in at least one language. <br /> Select the level of language proficiency from the provided list.
                 <hr />
                 <i>
                   You will add more elements using the "Add Language" button.
@@ -404,7 +399,7 @@ const CVFormComponent = () => {
               <span className="white-icon">!</span>
               <div className="hint-message">
                 In the "Interests" section, it is mandatory to fill in at least
-                one interest. Adding more interests you will do by pressing the
+                one interest. <br /> Adding more interests you will do by pressing the
                 "Add interest" button.
               </div>
             </div>
