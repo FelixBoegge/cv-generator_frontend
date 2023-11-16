@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import H1TitleAtom from "../components/Atoms/H1TitleAtom";
 
 const SuccessPage = () => {
   const navigate = useNavigate();
@@ -9,10 +10,10 @@ const SuccessPage = () => {
 
   return (
     <div>
-      <h1>Successfully submitted CV data to backend!</h1>
+      <H1TitleAtom text="Successfully submitted CV data to backend!" />
       <button onClick={goBack}>back</button>
     </div>
-   
+
   )
 }
 

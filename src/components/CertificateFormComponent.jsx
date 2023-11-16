@@ -34,7 +34,9 @@ const CertificateFormComponent = (props) => {
 
   return (
     <div>
-      <InputAtom onChange={handleInputChange} type="text" name="certificateName" value={certificateData.certificateName} placeholder="e.g. ???" id="certificate" />
+      <label>Add certificates
+        <InputAtom onChange={handleInputChange} type="text" name="certificateName" value={certificateData.certificateName} placeholder="Protection of buildings from moisture, biological corrosion and fire" id="certificate" />
+      </label>
       {error && <p className="error-message">{error}</p>}
       {/* Display the error if it exists */}
       <button onClick={passCertificateData}>add Certificate</button>

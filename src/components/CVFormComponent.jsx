@@ -10,9 +10,11 @@ import LanguageFormComponent from "./LanguageFormComponent";
 import InterestFormComponent from "./InterestFormComponent";
 import ProfilePictureUploader from "./ProfilePictureUploader";
 
-import InputAtom, { FileInputAtom, TextAreaAtom } from "./Atoms/InputAtom";
-
 import "../styles/style.css";
+import H2TitleAtom from "./Atoms/H2TitleAtom";
+import LabelAtom from "./Atoms/LabelAtom";
+import FormInputMolecule from "./Molecules/FormInputMolecule";
+import SelectAtom from "./Atoms/SelectAtom";
 
 const CVFormComponent = () => {
   const apiPath = "http://localhost:8088/api/v1/cv-template";
@@ -110,7 +112,7 @@ if (type === 'file' && name === 'profilePicture') {
         })
       .then((response) => navigate("/success"))
       .catch((error) =>
-        console.error("CV data could not be submitted to backend", tmpCVData)
+        console.error("CV data could not be submitted to backend", error)
       );
   };
 
@@ -137,10 +139,9 @@ if (type === 'file' && name === 'profilePicture') {
         onSubmit={CVSubmit}
         encType="multipart/form-data">
 
-        <div id="personal-info-container" className="input-container">
-
+        <div className="h-100 p-5 mb-4 bg-body rounded-3">
           <div className="hint-info">
-            <h2>Personal Information</h2>
+            <H2TitleAtom text="Personal Information" />
             <div className="green-box">
               <span className="white-icon">!</span>
               <div className="hint-message">
@@ -154,16 +155,17 @@ if (type === 'file' && name === 'profilePicture') {
             </div>
           </div>
 
-          {/* _____________________________ profile picture _____________________________ */}
-          <div>
-            <ProfilePictureUploader onProfilePictureChange={setSelectedProfilePicture} />
-          </div>
+          <ProfilePictureUploader onProfilePictureChange={setSelectedProfilePicture} />
 
 
           {/* ___________________________________ market ________________________________ */}
-          <div id="location">
-            <label>Location</label>
-            <select
+          <div>
+
+            <LabelAtom boundTo="location" label="Location" />
+            <SelectAtom id="location" name="location" value={cvData.location} onChange={handleCvInputChange} options={["Germany", "International", "Poland"]} />
+            {/* <select
+              id="location"
+>>>>>>> 77d8153ad8a922f1927655774358c9ac4350dc49
               name="location"
               value={cvData.location}
               onChange={handleCvInputChange}>
@@ -171,42 +173,33 @@ if (type === 'file' && name === 'profilePicture') {
               <option value="GERMANY">Germany</option>
               <option value="INTERNATIONAL">International</option>
               <option value="POLAND">Poland</option>
-            </select>
+            </select> */}
           </div>
-          {/* __________________________________ stream _________________________________ */}
-          <div id="stream">
-            <label>Stream</label>
-            <select
+
+          <div>
+            <LabelAtom boundTo="stream" label="Stream" />
+            <SelectAtom id="stream" name="stream" value={cvData.stream} onChange={handleCvInputChange} options={["Technical", "Bussiness"]} />
+            {/* <select
+              id="stream"
               name="stream"
               value={cvData.stream}
               onChange={handleCvInputChange}>
               <option value="">Select</option>
               <option value="TECHNICAL">Technical</option>
               <option value="BUSINESS">Business</option>
-            </select>
+            </select> */}
           </div>
-          {/* ___________________________________ name __________________________________ */}
-          <div id="name">
-            <label>First Name
-              <InputAtom id="firstName" onChange={handleCvInputChange} type="text" name="firstName" value={cvData.firstName} placeholder="e.g. John" />
-            </label>
-            <label>Last Name
-              <InputAtom id="lastName" onChange={handleCvInputChange} type="text" name="lastName" value={cvData.lastName} placeholder="e.g. Doe" />
-            </label>
-          </div>
-          {/* _______________________________ profile text ______________________________ */}
-          <div id="profile">
-            <label>
-              Profile
-              <TextAreaAtom onChange={handleCvInputChange} name="profileText" value={cvData.profileText} placeholder="Write something about yourself" />
-            </label>
-          </div>
+
+          <FormInputMolecule id="firstName" onChange={handleCvInputChange} type="text" name="firstName" placeholder="John" value={cvData.firstName} label="First Name" />
+
+          <FormInputMolecule id="lastName" onChange={handleCvInputChange} type="text" name="lastName" placeholder="Doe" value={cvData.lastName} label="Last Name" />
+
+          <FormInputMolecule id="profile" label="Profile" name="profileText" onChange={handleCvInputChange} placeholder="Write something about yourself" value={cvData.profileText} textarea={true} />
         </div>
 
-        {/* ______________________________ experience form ______________________________ */}
-        <div id="experience-container" className="input-container">
+        <div className="h-100 p-5 mb-4 bg-body rounded-3">
           <div className="hint-info">
-            <h2>Experiences</h2>
+            <H2TitleAtom text="Experience" />
             <div className="green-box">
               <span className="white-icon">!</span>
               <div className="hint-message">
@@ -246,10 +239,9 @@ if (type === 'file' && name === 'profilePicture') {
           <ExperienceFormComponent callback={addExperienceToList} />
         </div>
 
-        {/* _______________________________ education form ______________________________ */}
-        <div id="education-container" className="input-container">
+        <div className="h-100 p-5 mb-4 bg-body rounded-3">
           <div className="hint-info">
-            <h2>Education</h2>
+            <H2TitleAtom text="Education" />
             <div className="green-box">
               <span className="white-icon">!</span>
               <div className="hint-message">
@@ -289,11 +281,10 @@ if (type === 'file' && name === 'profilePicture') {
           <EducationFormComponent callback={addEducationToList} />
         </div>
 
-        {/* _________________________________ skill form ________________________________ */}
-        <div id="skill-container"
-          className="input-container">
+
+        <div className="h-100 p-5 mb-4 bg-body rounded-3">
           <div className="hint-info">
-            <h2>Skills</h2>
+            <H2TitleAtom text="Skills" />
             <div className="green-box">
               <span className="white-icon">!</span>
               <div className="hint-message">
@@ -312,11 +303,9 @@ if (type === 'file' && name === 'profilePicture') {
           <SkillFormComponent callback={addSkillToList} />
         </div>
 
-        {/* ______________________________ certificate form _____________________________ */}
-        <div id="certificate-container"
-          className="input-container">
+        <div className="h-100 p-5 mb-4 bg-body rounded-3">
           <div className="hint-info">
-            <h2>Certificates</h2>
+            <H2TitleAtom text="Certificates" />
             <div className="green-box">
               <span className="white-icon">!</span>
               <div className="hint-message">
@@ -338,11 +327,10 @@ if (type === 'file' && name === 'profilePicture') {
           <CertificateFormComponent callback={addCertificateToList} />
         </div>
 
-        {/* _______________________________ language form _______________________________ */}
-        <div id="language-container"
-          className="input-container">
+        <div className="h-100 p-5 mb-4 bg-body rounded-3">
           <div className="hint-info">
-            <h2>Languages</h2>
+            <H2TitleAtom text="Languages" />
+            <h2></h2>
             <div className="green-box">
               <span className="white-icon">!</span>
               <div className="hint-message">
@@ -366,11 +354,9 @@ if (type === 'file' && name === 'profilePicture') {
           <LanguageFormComponent callback={addLanguageToList} />
         </div>
 
-        {/* _______________________________ interest form _______________________________ */}
-        <div id="interest-container"
-          className="input-container">
+        <div className="h-100 p-5 mb-4 bg-body rounded-3">
           <div className="hint-info">
-            <h2>Interests</h2>
+            <H2TitleAtom text="Interests" />
             <div className="green-box">
               <span className="white-icon">!</span>
               <div className="hint-message">
@@ -387,8 +373,6 @@ if (type === 'file' && name === 'profilePicture') {
           </ul>
           <InterestFormComponent callback={addInterestToList} />
         </div>
-
-        <hr />
 
         <div id="submit">
           <input type="submit" value="Upload data" className="upload-button" />
