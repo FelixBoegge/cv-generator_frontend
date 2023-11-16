@@ -39,8 +39,16 @@ const LanguageFormComponent = (props) => {
   return (
     <div>
       <label>Add languages
-        <InputAtom onChange={handleInputChange} type="text" name="languageType" value={languageData.languageType} placeholder="english" id="language" />
+        <InputAtom
+          onChange={handleInputChange}
+          type="text"
+          name="languageType"
+          value={languageData.languageType}
+          placeholder="english"
+          id="language"
+        />
       </label>
+      
       <label>Level
         <select
           name="languageLevel"
@@ -55,9 +63,10 @@ const LanguageFormComponent = (props) => {
           <option value="BEGINNER">Beginner</option>
         </select>
       </label>
+
       <button onClick={sendLanguageData}>add Language</button>
+
       {error && <p className="error-message">{error}</p>}{" "}
-      {/* Display the error if it exists */}
     </div>
   );
 };

@@ -36,11 +36,19 @@ const SkillFormComponent = (props) => {
   return (
     <div>
       <label>Add skills
-        <InputAtom onChange={handleInputChange} type="text" name="competenceName" value={skillData.competenceName} placeholder="Negotiation skills" id="skill" />
+        <InputAtom
+          onChange={handleInputChange}
+          type="text"
+          name="competenceName"
+          value={skillData.competenceName}
+          placeholder="Negotiation skills"
+          id="skill"
+        />
       </label>
-      {error && <p className="error-message">{error}</p>}
-      {/* Display the error if it exists */}
+
       <button onClick={passSkillData}>add Skill</button>
+
+      {error && <p className="error-message">{error}</p>}
     </div>
   );
 };

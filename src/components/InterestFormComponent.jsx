@@ -34,10 +34,20 @@ const InterestFormComponent = (props) => {
 
   return (
     <div>
-      <InputAtom onChange={handleInputChange} type="text" name="interestName" value={interestData.interestName} placeholder="Suprise us!" id="interest" />
-      {error && <p className="error-message">{error}</p>}
-      {/* Display the error if it exists */}
+      <label>Add interests
+        <InputAtom
+          onChange={handleInputChange}
+          type="text"
+          name="interestName"
+          value={interestData.interestName}
+          placeholder="Suprise us!"
+          id="interest"
+        />
+        </label>
+
       <button onClick={passInterestData}>add Interest</button>
+      
+      {error && <p className="error-message">{error}</p>}
     </div>
   );
 };
