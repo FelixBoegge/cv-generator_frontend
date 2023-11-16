@@ -29,7 +29,7 @@ const ExperienceFormComponent = (props) => {
     companyPlace: "",
     startDate: "",
     endDate: "",
-    positionsFeatures: ""
+    //positionsFeatures: ""
   });
 
   // convert date format to desired MM/yyyy
@@ -63,7 +63,7 @@ const ExperienceFormComponent = (props) => {
   // add ExperienceKeySkill to Experience
   const addExperienceKeySkillToList = (newKeySkill) => {
     setExperienceKeySkillList([...experienceKeySkillList, newKeySkill]);
-    setErrorMessage({ ...errorMessage, positionsFeatures: "" });
+    //setErrorMessage({ ...errorMessage, positionsFeatures: "" });
   };
 
 
@@ -86,10 +86,16 @@ const ExperienceFormComponent = (props) => {
       companyPlace: experienceData.companyPlace.trim() === "" ? "Provide a company place." : "",
       startDate: experienceData.startDate.trim() === "" ? "Provide a start date." : "",
       endDate: experienceData.endDate.trim() === "" ? "Provide an end date." : "",
-      positionsFeatures: experienceData.positionsFeatures.length === 0 ? "Provide at least one key skill." : ""
+      //positionsFeatures: experienceData.positionsFeatures.length === 0 ? "Provide at least one key skill." : ""
     }));
 
-    if (Object.values(errorMessage).every(value => value === "")) {
+    // pass experience data to cv template
+    //if (Object.values(errorMessage).every(value => value === "")) {
+    if (experienceData.jobTitle !== "" &&
+        experienceData.companyName !== "" &&
+        experienceData.companyPlace !== "" &&
+        experienceData.startDate !== "" &&
+        experienceData.endDate !== "") {
       console.log(errorMessage);
       props.callback(tmpExperienceData);
       setExperienceKeySkillList([]);
@@ -102,25 +108,75 @@ const ExperienceFormComponent = (props) => {
         endDate: "",
         positionsFeatures: [],
       }));
+      setFormStartDate("");
+      setFormEndDate("");
     };
   };
 
-  // form document ------------------------------------------------------------------------------------
+  // form document --------------------------------------------------------------------
   return (
     <div>
-      <FormInputMolecule id="jobTitle" onChange={handleInputChange} type="text" name="jobTitle" placeholder="Junior frontend engineer" value={experienceData.jobTitle} label="Job title" errorMessage={errorMessage.jobTitle} />
+      {/*_______________________________ Job Title ________________________________*/}
+      <FormInputMolecule
+        id="jobTitle"
+        onChange={handleInputChange}
+        type="text"
+        name="jobTitle"
+        placeholder="Junior frontend engineer"
+        value={experienceData.jobTitle}
+        label="Job title"
+        errorMessage={errorMessage.jobTitle}
+      />
 
-      <FormInputMolecule id="companyName" onChange={handleInputChange} type="text" name="companyName" placeholder="FDM Group" value={experienceData.companyName} label="Company name" errorMessage={errorMessage.companyName} />
+      {/*____________________________ Company Name ________________________________*/}
+      <FormInputMolecule
+        id="companyName"
+        onChange={handleInputChange}
+        type="text"
+        name="companyName"
+        placeholder="FDM Group"
+        value={experienceData.companyName}
+        label="Company name"
+        errorMessage={errorMessage.companyName}
+      />
 
-      <FormInputMolecule id="companyPlace" onChange={handleInputChange} type="text" name="companyPlace" placeholder="Crackow, Poland" value={experienceData.companyPlace} label="Company place" errorMessage={errorMessage.companyPlace} />
+      {/*____________________________ Company Place _______________________________*/}
+      <FormInputMolecule
+        id="companyPlace"
+        onChange={handleInputChange}
+        type="text"
+        name="companyPlace"
+        placeholder="Crackow, Poland"
+        value={experienceData.companyPlace}
+        label="Company place"
+        errorMessage={errorMessage.companyPlace}
+      />
 
-      {/* PROBLEM: can't use type month -> doesn't work on firefox */}
-      <FormInputMolecule id="startDate" onChange={handleDateInputChange} type="date" name="startDate" value={formStartDate} label="Start date" errorMessage={errorMessage.startDate} />
+      {/*____________________________ Start Date __________________________________*/}
+      <FormInputMolecule
+        id="startDate"
+        onChange={handleDateInputChange}
+        type="month"
+        name="startDate"
+        placeholder="yyyy-MM"
+        value={formStartDate}
+        label="Start date"
+        errorMessage={errorMessage.startDate}
+      />
 
-      {/* PROBLEM: can't use type month -> doesn't work on firefox */}
-      <FormInputMolecule id="endDate" onChange={handleDateInputChange} type="date" name="endDate" value={formEndDate} label="End date" errorMessage={errorMessage.endDate} />
+      {/*____________________________ End Date ____________________________________*/}
+      <FormInputMolecule
+        id="endDate"
+        onChange={handleDateInputChange}
+        type="month"
+        name="endDate"
+        placeholder="yyyy-MM"
+        value={formEndDate}
+        label="End date"
+        errorMessage={errorMessage.endDate}
+      />
 
-      {/*____________________________ Key Skills _______________________________*/}
+      {/*____________________________ Key Skills __________________________________*/}
       <div id="key-skills">
         <ul>
           {experienceKeySkillList.map((keySkill) => (
@@ -131,7 +187,7 @@ const ExperienceFormComponent = (props) => {
         {errorMessage.positionsFeatures && <p className="error-message">{errorMessage.positionsFeatures}</p>}
       </div>
 
-      {/*_____________________ Submit Experience _______________________________*/}
+      {/*_____________________ Submit Experience __________________________________*/}
       <div>
         <button onClick={sendExperienceData}>add Experience</button>
       </div>

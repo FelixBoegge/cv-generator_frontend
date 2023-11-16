@@ -19,6 +19,7 @@ const InputAtom = ({
             value={value}
             placeholder={placeholder}
             accept={accept}
+            required
         />
     );
 };
