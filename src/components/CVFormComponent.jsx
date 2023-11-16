@@ -360,26 +360,6 @@ const CVFormComponent = () => {
           <InterestFormComponent callback={addInterestToList} />
         </div>
 
-        <div className="h-100 p-5 mb-4 bg-body rounded-3">
-          <div className="hint-info">
-            <H2TitleAtom text="Hobbies" />
-            <div className="green-box">
-              <span className="white-icon">!</span>
-              <div className="hint-message">
-                In the "Hobbies" section, it is mandatory to fill in at least
-                one hobby. Adding more hobbies you will do by pressing the "Add
-                hobby" button.
-              </div>
-            </div>
-          </div>
-          <ul>
-            {hobbyList.map((hobby) => (
-              <li key={hobby.id}>{hobby.hobbyName}</li>
-            ))}
-          </ul>
-          <HobbyFormComponent callback={addHobbyToList} />
-        </div>
-
         <div id="submit">
           <input type="submit" value="Upload data" className="upload-button" />
         </div>
