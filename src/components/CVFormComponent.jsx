@@ -28,7 +28,7 @@ const CVFormComponent = () => {
   const [languageList, setLanguageList] = useState([]);
   const [interestList, setInterestList] = useState([]);
   const [selectedProfilePicture, setSelectedProfilePicture] = useState(null);
-  
+
 
   // CV data __________________________________________________________________________________________
   const [cvData, setCvData] = useState({
@@ -50,11 +50,11 @@ const CVFormComponent = () => {
   const handleCvInputChange = (event) => {
     const { name, value } = event.target;
     setCvData({ ...cvData, [name]: value });
-    
-if (type === 'file' && name === 'profilePicture') {
-    const file = event.target.files[0];
-    setSelectedProfilePicture(file);
-  }
+
+    if (event.type === 'file' && event.name === 'profilePicture') {
+      const file = event.target.files[0];
+      setSelectedProfilePicture(file);
+    }
 
   };
 
@@ -167,7 +167,7 @@ if (type === 'file' && name === 'profilePicture') {
             accept="image/*"
           />
 
-          
+
 
           <ProfilePictureUploader onProfilePictureChange={setSelectedProfilePicture} />
 
@@ -182,7 +182,7 @@ if (type === 'file' && name === 'profilePicture') {
               value={cvData.location}
               onChange={handleCvInputChange}
               options={["Germany", "International", "Poland"]}
-            />  
+            />
           </div>
 
           {/*_______________________________________________ Stream _______________________________________________*/}

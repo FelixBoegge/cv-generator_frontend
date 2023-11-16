@@ -3,6 +3,8 @@ import LabelAtom from "../Atoms/LabelAtom";
 import InputAtom from "../Atoms/InputAtom";
 import TextAreaAtom from "../Atoms/TextAreaAtom";
 
+import "../../styles/style.css";
+
 const FormInputMolecule = ({
     id,
     onChange,
@@ -12,7 +14,8 @@ const FormInputMolecule = ({
     value,
     label,
     accept,
-    textarea
+    textarea,
+    errorMessage
 }) => {
     return (
         <div className="mb-3">
@@ -24,6 +27,8 @@ const FormInputMolecule = ({
                 />
                 :
                 <InputAtom id={id} onChange={onChange} type={type} name={name} value={value} placeholder={placeholder} accept={accept} />}
+
+            {errorMessage && <p className="error-message">{errorMessage}</p>}
 
         </div>
     );
