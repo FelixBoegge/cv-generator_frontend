@@ -122,7 +122,7 @@ const CVFormComponent = () => {
     console.log("cvData:", tmpCVData);
   };*/
 
-  // form document ____________________________________________________________________________________
+  // form document __________________________________________________________________________________________________
   return (
     <div>
       <form
@@ -145,44 +145,76 @@ const CVFormComponent = () => {
             </div>
           </div>
 
-          <FormInputMolecule id="profile-picture" onChange={handleCvInputChange} type="file" name="profilePicture" value={cvData.profilePicture} label="Upload picture" accept="image/*" />
+          {/*___________________________________________ Profile Picture __________________________________________*/}
+          <FormInputMolecule
+            id="profile-picture"
+            onChange={handleCvInputChange}
+            type="file"
+            name="profilePicture"
+            value={cvData.profilePicture}
+            label="Upload picture"
+            accept="image/*"
+          />
 
+          {/*______________________________________________ Location ______________________________________________*/}
           <div>
             <LabelAtom boundTo="location" label="Location" />
-            <SelectAtom id="location" name="location" value={cvData.location} onChange={handleCvInputChange} options={["Germany", "International", "Poland"]} />
-            {/* <select
+            <SelectAtom
               id="location"
               name="location"
               value={cvData.location}
-              onChange={handleCvInputChange}>
-              <option value="">Select</option>
-              <option value="GERMANY">Germany</option>
-              <option value="INTERNATIONAL">International</option>
-              <option value="POLAND">Poland</option>
-            </select> */}
+              onChange={handleCvInputChange}
+              options={["Germany", "International", "Poland"]}
+            />  
           </div>
 
+          {/*_______________________________________________ Stream _______________________________________________*/}
           <div>
             <LabelAtom boundTo="stream" label="Stream" />
-            <SelectAtom id="stream" name="stream" value={cvData.stream} onChange={handleCvInputChange} options={["Technical", "Bussiness"]} />
-            {/* <select
+            <SelectAtom
               id="stream"
               name="stream"
               value={cvData.stream}
-              onChange={handleCvInputChange}>
-              <option value="">Select</option>
-              <option value="TECHNICAL">Technical</option>
-              <option value="BUSINESS">Business</option>
-            </select> */}
+              onChange={handleCvInputChange}
+              options={["Technical", "Bussiness"]}
+            />
           </div>
 
-          <FormInputMolecule id="firstName" onChange={handleCvInputChange} type="text" name="firstName" placeholder="John" value={cvData.firstName} label="First Name" />
+          {/*_____________________________________________ First Name _____________________________________________*/}
+          <FormInputMolecule
+            id="firstName"
+            onChange={handleCvInputChange}
+            type="text"
+            name="firstName"
+            placeholder="John"
+            value={cvData.firstName}
+            label="First Name"
+          />
 
-          <FormInputMolecule id="lastName" onChange={handleCvInputChange} type="text" name="lastName" placeholder="Doe" value={cvData.lastName} label="Last Name" />
+          {/*_____________________________________________ Last Name ______________________________________________*/}
+          <FormInputMolecule
+            id="lastName"
+            onChange={handleCvInputChange}
+            type="text"
+            name="lastName"
+            placeholder="Doe"
+            value={cvData.lastName}
+            label="Last Name"
+          />
 
-          <FormInputMolecule id="profile" label="Profile" name="profileText" onChange={handleCvInputChange} placeholder="Write something about yourself" value={cvData.profileText} textarea={true} />
+          {/*___________________________________________ Profile Text _____________________________________________*/}
+          <FormInputMolecule
+            id="profile"
+            label="Profile"
+            name="profileText"
+            onChange={handleCvInputChange}
+            placeholder="Write something about yourself"
+            value={cvData.profileText}
+            textarea={true}
+          />
         </div>
 
+        {/*_____________________________________________ Experience _______________________________________________*/}
         <div className="h-100 p-5 mb-4 bg-body rounded-3">
           <div className="hint-info">
             <H2TitleAtom text="Experience" />
@@ -225,6 +257,7 @@ const CVFormComponent = () => {
           <ExperienceFormComponent callback={addExperienceToList} />
         </div>
 
+        {/*_____________________________________________ Education ________________________________________________*/}
         <div className="h-100 p-5 mb-4 bg-body rounded-3">
           <div className="hint-info">
             <H2TitleAtom text="Education" />
@@ -267,7 +300,7 @@ const CVFormComponent = () => {
           <EducationFormComponent callback={addEducationToList} />
         </div>
 
-
+        {/*_____________________________________________ Skills ___________________________________________________*/}
         <div className="h-100 p-5 mb-4 bg-body rounded-3">
           <div className="hint-info">
             <H2TitleAtom text="Skills" />
@@ -289,6 +322,7 @@ const CVFormComponent = () => {
           <SkillFormComponent callback={addSkillToList} />
         </div>
 
+        {/*_____________________________________________ Certificate ______________________________________________*/}
         <div className="h-100 p-5 mb-4 bg-body rounded-3">
           <div className="hint-info">
             <H2TitleAtom text="Certificates" />
@@ -313,6 +347,7 @@ const CVFormComponent = () => {
           <CertificateFormComponent callback={addCertificateToList} />
         </div>
 
+        {/*_____________________________________________ Language _________________________________________________*/}
         <div className="h-100 p-5 mb-4 bg-body rounded-3">
           <div className="hint-info">
             <H2TitleAtom text="Languages" />
@@ -340,6 +375,7 @@ const CVFormComponent = () => {
           <LanguageFormComponent callback={addLanguageToList} />
         </div>
 
+        {/*_____________________________________________ Interest _________________________________________________*/}
         <div className="h-100 p-5 mb-4 bg-body rounded-3">
           <div className="hint-info">
             <H2TitleAtom text="Interests" />
@@ -360,6 +396,7 @@ const CVFormComponent = () => {
           <InterestFormComponent callback={addInterestToList} />
         </div>
 
+        {/*_____________________________________________ Submit __________________________________________________*/}
         <div id="submit">
           <input type="submit" value="Upload data" className="upload-button" />
         </div>

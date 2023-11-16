@@ -118,11 +118,11 @@ const ExperienceFormComponent = (props) => {
       {errorMessage.companyPlace && <p className="error-message">{errorMessage.companyPlace}</p>}
 
       {/* PROBLEM: can't use type month -> doesn't work on firefox */}
-      <FormInputMolecule id="startDate" onChange={handleInputChange} type="date" name="startDate" value={experienceData.startDate} label="Start date" />
+      <FormInputMolecule id="startDate" onChange={handleDateInputChange} type="date" name="startDate" value={formStartDate} label="Start date" />
       {errorMessage.startDate && <p className="error-message">{errorMessage.startDate}</p>}
 
       {/* PROBLEM: can't use type month -> doesn't work on firefox */}
-      <FormInputMolecule id="endDate" onChange={handleInputChange} type="date" name="endDate" value={experienceData.endDate} label="End date" />
+      <FormInputMolecule id="endDate" onChange={handleDateInputChange} type="date" name="endDate" value={formEndDate} label="End date" />
       {errorMessage.endDate && <p className="error-message">{errorMessage.endDate}</p>}
 
       {/*____________________________ Key Skills _______________________________*/}

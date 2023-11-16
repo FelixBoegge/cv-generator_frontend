@@ -97,10 +97,10 @@ const EducationFormComponent = (props) => {
       <FormInputMolecule id="thesisTitle" onChange={handleInputChange} type="text" name="thesisTitle" placeholder="Assessment of the impact of drought stress on the quality of onion seeds" value={educationData.thesisTitle} label="Thesis Title" />
 
       {/* PROBLEM: can't use type month -> doesn't work on firefox */}
-      <FormInputMolecule id="startDate" onChange={handleInputChange} type="date" name="startDate" value={educationData.startDate} label="Start date" />
+      <FormInputMolecule id="startDate" onChange={handleDateInputChange} type="date" name="startDate" value={formStartDate} label="Start date" />
 
       {/* PROBLEM: can't use type month -> doesn't work on firefox */}
-      <FormInputMolecule id="endDate" onChange={handleInputChange} type="date" name="endDate" value={educationData.endDate} label="End date" />
+      <FormInputMolecule id="endDate" onChange={handleDateInputChange} type="date" name="endDate" value={formEndDate} label="End date" />
 
       <div id="key-modules">
         <ul>
