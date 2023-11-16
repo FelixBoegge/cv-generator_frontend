@@ -108,22 +108,17 @@ const ExperienceFormComponent = (props) => {
   // form document ------------------------------------------------------------------------------------
   return (
     <div>
-      <FormInputMolecule id="jobTitle" onChange={handleInputChange} type="text" name="jobTitle" placeholder="Junior frontend engineer" value={experienceData.jobTitle} label="Job title" />
-      {errorMessage.jobTitle && <p className="error-message">{errorMessage.jobTitle}</p>}
+      <FormInputMolecule id="jobTitle" onChange={handleInputChange} type="text" name="jobTitle" placeholder="Junior frontend engineer" value={experienceData.jobTitle} label="Job title" errorMessage={errorMessage.jobTitle} />
 
-      <FormInputMolecule id="companyName" onChange={handleInputChange} type="text" name="companyName" placeholder="FDM Group" value={experienceData.companyName} label="Company name" />
-      {errorMessage.companyName && <p className="error-message">{errorMessage.companyName}</p>}
+      <FormInputMolecule id="companyName" onChange={handleInputChange} type="text" name="companyName" placeholder="FDM Group" value={experienceData.companyName} label="Company name" errorMessage={errorMessage.companyName} />
 
-      <FormInputMolecule id="companyPlace" onChange={handleInputChange} type="text" name="companyPlace" placeholder="Crackow, Poland" value={experienceData.companyPlace} label="Company place" />
-      {errorMessage.companyPlace && <p className="error-message">{errorMessage.companyPlace}</p>}
+      <FormInputMolecule id="companyPlace" onChange={handleInputChange} type="text" name="companyPlace" placeholder="Crackow, Poland" value={experienceData.companyPlace} label="Company place" errorMessage={errorMessage.companyPlace} />
 
       {/* PROBLEM: can't use type month -> doesn't work on firefox */}
-      <FormInputMolecule id="startDate" onChange={handleDateInputChange} type="date" name="startDate" value={formStartDate} label="Start date" />
-      {errorMessage.startDate && <p className="error-message">{errorMessage.startDate}</p>}
+      <FormInputMolecule id="startDate" onChange={handleDateInputChange} type="date" name="startDate" value={formStartDate} label="Start date" errorMessage={errorMessage.startDate} />
 
       {/* PROBLEM: can't use type month -> doesn't work on firefox */}
-      <FormInputMolecule id="endDate" onChange={handleDateInputChange} type="date" name="endDate" value={formEndDate} label="End date" />
-      {errorMessage.endDate && <p className="error-message">{errorMessage.endDate}</p>}
+      <FormInputMolecule id="endDate" onChange={handleDateInputChange} type="date" name="endDate" value={formEndDate} label="End date" errorMessage={errorMessage.endDate} />
 
       {/*____________________________ Key Skills _______________________________*/}
       <div id="key-skills">
