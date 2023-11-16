@@ -1,6 +1,7 @@
 import { useState } from "react";
 
-import InputAtom from "./Atoms/InputAtom";
+import FormInputMolecule from "./Molecules/FormInputMolecule";
+import ButtonAtom from "./Atoms/ButtonAtom";
 
 const ExperienceKeySkillComponent = (props) => {
   const [keySkill, setKeySkill] = useState("");
@@ -28,11 +29,17 @@ const ExperienceKeySkillComponent = (props) => {
 
   return (
     <div>
-      <label>Key skills
-        <InputAtom onChange={handleInputChange} type="text" name="keySkill" value={keySkill} placeholder="JavaScript" />
-      </label>
-      {error && <p className="error-message">{error}</p>}
-      <button onClick={passExperienceKeySkillData}>add Skill</button>
+      <FormInputMolecule
+        id="keySkill"
+        onChange={handleInputChange}
+        type="text"
+        name="keySkill"
+        placeholder="JavaScript"
+        value={keySkill}
+        label="Key skills"
+        errorMessage={error}
+      />
+      <ButtonAtom textOnButton="Add skill" onClick={passExperienceKeySkillData} look="btn btn-success" />
     </div>
   )
 }

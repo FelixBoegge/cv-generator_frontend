@@ -3,6 +3,7 @@ import { useState } from "react";
 import EducationKeyModuleComponent from "./EducationKeyModuleComponent";
 
 import FormInputMolecule from "./Molecules/FormInputMolecule";
+import ButtonAtom from "./Atoms/ButtonAtom";
 
 const EducationFormComponent = (props) => {
   // education key modules data
@@ -97,7 +98,7 @@ const EducationFormComponent = (props) => {
 
     // pass experience data to cv template
     //if (Object.values(errorMessage).every(value => value === "")) {
-      if (educationData.degree !== "" &&
+    if (educationData.degree !== "" &&
       educationData.studyTitle !== "" &&
       educationData.universityName !== "" &&
       educationData.universityPlace !== "" &&
@@ -192,7 +193,7 @@ const EducationFormComponent = (props) => {
         onChange={handleDateInputChange}
         type="month"
         name="startDate"
-        placeholder="yyyy-MM"
+        placeholder="yyyy-mm"
         value={formStartDate}
         label="Start date"
         errorMessage={errorMessage.startDate}
@@ -204,7 +205,7 @@ const EducationFormComponent = (props) => {
         onChange={handleDateInputChange}
         type="month"
         name="endDate"
-        placeholder="yyyy-MM"
+        placeholder="yyyy-mm"
         value={formEndDate}
         label="End date"
         errorMessage={errorMessage.endDate}
@@ -222,9 +223,7 @@ const EducationFormComponent = (props) => {
       </div>
 
       {/*________________________ Submit Experience __________________________________*/}
-      <div>
-        <button onClick={sendEducationData}>add Education</button>
-      </div>
+      <ButtonAtom textOnButton="Add education" onClick={sendEducationData} look="btn btn-primary" />
 
     </div>
   );
