@@ -158,16 +158,7 @@ const CVFormComponent = () => {
 
 
           {/*___________________________________________ Profile Picture __________________________________________*/}
-          <FormInputMolecule
-            id="profile-picture"
-            onChange={handleCvInputChange}
-            type="file"
-            name="profilePicture"
-            value={cvData.profilePicture}
-            label="Upload picture"
-            accept="image/*"
-          />
-
+        
 
 
           <ProfilePictureUploader onProfilePictureChange={setSelectedProfilePicture} />
