@@ -10,11 +10,15 @@ import LanguageFormComponent from "./LanguageFormComponent";
 import InterestFormComponent from "./InterestFormComponent";
 import ProfilePictureUploader from "./ProfilePictureUploader";
 
+import ExperienceCardComponent from "./ExperienceCardComponent";
+import EducationCardComponent from "./EducationCardComponent";
+
 import "../styles/style.css";
 import H2TitleAtom from "./Atoms/H2TitleAtom";
 import LabelAtom from "./Atoms/LabelAtom";
 import FormInputMolecule from "./Molecules/FormInputMolecule";
 import SelectAtom from "./Atoms/SelectAtom";
+
 
 const CVFormComponent = () => {
   const apiPath = "http://localhost:8088/api/v1/cv-template";
@@ -250,27 +254,10 @@ const CVFormComponent = () => {
             </div>
           </div>
 
-          <ul>
-            {/* Why isn't it in ExperienceFormComponent? */}
-            {experienceList.map((experience) => (
-              <li key={experience.id}>
-                <div>
-                  {experience.jobTitle} at {experience.companyName} in{" "}
-                  {experience.companyPlace}
-                  <br />
-                  {experience.startDate} - {experience.endDate}
-                  <br />
-                  <ul>
-                    {experience.positionsFeatures.map((feature) => (
-                      <li key={feature.id}>
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </li>
-            ))}
-          </ul>
+          {experienceList.map((experience) => (
+            <ExperienceCardComponent data={experience} />
+          ))}
+          
           <ExperienceFormComponent callback={addExperienceToList} />
         </div>
 
@@ -293,27 +280,10 @@ const CVFormComponent = () => {
             </div>
           </div>
 
-          <ul>
-            {/* Why isn't it in EducationFormComponent? */}
-            {educationList.map((education) => (
-              <li key={education.id}>
-                {education.degree} {education.studyTitle} at{" "}
-                {education.universityName} in {education.universityPlace}
-                <br />
-                Thesis: {education.thesisTitle}
-                <br />
-                {education.startDate} - {education.endDate}
-                <br />
-                <ul>
-                  {education.keyModules.map((keyModule) => (
-                    <li key={keyModule.id}>
-                      {keyModule}
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ul>
+          {educationList.map((education) => (
+            <EducationCardComponent data={education} />
+          ))}
+
           <EducationFormComponent callback={addEducationToList} />
         </div>
 

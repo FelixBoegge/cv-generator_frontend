@@ -1,0 +1,33 @@
+.card-container {
+  border: black solid 1px;
+  border-radius: 5px;
+  padding: .4rem;
+  margin: .7rem .5rem;
+  background-color: beige;
+}
+
+.table {
+  display: table;
+  width: 100%;
+}
+
+.tr {
+  display: table-row;
+}
+
+.left {
+  display: table-cell;
+  width: 25%;
+}
+
+.center {
+  display: table-cell;
+  width: 50%;
+  text-align: center;
+}
+
+.right {
+  display: table-cell;
+  width: 25%;
+  text-align: right;
+}
