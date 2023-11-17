@@ -122,7 +122,7 @@ const CVFormComponent = () => {
   };
 
 
-  /*const printData = (event) => {
+  const printData = (event) => {
     event.preventDefault();
     let tmpCVData = {
       ...cvData,
@@ -135,7 +135,7 @@ const CVFormComponent = () => {
     };
 
     console.log("cvData:", tmpCVData);
-  };*/
+  };
 
   // form document __________________________________________________________________________________________________
   return (
@@ -162,12 +162,7 @@ const CVFormComponent = () => {
 
 
           {/*___________________________________________ Profile Picture __________________________________________*/}
-        
-
-
           <ProfilePictureUploader onProfilePictureChange={setSelectedProfilePicture} />
-
-
 
           {/*______________________________________________ Location ______________________________________________*/}
           <div>
@@ -189,7 +184,7 @@ const CVFormComponent = () => {
               name="stream"
               value={cvData.stream}
               onChange={handleCvInputChange}
-              options={["Technical", "Bussiness"]}
+              options={["Technical", "Business"]}
             />
           </div>
 
