@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 
-const FileInputAtom = ({ onChange, value, ...restProps }) => (
-  <input type="file" onChange={onChange} value={value} {...restProps} />
-);
+import FormInputMolecule from './Molecules/FormInputMolecule';
+
+// const FileInputAtom = ({ onChange, value, ...restProps }) => (
+//   <input type="file" onChange={onChange} value={value} {...restProps} />
+// );
 
 const ProfilePictureUploader = ({ onProfilePictureChange }) => {
   const [selectedFile, setSelectedFile] = useState(null);
@@ -12,7 +14,7 @@ const ProfilePictureUploader = ({ onProfilePictureChange }) => {
     const file = e.target.files[0];
     if (file && /\.(jpg|jpeg|png)$/i.test(file.name)) {
       setSelectedFile(file);
-      onProfilePictureChange(file); 
+      onProfilePictureChange(file);
     } else {
       alert('Invalid file format. Supported formats: JPG,JPEG,PNG');
     }
@@ -48,16 +50,26 @@ const ProfilePictureUploader = ({ onProfilePictureChange }) => {
 
   return (
     <div>
-      <label>
+
+      <FormInputMolecule
+        id="profilePicture"
+        onChange={handleCvInputChange}
+        type="file"
+        name="profilePicture"
+        label="Profile Picture Name"
+        accept="image/*"
+        errorMessage={null}
+      />
+      {/* <label>
         Profile Picture
         <FileInputAtom id="profile-picture" onChange={handleCvInputChange} type="file" accept="image/*" name="profilePicture" />
-      </label>
+      </label> */}
 
-    
+
       {selectedFile && (
         <div>
-          <p>Dateigröße: {(selectedFile.size / (1024 * 1024)).toFixed(2)} MB</p>
-          <img src={URL.createObjectURL(selectedFile)} alt="Preview" style={{ maxWidth: '20%', height: 'auto'  }} />
+          <p>Size: {(selectedFile.size / (1024 * 1024)).toFixed(2)} MB</p>
+          <img src={URL.createObjectURL(selectedFile)} alt="Preview" style={{ maxWidth: '20%', height: 'auto' }} />
         </div>
       )}
 
