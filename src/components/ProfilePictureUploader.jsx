@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
-import axios from 'axios';
+import React, { useState } from "react";
+import AvatarEditor from "react-avatar-editor";
+import axios from "axios";
 
-import FormInputMolecule from './Molecules/FormInputMolecule';
+import FormInputMolecule from "./Molecules/FormInputMolecule";
 
 // const FileInputAtom = ({ onChange, value, ...restProps }) => (
 //   <input type="file" onChange={onChange} value={value} {...restProps} />
@@ -9,6 +10,8 @@ import FormInputMolecule from './Molecules/FormInputMolecule';
 
 const ProfilePictureUploader = ({ onProfilePictureChange }) => {
   const [selectedFile, setSelectedFile] = useState(null);
+  const [editor, setEditor] = useState(null);
+  const [scale, setScale] = useState(1);
 
   const handleCvInputChange = (e) => {
     const file = e.target.files[0];
@@ -16,41 +19,97 @@ const ProfilePictureUploader = ({ onProfilePictureChange }) => {
       setSelectedFile(file);
       onProfilePictureChange(file);
     } else {
-      alert('Invalid file format. Supported formats: JPG,JPEG,PNG');
+      alert("Invalid file format. Supported formats: JPG,JPEG,PNG");
     }
+  };
+
+  const handleScaleChange = (e) => {
+    const newScale = parseFloat(e.target.value);
+    setScale(newScale);
+  };
+
+  const handleSave = async () => {
+    if (editor) {
+      const canvas = editor.getImage();
+      const blob = await new Promise((resolve) =>
+        canvas.toBlob(resolve, "image/png")
+      );
+
+      // Przycięcie do koła
+      const roundedBlob = await cropImageToCircle(blob);
+
+      const croppedFile = new File([roundedBlob], "croppedImage.png", {
+        type: "image/png",
+      });
+
+      setSelectedFile(croppedFile);
+    }
+  };
+
+  const cropImageToCircle = async (imageBlob) => {
+    return new Promise((resolve) => {
+      const img = new Image();
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      img.onload = () => {
+        const size = Math.min(img.width, img.height);
+        canvas.width = size;
+        canvas.height = size;
+        ctx.beginPath();
+        ctx.arc(size / 2, size / 2, size / 2, 0, 2 * Math.PI);
+        ctx.closePath();
+        ctx.clip();
+        ctx.drawImage(
+          img,
+          (img.width - size) / 2,
+          (img.height - size) / 2,
+          size,
+          size,
+          0,
+          0,
+          size,
+          size
+        );
+        canvas.toBlob(resolve, "image/png");
+      };
+      img.src = URL.createObjectURL(imageBlob);
+    });
   };
 
   const handleUpload = async () => {
     if (!selectedFile) {
-      alert('Please choose a file');
+      alert("Please choose a file");
       return;
     }
 
     const maxSizeInBytes = 5 * 1024 * 1024; // 5 MB
     if (selectedFile.size > maxSizeInBytes) {
-      alert('The file size exeeds 5MB.');
+      alert("The file size exeeds 5MB.");
       return;
     }
 
     const formData = new FormData();
-    formData.append('profilePicture', selectedFile);
+    formData.append("profilePicture", selectedFile);
 
     try {
-      const response = await axios.post('/api/v1/profile-picture/upload', formData, {
-        headers: {
-          'Content-Type': 'multipart/form-data',
-        },
-      });
+      const response = await axios.post(
+        "/api/v1/profile-picture/upload",
+        formData,
+        {
+          headers: {
+            "Content-Type": "multipart/form-data",
+          },
+        }
+      );
 
-      console.log('Upload successful', response.data);
+      console.log("Upload successful", response.data);
     } catch (error) {
-      console.error('Error uploading', error);
+      console.error("Error uploading", error);
     }
   };
 
   return (
     <div>
-
       <FormInputMolecule
         id="profilePicture"
         onChange={handleCvInputChange}
@@ -65,14 +124,46 @@ const ProfilePictureUploader = ({ onProfilePictureChange }) => {
         <FileInputAtom id="profile-picture" onChange={handleCvInputChange} type="file" accept="image/*" name="profilePicture" />
       </label> */}
 
-
       {selectedFile && (
         <div>
+          <AvatarEditor
+            ref={(ref) => setEditor(ref)}
+            image={selectedFile}
+            width={200}
+            height={200}
+            border={50}
+            color={[0, 0, 255, 0.6]} // Kolor tła
+            scale={scale}
+            borderRadius={100}
+          />
+
+          <div>
+            <label>Zoom: </label>
+            <input
+              type="range"
+              min="1"
+              max="2"
+              step="0.01"
+              value={scale}
+              onChange={handleScaleChange}
+            />
+          </div>
+
+          <button onClick={handleSave}>Save</button>
+
           <p>Size: {(selectedFile.size / (1024 * 1024)).toFixed(2)} MB</p>
-          <img src={URL.createObjectURL(selectedFile)} alt="Preview" style={{ maxWidth: '20%', height: 'auto' }} />
+          <img
+            src={URL.createObjectURL(selectedFile)}
+            alt="Preview"
+            style={{
+              maxWidth: "20%",
+              height: "auto",
+              // border: "1px solid",
+              // borderColor: "black",
+            }}
+          />
         </div>
       )}
-
     </div>
   );
 };
