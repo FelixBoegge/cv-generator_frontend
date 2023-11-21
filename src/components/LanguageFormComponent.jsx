@@ -1,10 +1,11 @@
 import { useState } from "react";
 import "../styles/style.css";
 
-import InputAtom from "./Atoms/InputAtom";
 import ButtonAtom from "./Atoms/ButtonAtom";
 import SelectAtom from "./Atoms/SelectAtom";
 import LabelAtom from "./Atoms/LabelAtom";
+import FormInputMolecule from "./Molecules/FormInputMolecule";
+import FormSelectMolecule from "./Molecules/FormSelectMolecule";
 
 const LanguageFormComponent = (props) => {
   const [languageData, setLanguageData] = useState({
@@ -40,22 +41,37 @@ const LanguageFormComponent = (props) => {
   };
 
   return (
-    <div>
-
-
-      <LabelAtom boundTo="languageType" label="Language" />
-      <InputAtom onChange={handleInputChange} type="text" name="languageType" value={languageData.languageType} placeholder="english" id="languageType" />
-      <LabelAtom boundTo="languageLevel" label="Level" />
-      <SelectAtom
-        id="languageLevel"
-        name="languageLevel"
-        value={languageData.languageLevel}
-        onChange={handleInputChange}
-        options={["Native", "Proficient", "Advanced", "Intermediate", "Beginner"]}
-      />
-      <ButtonAtom textOnButton="Add language" onClick={sendLanguageData} look="btn btn-primary" />
-      {error && <p className="error-message">{error}</p>}{" "}
-    </div>
+    <div className="row g-3 align-items-end">
+      <div className="col">
+        <FormInputMolecule
+          id="languageType"
+          onChange={handleInputChange}
+          type="text"
+          name="languageType"
+          placeholder="english"
+          value={languageData.languageType}
+          label="Language"
+          errorMessage={null}
+        />
+      </div>
+      <div className="col-md-auto d-md-block">
+        <FormSelectMolecule
+          id="languageLevel"
+          name="languageLevel"
+          value={languageData.languageLevel}
+          onChange={handleInputChange}
+          label="Level"
+          options={["Native", "Proficient", "Advanced", "Intermediate", "Beginner"]}
+          errorMessage={null}
+        />
+      </div>
+      <div className="col-md-auto d-md-block">
+        <div className="mb-3">
+          <ButtonAtom textOnButton="Add language" onClick={sendLanguageData} look="btn btn-success" />
+        </div>
+      </div>
+      {error && <p className="error-message">{error}</p>}
+    </div >
   );
 };
 

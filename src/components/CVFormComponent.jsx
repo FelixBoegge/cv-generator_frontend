@@ -19,6 +19,7 @@ import LabelAtom from "./Atoms/LabelAtom";
 import FormInputMolecule from "./Molecules/FormInputMolecule";
 import SelectAtom from "./Atoms/SelectAtom";
 import ButtonAtom from "./Atoms/ButtonAtom";
+import FormSelectMolecule from "./Molecules/FormSelectMolecule";
 
 
 const CVFormComponent = () => {
@@ -165,28 +166,24 @@ const CVFormComponent = () => {
           <ProfilePictureUploader onProfilePictureChange={setSelectedProfilePicture} />
 
           {/*______________________________________________ Location ______________________________________________*/}
-          <div>
-            <LabelAtom boundTo="location" label="Location" />
-            <SelectAtom
-              id="location"
-              name="location"
-              value={cvData.location}
-              onChange={handleCvInputChange}
-              options={["Germany", "International", "Poland"]}
-            />
-          </div>
+          <FormSelectMolecule
+            name="location"
+            id="location"
+            label="Location"
+            onChange={handleCvInputChange}
+            value={cvData.location}
+            options={["Germany", "International", "Poland"]}
+          />
 
           {/*_______________________________________________ Stream _______________________________________________*/}
-          <div>
-            <LabelAtom boundTo="stream" label="Stream" />
-            <SelectAtom
-              id="stream"
-              name="stream"
-              value={cvData.stream}
-              onChange={handleCvInputChange}
-              options={["Technical", "Business"]}
-            />
-          </div>
+          <FormSelectMolecule
+            name="stream"
+            id="stream"
+            label="Stream"
+            onChange={handleCvInputChange}
+            value={cvData.stream}
+            options={["Technical", "Business"]}
+          />
 
           {/*_____________________________________________ First Name _____________________________________________*/}
           <FormInputMolecule
@@ -220,7 +217,7 @@ const CVFormComponent = () => {
             onChange={handleCvInputChange}
             placeholder="Write something about yourself"
             value={cvData.profileText}
-            textarea={true}
+            useTextarea={true}
             errorMessage={null}
           />
         </div>
@@ -247,7 +244,7 @@ const CVFormComponent = () => {
           {experienceList.map((experience) => (
             <ExperienceCardComponent data={experience} />
           ))}
-          
+
           <ExperienceFormComponent callback={addExperienceToList} />
         </div>
 

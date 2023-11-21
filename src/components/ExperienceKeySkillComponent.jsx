@@ -28,19 +28,20 @@ const ExperienceKeySkillComponent = (props) => {
   };
 
   return (
-    <div>
-      <FormInputMolecule
-        id="keySkill"
-        onChange={handleInputChange}
-        type="text"
-        name="keySkill"
-        placeholder="JavaScript"
-        value={keySkill}
-        label="Key skills"
-        errorMessage={error}
-      />
-      <ButtonAtom textOnButton="Add skill" onClick={passExperienceKeySkillData} look="btn btn-success" />
-    </div>
+    <FormInputMolecule
+      id="keySkill"
+      onChange={handleInputChange}
+      type="text"
+      name="keySkill"
+      placeholder="JavaScript"
+      value={keySkill}
+      label="Key skills"
+      errorMessage={error}
+      useButton={true}
+      textOnButton="Add skill"
+      onClickButton={passExperienceKeySkillData}
+      lookButton="btn btn-success"
+    />
   )
 }
 
