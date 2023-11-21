@@ -35,7 +35,7 @@ const ProfilePictureUploader = ({ onProfilePictureChange }) => {
         canvas.toBlob(resolve, "image/png")
       );
 
-      // Przycięcie do koła
+      // Cut to a circle
       const roundedBlob = await cropImageToCircle(blob);
 
       const croppedFile = new File([roundedBlob], "croppedImage.png", {
@@ -132,7 +132,7 @@ const ProfilePictureUploader = ({ onProfilePictureChange }) => {
             width={200}
             height={200}
             border={50}
-            color={[0, 0, 255, 0.6]} // Kolor tła
+            color={[0, 0, 255, 0.6]} // Background color
             scale={scale}
             borderRadius={100}
           />
