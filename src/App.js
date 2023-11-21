@@ -8,7 +8,7 @@ import SuccessPage from './pages/SuccessPage';
 
 function App() {
   return (
-    <div class="bg-body-secondary">
+    <div className="bg-body-secondary">
       <Routes>
         <Route path="/" element={<CVTemplatePage />} />
         <Route path="/success" element={<SuccessPage />} />

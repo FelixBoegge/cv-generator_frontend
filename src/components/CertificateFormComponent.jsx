@@ -44,8 +44,12 @@ const CertificateFormComponent = (props) => {
         value={certificateData.certificateName}
         label="Add certificates"
         errorMessage={error}
+        useButton={true}
+        textOnButton="Add certificate"
+        onClickButton={passCertificateData}
+        lookButton="btn btn-success"
       />
-      <ButtonAtom textOnButton="Add certificate" onClick={passCertificateData} look="btn btn-primary" />
+      {/* <ButtonAtom textOnButton="Add certificate" onClick={passCertificateData} look="btn btn-primary" /> */}
     </div>
   );
 };
