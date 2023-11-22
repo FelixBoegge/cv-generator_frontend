@@ -2,8 +2,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
-import ExperienceFormComponent from "./ExperienceFormComponent";
-import EducationFormComponent from "./EducationFormComponent";
+import ExperienceFormComponent from "./CVExperienceFormComponent";
+import EducationFormComponent from "./CVEducationFormComponent";
 import SkillFormComponent from "./SkillFormComponent";
 import CertificateFormComponent from "./CertificateFormComponent";
 import LanguageFormComponent from "./LanguageFormComponent";
@@ -121,7 +121,7 @@ const CVFormComponent = () => {
       );
   };
 
-
+  /*
   const printData = (event) => {
     event.preventDefault();
     let tmpCVData = {
@@ -135,7 +135,7 @@ const CVFormComponent = () => {
     };
 
     console.log("cvData:", tmpCVData);
-  };
+  };*/
 
   // form document __________________________________________________________________________________________________
   return (

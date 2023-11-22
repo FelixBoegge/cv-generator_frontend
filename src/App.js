@@ -3,16 +3,31 @@ import "bootstrap/dist/css/bootstrap.css";
 import "bootstrap/dist/js/bootstrap.bundle";
 import { Routes, Route } from 'react-router-dom';
 
-import CVTemplatePage from './pages/CVTemplatePage';
+import Homepage from "./pages/Homepage";
+import CVPersonalInfoPage from "./pages/CVPersonalInfoPage";
+import CVExperiencePage from "./pages/CVExperiencePage";
+import CVEducationPage from "./pages/CVEducationPage";
+
 import SuccessPage from './pages/SuccessPage';
+import NavSidebar from "./components/NavSidebar";
 
 function App() {
   return (
     <div class="bg-body-secondary">
-      <Routes>
-        <Route path="/" element={<CVTemplatePage />} />
-        <Route path="/success" element={<SuccessPage />} />
-      </Routes>
+      <div>
+        <NavSidebar />
+      </div>
+
+      <div>
+        <Routes>
+          <Route path="/" element={<Homepage />} />
+          <Route path="/personal-info" element={<CVPersonalInfoPage />} />
+          <Route path="/experience" element={<CVExperiencePage />} />
+          <Route path="/education" element={<CVEducationPage />} />
+          <Route path="/success" element={<SuccessPage />} />
+        </Routes>
+      </div>
+
     </div>
   );
 }

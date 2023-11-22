@@ -5,7 +5,7 @@ import EducationKeyModuleComponent from "./EducationKeyModuleComponent";
 import FormInputMolecule from "./Molecules/FormInputMolecule";
 import ButtonAtom from "./Atoms/ButtonAtom";
 
-const EducationFormComponent = (props) => {
+const CVEducationFormComponent = (props) => {
   // education key modules data
   const [educationKeyModuleList, setEducationKeyModuleList] = useState([]);
 
@@ -33,8 +33,7 @@ const EducationFormComponent = (props) => {
     universityPlace: "",
     startDate: "",
     endDate: "",
-    thesisTitle: "",
-    //keyModules: ""
+    thesisTitle: ""
   });
 
   // convert date format to desired MM/yyyy
@@ -68,7 +67,6 @@ const EducationFormComponent = (props) => {
   // add EducationKeyModule to Education
   const addEducationKeyModulelToList = (newKeyModule) => {
     setEducationKeyModuleList([...educationKeyModuleList, newKeyModule]);
-    //setErrorMessage({ ...errorMessage, keyModules: "" });
   };
 
   // upon add education button click, current values will be added to educationList in the CVFormComponent
@@ -93,11 +91,9 @@ const EducationFormComponent = (props) => {
       startDate: educationData.startDate.trim() === "" ? "Provide a start date." : "",
       endDate: educationData.endDate.trim() === "" ? "Provide an end date." : "",
       thesisTitle: educationData.thesisTitle.trim() === "" ? "Provid a thesis title." : "",
-      //keyModules: educationData.keyModules.length === 0 ? "Provide at least one key module." : ""
     }));
 
     // pass experience data to cv template
-    //if (Object.values(errorMessage).every(value => value === "")) {
     if (educationData.degree !== "" &&
       educationData.studyTitle !== "" &&
       educationData.universityName !== "" &&
@@ -229,4 +225,4 @@ const EducationFormComponent = (props) => {
   );
 };
 
-export default EducationFormComponent;
+export default CVEducationFormComponent;

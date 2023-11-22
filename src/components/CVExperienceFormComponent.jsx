@@ -5,7 +5,7 @@ import ExperienceKeySkillComponent from "./ExperienceKeySkillComponent";
 import FormInputMolecule from "./Molecules/FormInputMolecule";
 import ButtonAtom from "./Atoms/ButtonAtom";
 
-const ExperienceFormComponent = (props) => {
+const CVExperienceFormComponent = (props) => {
   // experience key skill data
   const [experienceKeySkillList, setExperienceKeySkillList] = useState([]);
 
@@ -29,8 +29,7 @@ const ExperienceFormComponent = (props) => {
     companyName: "",
     companyPlace: "",
     startDate: "",
-    endDate: "",
-    //positionsFeatures: ""
+    endDate: ""
   });
 
   // convert date format to desired MM/yyyy
@@ -64,7 +63,6 @@ const ExperienceFormComponent = (props) => {
   // add ExperienceKeySkill to Experience
   const addExperienceKeySkillToList = (newKeySkill) => {
     setExperienceKeySkillList([...experienceKeySkillList, newKeySkill]);
-    //setErrorMessage({ ...errorMessage, positionsFeatures: "" });
   };
 
 
@@ -87,11 +85,9 @@ const ExperienceFormComponent = (props) => {
       companyPlace: experienceData.companyPlace.trim() === "" ? "Provide a company place." : "",
       startDate: experienceData.startDate.trim() === "" ? "Provide a start date." : "",
       endDate: experienceData.endDate.trim() === "" ? "Provide an end date." : "",
-      //positionsFeatures: experienceData.positionsFeatures.length === 0 ? "Provide at least one key skill." : ""
     }));
 
     // pass experience data to cv template
-    //if (Object.values(errorMessage).every(value => value === "")) {
     if (experienceData.jobTitle !== "" &&
       experienceData.companyName !== "" &&
       experienceData.companyPlace !== "" &&
@@ -195,4 +191,4 @@ const ExperienceFormComponent = (props) => {
   );
 };
 
-export default ExperienceFormComponent;
+export default CVExperienceFormComponent;
