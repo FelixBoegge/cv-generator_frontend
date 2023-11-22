@@ -1,0 +1,11 @@
+#navsidebar-container {
+  background-color: blue;
+}
+
+
+.link {
+  color: white;
+  text-decoration: none;
+  margin: auto 10px;
+  font-size: large;
+}

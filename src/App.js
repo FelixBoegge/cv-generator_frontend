@@ -10,6 +10,8 @@ import CVEducationPage from "./pages/CVEducationPage";
 
 import SuccessPage from './pages/SuccessPage';
 import NavSidebar from "./components/NavSidebar";
+import "./styles/Webpage.css";
+import CVFormComponent from "./components/CVFormComponent";
 
 function App() {
   return (
@@ -25,6 +27,7 @@ function App() {
           <Route path="/experience" element={<CVExperiencePage />} />
           <Route path="/education" element={<CVEducationPage />} />
           <Route path="/success" element={<SuccessPage />} />
+          <Route path="/cv-form" element={<CVFormComponent />} />
         </Routes>
       </div>
 

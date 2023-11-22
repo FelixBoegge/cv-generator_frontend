@@ -1,12 +1,14 @@
 import { Link } from "react-router-dom";
+import "../styles/NavSidebar.css";
 
 const NavSidebar = () => {
   return (
-    <div>
+    <div id="navsidebar-container">
       <Link to="/" className="link">Home</Link>
       <Link to="/personal-info" className="link">Personal Information</Link>
       <Link to="/experience" className="link">Experience</Link>
-      <Link to="/education" className="link">Education</Link> 
+      <Link to="/education" className="link">Education</Link>
+      <Link to="/cv-form" className="link">complete CV form to test</Link>
     </div>
   )
 }
