@@ -44,8 +44,12 @@ const InterestFormComponent = (props) => {
         value={interestData.interestName}
         label="Hobbies and interests:"
         errorMessage={error}
+        useButton={true}
+        textOnButton="Add interest"
+        onClickButton={passInterestData}
+        lookButton="btn btn-success"
       />
-      <ButtonAtom textOnButton="Add interest" onClick={passInterestData} look="btn btn-primary" />
+      {/* <ButtonAtom textOnButton="Add interest" onClick={passInterestData} look="btn btn-primary" /> */}
     </div>
   );
 };

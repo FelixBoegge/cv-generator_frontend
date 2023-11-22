@@ -17,14 +17,15 @@ label {
   font-weight: bolder;
 }
 
-input, textarea, select {
+/* disabled - conflict with bootstrap */
+/* input, textarea, select {
   margin-top: 0.2rem;
   margin-bottom: 0.5rem;
   box-sizing: border-box;
   width: 100%;
   font-size: 1rem;
   border-radius: 5px;
-}
+} */
 
 /* To give paragraphs and spacing + line elements */
 

@@ -44,8 +44,12 @@ const SkillFormComponent = (props) => {
         value={skillData.competenceName}
         label="Add skills"
         errorMessage={error}
+        useButton={true}
+        textOnButton="Add skill"
+        onClickButton={passSkillData}
+        lookButton="btn btn-success"
       />
-      <ButtonAtom textOnButton="Add skill" onClick={passSkillData} look="btn btn-primary" />
+      {/* <ButtonAtom textOnButton="Add skill" onClick={passSkillData} look="btn btn-primary" /> */}
     </div>
   );
 };

@@ -28,21 +28,22 @@ const EducationKeyModuleComponent = (props) => {
   };
 
   return (
-    <div>
-      <FormInputMolecule
-        id="keyModule"
-        onChange={handleInputChange}
-        type="text"
-        name="keyModule"
-        placeholder="analitical chemistry"
-        value={keyModule}
-        label="Key module"
-        errorMessage={error}
-      />
-      <ButtonAtom textOnButton="Add module" onClick={passEducaitonKeyModuleData} look="btn btn-success" />
-    </div>
+    <FormInputMolecule
+      id="keyModule"
+      onChange={handleInputChange}
+      type="text"
+      name="keyModule"
+      placeholder="analitical chemistry"
+      value={keyModule}
+      label="Key module"
+      errorMessage={error}
+      useButton={true}
+      textOnButton="Add module"
+      onClickButton={passEducaitonKeyModuleData}
+      lookButton="btn btn-success"
+    />
+
   )
 }
-
 
 export default EducationKeyModuleComponent;
