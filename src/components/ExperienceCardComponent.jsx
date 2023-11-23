@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import "../styles/cards.css";
+import "../styles/Card.css";
 
 const ExperienceCardComponent = (props) => {
   const [experience, setExperience] = useState(props.data);

@@ -91,7 +91,7 @@ const ProfilePictureUploader = ({ onProfilePictureChange }) => {
     const formData = new FormData();
     formData.append("profilePicture", selectedFile);
 
-    try {
+    /*try {
       const response = await axios.post(
         "/api/v1/profile-picture/upload",
         formData,
@@ -105,7 +105,7 @@ const ProfilePictureUploader = ({ onProfilePictureChange }) => {
       console.log("Upload successful", response.data);
     } catch (error) {
       console.error("Error uploading", error);
-    }
+    }*/
   };
 
   return (

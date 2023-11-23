@@ -33,7 +33,6 @@ const CVFormComponent = () => {
   const [certificateList, setCertificateList] = useState([]);
   const [languageList, setLanguageList] = useState([]);
   const [interestList, setInterestList] = useState([]);
-  const [selectedProfilePicture, setSelectedProfilePicture] = useState(null);
 
 
   // CV data __________________________________________________________________________________________
@@ -59,7 +58,7 @@ const CVFormComponent = () => {
 
     if (event.type === 'file' && event.name === 'profilePicture') {
       const file = event.target.files[0];
-      setSelectedProfilePicture(file);
+      setCvData({ ...cvData, [event.name]: file });
     }
 
   };
@@ -100,8 +99,7 @@ const CVFormComponent = () => {
       competence: skillList,
       certificate: certificateList,
       language: languageList,
-      interest: interestList,
-      profilePicture: selectedProfilePicture
+      interest: interestList
     };
 
     setCvData(tmpCVData);
@@ -163,7 +161,7 @@ const CVFormComponent = () => {
 
 
           {/*___________________________________________ Profile Picture __________________________________________*/}
-          <ProfilePictureUploader onProfilePictureChange={setSelectedProfilePicture} />
+          <ProfilePictureUploader onProfilePictureChange={handleCvInputChange} />
 
           {/*______________________________________________ Location ______________________________________________*/}
           <FormSelectMolecule

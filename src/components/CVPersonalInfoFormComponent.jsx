@@ -30,7 +30,7 @@ const CVPersonalInfoFormComponent = () => {
 
     if (event.type === 'file' && event.name === 'profilePicture') {
       const file = event.target.files[0];
-      setPersonalInfoData({ ...personalInfoData, [event.target.name]: file });
+      setPersonalInfoData({ ...personalInfoData, [event.name]: file });
     }
 
   };
