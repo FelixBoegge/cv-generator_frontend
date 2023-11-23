@@ -17,7 +17,9 @@ const ProfilePictureUploader = ({ onProfilePictureChange }) => {
     const file = e.target.files[0];
     if (file && /\.(jpg|jpeg|png)$/i.test(file.name)) {
       setSelectedFile(file);
-      onProfilePictureChange(file);
+      // onProfilePictureChange(file);
+      //We pass the full event object (e) instead of the file itself (file)
+      onProfilePictureChange(e);
     } else {
       alert("Invalid file format. Supported formats: JPG,JPEG,PNG");
     }
@@ -156,7 +158,7 @@ const ProfilePictureUploader = ({ onProfilePictureChange }) => {
             src={URL.createObjectURL(selectedFile)}
             alt="Preview"
             style={{
-              maxWidth: "20%",
+              maxWidth: "15%",
               height: "auto",
               // border: "1px solid",
               // borderColor: "black",
