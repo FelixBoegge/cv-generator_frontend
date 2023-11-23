@@ -15,17 +15,19 @@ import "./styles/Webpage.css";
 import CVFormComponent from "./components/CVFormComponent";
 import SuccessPage from './pages/SuccessPage';
 
+// Counter - component in which we used REDUX - keep it here as instruction
+import { Counter } from "./features/counter/counter";
 
 function App() {
   return (
-    <div class="bg-body-secondary">
+    <div className="bg-body-secondary">
       <div>
         <NavSidebar />
       </div>
 
       <div>
         <Routes>
-          <Route path="/" element={<Homepage />} />
+          <Route path="/" element={<Counter />} />
           <Route path="/personal-info" element={<CVPersonalInfoPage />} />
           <Route path="/experience" element={<CVExperiencePage />} />
           <Route path="/education" element={<CVEducationPage />} />
@@ -34,7 +36,6 @@ function App() {
           <Route path="/cv-form" element={<CVFormComponent />} />
         </Routes>
       </div>
-
     </div>
   );
 }
