@@ -26,7 +26,8 @@ function App() {
 
       <div className="main">
         <Routes>
-          <Route path="/" element={<Counter />} />
+          <Route path="/" element={<Homepage />} />
+          <Route path="/counter" element={<Counter />} />
           <Route path="/personal-info" element={<CVPersonalInfoPage />} />
           <Route path="/experience" element={<CVExperiencePage />} />
           <Route path="/education" element={<CVEducationPage />} />

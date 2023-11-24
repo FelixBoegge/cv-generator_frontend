@@ -1,4 +1,15 @@
 import { useState } from "react";
+import { useSelector, useDispatch } from "react-redux";
+import {
+  setJobTitle, resetJobTitle,
+  setCompanyName, resetCompanyName,
+  setCompanyPlace, resetCompanyPlace,
+  setStartDate, resetStartDate,
+  setEndDate, resetEndDate,
+  setPositionFeature, resetPositionFeature,
+  selectJobTitle, selectCompanyName,
+  selectCompanyPlace, selectStartDate,
+  selectEndDate, selectPositionsFeatures } from "../features/experienceSlice";
 
 import ExperienceKeySkillComponent from "./ExperienceKeySkillComponent";
 
@@ -6,6 +17,18 @@ import FormInputMolecule from "./Molecules/FormInputMolecule";
 import ButtonAtom from "./Atoms/ButtonAtom";
 
 const CVExperienceFormComponent = (props) => {
+
+  // Redux ------------
+  const jobTitle = useSelector(selectJobTitle);
+  const companyName = useSelector(selectCompanyName);
+  const companyPlace = useSelector(selectCompanyPlace);
+  const startDate = useSelector(selectStartDate);
+  const endDate = useSelector(selectEndDate);
+  const positionsFeatures = useSelector(selectPositionsFeatures);
+
+  const dispatch = useDispatch();
+  // ------------------
+
   // experience key skill data
   const [experienceKeySkillList, setExperienceKeySkillList] = useState([]);
 
@@ -71,6 +94,14 @@ const CVExperienceFormComponent = (props) => {
   const sendExperienceData = (event) => {
     event.preventDefault();
 
+    // Redux
+    dispatch(setJobTitle(experienceData.jobTitle));
+    dispatch(setCompanyName(experienceData.companyName));
+    dispatch(setCompanyPlace(experienceData.companyPlace));
+    dispatch(setStartDate(experienceData.startDate));
+    dispatch(setEndDate(experienceData.endDate));
+    dispatch(setPositionFeature(experienceData.positionsFeatures));
+
     let tmpExperienceData = {
       ...experienceData,
       positionsFeatures: experienceKeySkillList
@@ -120,7 +151,7 @@ const CVExperienceFormComponent = (props) => {
         type="text"
         name="jobTitle"
         placeholder="Junior frontend engineer"
-        value={experienceData.jobTitle}
+        value={jobTitle}
         label="Job title"
         errorMessage={errorMessage.jobTitle}
       />
@@ -132,7 +163,7 @@ const CVExperienceFormComponent = (props) => {
         type="text"
         name="companyName"
         placeholder="FDM Group"
-        value={experienceData.companyName}
+        value={companyName}
         label="Company name"
         errorMessage={errorMessage.companyName}
       />
@@ -144,7 +175,7 @@ const CVExperienceFormComponent = (props) => {
         type="text"
         name="companyPlace"
         placeholder="Crackow, Poland"
-        value={experienceData.companyPlace}
+        value={companyPlace}
         label="Company place"
         errorMessage={errorMessage.companyPlace}
       />

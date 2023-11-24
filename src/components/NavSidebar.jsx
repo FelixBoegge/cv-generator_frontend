@@ -5,6 +5,7 @@ const NavSidebar = () => {
   return (
     <div id="navsidebar-container">
       <Link to="/" className="link">Home</Link>
+      <Link to="/counter" className="link">Counter</Link>
       <Link to="/personal-info" className="link">Personal Information</Link>
       <Link to="/experience" className="link">Experience</Link>
       <Link to="/education" className="link">Education</Link>
