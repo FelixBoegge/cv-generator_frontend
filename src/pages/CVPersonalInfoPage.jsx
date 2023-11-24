@@ -5,7 +5,7 @@ import CVPersonalInfoFormComponent from "../components/CVPersonalInfoFormCompone
 
 const CVPersonalInfoPage = () => {
   return (
-    <div>
+    <div> 
       <div className="h-100 p-5 mb-4 bg-body rounded-3">
         <div className="hint-info">
           <H2TitleAtom text="Personal Information" />

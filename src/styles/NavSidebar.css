@@ -1,11 +1,26 @@
 #navsidebar-container {
-  background-color: blue;
+  height: 100%;
+  width: 300px;
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  background-color: #111;
+  overflow-x: hidden;
+  padding-top: 20px;
 }
 
 
 .link {
-  color: white;
+  padding: 6px 6px 4px 30px;
   text-decoration: none;
-  margin: auto 10px;
-  font-size: large;
+  font-size: 1.2rem;
+  color: #818181;
+  display: block;
+  transition: .5s;
+}
+
+.link:hover {
+  color: #f1f1f1;
+  transition: .5s;
 }

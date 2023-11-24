@@ -10,7 +10,6 @@ import CVEducationPage from "./pages/CVEducationPage";
 import CVSkillsPage from "./pages/CVSkillsPage";
 
 import NavSidebar from "./components/NavSidebar";
-import "./styles/Webpage.css";
 
 import CVFormComponent from "./components/CVFormComponent";
 import SuccessPage from './pages/SuccessPage';
@@ -25,7 +24,7 @@ function App() {
         <NavSidebar />
       </div>
 
-      <div>
+      <div className="main">
         <Routes>
           <Route path="/" element={<Counter />} />
           <Route path="/personal-info" element={<CVPersonalInfoPage />} />
