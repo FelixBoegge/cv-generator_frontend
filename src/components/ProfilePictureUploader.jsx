@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import AvatarEditor from "react-avatar-editor";
-import axios from "axios";
 
 import FormInputMolecule from "./Molecules/FormInputMolecule";
 
@@ -78,7 +77,7 @@ const ProfilePictureUploader = ({ onProfilePictureChange }) => {
     });
   };
 
-  const handleUpload = async () => {
+  /* const handleUpload = async () => {
     if (!selectedFile) {
       alert("Please choose a file");
       return;
@@ -93,7 +92,7 @@ const ProfilePictureUploader = ({ onProfilePictureChange }) => {
     const formData = new FormData();
     formData.append("profilePicture", selectedFile);
 
-    /*try {
+    try {
       const response = await axios.post(
         "/api/v1/profile-picture/upload",
         formData,
@@ -107,8 +106,8 @@ const ProfilePictureUploader = ({ onProfilePictureChange }) => {
       console.log("Upload successful", response.data);
     } catch (error) {
       console.error("Error uploading", error);
-    }*/
-  };
+    }
+  }; */
 
   return (
     <div>

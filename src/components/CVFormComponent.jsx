@@ -15,9 +15,7 @@ import EducationCardComponent from "./EducationCardComponent";
 
 import "../styles/style.css";
 import H2TitleAtom from "./Atoms/H2TitleAtom";
-import LabelAtom from "./Atoms/LabelAtom";
 import FormInputMolecule from "./Molecules/FormInputMolecule";
-import SelectAtom from "./Atoms/SelectAtom";
 import ButtonAtom from "./Atoms/ButtonAtom";
 import FormSelectMolecule from "./Molecules/FormSelectMolecule";
 
@@ -319,7 +317,6 @@ const CVFormComponent = () => {
         <div className="h-100 p-5 mb-4 bg-body rounded-3">
           <div className="hint-info">
             <H2TitleAtom text="Languages" />
-            <h2></h2>
             <div className="green-box">
               <span className="white-icon">!</span>
               <div className="hint-message">

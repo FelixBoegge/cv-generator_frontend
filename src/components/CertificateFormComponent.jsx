@@ -2,7 +2,6 @@ import { useState } from "react";
 import "../styles/style.css";
 
 import FormInputMolecule from "./Molecules/FormInputMolecule";
-import ButtonAtom from "./Atoms/ButtonAtom";
 
 const CertificateFormComponent = (props) => {
   const [certificateData, setCertificateData] = useState({

@@ -2,8 +2,6 @@ import { useState } from "react";
 import "../styles/style.css";
 
 import ButtonAtom from "./Atoms/ButtonAtom";
-import SelectAtom from "./Atoms/SelectAtom";
-import LabelAtom from "./Atoms/LabelAtom";
 import FormInputMolecule from "./Molecules/FormInputMolecule";
 import FormSelectMolecule from "./Molecules/FormSelectMolecule";
 

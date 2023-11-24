@@ -81,7 +81,6 @@ const CVSkillsPage = () => {
         <div className="h-100 p-5 mb-4 bg-body rounded-3">
           <div className="hint-info">
             <H2TitleAtom text="Languages" />
-            <h2></h2>
             <div className="green-box">
               <span className="white-icon">!</span>
               <div className="hint-message">

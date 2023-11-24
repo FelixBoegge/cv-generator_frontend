@@ -17,11 +17,15 @@ export function Counter() {
     // console.log(count)
     // // 0
 
-    // Our components can't talk to the Redux store directly, because we're not allowed to import it into component files. But, useSelector takes care of talking to the Redux store behind the scenes for us. If we pass in a selector function, it calls someSelector(store.getState()) for us, and returns the result.
+    // Our components can't talk to the Redux store directly, because we're not allowed
+    // to import it into component files. But, useSelector takes care of talking to the Redux
+    // store behind the scenes for us. If we pass in a selector function, it calls
+    // someSelector(store.getState()) for us, and returns the result.
 
     // so we use useSelector with selectCount (from counterSlice) as an argument - to get current value
 
-    //We don't have to only use selectors that have already been exported, either. For example, we could write a selector function as an inline argument to useSelector:
+    //We don't have to only use selectors that have already been exported, either. For example,
+    // we could write a selector function as an inline argument to useSelector:
     // const countPlusTwo = useSelector(state => state.counter.value + 2)
 
     // if we dispatch any action which update Redux store -> useSelector will re-run selector function and force component to re-render
@@ -68,7 +72,8 @@ export function Counter() {
                     onChange={e => setIncrementAmount(e.target.value)}
                 />
                 <button
-                    // this button again increments Redux value (via counterSlice), but we pass number as argument (it's an action)
+                    // this button again increments Redux value (via counterSlice),
+                    // but we pass number as argument (it's an action)
                     className="btn btn-primary m-3"
                     onClick={() =>
                         dispatch(incrementByAmount(Number(incrementAmount) || 0))
