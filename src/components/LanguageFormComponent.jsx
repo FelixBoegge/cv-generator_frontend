@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { addLanguage } from "../features/languageSlice";
+
 import "../styles/style.css";
 
 import ButtonAtom from "./Atoms/ButtonAtom";
@@ -11,6 +14,8 @@ const LanguageFormComponent = (props) => {
     languageLevel: "",
   });
   const [error, setError] = useState("");
+
+  const dispatch = useDispatch();
 
 
 
@@ -29,6 +34,13 @@ const LanguageFormComponent = (props) => {
       setError("Enter a language and select a level of proficiency.");
     } else {
       setError(""); // Wyczyść błąd, jeśli dane są poprawne
+
+      // Redux
+      dispatch(addLanguage({
+        languageType: languageData.languageType,
+        languageLevel: languageData.languageLevel
+      }));
+
       props.callback(languageData);
       setLanguageData((prevLanguageData) => ({
         ...prevLanguageData,

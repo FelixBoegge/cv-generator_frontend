@@ -1,16 +1,23 @@
 import { useState } from "react";
+import { useSelector } from "react-redux";
+
 
 import H2TitleAtom from "../components/Atoms/H2TitleAtom";
 import SkillFormComponent from "../components/SkillFormComponent";
 import CertificateFormComponent from "../components/CertificateFormComponent";
 import LanguageFormComponent from "../components/LanguageFormComponent";
 import InterestFormComponent from "../components/InterestFormComponent";
+import { selectLanguage } from "../features/languageSlice";
+import { selectCertificate } from "../features/certificateSlide";
 
 const CVSkillsPage = () => {
   const [skillList, setSkillList] = useState([]);
   const [certificateList, setCertificateList] = useState([]);
   const [languageList, setLanguageList] = useState([]);
   const [interestList, setInterestList] = useState([]);
+
+  const certificates = useSelector(selectCertificate);
+  const languages = useSelector(selectLanguage);
 
   const addSkillToList = (newSkill) => {
     setSkillList([...skillList, newSkill]);
@@ -94,7 +101,7 @@ const CVSkillsPage = () => {
             </div>
           </div>
           <ul>
-            {languageList.map((language) => (
+            {languages.map((language) => (
               <li key={language.id}>
                 {language.languageType} - {language.languageLevel.toLowerCase()}
               </li>

@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { addCertificate } from "../features/certificateSlide";
+
 import "../styles/style.css";
 
 import FormInputMolecule from "./Molecules/FormInputMolecule";
@@ -8,6 +11,8 @@ const CertificateFormComponent = (props) => {
     certificateName: ""
   });
   const [error, setError] = useState("");
+
+  const dispatch = useDispatch();
 
   // handle certificate input changes
   const handleInputChange = (event) => {
@@ -26,6 +31,9 @@ const CertificateFormComponent = (props) => {
     } else {
       setError(""); // Clear error if data is correct
       props.callback(certificateData);
+
+      dispatch(addCertificate({certificateName: certificateData.certificateName}));
+      
       setCertificateData({
         certificateName: ""
       });
