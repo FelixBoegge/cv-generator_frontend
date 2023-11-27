@@ -1,8 +1,8 @@
 import { useSelector } from "react-redux";
 
 import H2TitleAtom from "../components/Atoms/H2TitleAtom";
-import CVEducationFormComponent from "../components/CVEducationFormComponent";
-import EducationCardComponent from "../components/EducationCardComponent";
+import CVEducationFormComponent from "../components/Forms/CVEducationFormComponent";
+import EducationCardComponent from "../components/Cards/EducationCardComponent";
 
 import { selectEducation } from "../features/educationSlice";
 

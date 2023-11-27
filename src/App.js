@@ -11,7 +11,7 @@ import CVSkillsPage from "./pages/CVSkillsPage";
 
 import NavSidebar from "./components/NavSidebar";
 
-import CVFormComponent from "./components/CVFormComponent";
+import CVFormComponent from "./components/Forms/CVFormComponent";
 import SuccessPage from './pages/SuccessPage';
 
 // Counter - component in which we used REDUX - keep it here as instruction

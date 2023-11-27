@@ -8,16 +8,16 @@ import SkillFormComponent from "./SkillFormComponent";
 import CertificateFormComponent from "./CertificateFormComponent";
 import LanguageFormComponent from "./LanguageFormComponent";
 import InterestFormComponent from "./InterestFormComponent";
-import ProfilePictureUploader from "./ProfilePictureUploader";
+import ProfilePictureUploader from "../ProfilePictureUploader";
 
-import ExperienceCardComponent from "./ExperienceCardComponent";
-import EducationCardComponent from "./EducationCardComponent";
+import ExperienceCardComponent from "../Cards/ExperienceCardComponent";
+import EducationCardComponent from "../Cards/EducationCardComponent";
 
-import "../styles/style.css";
-import H2TitleAtom from "./Atoms/H2TitleAtom";
-import FormInputMolecule from "./Molecules/FormInputMolecule";
-import ButtonAtom from "./Atoms/ButtonAtom";
-import FormSelectMolecule from "./Molecules/FormSelectMolecule";
+import "../../styles/style.css";
+import H2TitleAtom from "../Atoms/H2TitleAtom";
+import FormInputMolecule from "../Molecules/FormInputMolecule";
+import ButtonAtom from "../Atoms/ButtonAtom";
+import FormSelectMolecule from "../Molecules/FormSelectMolecule";
 
 
 const CVFormComponent = () => {

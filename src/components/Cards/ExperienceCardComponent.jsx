@@ -1,5 +1,5 @@
-import "../styles/Card.css";
-import "../styles/Button.css";
+import "../../styles/Card.css";
+import "../../styles/Button.css";
 
 const ExperienceCardComponent = (props) => {
 

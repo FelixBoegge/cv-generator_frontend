@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import FormInputMolecule from "./Molecules/FormInputMolecule";
+import FormInputMolecule from "../Molecules/FormInputMolecule";
 
 const EducationKeyModuleComponent = (props) => {
   const [keyModule, setKeyModule] = useState("");

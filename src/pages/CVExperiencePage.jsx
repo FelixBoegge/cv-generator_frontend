@@ -1,8 +1,8 @@
 import { useSelector } from "react-redux";
 
 import H2TitleAtom from "../components/Atoms/H2TitleAtom";
-import CVExperienceFormComponent from "../components/CVExperienceFormComponent";
-import ExperienceCardComponent from "../components/ExperienceCardComponent";
+import CVExperienceFormComponent from "../components/Forms/CVExperienceFormComponent";
+import ExperienceCardComponent from "../components/Cards/ExperienceCardComponent";
 
 import { selectExperience } from "../features/experienceSlice";
 

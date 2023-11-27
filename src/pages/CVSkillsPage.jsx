@@ -1,14 +1,14 @@
 import { useSelector } from "react-redux";
 
 import H2TitleAtom from "../components/Atoms/H2TitleAtom";
-import SkillFormComponent from "../components/SkillFormComponent";
-import CertificateFormComponent from "../components/CertificateFormComponent";
-import LanguageFormComponent from "../components/LanguageFormComponent";
-import InterestFormComponent from "../components/InterestFormComponent";
-import SkillCardComponent from "../components/SkillCardComponent";
-import CertificateCardComponent from "../components/CertificateCardComponent";
-import LanguageCardComponent from "../components/LanguageCardComponent";
-import InterestCardComponent from "../components/InterestCardComponent";
+import SkillFormComponent from "../components/Forms/SkillFormComponent";
+import CertificateFormComponent from "../components/Forms/CertificateFormComponent";
+import LanguageFormComponent from "../components/Forms/LanguageFormComponent";
+import InterestFormComponent from "../components/Forms/InterestFormComponent";
+import SkillCardComponent from "../components/Cards/SkillCardComponent";
+import CertificateCardComponent from "../components/Cards/CertificateCardComponent";
+import LanguageCardComponent from "../components/Cards/LanguageCardComponent";
+import InterestCardComponent from "../components/Cards/InterestCardComponent";
 
 import { selectSkill } from "../features/skillSlice";
 import { selectCertificate } from "../features/certificateSlice";

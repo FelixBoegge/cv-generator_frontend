@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { useDispatch } from "react-redux";
-import { addSkill } from "../features/skillSlice";
+import { addSkill } from "../../features/skillSlice";
 
-import FormInputMolecule from "./Molecules/FormInputMolecule";
+import FormInputMolecule from "../Molecules/FormInputMolecule";
 
-import "../styles/style.css";
+import "../../styles/style.css";
 
 
 const SkillFormComponent = () => {

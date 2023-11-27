@@ -1,6 +1,6 @@
 
 import H2TitleAtom from "../components/Atoms/H2TitleAtom";
-import CVPersonalInfoFormComponent from "../components/CVPersonalInfoFormComponent";
+import CVPersonalInfoFormComponent from "../components/Forms/CVPersonalInfoFormComponent";
 
 
 const CVPersonalInfoPage = () => {

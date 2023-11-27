@@ -1,13 +1,13 @@
-import "../styles/Card.css";
+import "../../styles/Card.css";
 
-const SkillCardComponent = (props) => {
+const InterestCardComponent = (props) => {
 
   return (
     <div className="skill-card-container">
         <ul>
         
-          {props.data.map((skill) => (
-            <li className="skills-list-item" key={skill.id}>{skill.competenceName}
+          {props.data.map((interest) => (
+            <li className="skills-list-item" key={interest.id}>{interest.interestName}
               <span className="delete-button-small">
                 <div className="delete-button-small_stem"></div>
                 <div className="delete-button-small_stem right"></div>
@@ -19,4 +19,4 @@ const SkillCardComponent = (props) => {
   )
 }
 
-export default SkillCardComponent;
+export default InterestCardComponent;
