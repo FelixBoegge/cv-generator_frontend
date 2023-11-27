@@ -5,9 +5,6 @@ import {
   selectFirstName, selectLastName, selectLocation, selectStream, selectPicture
 } from "../../features/personalInfoSlice";
 
-import H2TitleAtom from "../Atoms/H2TitleAtom";
-import LabelAtom from "../Atoms/LabelAtom";
-import SelectAtom from "../Atoms/SelectAtom";
 import FormInputMolecule from "../Molecules/FormInputMolecule";
 import ProfilePictureUploader from "../ProfilePictureUploader";
 import ButtonAtom from "../Atoms/ButtonAtom";
