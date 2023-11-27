@@ -24,3 +24,7 @@
   color: #f1f1f1;
   transition: .5s;
 }
+
+.link:active {
+  background-color: whitesmoke;
+}

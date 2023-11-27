@@ -9,6 +9,7 @@ const NavSidebar = () => {
       <Link to="/experience" className="link">Experience</Link>
       <Link to="/education" className="link">Education</Link>
       <Link to="/skills" className="link">Skills</Link>
+      <Link to="/summary" className="link">Summary</Link>
       <Link to="/counter" className="link">Counter</Link>
       <Link to="/cv-form" className="link">complete CV form to test</Link>
     </div>

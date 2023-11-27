@@ -8,6 +8,7 @@ import CVPersonalInfoPage from "./pages/CVPersonalInfoPage";
 import CVExperiencePage from "./pages/CVExperiencePage";
 import CVEducationPage from "./pages/CVEducationPage";
 import CVSkillsPage from "./pages/CVSkillsPage";
+import SummaryPage from "./pages/SummaryPage";
 
 import NavSidebar from "./components/NavSidebar";
 
@@ -27,13 +28,15 @@ function App() {
       <div className="main">
         <Routes>
           <Route path="/" element={<Homepage />} />
-          <Route path="/counter" element={<Counter />} />
           <Route path="/personal-info" element={<CVPersonalInfoPage />} />
           <Route path="/experience" element={<CVExperiencePage />} />
           <Route path="/education" element={<CVEducationPage />} />
           <Route path="/skills" element={<CVSkillsPage />} />
+          <Route path="/summary" element={<SummaryPage />} />
+
           <Route path="/success" element={<SuccessPage />} />
           <Route path="/cv-form" element={<CVFormComponent />} />
+          <Route path="/counter" element={<Counter />} />
         </Routes>
       </div>
     </div>
