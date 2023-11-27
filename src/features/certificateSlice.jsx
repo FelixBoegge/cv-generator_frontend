@@ -14,6 +14,6 @@ export const certificateSlice = createSlice({
 
 export const { addCertificate } = certificateSlice.actions;
 
-export const selectCertificate = (state) => state.certifcate;
+export const selectCertificate = (state) => state.certificate;
 
 export default certificateSlice.reducer;

@@ -1,15 +1,15 @@
-import { useState } from "react";
+import { useSelector } from "react-redux";
 
 import H2TitleAtom from "../components/Atoms/H2TitleAtom";
 import CVEducationFormComponent from "../components/CVEducationFormComponent";
 import EducationCardComponent from "../components/EducationCardComponent";
 
-const CVEducationPage = () => {
-  const [educationList, setEducationList] = useState([]);
+import { selectEducation } from "../features/educationSlice";
 
-  const addEducationToList = (newEducation) => {
-    setEducationList([...educationList, newEducation]);
-  };
+
+const CVEducationPage = () => {
+  
+  const educations = useSelector(selectEducation);
 
   return (
     <div>
@@ -28,11 +28,11 @@ const CVEducationPage = () => {
           </div>
         </div>
 
-        {educationList.map((education) => (
+        {educations.map((education) => (
           <EducationCardComponent data={education} />
         ))}
 
-        <CVEducationFormComponent callback={addEducationToList} />
+        <CVEducationFormComponent />
       </div>
     </div>
   )

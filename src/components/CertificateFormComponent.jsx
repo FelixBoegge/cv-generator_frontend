@@ -1,44 +1,48 @@
 import { useState } from "react";
 import { useDispatch } from "react-redux";
-import { addCertificate } from "../features/certificateSlide";
-
-import "../styles/style.css";
+import { addCertificate } from "../features/certificateSlice";
 
 import FormInputMolecule from "./Molecules/FormInputMolecule";
 
-const CertificateFormComponent = (props) => {
+import "../styles/style.css";
+
+
+const CertificateFormComponent = () => {
+
   const [certificateData, setCertificateData] = useState({
     certificateName: ""
   });
+
   const [error, setError] = useState("");
 
   const dispatch = useDispatch();
 
-  // handle certificate input changes
+  // update input changes
   const handleInputChange = (event) => {
     const { name, value } = event.target;
     setCertificateData({ [name]: value });
     setError("");
   };
 
-  // upon add certificate button click, current values will be added to certificateList in the CVFormComponent
-  // and fields are cleared
-  const passCertificateData = (event) => {
+  // save data to store, set error messages, reset local variables
+  const sendCertificateData = (event) => {
     event.preventDefault();
 
     if (certificateData.certificateName.trim() === "") {
       setError("The certificate name must not be empty.");
     } else {
       setError(""); // Clear error if data is correct
-      props.callback(certificateData);
 
-      dispatch(addCertificate({certificateName: certificateData.certificateName}));
+      dispatch(addCertificate({
+        certificateName: certificateData.certificateName
+      }));
       
       setCertificateData({
         certificateName: ""
       });
     }
   };
+
 
   return (
     <div>
@@ -53,7 +57,7 @@ const CertificateFormComponent = (props) => {
         errorMessage={error}
         useButton={true}
         textOnButton="Add certificate"
-        onClickButton={passCertificateData}
+        onClickButton={sendCertificateData}
         lookButton="btn btn-success"
       />
       {/* <ButtonAtom textOnButton="Add certificate" onClick={passCertificateData} look="btn btn-primary" /> */}

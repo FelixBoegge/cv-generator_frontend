@@ -1,15 +1,15 @@
-import { useState } from "react";
+import { useSelector } from "react-redux";
 
 import H2TitleAtom from "../components/Atoms/H2TitleAtom";
 import CVExperienceFormComponent from "../components/CVExperienceFormComponent";
 import ExperienceCardComponent from "../components/ExperienceCardComponent";
 
-const CVExperiencePage = () => {
-  const [experienceList, setExperienceList] = useState([]);
+import { selectExperience } from "../features/experienceSlice";
 
-  const addExperienceToList = (newExperience) => {
-    setExperienceList([...experienceList, newExperience]);
-  };
+
+const CVExperiencePage = () => {
+  
+  const experiences = useSelector(selectExperience);
 
   return (
     <div>
@@ -31,11 +31,11 @@ const CVExperiencePage = () => {
           </div>
         </div>
 
-        {experienceList.map((experience) => (
+        {experiences.map((experience) => (
           <ExperienceCardComponent data={experience} />
         ))}
         
-        <CVExperienceFormComponent callback={addExperienceToList} />
+        <CVExperienceFormComponent />
       </div>
     </div>
   )

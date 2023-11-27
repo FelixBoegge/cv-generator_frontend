@@ -1,40 +1,14 @@
 import { useState } from "react";
-import { useSelector, useDispatch } from "react-redux";
-import {
-  setJobTitle, resetJobTitle,
-  setCompanyName, resetCompanyName,
-  setCompanyPlace, resetCompanyPlace,
-  setStartDate, resetStartDate,
-  setEndDate, resetEndDate,
-  setPositionFeature, resetPositionFeature,
-  selectJobTitle, selectCompanyName,
-  selectCompanyPlace, selectStartDate,
-  selectEndDate, selectPositionsFeatures } from "../features/experienceSlice";
+import { useDispatch } from "react-redux";
+import { addExperience } from "../features/experienceSlice";
 
 import ExperienceKeySkillComponent from "./ExperienceKeySkillComponent";
 
 import FormInputMolecule from "./Molecules/FormInputMolecule";
 import ButtonAtom from "./Atoms/ButtonAtom";
 
-const CVExperienceFormComponent = (props) => {
 
-  // Redux ------------
-  const jobTitle = useSelector(selectJobTitle);
-  const companyName = useSelector(selectCompanyName);
-  const companyPlace = useSelector(selectCompanyPlace);
-  const startDate = useSelector(selectStartDate);
-  const endDate = useSelector(selectEndDate);
-  const positionsFeatures = useSelector(selectPositionsFeatures);
-
-  const dispatch = useDispatch();
-  // ------------------
-
-  // experience key skill data
-  const [experienceKeySkillList, setExperienceKeySkillList] = useState([]);
-
-  // date displayed in input calender (can't handle our MM/yyyy format)
-  const [formStartDate, setFormStartDate] = useState("");
-  const [formEndDate, setFormEndDate] = useState("");
+const CVExperienceFormComponent = () => {
 
   // experience data
   const [experienceData, setExperienceData] = useState({
@@ -46,6 +20,13 @@ const CVExperienceFormComponent = (props) => {
     positionsFeatures: []
   });
 
+  // experience key skill data
+  const [experienceKeySkillList, setExperienceKeySkillList] = useState([]);
+
+  // date displayed in input calender (can't handle our MM/yyyy format)
+  const [formStartDate, setFormStartDate] = useState("");
+  const [formEndDate, setFormEndDate] = useState("");
+
   // error message
   const [errorMessage, setErrorMessage] = useState({
     jobTitle: "",
@@ -55,6 +36,8 @@ const CVExperienceFormComponent = (props) => {
     endDate: ""
   });
 
+  const dispatch = useDispatch();
+
   // convert date format to desired MM/yyyy
   const convertDate = (inputDate) => {
     const dateObject = new Date(inputDate);
@@ -63,14 +46,14 @@ const CVExperienceFormComponent = (props) => {
     return `${month < 10 ? '0' : ''}${month}/${year}`;
   };
 
-  // handle experience input changes
+  // update input changes
   const handleInputChange = (event) => {
     const { name, value } = event.target;
     setExperienceData({ ...experienceData, [name]: value });
     setErrorMessage({ ...errorMessage, [name]: "" });
   };
 
-  // handle experience date input changes
+  // update date input changes
   const handleDateInputChange = (event) => {
     const { name, value } = event.target;
     setExperienceData({ ...experienceData, [name]: convertDate(value) });
@@ -89,18 +72,9 @@ const CVExperienceFormComponent = (props) => {
   };
 
 
-  // upon add experience button click, current values will be added to experienceList in the CVFormComponent
-  // and fields are cleared
+  // save data to store, set error messages, reset local variables
   const sendExperienceData = (event) => {
     event.preventDefault();
-
-    // Redux
-    dispatch(setJobTitle(experienceData.jobTitle));
-    dispatch(setCompanyName(experienceData.companyName));
-    dispatch(setCompanyPlace(experienceData.companyPlace));
-    dispatch(setStartDate(experienceData.startDate));
-    dispatch(setEndDate(experienceData.endDate));
-    dispatch(setPositionFeature(experienceData.positionsFeatures));
 
     let tmpExperienceData = {
       ...experienceData,
@@ -124,9 +98,18 @@ const CVExperienceFormComponent = (props) => {
       experienceData.companyPlace !== "" &&
       experienceData.startDate !== "" &&
       experienceData.endDate !== "") {
-      console.log(errorMessage);
-      props.callback(tmpExperienceData);
+      
+      dispatch(addExperience({
+        jobTitle: experienceData.jobTitle,
+        companyName: experienceData.companyName,
+        companyPlace: experienceData.companyPlace,
+        startDate: experienceData.startDate,
+        endDate: experienceData.endDate,
+        positionsFeatures: experienceKeySkillList
+      }));
+
       setExperienceKeySkillList([]);
+
       setExperienceData((prevExperienceData) => ({
         ...prevExperienceData,
         jobTitle: "",
@@ -141,6 +124,7 @@ const CVExperienceFormComponent = (props) => {
     };
   };
 
+  
   // form document --------------------------------------------------------------------
   return (
     <div>
@@ -151,7 +135,7 @@ const CVExperienceFormComponent = (props) => {
         type="text"
         name="jobTitle"
         placeholder="Junior frontend engineer"
-        value={jobTitle}
+        value={experienceData.jobTitle}
         label="Job title"
         errorMessage={errorMessage.jobTitle}
       />
@@ -163,7 +147,7 @@ const CVExperienceFormComponent = (props) => {
         type="text"
         name="companyName"
         placeholder="FDM Group"
-        value={companyName}
+        value={experienceData.companyName}
         label="Company name"
         errorMessage={errorMessage.companyName}
       />
@@ -175,7 +159,7 @@ const CVExperienceFormComponent = (props) => {
         type="text"
         name="companyPlace"
         placeholder="Crackow, Poland"
-        value={companyPlace}
+        value={experienceData.companyPlace}
         label="Company place"
         errorMessage={errorMessage.companyPlace}
       />
@@ -216,7 +200,7 @@ const CVExperienceFormComponent = (props) => {
       </div>
 
       {/*_____________________ Submit Experience __________________________________*/}
-      <ButtonAtom textOnButton="Add expirience" onClick={sendExperienceData} look="btn btn-primary" />
+      <ButtonAtom textOnButton="Add experience" onClick={sendExperienceData} look="btn btn-primary" />
 
     </div>
   );

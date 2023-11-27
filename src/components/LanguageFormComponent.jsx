@@ -2,46 +2,45 @@ import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { addLanguage } from "../features/languageSlice";
 
-import "../styles/style.css";
-
 import ButtonAtom from "./Atoms/ButtonAtom";
 import FormInputMolecule from "./Molecules/FormInputMolecule";
 import FormSelectMolecule from "./Molecules/FormSelectMolecule";
 
-const LanguageFormComponent = (props) => {
+import "../styles/style.css";
+
+
+const LanguageFormComponent = () => {
+
   const [languageData, setLanguageData] = useState({
     languageType: "",
     languageLevel: "",
   });
+
   const [error, setError] = useState("");
 
   const dispatch = useDispatch();
 
-
-
+  // update input changes
   const handleInputChange = (event) => {
     const { name, value } = event.target;
     setLanguageData({ ...languageData, [name]: value });
     setError("");
   };
 
-  // upon add language button click, current values will be added to languageList in the CVFormComponent
-  // and fields are cleared
+  // save data to store, set error messages, reset local variables
   const sendLanguageData = (event) => {
     event.preventDefault();
 
     if (languageData.languageType.trim() === "" || languageData.languageLevel === "") {
       setError("Enter a language and select a level of proficiency.");
     } else {
-      setError(""); // Wyczyść błąd, jeśli dane są poprawne
+      setError(""); // Clear error if data is correct
 
-      // Redux
       dispatch(addLanguage({
         languageType: languageData.languageType,
         languageLevel: languageData.languageLevel
       }));
 
-      props.callback(languageData);
       setLanguageData((prevLanguageData) => ({
         ...prevLanguageData,
         languageType: "",
@@ -49,6 +48,7 @@ const LanguageFormComponent = (props) => {
       }));
     }
   };
+
 
   return (
     <div className="row g-3 align-items-end">

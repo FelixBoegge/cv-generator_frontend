@@ -1,36 +1,48 @@
 import { useState } from "react";
-import "../styles/style.css";
+import { useDispatch } from "react-redux";
+import { addSkill } from "../features/skillSlice";
 
 import FormInputMolecule from "./Molecules/FormInputMolecule";
 
-const SkillFormComponent = (props) => {
+import "../styles/style.css";
+
+
+const SkillFormComponent = () => {
+
   const [skillData, setSkillData] = useState({
     competenceName: ""
   });
+
   const [error, setError] = useState("");
 
-  // handle skill input changes
+  const dispatch = useDispatch();
+
+  // update input changes
   const handleInputChange = (event) => {
     const { name, value } = event.target;
     setSkillData({ [name]: value });
     setError("");
   };
 
-  // upon add skill button click, current values will be added to skillList in the CVFormComponent
-  // and fields are cleared
-  const passSkillData = (event) => {
+  // update input changes
+  const sendSkillData = (event) => {
     event.preventDefault();
 
     if (skillData.competenceName.trim() === "") {
       setError("The skill name must not be empty.");
     } else {
       setError(""); // Clear error if data is correct
-      props.callback(skillData);
+
+      dispatch(addSkill({
+        competenceName: skillData.competenceName
+      }));
+
       setSkillData({
         competenceName: ""
       });
     }
   };
+
 
   return (
     <div>
@@ -45,7 +57,7 @@ const SkillFormComponent = (props) => {
         errorMessage={error}
         useButton={true}
         textOnButton="Add skill"
-        onClickButton={passSkillData}
+        onClickButton={sendSkillData}
         lookButton="btn btn-success"
       />
       {/* <ButtonAtom textOnButton="Add skill" onClick={passSkillData} look="btn btn-primary" /> */}

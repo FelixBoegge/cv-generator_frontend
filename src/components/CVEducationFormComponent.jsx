@@ -1,17 +1,14 @@
 import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { addEducation } from "../features/educationSlice";
 
 import EducationKeyModuleComponent from "./EducationKeyModuleComponent";
 
 import FormInputMolecule from "./Molecules/FormInputMolecule";
 import ButtonAtom from "./Atoms/ButtonAtom";
 
-const CVEducationFormComponent = (props) => {
-  // education key modules data
-  const [educationKeyModuleList, setEducationKeyModuleList] = useState([]);
 
-  // date displayed in input calender (can't handle our MM/yyyy format)
-  const [formStartDate, setFormStartDate] = useState("");
-  const [formEndDate, setFormEndDate] = useState("");
+const CVEducationFormComponent = () => {
 
   // education data
   const [educationData, setEducationData] = useState({
@@ -25,6 +22,13 @@ const CVEducationFormComponent = (props) => {
     keyModules: []
   });
 
+  // education key modules data
+  const [educationKeyModuleList, setEducationKeyModuleList] = useState([]);
+
+  // date displayed in input calender (can't handle our MM/yyyy format)
+  const [formStartDate, setFormStartDate] = useState("");
+  const [formEndDate, setFormEndDate] = useState("");
+
   // error message
   const [errorMessage, setErrorMessage] = useState({
     degree: "",
@@ -36,6 +40,8 @@ const CVEducationFormComponent = (props) => {
     thesisTitle: ""
   });
 
+  const dispatch = useDispatch();
+
   // convert date format to desired MM/yyyy
   const convertDate = (inputDate) => {
     const dateObject = new Date(inputDate);
@@ -44,14 +50,14 @@ const CVEducationFormComponent = (props) => {
     return `${month < 10 ? '0' : ''}${month}/${year}`;
   };
 
-  // handle education input changes
+  // update input changes
   const handleInputChange = (event) => {
     const { name, value } = event.target;
     setEducationData({ ...educationData, [name]: value });
     setErrorMessage({ ...errorMessage, [name]: "" });
   };
 
-  // handle education date changes
+  // update date input changes
   const handleDateInputChange = (event) => {
     const { name, value } = event.target;
     setEducationData({ ...educationData, [name]: convertDate(value) });
@@ -69,8 +75,7 @@ const CVEducationFormComponent = (props) => {
     setEducationKeyModuleList([...educationKeyModuleList, newKeyModule]);
   };
 
-  // upon add education button click, current values will be added to educationList in the CVFormComponent
-  // and fields are cleared
+  // save data to store, set error messages, reset local variables
   const sendEducationData = (event) => {
     event.preventDefault();
 
@@ -78,7 +83,6 @@ const CVEducationFormComponent = (props) => {
       ...educationData,
       keyModules: educationKeyModuleList
     };
-
     setEducationData(tmpEducationData);
 
     // set error message if corresponding field is empty
@@ -101,8 +105,20 @@ const CVEducationFormComponent = (props) => {
       educationData.startDate !== "" &&
       educationData.endDate !== "" &&
       educationData.thesisTitle !== "") {
-      props.callback(tmpEducationData);
+      
+      dispatch(addEducation({
+        degree: educationData.degree,
+        studyTitle: educationData.studyTitle,
+        universityName: educationData.universityName,
+        universityPlace: educationData.universityPlace,
+        startDate: educationData.startDate,
+        endDate: educationData.endDate,
+        thesisTitle: educationData.thesisTitle,
+        keyModules: educationKeyModuleList
+      }));
+      
       setEducationKeyModuleList([]);
+      
       setEducationData((prevEducationData) => ({
         ...prevEducationData,
         degree: "",

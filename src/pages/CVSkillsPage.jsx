@@ -1,39 +1,23 @@
-import { useState } from "react";
 import { useSelector } from "react-redux";
-
 
 import H2TitleAtom from "../components/Atoms/H2TitleAtom";
 import SkillFormComponent from "../components/SkillFormComponent";
 import CertificateFormComponent from "../components/CertificateFormComponent";
 import LanguageFormComponent from "../components/LanguageFormComponent";
 import InterestFormComponent from "../components/InterestFormComponent";
+
+import { selectSkill } from "../features/skillSlice";
+import { selectCertificate } from "../features/certificateSlice";
 import { selectLanguage } from "../features/languageSlice";
-import { selectCertificate } from "../features/certificateSlide";
+import { selectInterest } from "../features/interestSlice";
+
 
 const CVSkillsPage = () => {
-  const [skillList, setSkillList] = useState([]);
-  const [certificateList, setCertificateList] = useState([]);
-  const [languageList, setLanguageList] = useState([]);
-  const [interestList, setInterestList] = useState([]);
 
+  const skills = useSelector(selectSkill);
   const certificates = useSelector(selectCertificate);
   const languages = useSelector(selectLanguage);
-
-  const addSkillToList = (newSkill) => {
-    setSkillList([...skillList, newSkill]);
-  };
-
-  const addCertificateToList = (newCertificate) => {
-    setCertificateList([...certificateList, newCertificate]);
-  };
-
-  const addLanguageToList = (newLanguage) => {
-    setLanguageList([...languageList, newLanguage]);
-  };
-
-  const addInterestToList = (newInterest) => {
-    setInterestList([...interestList, newInterest]);
-  };
+  const interests = useSelector(selectInterest);
 
 
   return (
@@ -53,11 +37,11 @@ const CVSkillsPage = () => {
           </div>
 
           <ul>
-            {skillList.map((skill) => (
+            {skills.map((skill) => (
               <li key={skill.id}>{skill.competenceName}</li>
             ))}
           </ul>
-          <SkillFormComponent callback={addSkillToList} />
+          <SkillFormComponent />
         </div>
 
         {/*_____________________________________________ Certificate ______________________________________________*/}
@@ -77,11 +61,11 @@ const CVSkillsPage = () => {
             </div>
           </div>
           <ul>
-            {certificateList.map((certificate) => (
+            {certificates.map((certificate) => (
               <li key={certificate.id}>{certificate.certificateName}</li>
             ))}
-          </ul>
-          <CertificateFormComponent callback={addCertificateToList} />
+            </ul>
+          <CertificateFormComponent />
         </div>
 
         {/*_____________________________________________ Language _________________________________________________*/}
@@ -107,7 +91,7 @@ const CVSkillsPage = () => {
               </li>
             ))}
           </ul>
-          <LanguageFormComponent callback={addLanguageToList} />
+          <LanguageFormComponent />
         </div>
 
         {/*_____________________________________________ Interest _________________________________________________*/}
@@ -124,11 +108,11 @@ const CVSkillsPage = () => {
             </div>
           </div>
           <ul>
-            {interestList.map((interest) => (
+            {interests.map((interest) => (
               <li key={interest.id}>{interest.interestName}</li>
             ))}
           </ul>
-          <InterestFormComponent callback={addInterestToList} />
+          <InterestFormComponent />
         </div>
     </div>
   )
