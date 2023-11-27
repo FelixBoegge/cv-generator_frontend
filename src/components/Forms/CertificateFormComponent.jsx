@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { useDispatch } from "react-redux";
-import { addCertificate } from "../features/certificateSlice";
+import { addCertificate } from "../../features/certificateSlice";
 
-import FormInputMolecule from "./Molecules/FormInputMolecule";
+import FormInputMolecule from "../Molecules/FormInputMolecule";
 
-import "../styles/style.css";
+import "../../styles/style.css";
 
 
 const CertificateFormComponent = () => {

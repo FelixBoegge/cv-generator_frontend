@@ -1,0 +1,74 @@
+.delete-button {
+  display:flex;
+  justify-content: center;
+  align-items: center;
+  width: 30px;
+  height: 30px;
+  background-color: red;
+  border-radius: 15px;
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  transition: .5s;
+  box-shadow: 8px 8px 15px black;
+}
+
+.delete-button:hover {
+  background-color: darkred;
+  transition: .5s;
+  cursor: pointer;
+}
+
+.delete-button_stem {
+  position: absolute;
+  width:4px;
+  height:16px;
+  background-color:#fff;
+  -ms-transform: rotate(-45deg); /* IE 9 */
+  -webkit-transform: rotate(-45deg); /* Chrome, Safari, Opera */
+  transform: rotate(-45deg);
+}
+
+.delete-button_stem.right {
+  -ms-transform: rotate(45deg); /* IE 9 */
+  -webkit-transform: rotate(45deg); /* Chrome, Safari, Opera */
+  transform: rotate(45deg);
+}
+
+
+.delete-button-small {
+  display:flex;
+  justify-content: center;
+  align-items: center;
+  width: 20px;
+  height: 20px;
+  background-color: red;
+  border-radius: 10px;
+  position: absolute;
+  top: 0px;
+  right: 0px;
+  transition: .5s;
+  box-shadow: 2px 2px 5px black;
+}
+
+.delete-button-small:hover {
+  background-color: darkred;
+  transition: .5s;
+  cursor: pointer;
+}
+
+.delete-button-small_stem {
+  position: absolute;
+  width: 3px;
+  height: 12px;
+  background-color:#fff;
+  -ms-transform: rotate(-45deg); /* IE 9 */
+  -webkit-transform: rotate(-45deg); /* Chrome, Safari, Opera */
+  transform: rotate(-45deg);
+}
+
+.delete-button-small_stem.right {
+  -ms-transform: rotate(45deg); /* IE 9 */
+  -webkit-transform: rotate(45deg); /* Chrome, Safari, Opera */
+  transform: rotate(45deg);
+}

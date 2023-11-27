@@ -3,12 +3,15 @@ import { useSelector, useDispatch } from "react-redux/";
 import {
   setFirsName, setLastName, setLocation, setStream, setPicture,
   selectFirstName, selectLastName, selectLocation, selectStream, selectPicture
-} from "../features/personalInfoSlice";
+} from "../../features/personalInfoSlice";
 
-import FormSelectMolecule from "./Molecules/FormSelectMolecule";
-import FormInputMolecule from "./Molecules/FormInputMolecule";
-import ProfilePictureUploader from "./ProfilePictureUploader";
-import ButtonAtom from "./Atoms/ButtonAtom";
+import H2TitleAtom from "../Atoms/H2TitleAtom";
+import LabelAtom from "../Atoms/LabelAtom";
+import SelectAtom from "../Atoms/SelectAtom";
+import FormInputMolecule from "../Molecules/FormInputMolecule";
+import ProfilePictureUploader from "../ProfilePictureUploader";
+import ButtonAtom from "../Atoms/ButtonAtom";
+import FormSelectMolecule from "../Molecules/FormSelectMolecule";
 
 const CVPersonalInfoFormComponent = () => {
 

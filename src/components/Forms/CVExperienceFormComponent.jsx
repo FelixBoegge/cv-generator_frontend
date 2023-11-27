@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { useDispatch } from "react-redux";
-import { addExperience } from "../features/experienceSlice";
+import { addExperience } from "../../features/experienceSlice";
 
 import ExperienceKeySkillComponent from "./ExperienceKeySkillComponent";
 
-import FormInputMolecule from "./Molecules/FormInputMolecule";
-import ButtonAtom from "./Atoms/ButtonAtom";
+import FormInputMolecule from "../Molecules/FormInputMolecule";
+import ButtonAtom from "../Atoms/ButtonAtom";
 
 
 const CVExperienceFormComponent = () => {

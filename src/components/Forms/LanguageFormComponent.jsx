@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { useDispatch } from "react-redux";
-import { addLanguage } from "../features/languageSlice";
+import { addLanguage } from "../../features/languageSlice";
 
-import ButtonAtom from "./Atoms/ButtonAtom";
-import FormInputMolecule from "./Molecules/FormInputMolecule";
-import FormSelectMolecule from "./Molecules/FormSelectMolecule";
+import ButtonAtom from "../Atoms/ButtonAtom";
+import FormInputMolecule from "../Molecules/FormInputMolecule";
+import FormSelectMolecule from "../Molecules/FormSelectMolecule";
 
-import "../styles/style.css";
+import "../../styles/style.css";
 
 
 const LanguageFormComponent = () => {

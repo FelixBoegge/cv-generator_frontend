@@ -1,8 +1,8 @@
 import { useSelector } from "react-redux";
 
 import H2TitleAtom from "../components/Atoms/H2TitleAtom";
-import CVExperienceFormComponent from "../components/CVExperienceFormComponent";
-import ExperienceCardComponent from "../components/ExperienceCardComponent";
+import CVExperienceFormComponent from "../components/Forms/CVExperienceFormComponent";
+import ExperienceCardComponent from "../components/Cards/ExperienceCardComponent";
 
 import { selectExperience } from "../features/experienceSlice";
 
@@ -31,11 +31,16 @@ const CVExperiencePage = () => {
           </div>
         </div>
 
-        {experiences.map((experience) => (
-          <ExperienceCardComponent data={experience} />
-        ))}
-        
         <CVExperienceFormComponent />
+
+        <div>
+          {experiences.map((experience) => (
+            <div className="single-card-container">
+              <ExperienceCardComponent data={experience} />
+            </div>
+          ))}
+        </div>
+        
       </div>
     </div>
   )

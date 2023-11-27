@@ -1,10 +1,12 @@
 import { useSelector } from "react-redux";
 
 import H2TitleAtom from "../components/Atoms/H2TitleAtom";
-import CVEducationFormComponent from "../components/CVEducationFormComponent";
-import EducationCardComponent from "../components/EducationCardComponent";
+import CVEducationFormComponent from "../components/Forms/CVEducationFormComponent";
+import EducationCardComponent from "../components/Cards/EducationCardComponent";
 
 import { selectEducation } from "../features/educationSlice";
+
+import "../styles/style.css";
 
 
 const CVEducationPage = () => {
@@ -28,11 +30,16 @@ const CVEducationPage = () => {
           </div>
         </div>
 
-        {educations.map((education) => (
-          <EducationCardComponent data={education} />
-        ))}
-
         <CVEducationFormComponent />
+
+        <div>
+          {educations.map((education) => (
+            <div className="single-card-container">
+              <EducationCardComponent data={education} />
+            </div>
+          ))}
+        </div>
+        
       </div>
     </div>
   )
