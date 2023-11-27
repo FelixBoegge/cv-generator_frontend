@@ -7,7 +7,7 @@ import FormInputMolecule from "./Molecules/FormInputMolecule";
 //   <input type="file" onChange={onChange} value={value} {...restProps} />
 // );
 
-const ProfilePictureUploader = ({ onProfilePictureChange }) => {
+const ProfilePictureUploader = ({ onProfilePictureChange, errorMessage }) => {
   const [selectedFile, setSelectedFile] = useState(null);
   const [editor, setEditor] = useState(null);
   const [scale, setScale] = useState(1);
@@ -116,9 +116,9 @@ const ProfilePictureUploader = ({ onProfilePictureChange }) => {
         onChange={handleCvInputChange}
         type="file"
         name="profilePicture"
-        label="Profile Picture Name"
+        label="Profile Picture"
         accept="image/*"
-        errorMessage={null}
+        errorMessage={errorMessage}
       />
       {/* <label>
         Profile Picture
