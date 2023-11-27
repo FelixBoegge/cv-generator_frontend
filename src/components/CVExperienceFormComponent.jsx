@@ -9,7 +9,8 @@ import {
   setPositionFeature, resetPositionFeature,
   selectJobTitle, selectCompanyName,
   selectCompanyPlace, selectStartDate,
-  selectEndDate, selectPositionsFeatures } from "../features/experienceSlice";
+  selectEndDate, selectPositionsFeatures
+} from "../features/experienceSlice";
 
 import ExperienceKeySkillComponent from "./ExperienceKeySkillComponent";
 

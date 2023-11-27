@@ -1,12 +1,30 @@
 import { useState } from "react";
+import { useSelector, useDispatch } from "react-redux/";
+import {
+  setFirsName, setLastName, setLocation, setStream, setPicture,
+  resetFirsName, resetLastName, resetLocation, resetStream, resetPicture,
+  selectFirstName, selectLastName, selectLocation, selectStream, selectPicture
+} from "../features/personalInfoSlice";
 
 import H2TitleAtom from "./Atoms/H2TitleAtom";
 import LabelAtom from "./Atoms/LabelAtom";
 import SelectAtom from "./Atoms/SelectAtom";
 import FormInputMolecule from "./Molecules/FormInputMolecule";
 import ProfilePictureUploader from "./ProfilePictureUploader";
+import ButtonAtom from "./Atoms/ButtonAtom";
 
 const CVPersonalInfoFormComponent = () => {
+
+  // REDUX
+  const firstName = useSelector(selectFirstName);
+  const lastName = useSelector(selectLastName);
+  const location = useSelector(selectLocation);
+  const stream = useSelector(selectStream);
+  const profilePicture = useSelector(selectPicture);
+
+  const dispatch = useDispatch();
+  // /REDUX
+
   const [personalInfoData, setPersonalInfoData] = useState({
     firstName: "",
     lastName: "",
@@ -35,11 +53,19 @@ const CVPersonalInfoFormComponent = () => {
 
   };
 
+  const sendPersonalData = (event) => {
+    dispatch(setFirsName(personalInfoData.firstName));
+    dispatch(setLastName(personalInfoData.lastName));
+    dispatch(setLocation(personalInfoData.location));
+    dispatch(setStream(personalInfoData.stream));
+    dispatch(setPicture(personalInfoData.profilePicture));
+  }
+
   // form document ________________________________________________________________________________________________
   return (
     <div>
       <div className="h-100 p-5 mb-4 bg-body rounded-3">
-        
+
 
         {/*______________________________________________ Location ______________________________________________*/}
         <div>
@@ -93,6 +119,7 @@ const CVPersonalInfoFormComponent = () => {
         <ProfilePictureUploader onProfilePictureChange={handleInputChange} />
 
       </div>
+      <ButtonAtom textOnButton="Save" onClick={sendPersonalData} look="btn btn-primary" />
     </div>
   )
 }
