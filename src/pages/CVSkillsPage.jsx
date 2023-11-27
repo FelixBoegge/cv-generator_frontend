@@ -5,6 +5,10 @@ import SkillFormComponent from "../components/SkillFormComponent";
 import CertificateFormComponent from "../components/CertificateFormComponent";
 import LanguageFormComponent from "../components/LanguageFormComponent";
 import InterestFormComponent from "../components/InterestFormComponent";
+import SkillCardComponent from "../components/SkillCardComponent";
+import CertificateCardComponent from "../components/CertificateCardComponent";
+import LanguageCardComponent from "../components/LanguageCardComponent";
+import InterestCardComponent from "../components/InterestCardComponent";
 
 import { selectSkill } from "../features/skillSlice";
 import { selectCertificate } from "../features/certificateSlice";
@@ -36,12 +40,10 @@ const CVSkillsPage = () => {
             </div>
           </div>
 
-          <ul>
-            {skills.map((skill) => (
-              <li key={skill.id}>{skill.competenceName}</li>
-            ))}
-          </ul>
           <SkillFormComponent />
+
+          {skills.length > 0 && <SkillCardComponent data={skills} />}
+
         </div>
 
         {/*_____________________________________________ Certificate ______________________________________________*/}
@@ -60,12 +62,10 @@ const CVSkillsPage = () => {
               </div>
             </div>
           </div>
-          <ul>
-            {certificates.map((certificate) => (
-              <li key={certificate.id}>{certificate.certificateName}</li>
-            ))}
-            </ul>
+         
           <CertificateFormComponent />
+
+          {certificates.length > 0 && <CertificateCardComponent data={certificates} />}
         </div>
 
         {/*_____________________________________________ Language _________________________________________________*/}
@@ -84,14 +84,10 @@ const CVSkillsPage = () => {
               </div>
             </div>
           </div>
-          <ul>
-            {languages.map((language) => (
-              <li key={language.id}>
-                {language.languageType} - {language.languageLevel.toLowerCase()}
-              </li>
-            ))}
-          </ul>
+          
           <LanguageFormComponent />
+
+          {languages.length > 0 && <LanguageCardComponent data={languages} />}
         </div>
 
         {/*_____________________________________________ Interest _________________________________________________*/}
@@ -107,12 +103,10 @@ const CVSkillsPage = () => {
               </div>
             </div>
           </div>
-          <ul>
-            {interests.map((interest) => (
-              <li key={interest.id}>{interest.interestName}</li>
-            ))}
-          </ul>
+         
           <InterestFormComponent />
+
+          {interests.length > 0 && <InterestCardComponent data={interests} />}
         </div>
     </div>
   )

@@ -6,6 +6,8 @@ import EducationCardComponent from "../components/EducationCardComponent";
 
 import { selectEducation } from "../features/educationSlice";
 
+import "../styles/style.css";
+
 
 const CVEducationPage = () => {
   
@@ -28,11 +30,16 @@ const CVEducationPage = () => {
           </div>
         </div>
 
-        {educations.map((education) => (
-          <EducationCardComponent data={education} />
-        ))}
-
         <CVEducationFormComponent />
+
+        <div>
+          {educations.map((education) => (
+            <div className="single-card-container">
+              <EducationCardComponent data={education} />
+            </div>
+          ))}
+        </div>
+        
       </div>
     </div>
   )
