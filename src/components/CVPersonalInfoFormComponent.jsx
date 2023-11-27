@@ -2,13 +2,10 @@ import { useState } from "react";
 import { useSelector, useDispatch } from "react-redux/";
 import {
   setFirsName, setLastName, setLocation, setStream, setPicture,
-  resetFirsName, resetLastName, resetLocation, resetStream, resetPicture,
   selectFirstName, selectLastName, selectLocation, selectStream, selectPicture
 } from "../features/personalInfoSlice";
 
-import H2TitleAtom from "./Atoms/H2TitleAtom";
-import LabelAtom from "./Atoms/LabelAtom";
-import SelectAtom from "./Atoms/SelectAtom";
+import FormSelectMolecule from "./Molecules/FormSelectMolecule";
 import FormInputMolecule from "./Molecules/FormInputMolecule";
 import ProfilePictureUploader from "./ProfilePictureUploader";
 import ButtonAtom from "./Atoms/ButtonAtom";
@@ -16,15 +13,9 @@ import ButtonAtom from "./Atoms/ButtonAtom";
 const CVPersonalInfoFormComponent = () => {
 
   // REDUX
-  const firstName = useSelector(selectFirstName);
-  const lastName = useSelector(selectLastName);
-  const location = useSelector(selectLocation);
-  const stream = useSelector(selectStream);
-  const profilePicture = useSelector(selectPicture);
-
   const dispatch = useDispatch();
-  // /REDUX
 
+  // personal data
   const [personalInfoData, setPersonalInfoData] = useState({
     firstName: "",
     lastName: "",
@@ -33,94 +24,110 @@ const CVPersonalInfoFormComponent = () => {
     profilePicture: null
   });
 
+  // error message
   const [errorMessage, setErrorMessage] = useState({
     firstName: "",
     lastName: "",
     location: "",
     stream: "",
-    profilePicture: ""
+    profilePicture: null
   });
 
-  // handle personal info input changes ____________________________________________________________________________
+  // handle info input changes 
   const handleInputChange = (event) => {
     const { name, value } = event.target;
     setPersonalInfoData({ ...personalInfoData, [name]: value });
+    setErrorMessage({ ...errorMessage, [name]: "" });
 
     if (event.type === 'file' && event.name === 'profilePicture') {
       const file = event.target.files[0];
       setPersonalInfoData({ ...personalInfoData, [event.name]: file });
     }
-
   };
 
+  // save data to store
   const sendPersonalData = (event) => {
-    dispatch(setFirsName(personalInfoData.firstName));
-    dispatch(setLastName(personalInfoData.lastName));
-    dispatch(setLocation(personalInfoData.location));
-    dispatch(setStream(personalInfoData.stream));
-    dispatch(setPicture(personalInfoData.profilePicture));
+
+    // set error message if corresponding field is empty
+    setErrorMessage((prevErrorMessage) => ({
+      ...prevErrorMessage,
+      firstName: personalInfoData.firstName.trim() === "" ? "Enter first name." : "",
+      lastName: personalInfoData.lastName.trim() === "" ? "Enter last name." : "",
+      location: personalInfoData.location.trim() === "" ? "Select location." : "",
+      stream: personalInfoData.stream.trim() === "" ? "Select stream." : "",
+      profilePicture: personalInfoData.profilePicture === null ? "Add profile picture." : ""
+    }));
+
+    // pass personal data to stor
+    if (personalInfoData.firstName !== "" &&
+      personalInfoData.lastName !== "" &&
+      personalInfoData.location !== "" &&
+      personalInfoData.stream !== "" &&
+      personalInfoData.profilePicture !== null) {
+      dispatch(setFirsName(personalInfoData.firstName));
+      dispatch(setLastName(personalInfoData.lastName));
+      dispatch(setLocation(personalInfoData.location));
+      dispatch(setStream(personalInfoData.stream));
+      dispatch(setPicture(personalInfoData.profilePicture));
+    }
   }
 
-  // form document ________________________________________________________________________________________________
+  // form document 
   return (
-    <div>
-      <div className="h-100 p-5 mb-4 bg-body rounded-3">
+    <div className="h-100 p-5 mb-4 bg-body rounded-3">
 
+      {/* Location */}
+      <FormSelectMolecule
+        id="location"
+        name="location"
+        value={personalInfoData.location}
+        onChange={handleInputChange}
+        label="Location"
+        options={["Germany", "International", "Poland"]}
+        errorMessage={errorMessage.location}
+      />
 
-        {/*______________________________________________ Location ______________________________________________*/}
-        <div>
-          <LabelAtom boundTo="location" label="Location" />
-          <SelectAtom
-            id="location"
-            name="location"
-            value={personalInfoData.location}
-            onChange={handleInputChange}
-            options={["Germany", "International", "Poland"]}
-          />
-        </div>
+      {/* Stream */}
+      <FormSelectMolecule
+        id="stream"
+        name="stream"
+        value={personalInfoData.stream}
+        onChange={handleInputChange}
+        label="Stream"
+        options={["Technical", "Business"]}
+        errorMessage={errorMessage.stream}
+      />
 
-        {/*_______________________________________________ Stream _______________________________________________*/}
-        <div>
-          <LabelAtom boundTo="stream" label="Stream" />
-          <SelectAtom
-            id="stream"
-            name="stream"
-            value={personalInfoData.stream}
-            onChange={handleInputChange}
-            options={["Technical", "Business"]}
-          />
-        </div>
+      {/* First Name */}
+      <FormInputMolecule
+        id="firstName"
+        onChange={handleInputChange}
+        type="text"
+        name="firstName"
+        placeholder="John"
+        value={personalInfoData.firstName}
+        label="First Name"
+        errorMessage={errorMessage.firstName}
+      />
 
-        {/*_____________________________________________ First Name _____________________________________________*/}
-        <FormInputMolecule
-          id="firstName"
-          onChange={handleInputChange}
-          type="text"
-          name="firstName"
-          placeholder="John"
-          value={personalInfoData.firstName}
-          label="First Name"
-          errorMessage={null}
-        />
+      {/* Last Name */}
+      <FormInputMolecule
+        id="lastName"
+        onChange={handleInputChange}
+        type="text"
+        name="lastName"
+        placeholder="Doe"
+        value={personalInfoData.lastName}
+        label="Last Name"
+        errorMessage={errorMessage.lastName}
+      />
 
-        {/*_____________________________________________ Last Name ______________________________________________*/}
-        <FormInputMolecule
-          id="lastName"
-          onChange={handleInputChange}
-          type="text"
-          name="lastName"
-          placeholder="Doe"
-          value={personalInfoData.lastName}
-          label="Last Name"
-          errorMessage={null}
-        />
+      {/* Profile Picture */}
+      <ProfilePictureUploader onProfilePictureChange={handleInputChange} errorMessage={errorMessage.profilePicture} />
 
-        {/*___________________________________________ Profile Picture __________________________________________*/}
-        <ProfilePictureUploader onProfilePictureChange={handleInputChange} />
-
-      </div>
       <ButtonAtom textOnButton="Save" onClick={sendPersonalData} look="btn btn-primary" />
     </div>
+
   )
 }
 
