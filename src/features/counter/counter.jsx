@@ -53,6 +53,7 @@ export function Counter() {
                 >
                     +
                 </button>
+                {/* this span contains current value from Reduc (via counterSlice) */}
                 <span className="container">{count}</span>
                 <button
                     // this button decrements Redux value (via counterSlice)

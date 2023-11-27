@@ -98,7 +98,7 @@ const CVExperienceFormComponent = () => {
       experienceData.companyPlace !== "" &&
       experienceData.startDate !== "" &&
       experienceData.endDate !== "") {
-      
+
       dispatch(addExperience({
         jobTitle: experienceData.jobTitle,
         companyName: experienceData.companyName,
@@ -124,7 +124,7 @@ const CVExperienceFormComponent = () => {
     };
   };
 
-  
+
   // form document --------------------------------------------------------------------
   return (
     <div>
