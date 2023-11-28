@@ -25,20 +25,22 @@ function App() {
         <NavSidebar />
       </nav>
 
-      <main className="main">
-        <Routes>
-          <Route path="/" element={<Homepage />} />
-          <Route path="/personal-info" element={<CVPersonalInfoPage />} />
-          <Route path="/experience" element={<CVExperiencePage />} />
-          <Route path="/education" element={<CVEducationPage />} />
-          <Route path="/skills" element={<CVSkillsPage />} />
-          <Route path="/summary" element={<SummaryPage />} />
+      <div className="main">
+        <main >
+          <Routes>
+            <Route path="/" element={<Homepage />} />
+            <Route path="/personal-info" element={<CVPersonalInfoPage />} />
+            <Route path="/experience" element={<CVExperiencePage />} />
+            <Route path="/education" element={<CVEducationPage />} />
+            <Route path="/skills" element={<CVSkillsPage />} />
+            <Route path="/summary" element={<SummaryPage />} />
 
-          <Route path="/success" element={<SuccessPage />} />
-          <Route path="/cv-form" element={<CVFormComponent />} />
-          <Route path="/counter" element={<Counter />} />
-        </Routes>
-      </main>
+            <Route path="/success" element={<SuccessPage />} />
+            <Route path="/cv-form" element={<CVFormComponent />} />
+            <Route path="/counter" element={<Counter />} />
+          </Routes>
+        </main>
+      </div>
     </div>
   );
 }

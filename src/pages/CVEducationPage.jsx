@@ -6,27 +6,31 @@ import EducationCardComponent from "../components/Cards/EducationCardComponent";
 
 import { selectEducation } from "../features/educationSlice";
 
-import "../styles/style.css";
+// import "../styles/style.css";
+import { useState } from "react";
+
+
 
 
 const CVEducationPage = () => {
 
   const educations = useSelector(selectEducation);
 
+  const [isHintShown, setIsHintShown] = useState(false);
+
   return (
     <div className="container col-xl-10 col-xxl-8 px-4 py-5">
       <div className="h-100 p-5 mb-4 bg-body rounded-3">
         <div className="hint-info">
           <H2TitleAtom text="Education" />
-          <div className="green-box">
+          <div className="green-box" onClick={() => setIsHintShown(!isHintShown)} >
             <span className="white-icon">!</span>
-            <div className="hint-message">
-              In the "Education" section, it is mandatory to complete all data. <br /> You can add more positions of your education using the button "Add education". <hr />{" "}
+            {isHintShown && <dialog open>
+              In the "Education" section, it is mandatory to complete all data. You can add more positions of your education using the button "Add education". <hr />
               <i>
-                In the "key modul" field, enter the specialization of your
-                field of study. <br /> You can also add information about Erasmus, if you have one, by clicking the "Add" button.{" "}
+                In the "key modul" field, enter the specialization of your field of study. You can also add information about Erasmus, if you have one, by clicking the "Add" button.
               </i>
-            </div>
+            </dialog>}
           </div>
         </div>
 

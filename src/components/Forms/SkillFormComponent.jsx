@@ -4,8 +4,7 @@ import { addSkill } from "../../features/skillSlice";
 
 import FormInputMolecule from "../Molecules/FormInputMolecule";
 
-import "../../styles/style.css";
-
+// import "../../styles/style.css";
 
 const SkillFormComponent = () => {
 
@@ -43,9 +42,18 @@ const SkillFormComponent = () => {
     }
   };
 
+  const [isHintShown, setIsHintShown] = useState(false);
 
   return (
     <div>
+      <div className="hint-info">
+        <div className="green-box" onClick={() => setIsHintShown(!isHintShown)}>
+          <span className="white-icon">!</span>
+          {isHintShown && <dialog open>
+            In the "Skills" section, it is mandatory to fill in at least one skill. Adding more skills you will do by pressing the "Add skill" button.
+          </dialog>}
+        </div>
+      </div>
       <FormInputMolecule
         id="competenceName"
         onChange={handleInputChange}

@@ -4,7 +4,7 @@ import { addCertificate } from "../../features/certificateSlice";
 
 import FormInputMolecule from "../Molecules/FormInputMolecule";
 
-import "../../styles/style.css";
+// import "../../styles/style.css";
 
 
 const CertificateFormComponent = () => {
@@ -36,16 +36,29 @@ const CertificateFormComponent = () => {
       dispatch(addCertificate({
         certificateName: certificateData.certificateName
       }));
-      
+
       setCertificateData({
         certificateName: ""
       });
     }
   };
 
+  const [isHintShown, setIsHintShown] = useState(false);
 
   return (
     <div>
+      <div className="hint-info">
+        <div className="green-box" onClick={() => setIsHintShown(!isHintShown)}>
+          <span className="white-icon">!</span>
+          {isHintShown && <dialog open>
+            In the "Certificates" section, enter the name of the certificate you have. If you want to add more certificates press the "Add certifiacte" button.
+            <hr />
+            <i>
+              If you do not have any certificates leave this section empty.
+            </i>
+          </dialog>}
+        </div>
+      </div>
       <FormInputMolecule
         id="certificate"
         onChange={handleInputChange}
