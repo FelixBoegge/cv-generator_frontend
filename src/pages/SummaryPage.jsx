@@ -42,12 +42,17 @@ const SummaryPage = () => {
   const submitCV = (event) => {
     event.preventDefault();
 
+    console.log(skills);
+    console.log(certificates);
+    console.log(languages);
+    console.log(interests);
+
     let CVData = {
       firstName: firstName,
       lastName: lastName,
       location: location,
       stream: stream,
-      profilePicture: profilePicture,
+      profilePicture: null,
       experience: experiences,
       education: educations,
       competence: skills,
