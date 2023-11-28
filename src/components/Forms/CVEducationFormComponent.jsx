@@ -42,6 +42,7 @@ const CVEducationFormComponent = () => {
 
   // error message when max limit is reached
   const [errorMaxEducations, setErrorMaxEducations] = useState("");
+  const [errorMaxKeyModules, setErrorMaxKeyModules] = useState("");
 
   const dispatch = useDispatch();
 
@@ -77,7 +78,11 @@ const CVEducationFormComponent = () => {
 
   // add EducationKeyModule to Education
   const addEducationKeyModulelToList = (newKeyModule) => {
-    setEducationKeyModuleList([...educationKeyModuleList, newKeyModule]);
+    if (educationKeyModuleList.length >= 3) {
+      setErrorMaxKeyModules("You reached the max. number of key features for this education.");
+    } else {
+      setEducationKeyModuleList([...educationKeyModuleList, newKeyModule]);
+    };
   };
 
   // save data to store, set error messages, reset local variables
@@ -126,6 +131,7 @@ const CVEducationFormComponent = () => {
         }));
         
         setEducationKeyModuleList([]);
+        setErrorMaxKeyModules("");
         
         setEducationData((prevEducationData) => ({
           ...prevEducationData,
@@ -243,6 +249,8 @@ const CVEducationFormComponent = () => {
         </ul>
         <EducationKeyModuleComponent callback={addEducationKeyModulelToList} />
         {errorMessage.keyModules && <p className="error-message">{errorMessage.keyModules}</p>}
+        {errorMaxKeyModules && <p className="error-message">{errorMaxKeyModules}</p>}
+
       </div>
 
       {/*________________________ Submit Experience __________________________________*/}

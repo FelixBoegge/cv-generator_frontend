@@ -25,7 +25,7 @@ const PersonalInfoCardComponent = () => {
         {location.charAt(0) + location.substring(1).toLowerCase()}
       </div>
       <div>
-        {stream.charAt(0) + stream.substring(1).toLowerCase()} Stream
+        {stream.charAt(0) + stream.substring(1).toLowerCase()}
       </div>
       <div>
         {profilePicture}

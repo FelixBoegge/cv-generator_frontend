@@ -38,6 +38,7 @@ const CVExperienceFormComponent = () => {
 
   // error message when max limit is reached
   const [errorMaxExperiences, setErrorMaxExperiences] = useState("");
+  const [errorMaxKeySkills, setErrorMaxKeySkills] = useState("");
 
   const dispatch = useDispatch();
 
@@ -73,7 +74,11 @@ const CVExperienceFormComponent = () => {
 
   // add ExperienceKeySkill to Experience
   const addExperienceKeySkillToList = (newKeySkill) => {
-    setExperienceKeySkillList([...experienceKeySkillList, newKeySkill]);
+    if (experienceKeySkillList.length >= 3) {
+      setErrorMaxKeySkills("You reached the max. number of key features for this experience.")
+    } else {
+      setExperienceKeySkillList([...experienceKeySkillList, newKeySkill]);
+    };
   };
 
 
@@ -117,6 +122,7 @@ const CVExperienceFormComponent = () => {
         }));
   
         setExperienceKeySkillList([]);
+        setErrorMaxKeySkills("");
   
         setExperienceData((prevExperienceData) => ({
           ...prevExperienceData,
@@ -206,6 +212,7 @@ const CVExperienceFormComponent = () => {
         </ul>
         <ExperienceKeySkillComponent callback={addExperienceKeySkillToList} />
         {errorMessage.positionsFeatures && <p className="error-message">{errorMessage.positionsFeatures}</p>}
+        {errorMaxKeySkills && <p className="error-message">{errorMaxKeySkills}</p>}
       </div>
 
       {/*_____________________ Submit Experience __________________________________*/}

@@ -1,6 +1,10 @@
 import { useSelector } from "react-redux";
+import { useNavigate } from "react-router";
+import axios from "axios";
 
 import H2TitleAtom from "../components/Atoms/H2TitleAtom";
+import ButtonAtom from "../components/Atoms/ButtonAtom";
+
 import PersonalInfoCardComponent from "../components/Cards/PersonalInfoCardComponent";
 import ExperienceCardComponent from "../components/Cards/ExperienceCardComponent";
 import EducationCardComponent from "../components/Cards/EducationCardComponent";
@@ -9,6 +13,7 @@ import CertificateCardComponent from "../components/Cards/CertificateCardCompone
 import LanguageCardComponent from "../components/Cards/LanguageCardComponent";
 import InterestCardComponent from "../components/Cards/InterestCardComponent";
 
+import { selectFirstName, selectLastName, selectLocation, selectPicture, selectStream } from "../features/personalInfoSlice";
 import { selectExperience } from "../features/experienceSlice";
 import { selectEducation } from "../features/educationSlice";
 import { selectSkill } from "../features/skillSlice";
@@ -16,14 +21,55 @@ import { selectCertificate } from "../features/certificateSlice";
 import { selectLanguage } from "../features/languageSlice";
 import { selectInterest } from "../features/interestSlice";
 
+
 const SummaryPage = () => {
+  const apiPath = "http://localhost:8088/api/v1/cv-template";
+  const navigate = useNavigate();
   
+  const firstName = useSelector(selectFirstName);
+  const lastName = useSelector(selectLastName);
+  const location = useSelector(selectLocation);
+  const stream = useSelector(selectStream);
+  const profilePicture = useSelector(selectPicture);
   const experiences = useSelector(selectExperience);
   const educations = useSelector(selectEducation);
   const skills = useSelector(selectSkill);
   const certificates = useSelector(selectCertificate);
   const languages = useSelector(selectLanguage);
   const interests = useSelector(selectInterest);
+
+  const submitCV = (event) => {
+    event.preventDefault();
+
+    let CVData = {
+      firstName: firstName,
+      lastName: lastName,
+      location: location,
+      stream: stream,
+      profilePicture: profilePicture,
+      experience: experiences,
+      education: educations,
+      competence: skills,
+      certifcate: certificates,
+      language: languages,
+      interest: interests 
+    };
+
+    axios
+      .post(
+        apiPath,
+        JSON.stringify(CVData),
+        {
+          headers:
+          {
+            'Content-Type': 'application/json'
+          }
+        })
+      .then((response) => navigate("/success"))
+      .catch((error) =>
+        console.error("CV data could not be submitted to backend", error)
+      );
+  };
 
   return (
     <div>
@@ -104,6 +150,12 @@ const SummaryPage = () => {
           {interests.length > 0 && <InterestCardComponent data={interests} />}
         </div>
       </div>
+
+      {/*__________________________ Submit ____________________________*/}
+      <div>
+        <ButtonAtom textOnButton="Generate CV" onClick={submitCV} look="btn btn-primary" />
+      </div>
+      
 
     </div>
   )
