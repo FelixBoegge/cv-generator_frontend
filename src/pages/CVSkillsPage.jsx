@@ -18,7 +18,7 @@ import { selectInterest } from "../features/interestSlice";
 import LinkButtonAtom from "../components/Atoms/LinkButtonAtom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeftLong, faArrowRightLong } from "@fortawesome/free-solid-svg-icons";
-import ButtonAtom from "../components/Atoms/ButtonAtom";
+
 
 const CVSkillsPage = () => {
 

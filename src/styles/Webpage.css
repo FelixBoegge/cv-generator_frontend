@@ -1,0 +1,16 @@
+#body {
+  background-color: #eeeeee;
+  height: 100vh;
+
+}
+
+.homepage-title {
+  padding: 150px 80px 50px;
+  text-align: center;
+  font-size: 4rem;
+  align-content: center;
+}
+
+.start-btn {
+  text-align: center;
+}

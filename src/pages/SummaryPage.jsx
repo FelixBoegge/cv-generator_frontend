@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router";
 import axios from "axios";
@@ -25,6 +26,16 @@ import { selectInterest } from "../features/interestSlice";
 const SummaryPage = () => {
   const apiPath = "http://localhost:8088/api/v1/cv-template";
   const navigate = useNavigate();
+
+  const [errorMessageMissing, setErrorMessageMissing] = useState({
+    personalData: "",
+    experiences: "",
+    educations: "",
+    skills: "",
+    certificates: "",
+    languages: "",
+    interests: ""
+  });
   
   const firstName = useSelector(selectFirstName);
   const lastName = useSelector(selectLastName);
@@ -42,11 +53,7 @@ const SummaryPage = () => {
   const submitCV = (event) => {
     event.preventDefault();
 
-    console.log(skills);
-    console.log(certificates);
-    console.log(languages);
-    console.log(interests);
-
+    // request body
     let CVData = {
       firstName: firstName,
       lastName: lastName,
@@ -61,7 +68,28 @@ const SummaryPage = () => {
       interest: interests 
     };
 
-    axios
+    // set error messages, if data is not provided
+    setErrorMessageMissing((prevErrorMessageMissing) => ({
+      ...prevErrorMessageMissing,
+      personalData: (firstName === "" || lastName === "" || location === "" || stream === "") ? "Please provide your personal data." : "",
+      experiences: (experiences.length === 0) ? "Please provide at least one experience." : "",
+      educations: (educations.length === 0) ? "Please provide at least one education." : "",
+      skills: (skills.length === 0) ? "Please provide at least one skill." : "",
+      certificates: (certificates.length === 0) ? "Please provide at least one certificate." : "",
+      languages: (languages.length === 0) ? "Please provide at least one language." : "",
+      interests: (interests.length === 0) ? "Please provide at least one hobby or interest." : ""
+    }));
+
+    // make post request to backend, if all neccessary data is provided
+    if (errorMessageMissing.personalData === "" &&
+    errorMessageMissing.experiences === "" &&
+    errorMessageMissing.educations === "" &&
+    errorMessageMissing.skills === "" &&
+    errorMessageMissing.certificates === "" &&
+    errorMessageMissing.languages === "" &&
+    errorMessageMissing.interests === "") {
+      
+      axios
       .post(
         apiPath,
         JSON.stringify(CVData),
@@ -71,10 +99,15 @@ const SummaryPage = () => {
             'Content-Type': 'application/json'
           }
         })
-      .then((response) => navigate("/success"))
+      .then((response) => navigate("/"))
       .catch((error) =>
         console.error("CV data could not be submitted to backend", error)
       );
+    };
+
+  
+    
+
   };
 
   return (
@@ -87,6 +120,7 @@ const SummaryPage = () => {
         <div>
           <PersonalInfoCardComponent />
         </div>
+      {errorMessageMissing.personalData && <p className="error-message">{errorMessageMissing.personalData}</p>}
       </div>
 
       {/*_________________________ Experience _________________________*/}
@@ -101,6 +135,7 @@ const SummaryPage = () => {
             </div>
           ))}
         </div>
+      {errorMessageMissing.experiences && <p className="error-message">{errorMessageMissing.experiences}</p>}
       </div>
 
       {/*_________________________ Education __________________________*/}
@@ -115,6 +150,7 @@ const SummaryPage = () => {
             </div>
           ))}
         </div>
+      {errorMessageMissing.educations && <p className="error-message">{errorMessageMissing.educations}</p>}
       </div>
 
       {/*___________________________ Skills ___________________________*/}
@@ -125,6 +161,7 @@ const SummaryPage = () => {
         <div>
           {skills.length > 0 && <SkillCardComponent data={skills} />}
         </div>
+      {errorMessageMissing.skills && <p className="error-message">{errorMessageMissing.skills}</p>}
       </div>
 
       {/*________________________ Certificates ________________________*/}
@@ -135,6 +172,7 @@ const SummaryPage = () => {
         <div>
           {certificates.length > 0 && <CertificateCardComponent data={certificates} />}
         </div>
+      {errorMessageMissing.certificates && <p className="error-message">{errorMessageMissing.certificates}</p>}
       </div>
 
       {/*_________________________ Languages __________________________*/}
@@ -145,6 +183,7 @@ const SummaryPage = () => {
         <div>
           {languages.length > 0 && <LanguageCardComponent data={languages} />}
         </div>
+      {errorMessageMissing.languages && <p className="error-message">{errorMessageMissing.languages}</p>}
       </div>
 
       {/*_________________________ Interests __________________________*/}
@@ -155,6 +194,7 @@ const SummaryPage = () => {
         <div>
           {interests.length > 0 && <InterestCardComponent data={interests} />}
         </div>
+      {errorMessageMissing.interests && <p className="error-message">{errorMessageMissing.interests}</p>}
       </div>
 
       {/*__________________________ Submit ____________________________*/}

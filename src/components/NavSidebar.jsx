@@ -50,20 +50,6 @@ const NavSidebar = () => {
         </div>
       </Link>
 
-      <Link to="/counter" className="link">
-        <div class="d-flex w-100 align-items-center justify-content-between">
-          Counter
-          <FontAwesomeIcon icon={faSquareCheck} />
-        </div>
-      </Link>
-
-      <Link to="/cv-form" className="link">
-        <div class="d-flex w-100 align-items-center justify-content-between">
-          complete CV form to test
-          <FontAwesomeIcon icon={faSquareCheck} />
-        </div>
-      </Link>
-
     </div>
   )
 }
