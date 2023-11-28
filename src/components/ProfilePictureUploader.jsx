@@ -12,13 +12,27 @@ const ProfilePictureUploader = ({ onProfilePictureChange, errorMessage }) => {
   const [editor, setEditor] = useState(null);
   const [scale, setScale] = useState(1);
 
-  const handleCvInputChange = (e) => {
+  const handleCvInputChange = async (e) => {
     const file = e.target.files[0];
     if (file && /\.(jpg|jpeg|png)$/i.test(file.name)) {
       setSelectedFile(file);
       // onProfilePictureChange(file);
       //We pass the full event object (e) instead of the file itself (file)
-      onProfilePictureChange(e);
+
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const base64Data = reader.result.split(",")[1]; // Reading the Base64 content itself
+
+        // Passing Base64 data instead of the file object itself
+        onProfilePictureChange({
+          target: {
+            name: "profilePicture",
+            value: base64Data,
+          },
+        });
+      };
+
+      reader.readAsDataURL(file);
     } else {
       alert("Invalid file format. Supported formats: JPG,JPEG,PNG");
     }
@@ -29,7 +43,7 @@ const ProfilePictureUploader = ({ onProfilePictureChange, errorMessage }) => {
     setScale(newScale);
   };
 
-  const handleSave = async () => {
+  const handleSave = async (event) => {
     if (editor) {
       const canvas = editor.getImage();
       const blob = await new Promise((resolve) =>
@@ -44,6 +58,9 @@ const ProfilePictureUploader = ({ onProfilePictureChange, errorMessage }) => {
       });
 
       setSelectedFile(croppedFile);
+      if (event && event.preventDefault) {
+        event.preventDefault();
+      }
     }
   };
 

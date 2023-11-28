@@ -1,8 +1,16 @@
 import { useState } from "react";
 import { useSelector, useDispatch } from "react-redux/";
 import {
-  setFirsName, setLastName, setLocation, setStream, setPicture,
-  selectFirstName, selectLastName, selectLocation, selectStream, selectPicture
+  setFirsName,
+  setLastName,
+  setLocation,
+  setStream,
+  setProfilePicture,
+  selectFirstName,
+  selectLastName,
+  selectLocation,
+  selectStream,
+  selectProfilePicture,
 } from "../../features/personalInfoSlice";
 
 import FormInputMolecule from "../Molecules/FormInputMolecule";
@@ -11,18 +19,17 @@ import ButtonAtom from "../Atoms/ButtonAtom";
 import FormSelectMolecule from "../Molecules/FormSelectMolecule";
 import LinkButtonAtom from "../Atoms/LinkButtonAtom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowLeftLong } from '@fortawesome/free-solid-svg-icons';
-import { faArrowRightLong } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeftLong } from "@fortawesome/free-solid-svg-icons";
+import { faArrowRightLong } from "@fortawesome/free-solid-svg-icons";
 
 const CVPersonalInfoFormComponent = () => {
-
   // personal data
   const [personalInfoData, setPersonalInfoData] = useState({
     firstName: useSelector(selectFirstName),
     lastName: useSelector(selectLastName),
     location: useSelector(selectLocation),
     stream: useSelector(selectStream),
-    profilePicture: useSelector(selectPicture)
+    profilePicture: useSelector(selectProfilePicture),
   });
 
   // error message
@@ -31,20 +38,26 @@ const CVPersonalInfoFormComponent = () => {
     lastName: "",
     location: "",
     stream: "",
-    profilePicture: null
+    profilePicture: null,
   });
 
   const dispatch = useDispatch();
 
   // update input changes
   const handleInputChange = (event) => {
-    const { name, value } = event.target;
+    const { name, value, type } = event.target;
     setPersonalInfoData({ ...personalInfoData, [name]: value });
     setErrorMessage({ ...errorMessage, [name]: "" });
 
-    if (event.type === 'file' && event.name === 'profilePicture') {
+    if (type === "file" && name === "profilePicture") {
       const file = event.target.files[0];
-      setPersonalInfoData({ ...personalInfoData, [event.name]: file });
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const base64Data = reader.result.split(",")[1];
+        setPersonalInfoData({ ...personalInfoData, [name]: base64Data });
+      };
+
+      reader.readAsDataURL(file);
     }
   };
 
@@ -55,31 +68,36 @@ const CVPersonalInfoFormComponent = () => {
     // set error message if corresponding field is empty
     setErrorMessage((prevErrorMessage) => ({
       ...prevErrorMessage,
-      firstName: personalInfoData.firstName.trim() === "" ? "Enter first name." : "",
-      lastName: personalInfoData.lastName.trim() === "" ? "Enter last name." : "",
-      location: personalInfoData.location.trim() === "" ? "Select location." : "",
+      firstName:
+        personalInfoData.firstName.trim() === "" ? "Enter first name." : "",
+      lastName:
+        personalInfoData.lastName.trim() === "" ? "Enter last name." : "",
+      location:
+        personalInfoData.location.trim() === "" ? "Select location." : "",
       stream: personalInfoData.stream.trim() === "" ? "Select stream." : "",
-      profilePicture: personalInfoData.profilePicture === null ? "Add profile picture." : ""
+      profilePicture:
+        personalInfoData.profilePicture === null ? "Add profile picture." : "",
     }));
 
     // pass personal data to stor
-    if (personalInfoData.firstName !== "" &&
+    if (
+      personalInfoData.firstName !== "" &&
       personalInfoData.lastName !== "" &&
       personalInfoData.location !== "" &&
       personalInfoData.stream !== "" &&
-      personalInfoData.profilePicture !== null) {
+      personalInfoData.profilePicture !== null
+    ) {
       dispatch(setFirsName(personalInfoData.firstName));
       dispatch(setLastName(personalInfoData.lastName));
       dispatch(setLocation(personalInfoData.location));
       dispatch(setStream(personalInfoData.stream));
-      dispatch(setPicture(personalInfoData.profilePicture));
+      dispatch(setProfilePicture(personalInfoData.profilePicture));
     }
-  }
+  };
 
-  // form document 
+  // form document
   return (
-    <div >
-
+    <div>
       {/* Location */}
       <FormSelectMolecule
         id="location"
@@ -127,8 +145,10 @@ const CVPersonalInfoFormComponent = () => {
       />
 
       {/* Profile Picture */}
-      <ProfilePictureUploader onProfilePictureChange={handleInputChange} errorMessage={errorMessage.profilePicture} />
-
+      <ProfilePictureUploader
+        onProfilePictureChange={handleInputChange}
+        errorMessage={errorMessage.profilePicture}
+      />
 
       {/*________________________ Submit Personal data __________________________________*/}
       <div className="row align-items-center text-center">
@@ -141,7 +161,11 @@ const CVPersonalInfoFormComponent = () => {
         </div>
 
         <div className="col">
-          <ButtonAtom textOnButton="Save" onClick={sendPersonalData} look="btn btn-primary btn-lg" />
+          <ButtonAtom
+            textOnButton="Save"
+            onClick={sendPersonalData}
+            look="btn btn-primary btn-lg"
+          />
         </div>
 
         <div className="col-auto">
@@ -153,7 +177,7 @@ const CVPersonalInfoFormComponent = () => {
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
 export default CVPersonalInfoFormComponent;

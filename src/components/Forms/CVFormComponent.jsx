@@ -19,7 +19,6 @@ import FormInputMolecule from "../Molecules/FormInputMolecule";
 import ButtonAtom from "../Atoms/ButtonAtom";
 import FormSelectMolecule from "../Molecules/FormSelectMolecule";
 
-
 const CVFormComponent = () => {
   const apiPath = "http://localhost:8088/api/v1/cv-template";
   const navigate = useNavigate();
@@ -31,7 +30,6 @@ const CVFormComponent = () => {
   const [certificateList, setCertificateList] = useState([]);
   const [languageList, setLanguageList] = useState([]);
   const [interestList, setInterestList] = useState([]);
-
 
   // CV data __________________________________________________________________________________________
   const [cvData, setCvData] = useState({
@@ -46,19 +44,18 @@ const CVFormComponent = () => {
     competence: [],
     certificate: [],
     language: [],
-    interest: []
+    interest: [],
   });
 
   // handle input changes ____________________________________________________________________________
   const handleCvInputChange = (event) => {
-    const { name, value } = event.target;
+    const { name, value, type } = event.target;
     setCvData({ ...cvData, [name]: value });
 
-    if (event.type === 'file' && event.name === 'profilePicture') {
+    if (type === "file" && name === "profilePicture") {
       const file = event.target.files[0];
-      setCvData({ ...cvData, [event.name]: file });
+      setCvData({ ...cvData, [name]: file });
     }
-
   };
 
   // add data of child components to lists in parent component _______________________________________
@@ -97,21 +94,17 @@ const CVFormComponent = () => {
       competence: skillList,
       certificate: certificateList,
       language: languageList,
-      interest: interestList
+      interest: interestList,
     };
 
     setCvData(tmpCVData);
 
     axios
-      .post(
-        apiPath,
-        JSON.stringify(tmpCVData),
-        {
-          headers:
-          {
-            'Content-Type': 'application/json'
-          }
-        })
+      .post(apiPath, JSON.stringify(tmpCVData), {
+        headers: {
+          "Content-Type": "application/json",
+        },
+      })
       .then((response) => navigate("/success"))
       .catch((error) =>
         console.error("CV data could not be submitted to backend", error)
@@ -137,17 +130,15 @@ const CVFormComponent = () => {
   // form document __________________________________________________________________________________________________
   return (
     <div>
-      <form
-        onSubmit={CVSubmit}
-        encType="multipart/form-data">
-
+      <form onSubmit={CVSubmit} encType="multipart/form-data">
         <div className="h-100 p-5 mb-4 bg-body rounded-3">
           <div className="hint-info">
             <H2TitleAtom text="Personal Information" />
             <div className="green-box">
               <span className="white-icon">!</span>
               <div className="hint-message">
-                In the "Personal information" section, it is mandatory to complete all data *. <hr />*
+                In the "Personal information" section, it is mandatory to
+                complete all data *. <hr />*
                 <i>
                   If you choose the "Location: Poland" - only adding a photo is
                   <br />
@@ -157,9 +148,10 @@ const CVFormComponent = () => {
             </div>
           </div>
 
-
           {/*___________________________________________ Profile Picture __________________________________________*/}
-          <ProfilePictureUploader onProfilePictureChange={handleCvInputChange} />
+          <ProfilePictureUploader
+            onProfilePictureChange={handleCvInputChange}
+          />
 
           {/*______________________________________________ Location ______________________________________________*/}
           <FormSelectMolecule
@@ -226,12 +218,12 @@ const CVFormComponent = () => {
               <span className="white-icon">!</span>
               <div className="hint-message">
                 In the "Experience" section, it is mandatory to complete all
-                data. <br /> You can add more positions of your experience using the
-                button "Add experience". <hr />
+                data. <br /> You can add more positions of your experience using
+                the button "Add experience". <hr />
                 <i>
                   In the "key skill" field, enter what responsibilities you had
-                  for the position. <br /> By clicking the "Add" button, you will add
-                  more items describing your work experience.
+                  for the position. <br /> By clicking the "Add" button, you
+                  will add more items describing your work experience.
                 </i>
               </div>
             </div>
@@ -251,10 +243,13 @@ const CVFormComponent = () => {
             <div className="green-box">
               <span className="white-icon">!</span>
               <div className="hint-message">
-                In the "Education" section, it is mandatory to complete all data. <br /> You can add more positions of your education using the button "Add education". <hr />{" "}
+                In the "Education" section, it is mandatory to complete all
+                data. <br /> You can add more positions of your education using
+                the button "Add education". <hr />{" "}
                 <i>
                   In the "key modul" field, enter the specialization of your
-                  field of study. <br /> You can also add information about Erasmus, if you have one, by clicking the "Add" button.{" "}
+                  field of study. <br /> You can also add information about
+                  Erasmus, if you have one, by clicking the "Add" button.{" "}
                 </i>
               </div>
             </div>
@@ -275,8 +270,8 @@ const CVFormComponent = () => {
               <span className="white-icon">!</span>
               <div className="hint-message">
                 In the "Skills" section, it is mandatory to fill in at least one
-                skill. <br /> Adding more skills you will do by pressing the "Add
-                skill" button.
+                skill. <br /> Adding more skills you will do by pressing the
+                "Add skill" button.
               </div>
             </div>
           </div>
@@ -297,7 +292,8 @@ const CVFormComponent = () => {
               <span className="white-icon">!</span>
               <div className="hint-message">
                 In the "Certificates" section, enter the name of the certificate
-                you have. <br /> If you want to add more certificates press the "Add certifiacte" button.
+                you have. <br /> If you want to add more certificates press the
+                "Add certifiacte" button.
                 <hr />
                 <i>
                   If you do not have any certificates leave this section empty.
@@ -321,7 +317,9 @@ const CVFormComponent = () => {
               <span className="white-icon">!</span>
               <div className="hint-message">
                 In the "Languages" section, enter the name of the language you
-                know. <br /> It is mandatory to fill in at least one language. <br /> Select the level of language proficiency from the provided list.
+                know. <br /> It is mandatory to fill in at least one language.{" "}
+                <br /> Select the level of language proficiency from the
+                provided list.
                 <hr />
                 <i>
                   You will add more elements using the "Add Language" button.
@@ -347,8 +345,8 @@ const CVFormComponent = () => {
               <span className="white-icon">!</span>
               <div className="hint-message">
                 In the "Interests" section, it is mandatory to fill in at least
-                one interest. <br /> Adding more interests you will do by pressing the
-                "Add interest" button.
+                one interest. <br /> Adding more interests you will do by
+                pressing the "Add interest" button.
               </div>
             </div>
           </div>
@@ -362,10 +360,14 @@ const CVFormComponent = () => {
 
         {/*_____________________________________________ Submit __________________________________________________*/}
         <div className="d-grid gap-2">
-          <ButtonAtom textOnButton="Upload data" type="submit" look="btn btn-primary btn-lg" />
+          <ButtonAtom
+            textOnButton="Upload data"
+            type="submit"
+            look="btn btn-primary btn-lg"
+          />
         </div>
-      </form >
-    </div >
+      </form>
+    </div>
   );
 };
 

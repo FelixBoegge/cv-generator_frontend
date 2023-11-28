@@ -14,14 +14,19 @@ import CertificateCardComponent from "../components/Cards/CertificateCardCompone
 import LanguageCardComponent from "../components/Cards/LanguageCardComponent";
 import InterestCardComponent from "../components/Cards/InterestCardComponent";
 
-import { selectFirstName, selectLastName, selectLocation, selectPicture, selectStream } from "../features/personalInfoSlice";
+import {
+  selectFirstName,
+  selectLastName,
+  selectLocation,
+  selectProfilePicture,
+  selectStream,
+} from "../features/personalInfoSlice";
 import { selectExperience } from "../features/experienceSlice";
 import { selectEducation } from "../features/educationSlice";
 import { selectSkill } from "../features/skillSlice";
 import { selectCertificate } from "../features/certificateSlice";
 import { selectLanguage } from "../features/languageSlice";
 import { selectInterest } from "../features/interestSlice";
-
 
 const SummaryPage = () => {
   const apiPath = "http://localhost:8088/api/v1/cv-template";
@@ -34,14 +39,15 @@ const SummaryPage = () => {
     skills: "",
     certificates: "",
     languages: "",
-    interests: ""
+    interests: "",
   });
-  
+
   const firstName = useSelector(selectFirstName);
   const lastName = useSelector(selectLastName);
   const location = useSelector(selectLocation);
   const stream = useSelector(selectStream);
-  const profilePicture = useSelector(selectPicture);
+  // const profilePicture = useSelector(selectPicture);
+  const profilePictureBase64 = useSelector(selectProfilePicture);
 
   const experiences = useSelector(selectExperience);
   const educations = useSelector(selectEducation);
@@ -65,49 +71,56 @@ const SummaryPage = () => {
       competence: skills,
       certifcate: certificates,
       language: languages,
-      interest: interests 
+      interest: interests,
     };
 
     // set error messages, if data is not provided
     setErrorMessageMissing((prevErrorMessageMissing) => ({
       ...prevErrorMessageMissing,
-      personalData: (firstName === "" || lastName === "" || location === "" || stream === "") ? "Please provide your personal data." : "",
-      experiences: (experiences.length === 0) ? "Please provide at least one experience." : "",
-      educations: (educations.length === 0) ? "Please provide at least one education." : "",
-      skills: (skills.length === 0) ? "Please provide at least one skill." : "",
-      certificates: (certificates.length === 0) ? "Please provide at least one certificate." : "",
-      languages: (languages.length === 0) ? "Please provide at least one language." : "",
-      interests: (interests.length === 0) ? "Please provide at least one hobby or interest." : ""
+      personalData:
+        firstName === "" || lastName === "" || location === "" || stream === ""
+          ? "Please provide your personal data."
+          : "",
+      experiences:
+        experiences.length === 0
+          ? "Please provide at least one experience."
+          : "",
+      educations:
+        educations.length === 0 ? "Please provide at least one education." : "",
+      skills: skills.length === 0 ? "Please provide at least one skill." : "",
+      certificates:
+        certificates.length === 0
+          ? "Please provide at least one certificate."
+          : "",
+      languages:
+        languages.length === 0 ? "Please provide at least one language." : "",
+      interests:
+        interests.length === 0
+          ? "Please provide at least one hobby or interest."
+          : "",
     }));
 
     // make post request to backend, if all neccessary data is provided
-    if (errorMessageMissing.personalData === "" &&
-    errorMessageMissing.experiences === "" &&
-    errorMessageMissing.educations === "" &&
-    errorMessageMissing.skills === "" &&
-    errorMessageMissing.certificates === "" &&
-    errorMessageMissing.languages === "" &&
-    errorMessageMissing.interests === "") {
-      
+    if (
+      errorMessageMissing.personalData === "" &&
+      errorMessageMissing.experiences === "" &&
+      errorMessageMissing.educations === "" &&
+      errorMessageMissing.skills === "" &&
+      errorMessageMissing.certificates === "" &&
+      errorMessageMissing.languages === "" &&
+      errorMessageMissing.interests === ""
+    ) {
       axios
-      .post(
-        apiPath,
-        JSON.stringify(CVData),
-        {
-          headers:
-          {
-            'Content-Type': 'application/json'
-          }
+        .post(apiPath, JSON.stringify(CVData), {
+          headers: {
+            "Content-Type": "application/json",
+          },
         })
-      .then((response) => navigate("/"))
-      .catch((error) =>
-        console.error("CV data could not be submitted to backend", error)
-      );
-    };
-
-  
-    
-
+        .then((response) => navigate("/"))
+        .catch((error) =>
+          console.error("CV data could not be submitted to backend", error)
+        );
+    }
   };
 
   return (
@@ -120,7 +133,9 @@ const SummaryPage = () => {
         <div>
           <PersonalInfoCardComponent />
         </div>
-      {errorMessageMissing.personalData && <p className="error-message">{errorMessageMissing.personalData}</p>}
+        {errorMessageMissing.personalData && (
+          <p className="error-message">{errorMessageMissing.personalData}</p>
+        )}
       </div>
 
       {/*_________________________ Experience _________________________*/}
@@ -135,7 +150,9 @@ const SummaryPage = () => {
             </div>
           ))}
         </div>
-      {errorMessageMissing.experiences && <p className="error-message">{errorMessageMissing.experiences}</p>}
+        {errorMessageMissing.experiences && (
+          <p className="error-message">{errorMessageMissing.experiences}</p>
+        )}
       </div>
 
       {/*_________________________ Education __________________________*/}
@@ -150,7 +167,9 @@ const SummaryPage = () => {
             </div>
           ))}
         </div>
-      {errorMessageMissing.educations && <p className="error-message">{errorMessageMissing.educations}</p>}
+        {errorMessageMissing.educations && (
+          <p className="error-message">{errorMessageMissing.educations}</p>
+        )}
       </div>
 
       {/*___________________________ Skills ___________________________*/}
@@ -158,10 +177,10 @@ const SummaryPage = () => {
         <div className="hint-info">
           <H2TitleAtom text="Skills" />
         </div>
-        <div>
-          {skills.length > 0 && <SkillCardComponent data={skills} />}
-        </div>
-      {errorMessageMissing.skills && <p className="error-message">{errorMessageMissing.skills}</p>}
+        <div>{skills.length > 0 && <SkillCardComponent data={skills} />}</div>
+        {errorMessageMissing.skills && (
+          <p className="error-message">{errorMessageMissing.skills}</p>
+        )}
       </div>
 
       {/*________________________ Certificates ________________________*/}
@@ -170,9 +189,13 @@ const SummaryPage = () => {
           <H2TitleAtom text="Certificates" />
         </div>
         <div>
-          {certificates.length > 0 && <CertificateCardComponent data={certificates} />}
+          {certificates.length > 0 && (
+            <CertificateCardComponent data={certificates} />
+          )}
         </div>
-      {errorMessageMissing.certificates && <p className="error-message">{errorMessageMissing.certificates}</p>}
+        {errorMessageMissing.certificates && (
+          <p className="error-message">{errorMessageMissing.certificates}</p>
+        )}
       </div>
 
       {/*_________________________ Languages __________________________*/}
@@ -183,7 +206,9 @@ const SummaryPage = () => {
         <div>
           {languages.length > 0 && <LanguageCardComponent data={languages} />}
         </div>
-      {errorMessageMissing.languages && <p className="error-message">{errorMessageMissing.languages}</p>}
+        {errorMessageMissing.languages && (
+          <p className="error-message">{errorMessageMissing.languages}</p>
+        )}
       </div>
 
       {/*_________________________ Interests __________________________*/}
@@ -194,17 +219,21 @@ const SummaryPage = () => {
         <div>
           {interests.length > 0 && <InterestCardComponent data={interests} />}
         </div>
-      {errorMessageMissing.interests && <p className="error-message">{errorMessageMissing.interests}</p>}
+        {errorMessageMissing.interests && (
+          <p className="error-message">{errorMessageMissing.interests}</p>
+        )}
       </div>
 
       {/*__________________________ Submit ____________________________*/}
       <div>
-        <ButtonAtom textOnButton="Generate CV" onClick={submitCV} look="btn btn-primary" />
+        <ButtonAtom
+          textOnButton="Generate CV"
+          onClick={submitCV}
+          look="btn btn-primary"
+        />
       </div>
-      
-
     </div>
-  )
-}
+  );
+};
 
 export default SummaryPage;
