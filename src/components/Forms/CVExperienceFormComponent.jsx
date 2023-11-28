@@ -6,6 +6,10 @@ import ExperienceKeySkillComponent from "./ExperienceKeySkillComponent";
 
 import FormInputMolecule from "../Molecules/FormInputMolecule";
 import ButtonAtom from "../Atoms/ButtonAtom";
+import LinkButtonAtom from "../Atoms/LinkButtonAtom";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowLeftLong } from '@fortawesome/free-solid-svg-icons';
+import { faArrowRightLong } from '@fortawesome/free-solid-svg-icons';
 
 
 const CVExperienceFormComponent = () => {
@@ -124,7 +128,6 @@ const CVExperienceFormComponent = () => {
     };
   };
 
-
   // form document --------------------------------------------------------------------
   return (
     <div>
@@ -200,9 +203,28 @@ const CVExperienceFormComponent = () => {
       </div>
 
       {/*_____________________ Submit Experience __________________________________*/}
-      <ButtonAtom textOnButton="Add experience" onClick={sendExperienceData} look="btn btn-primary" />
+      <div className="row align-items-center text-center">
+        <div className="col-auto ">
+          <LinkButtonAtom
+            textOnButton="Personal Info"
+            iconLeft={<FontAwesomeIcon icon={faArrowLeftLong} />}
+            address="/personal-info"
+          />
+        </div>
 
-    </div>
+        <div className="col">
+          <ButtonAtom textOnButton="Add experience" onClick={sendExperienceData} look="btn btn-primary btn-lg" />
+        </div>
+
+        <div className="col-auto">
+          <LinkButtonAtom
+            textOnButton="Education"
+            iconRight={<FontAwesomeIcon icon={faArrowRightLong} />}
+            address="/education"
+          />
+        </div>
+      </div>
+    </div >
   );
 };
 

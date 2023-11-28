@@ -10,11 +10,11 @@ import "../styles/style.css";
 
 
 const CVEducationPage = () => {
-  
+
   const educations = useSelector(selectEducation);
 
   return (
-    <div>
+    <div className="container col-xl-10 col-xxl-8 px-4 py-5">
       <div className="h-100 p-5 mb-4 bg-body rounded-3">
         <div className="hint-info">
           <H2TitleAtom text="Education" />
@@ -39,7 +39,7 @@ const CVEducationPage = () => {
             </div>
           ))}
         </div>
-        
+
       </div>
     </div>
   )

@@ -21,11 +21,11 @@ import { Counter } from "./features/counter/counter";
 function App() {
   return (
     <div className="bg-body-secondary">
-      <div>
+      <nav>
         <NavSidebar />
-      </div>
+      </nav>
 
-      <div className="main">
+      <main className="main">
         <Routes>
           <Route path="/" element={<Homepage />} />
           <Route path="/personal-info" element={<CVPersonalInfoPage />} />
@@ -38,7 +38,7 @@ function App() {
           <Route path="/cv-form" element={<CVFormComponent />} />
           <Route path="/counter" element={<Counter />} />
         </Routes>
-      </div>
+      </main>
     </div>
   );
 }
