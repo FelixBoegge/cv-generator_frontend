@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useDispatch } from "react-redux";
-import { addEducation } from "../../features/educationSlice";
+import { useDispatch, useSelector } from "react-redux";
+import { addEducation, selectEducation } from "../../features/educationSlice";
 
 import EducationKeyModuleComponent from "./EducationKeyModuleComponent";
 
@@ -40,7 +40,12 @@ const CVEducationFormComponent = () => {
     thesisTitle: ""
   });
 
+  // error message when max limit is reached
+  const [errorMaxEducations, setErrorMaxEducations] = useState("");
+
   const dispatch = useDispatch();
+
+  const numberEducations = useSelector(selectEducation).length;
 
   // convert date format to desired MM/yyyy
   const convertDate = (inputDate) => {
@@ -79,61 +84,67 @@ const CVEducationFormComponent = () => {
   const sendEducationData = (event) => {
     event.preventDefault();
 
-    let tmpEducationData = {
-      ...educationData,
-      keyModules: educationKeyModuleList
-    };
-    setEducationData(tmpEducationData);
-
-    // set error message if corresponding field is empty
-    setErrorMessage((prevErrorMessage) => ({
-      ...prevErrorMessage,
-      degree: educationData.degree.trim() === "" ? "Provide an academic degree." : "",
-      studyTitle: educationData.studyTitle.trim() === "" ? "Provide a study title." : "",
-      universityName: educationData.universityName.trim() === "" ? "Provide a university name." : "",
-      universityPlace: educationData.universityPlace.trim() === "" ? "Provide a university place." : "",
-      startDate: educationData.startDate.trim() === "" ? "Provide a start date." : "",
-      endDate: educationData.endDate.trim() === "" ? "Provide an end date." : "",
-      thesisTitle: educationData.thesisTitle.trim() === "" ? "Provid a thesis title." : "",
-    }));
-
-    // pass experience data to cv template
-    if (educationData.degree !== "" &&
-      educationData.studyTitle !== "" &&
-      educationData.universityName !== "" &&
-      educationData.universityPlace !== "" &&
-      educationData.startDate !== "" &&
-      educationData.endDate !== "" &&
-      educationData.thesisTitle !== "") {
-      
-      dispatch(addEducation({
-        degree: educationData.degree,
-        studyTitle: educationData.studyTitle,
-        universityName: educationData.universityName,
-        universityPlace: educationData.universityPlace,
-        startDate: educationData.startDate,
-        endDate: educationData.endDate,
-        thesisTitle: educationData.thesisTitle,
+    if (numberEducations >= 3) {
+      setErrorMaxEducations("You reached the max. number of educations.");
+    } else {
+      let tmpEducationData = {
+        ...educationData,
         keyModules: educationKeyModuleList
+      };
+      setEducationData(tmpEducationData);
+  
+      // set error message if corresponding field is empty
+      setErrorMessage((prevErrorMessage) => ({
+        ...prevErrorMessage,
+        degree: educationData.degree.trim() === "" ? "Provide an academic degree." : "",
+        studyTitle: educationData.studyTitle.trim() === "" ? "Provide a study title." : "",
+        universityName: educationData.universityName.trim() === "" ? "Provide a university name." : "",
+        universityPlace: educationData.universityPlace.trim() === "" ? "Provide a university place." : "",
+        startDate: educationData.startDate.trim() === "" ? "Provide a start date." : "",
+        endDate: educationData.endDate.trim() === "" ? "Provide an end date." : "",
+        thesisTitle: educationData.thesisTitle.trim() === "" ? "Provid a thesis title." : "",
       }));
-      
-      setEducationKeyModuleList([]);
-      
-      setEducationData((prevEducationData) => ({
-        ...prevEducationData,
-        degree: "",
-        studyTitle: "",
-        universityName: "",
-        universityPlace: "",
-        startDate: "",
-        endDate: "",
-        thesisTitle: "",
-        keyModules: []
-      }));
-      setFormStartDate("");
-      setFormEndDate("");
+  
+      // pass experience data to cv template
+      if (educationData.degree !== "" &&
+        educationData.studyTitle !== "" &&
+        educationData.universityName !== "" &&
+        educationData.universityPlace !== "" &&
+        educationData.startDate !== "" &&
+        educationData.endDate !== "" &&
+        educationData.thesisTitle !== "") {
+        
+        dispatch(addEducation({
+          degree: educationData.degree,
+          studyTitle: educationData.studyTitle,
+          universityName: educationData.universityName,
+          universityPlace: educationData.universityPlace,
+          startDate: educationData.startDate,
+          endDate: educationData.endDate,
+          thesisTitle: educationData.thesisTitle,
+          keyModules: educationKeyModuleList
+        }));
+        
+        setEducationKeyModuleList([]);
+        
+        setEducationData((prevEducationData) => ({
+          ...prevEducationData,
+          degree: "",
+          studyTitle: "",
+          universityName: "",
+          universityPlace: "",
+          startDate: "",
+          endDate: "",
+          thesisTitle: "",
+          keyModules: []
+        }));
+        setFormStartDate("");
+        setFormEndDate("");
+      };
     };
   };
+
+    
 
 
   // form document ----------------------------------------------------------------------
@@ -236,6 +247,7 @@ const CVEducationFormComponent = () => {
 
       {/*________________________ Submit Experience __________________________________*/}
       <ButtonAtom textOnButton="Add education" onClick={sendEducationData} look="btn btn-primary" />
+      {errorMaxEducations && <p className="error-message">{errorMaxEducations}</p>}
 
     </div>
   );

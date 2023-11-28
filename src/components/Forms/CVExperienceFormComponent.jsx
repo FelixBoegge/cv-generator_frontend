@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useDispatch } from "react-redux";
-import { addExperience } from "../../features/experienceSlice";
+import { useDispatch, useSelector } from "react-redux";
+import { addExperience, selectExperience } from "../../features/experienceSlice";
 
 import ExperienceKeySkillComponent from "./ExperienceKeySkillComponent";
 
@@ -36,7 +36,12 @@ const CVExperienceFormComponent = () => {
     endDate: ""
   });
 
+  // error message when max limit is reached
+  const [errorMaxExperiences, setErrorMaxExperiences] = useState("");
+
   const dispatch = useDispatch();
+
+  const numberEperiences = useSelector(selectExperience).length;
 
   // convert date format to desired MM/yyyy
   const convertDate = (inputDate) => {
@@ -75,56 +80,60 @@ const CVExperienceFormComponent = () => {
   // save data to store, set error messages, reset local variables
   const sendExperienceData = (event) => {
     event.preventDefault();
-
-    let tmpExperienceData = {
-      ...experienceData,
-      positionsFeatures: experienceKeySkillList
-    };
-    setExperienceData(tmpExperienceData);
-
-    // set error message if corresponding field is empty
-    setErrorMessage((prevErrorMessage) => ({
-      ...prevErrorMessage,
-      jobTitle: experienceData.jobTitle.trim() === "" ? "Provide a job title." : "",
-      companyName: experienceData.companyName.trim() === "" ? "Provide a company name." : "",
-      companyPlace: experienceData.companyPlace.trim() === "" ? "Provide a company place." : "",
-      startDate: experienceData.startDate.trim() === "" ? "Provide a start date." : "",
-      endDate: experienceData.endDate.trim() === "" ? "Provide an end date." : "",
-    }));
-
-    // pass experience data to cv template
-    if (experienceData.jobTitle !== "" &&
-      experienceData.companyName !== "" &&
-      experienceData.companyPlace !== "" &&
-      experienceData.startDate !== "" &&
-      experienceData.endDate !== "") {
-
-      dispatch(addExperience({
-        jobTitle: experienceData.jobTitle,
-        companyName: experienceData.companyName,
-        companyPlace: experienceData.companyPlace,
-        startDate: experienceData.startDate,
-        endDate: experienceData.endDate,
+    
+    if (numberEperiences >= 3) {
+      setErrorMaxExperiences("You reached the max. number of experiences.");
+    } else {
+      let tmpExperienceData = {
+        ...experienceData,
         positionsFeatures: experienceKeySkillList
+      };
+      setExperienceData(tmpExperienceData);
+  
+      // set error message if corresponding field is empty
+      setErrorMessage((prevErrorMessage) => ({
+        ...prevErrorMessage,
+        jobTitle: experienceData.jobTitle.trim() === "" ? "Provide a job title." : "",
+        companyName: experienceData.companyName.trim() === "" ? "Provide a company name." : "",
+        companyPlace: experienceData.companyPlace.trim() === "" ? "Provide a company place." : "",
+        startDate: experienceData.startDate.trim() === "" ? "Provide a start date." : "",
+        endDate: experienceData.endDate.trim() === "" ? "Provide an end date." : "",
       }));
-
-      setExperienceKeySkillList([]);
-
-      setExperienceData((prevExperienceData) => ({
-        ...prevExperienceData,
-        jobTitle: "",
-        companyName: "",
-        companyPlace: "",
-        startDate: "",
-        endDate: "",
-        positionsFeatures: [],
-      }));
-      setFormStartDate("");
-      setFormEndDate("");
+  
+      // pass experience data to cv template
+      if (experienceData.jobTitle !== "" &&
+        experienceData.companyName !== "" &&
+        experienceData.companyPlace !== "" &&
+        experienceData.startDate !== "" &&
+        experienceData.endDate !== "") {
+  
+        dispatch(addExperience({
+          jobTitle: experienceData.jobTitle,
+          companyName: experienceData.companyName,
+          companyPlace: experienceData.companyPlace,
+          startDate: experienceData.startDate,
+          endDate: experienceData.endDate,
+          positionsFeatures: experienceKeySkillList
+        }));
+  
+        setExperienceKeySkillList([]);
+  
+        setExperienceData((prevExperienceData) => ({
+          ...prevExperienceData,
+          jobTitle: "",
+          companyName: "",
+          companyPlace: "",
+          startDate: "",
+          endDate: "",
+          positionsFeatures: [],
+        }));
+        setFormStartDate("");
+        setFormEndDate("");
+      };
     };
   };
 
-
+    
   // form document --------------------------------------------------------------------
   return (
     <div>
@@ -201,6 +210,7 @@ const CVExperienceFormComponent = () => {
 
       {/*_____________________ Submit Experience __________________________________*/}
       <ButtonAtom textOnButton="Add experience" onClick={sendExperienceData} look="btn btn-primary" />
+      {errorMaxExperiences && <p className="error-message">{errorMaxExperiences}</p>}
 
     </div>
   );

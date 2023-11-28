@@ -1,6 +1,7 @@
 import { useSelector } from "react-redux";
 
 import H2TitleAtom from "../components/Atoms/H2TitleAtom";
+import PersonalInfoCardComponent from "../components/Cards/PersonalInfoCardComponent";
 import ExperienceCardComponent from "../components/Cards/ExperienceCardComponent";
 import EducationCardComponent from "../components/Cards/EducationCardComponent";
 import SkillCardComponent from "../components/Cards/SkillCardComponent";
@@ -17,7 +18,6 @@ import { selectInterest } from "../features/interestSlice";
 
 const SummaryPage = () => {
   
-  //const personalInfos = useSelector(selec);
   const experiences = useSelector(selectExperience);
   const educations = useSelector(selectEducation);
   const skills = useSelector(selectSkill);
@@ -33,11 +33,7 @@ const SummaryPage = () => {
           <H2TitleAtom text="Personal Information" />
         </div>
         <div>
-          {experiences.map((experience) => (
-            <div className="single-card-container">
-              
-            </div>
-          ))}
+          <PersonalInfoCardComponent />
         </div>
       </div>
 

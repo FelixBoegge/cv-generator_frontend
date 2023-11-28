@@ -12,16 +12,13 @@ import FormSelectMolecule from "../Molecules/FormSelectMolecule";
 
 const CVPersonalInfoFormComponent = () => {
 
-  // REDUX
-  const dispatch = useDispatch();
-
   // personal data
   const [personalInfoData, setPersonalInfoData] = useState({
-    firstName: "",
-    lastName: "",
-    location: "",
-    stream: "",
-    profilePicture: null
+    firstName: useSelector(selectFirstName),
+    lastName: useSelector(selectLastName),
+    location: useSelector(selectLocation),
+    stream: useSelector(selectStream),
+    profilePicture: useSelector(selectPicture)
   });
 
   // error message
@@ -33,7 +30,9 @@ const CVPersonalInfoFormComponent = () => {
     profilePicture: null
   });
 
-  // handle info input changes 
+  const dispatch = useDispatch();
+
+  // update input changes
   const handleInputChange = (event) => {
     const { name, value } = event.target;
     setPersonalInfoData({ ...personalInfoData, [name]: value });
@@ -45,8 +44,9 @@ const CVPersonalInfoFormComponent = () => {
     }
   };
 
-  // save data to store
+  // save data to store, set error messages, reset local variables
   const sendPersonalData = (event) => {
+    event.preventDefault();
 
     // set error message if corresponding field is empty
     setErrorMessage((prevErrorMessage) => ({
