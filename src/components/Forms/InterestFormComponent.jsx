@@ -4,7 +4,7 @@ import { addInterest, selectInterest } from "../../features/interestSlice";
 
 import FormInputMolecule from "../Molecules/FormInputMolecule";
 
-import "../../styles/style.css";
+// import "../../styles/style.css";
 
 
 const InterestFormComponent = () => {
@@ -38,11 +38,11 @@ const InterestFormComponent = () => {
         setError("The interest name must not be empty.");
       } else {
         setError(""); // Clear error if data is correct
-  
+
         dispatch(addInterest({
           interestName: interestData.interestName
         }));
-  
+
         setInterestData({
           interestName: ""
         });
@@ -50,9 +50,18 @@ const InterestFormComponent = () => {
     };
   };
 
+  const [isHintShown, setIsHintShown] = useState(false);
 
   return (
     <div>
+      <div className="hint-info">
+        <div className="green-box" onClick={() => setIsHintShown(!isHintShown)}>
+          <span className="white-icon">!</span>
+          {isHintShown && <dialog open>
+            In the "Interests" section, it is mandatory to fill in at least one interest. Adding more interests you will do by pressing the "Add interest" button.
+          </dialog>}
+        </div>
+      </div>
       <FormInputMolecule
         id="interestName"
         onChange={handleInputChange}
