@@ -31,6 +31,7 @@ const SummaryPage = () => {
   const location = useSelector(selectLocation);
   const stream = useSelector(selectStream);
   const profilePicture = useSelector(selectPicture);
+
   const experiences = useSelector(selectExperience);
   const educations = useSelector(selectEducation);
   const skills = useSelector(selectSkill);
@@ -103,11 +104,11 @@ const SummaryPage = () => {
           <H2TitleAtom text="Education" />
         </div>
         <div>
-            {educations.map((education) => (
-              <div className="single-card-container">
-                <EducationCardComponent data={education} />
-              </div>
-            ))}
+          {educations.map((education) => (
+            <div className="single-card-container">
+              <EducationCardComponent data={education} />
+            </div>
+          ))}
         </div>
       </div>
 

@@ -9,6 +9,10 @@ import FormInputMolecule from "../Molecules/FormInputMolecule";
 import ProfilePictureUploader from "../ProfilePictureUploader";
 import ButtonAtom from "../Atoms/ButtonAtom";
 import FormSelectMolecule from "../Molecules/FormSelectMolecule";
+import LinkButtonAtom from "../Atoms/LinkButtonAtom";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowLeftLong } from '@fortawesome/free-solid-svg-icons';
+import { faArrowRightLong } from '@fortawesome/free-solid-svg-icons';
 
 const CVPersonalInfoFormComponent = () => {
 
@@ -74,7 +78,7 @@ const CVPersonalInfoFormComponent = () => {
 
   // form document 
   return (
-    <div className="h-100 p-5 mb-4 bg-body rounded-3">
+    <div >
 
       {/* Location */}
       <FormSelectMolecule
@@ -125,9 +129,30 @@ const CVPersonalInfoFormComponent = () => {
       {/* Profile Picture */}
       <ProfilePictureUploader onProfilePictureChange={handleInputChange} errorMessage={errorMessage.profilePicture} />
 
-      <ButtonAtom textOnButton="Save" onClick={sendPersonalData} look="btn btn-primary" />
-    </div>
 
+      {/*________________________ Submit Personal data __________________________________*/}
+      <div className="row align-items-center text-center">
+        <div className="col-auto ">
+          <LinkButtonAtom
+            textOnButton="Homepage"
+            iconLeft={<FontAwesomeIcon icon={faArrowLeftLong} />}
+            address="/"
+          />
+        </div>
+
+        <div className="col">
+          <ButtonAtom textOnButton="Save" onClick={sendPersonalData} look="btn btn-primary btn-lg" />
+        </div>
+
+        <div className="col-auto">
+          <LinkButtonAtom
+            textOnButton="Experience"
+            iconRight={<FontAwesomeIcon icon={faArrowRightLong} />}
+            address="/experience"
+          />
+        </div>
+      </div>
+    </div>
   )
 }
 

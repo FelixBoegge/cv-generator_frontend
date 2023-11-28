@@ -6,6 +6,10 @@ import ExperienceKeySkillComponent from "./ExperienceKeySkillComponent";
 
 import FormInputMolecule from "../Molecules/FormInputMolecule";
 import ButtonAtom from "../Atoms/ButtonAtom";
+import LinkButtonAtom from "../Atoms/LinkButtonAtom";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowLeftLong } from '@fortawesome/free-solid-svg-icons';
+import { faArrowRightLong } from '@fortawesome/free-solid-svg-icons';
 
 
 const CVExperienceFormComponent = () => {
@@ -85,7 +89,7 @@ const CVExperienceFormComponent = () => {
   // save data to store, set error messages, reset local variables
   const sendExperienceData = (event) => {
     event.preventDefault();
-    
+
     if (numberEperiences >= 3) {
       setErrorMaxExperiences("You reached the max. number of experiences.");
     } else {
@@ -94,7 +98,7 @@ const CVExperienceFormComponent = () => {
         positionsFeatures: experienceKeySkillList
       };
       setExperienceData(tmpExperienceData);
-  
+
       // set error message if corresponding field is empty
       setErrorMessage((prevErrorMessage) => ({
         ...prevErrorMessage,
@@ -104,14 +108,14 @@ const CVExperienceFormComponent = () => {
         startDate: experienceData.startDate.trim() === "" ? "Provide a start date." : "",
         endDate: experienceData.endDate.trim() === "" ? "Provide an end date." : "",
       }));
-  
+
       // pass experience data to cv template
       if (experienceData.jobTitle !== "" &&
         experienceData.companyName !== "" &&
         experienceData.companyPlace !== "" &&
         experienceData.startDate !== "" &&
         experienceData.endDate !== "") {
-  
+
         dispatch(addExperience({
           jobTitle: experienceData.jobTitle,
           companyName: experienceData.companyName,
@@ -120,10 +124,10 @@ const CVExperienceFormComponent = () => {
           endDate: experienceData.endDate,
           positionsFeatures: experienceKeySkillList
         }));
-  
+
         setExperienceKeySkillList([]);
         setErrorMaxKeySkills("");
-  
+
         setExperienceData((prevExperienceData) => ({
           ...prevExperienceData,
           jobTitle: "",
@@ -139,7 +143,7 @@ const CVExperienceFormComponent = () => {
     };
   };
 
-    
+
   // form document --------------------------------------------------------------------
   return (
     <div>
@@ -216,10 +220,29 @@ const CVExperienceFormComponent = () => {
       </div>
 
       {/*_____________________ Submit Experience __________________________________*/}
-      <ButtonAtom textOnButton="Add experience" onClick={sendExperienceData} look="btn btn-primary" />
-      {errorMaxExperiences && <p className="error-message">{errorMaxExperiences}</p>}
+      <div className="row align-items-center text-center">
+        <div className="col-auto ">
+          <LinkButtonAtom
+            textOnButton="Personal Info"
+            iconLeft={<FontAwesomeIcon icon={faArrowLeftLong} />}
+            address="/personal-info"
+          />
+        </div>
 
-    </div>
+        <div className="col">
+          <ButtonAtom textOnButton="Add experience" onClick={sendExperienceData} look="btn btn-primary btn-lg" />
+        </div>
+        {errorMaxExperiences && <p className="error-message">{errorMaxExperiences}</p>}
+
+        <div className="col-auto">
+          <LinkButtonAtom
+            textOnButton="Education"
+            iconRight={<FontAwesomeIcon icon={faArrowRightLong} />}
+            address="/education"
+          />
+        </div>
+      </div >
+    </div >
   );
 };
 

@@ -6,7 +6,10 @@ import EducationKeyModuleComponent from "./EducationKeyModuleComponent";
 
 import FormInputMolecule from "../Molecules/FormInputMolecule";
 import ButtonAtom from "../Atoms/ButtonAtom";
-
+import LinkButtonAtom from "../Atoms/LinkButtonAtom";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowLeftLong } from '@fortawesome/free-solid-svg-icons';
+import { faArrowRightLong } from '@fortawesome/free-solid-svg-icons';
 
 const CVEducationFormComponent = () => {
 
@@ -97,7 +100,7 @@ const CVEducationFormComponent = () => {
         keyModules: educationKeyModuleList
       };
       setEducationData(tmpEducationData);
-  
+
       // set error message if corresponding field is empty
       setErrorMessage((prevErrorMessage) => ({
         ...prevErrorMessage,
@@ -109,7 +112,7 @@ const CVEducationFormComponent = () => {
         endDate: educationData.endDate.trim() === "" ? "Provide an end date." : "",
         thesisTitle: educationData.thesisTitle.trim() === "" ? "Provid a thesis title." : "",
       }));
-  
+
       // pass experience data to cv template
       if (educationData.degree !== "" &&
         educationData.studyTitle !== "" &&
@@ -118,7 +121,7 @@ const CVEducationFormComponent = () => {
         educationData.startDate !== "" &&
         educationData.endDate !== "" &&
         educationData.thesisTitle !== "") {
-        
+
         dispatch(addEducation({
           degree: educationData.degree,
           studyTitle: educationData.studyTitle,
@@ -129,10 +132,10 @@ const CVEducationFormComponent = () => {
           thesisTitle: educationData.thesisTitle,
           keyModules: educationKeyModuleList
         }));
-        
+
         setEducationKeyModuleList([]);
         setErrorMaxKeyModules("");
-        
+
         setEducationData((prevEducationData) => ({
           ...prevEducationData,
           degree: "",
@@ -150,7 +153,7 @@ const CVEducationFormComponent = () => {
     };
   };
 
-    
+
 
 
   // form document ----------------------------------------------------------------------
@@ -254,10 +257,29 @@ const CVEducationFormComponent = () => {
       </div>
 
       {/*________________________ Submit Experience __________________________________*/}
-      <ButtonAtom textOnButton="Add education" onClick={sendEducationData} look="btn btn-primary" />
-      {errorMaxEducations && <p className="error-message">{errorMaxEducations}</p>}
+      <div className="row align-items-center text-center">
+        <div className="col-auto ">
+          <LinkButtonAtom
+            textOnButton="Experience"
+            iconLeft={<FontAwesomeIcon icon={faArrowLeftLong} />}
+            address="/experience"
+          />
+        </div>
 
-    </div>
+        <div className="col">
+          <ButtonAtom textOnButton="Add education" onClick={sendEducationData} look="btn btn-primary btn-lg" />
+          {errorMaxEducations && <p className="error-message">{errorMaxEducations}</p>}
+        </div>
+
+        <div className="col-auto">
+          <LinkButtonAtom
+            textOnButton="Skills"
+            iconRight={<FontAwesomeIcon icon={faArrowRightLong} />}
+            address="/skills"
+          />
+        </div>
+      </div>
+    </div >
   );
 };
 
