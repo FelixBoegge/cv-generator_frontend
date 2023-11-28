@@ -17,7 +17,7 @@ import { selectLanguage } from "../features/languageSlice";
 import { selectInterest } from "../features/interestSlice";
 
 const SummaryPage = () => {
-  
+
   const experiences = useSelector(selectExperience);
   const educations = useSelector(selectEducation);
   const skills = useSelector(selectSkill);
@@ -57,11 +57,11 @@ const SummaryPage = () => {
           <H2TitleAtom text="Education" />
         </div>
         <div>
-            {educations.map((education) => (
-              <div className="single-card-container">
-                <EducationCardComponent data={education} />
-              </div>
-            ))}
+          {educations.map((education) => (
+            <div className="single-card-container">
+              <EducationCardComponent data={education} />
+            </div>
+          ))}
         </div>
       </div>
 

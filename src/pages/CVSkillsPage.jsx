@@ -15,6 +15,10 @@ import { selectCertificate } from "../features/certificateSlice";
 import { selectLanguage } from "../features/languageSlice";
 import { selectInterest } from "../features/interestSlice";
 
+import LinkButtonAtom from "../components/Atoms/LinkButtonAtom";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowLeftLong, faArrowRightLong } from "@fortawesome/free-solid-svg-icons";
+import ButtonAtom from "../components/Atoms/ButtonAtom";
 
 const CVSkillsPage = () => {
 
@@ -25,9 +29,10 @@ const CVSkillsPage = () => {
 
 
   return (
-    <div>
+    <div className="container col-xl-10 col-xxl-8 px-4 py-5">
       {/*_____________________________________________ Skills ___________________________________________________*/}
       <div className="h-100 p-5 mb-4 bg-body rounded-3">
+        <div>
           <div className="hint-info">
             <H2TitleAtom text="Skills" />
             <div className="green-box">
@@ -46,8 +51,9 @@ const CVSkillsPage = () => {
 
         </div>
 
+
         {/*_____________________________________________ Certificate ______________________________________________*/}
-        <div className="h-100 p-5 mb-4 bg-body rounded-3">
+        <div>
           <div className="hint-info">
             <H2TitleAtom text="Certificates" />
             <div className="green-box">
@@ -62,14 +68,14 @@ const CVSkillsPage = () => {
               </div>
             </div>
           </div>
-         
+
           <CertificateFormComponent />
 
           {certificates.length > 0 && <CertificateCardComponent data={certificates} />}
         </div>
 
         {/*_____________________________________________ Language _________________________________________________*/}
-        <div className="h-100 p-5 mb-4 bg-body rounded-3">
+        <div>
           <div className="hint-info">
             <H2TitleAtom text="Languages" />
             <div className="green-box">
@@ -84,14 +90,14 @@ const CVSkillsPage = () => {
               </div>
             </div>
           </div>
-          
+
           <LanguageFormComponent />
 
           {languages.length > 0 && <LanguageCardComponent data={languages} />}
         </div>
 
         {/*_____________________________________________ Interest _________________________________________________*/}
-        <div className="h-100 p-5 mb-4 bg-body rounded-3">
+        <div>
           <div className="hint-info">
             <H2TitleAtom text="Interests" />
             <div className="green-box">
@@ -103,11 +109,35 @@ const CVSkillsPage = () => {
               </div>
             </div>
           </div>
-         
+
           <InterestFormComponent />
 
           {interests.length > 0 && <InterestCardComponent data={interests} />}
         </div>
+
+        {/*________________________ Submit Experience __________________________________*/}
+        <div className="row align-items-center text-center">
+          <div className="col-auto ">
+            <LinkButtonAtom
+              textOnButton="Education"
+              iconLeft={<FontAwesomeIcon icon={faArrowLeftLong} />}
+              address="/education"
+            />
+          </div>
+
+          <div className="col" >
+            <button className="btn btn-primary btn-lg" disabled>Disabled button</button>
+          </div>
+
+          <div className="col-auto">
+            <LinkButtonAtom
+              textOnButton="Summary"
+              iconRight={<FontAwesomeIcon icon={faArrowRightLong} />}
+              address="/summary"
+            />
+          </div>
+        </div>
+      </div>
     </div>
   )
 }
