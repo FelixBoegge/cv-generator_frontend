@@ -47,6 +47,7 @@ const CVExperienceFormComponent = () => {
   const dispatch = useDispatch();
 
   const numberEperiences = useSelector(selectExperience).length;
+  const [experienceId, setExperienceId] = useState(0);
 
   // convert date format to desired MM/yyyy
   const convertDate = (inputDate) => {
@@ -117,6 +118,7 @@ const CVExperienceFormComponent = () => {
         experienceData.endDate !== "") {
 
         dispatch(addExperience({
+          id: experienceId,
           jobTitle: experienceData.jobTitle,
           companyName: experienceData.companyName,
           companyPlace: experienceData.companyPlace,
@@ -125,6 +127,7 @@ const CVExperienceFormComponent = () => {
           positionsFeatures: experienceKeySkillList
         }));
 
+        setExperienceId(experienceId + 1);
         setExperienceKeySkillList([]);
         setErrorMaxKeySkills("");
 

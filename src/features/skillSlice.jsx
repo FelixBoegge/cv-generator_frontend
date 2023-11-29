@@ -6,13 +6,16 @@ export const skillSlice = createSlice({
   reducers: {
     addSkill: (state, action) => {
       state.push(action.payload);
+    },
+    deleteSkill: (state, action) => {
+      return state.filter(item => item.id !== action.payload);
     }
 
   }
 
 })
 
-export const { addSkill } = skillSlice.actions;
+export const { addSkill, deleteSkill } = skillSlice.actions;
 
 export const selectSkill = (state) => state.skill;
 

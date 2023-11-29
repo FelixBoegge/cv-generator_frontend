@@ -4,15 +4,11 @@ import { addCertificate } from "../../features/certificateSlice";
 
 import FormInputMolecule from "../Molecules/FormInputMolecule";
 
-// import "../../styles/style.css";
-
 
 const CertificateFormComponent = () => {
 
-  const [certificateData, setCertificateData] = useState({
-    certificateName: ""
-  });
-
+  const [certificateData, setCertificateData] = useState({ certificateName: "" });
+  const [certificateId, setCertificateId] = useState(0);
   const [error, setError] = useState("");
 
   const dispatch = useDispatch();
@@ -34,9 +30,12 @@ const CertificateFormComponent = () => {
       setError(""); // Clear error if data is correct
 
       dispatch(addCertificate({
+        id: certificateId,
         certificateName: certificateData.certificateName
       }));
 
+
+      setCertificateId(certificateId + 1);
       setCertificateData({
         certificateName: ""
       });

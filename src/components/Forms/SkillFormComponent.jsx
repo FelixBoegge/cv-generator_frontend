@@ -4,14 +4,11 @@ import { addSkill } from "../../features/skillSlice";
 
 import FormInputMolecule from "../Molecules/FormInputMolecule";
 
-// import "../../styles/style.css";
 
 const SkillFormComponent = () => {
 
-  const [skillData, setSkillData] = useState({
-    competenceName: ""
-  });
-
+  const [skillData, setSkillData] = useState({ competenceName: "" });
+  const [skillId, setSkillId] = useState(0);
   const [error, setError] = useState("");
 
   const dispatch = useDispatch();
@@ -33,9 +30,11 @@ const SkillFormComponent = () => {
       setError(""); // Clear error if data is correct
 
       dispatch(addSkill({
+        id: skillId,
         competenceName: skillData.competenceName
       }));
 
+      setSkillId(skillId + 1);
       setSkillData({
         competenceName: ""
       });

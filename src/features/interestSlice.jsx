@@ -6,13 +6,16 @@ export const interestSlice = createSlice({
   reducers: {
     addInterest: (state, action) => {
       state.push(action.payload);
+    },
+    deleteInterest: (state, action) => {
+      return state.filter(item => item.id !== action.payload);
     }
 
   }
 
 })
 
-export const { addInterest } = interestSlice.actions;
+export const { addInterest, deleteInterest } = interestSlice.actions;
 
 export const selectInterest = (state) => state.interest;
 

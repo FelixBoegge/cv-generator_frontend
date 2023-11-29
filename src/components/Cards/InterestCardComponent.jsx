@@ -1,6 +1,20 @@
 import "../../styles/Card.css";
+import { useDispatch } from "react-redux";
+
+import DeleteButtonSmall from "../Atoms/DeleteButtonSmall";
+import { deleteInterest } from "../../features/interestSlice";
+
 
 const InterestCardComponent = (props) => {
+
+  const dispatch = useDispatch();
+
+  const handleOnClickDelete = (event) => {
+    event.preventDefault();
+
+    dispatch(deleteInterest(props.data.id));
+  };
+
 
   return (
     <div className="skill-card-container">
@@ -8,10 +22,7 @@ const InterestCardComponent = (props) => {
         
           {props.data.map((interest) => (
             <li className="skills-list-item" key={interest.id}>{interest.interestName}
-              <span className="delete-button-small">
-                <div className="delete-button-small_stem"></div>
-                <div className="delete-button-small_stem right"></div>
-              </span>
+              <DeleteButtonSmall onClick={handleOnClickDelete} />
             </li>
           ))}
         </ul>

@@ -4,15 +4,11 @@ import { addInterest, selectInterest } from "../../features/interestSlice";
 
 import FormInputMolecule from "../Molecules/FormInputMolecule";
 
-// import "../../styles/style.css";
-
 
 const InterestFormComponent = () => {
 
-  const [interestData, setInterestData] = useState({
-    interestName: ""
-  });
-
+  const [interestData, setInterestData] = useState({ interestName: "" });
+  const [interestId, setInterestId] = useState(0);
   const [error, setError] = useState("");
   const [errorMaxInterest, setErrorMaxInterest] = useState("");
 
@@ -40,9 +36,11 @@ const InterestFormComponent = () => {
         setError(""); // Clear error if data is correct
 
         dispatch(addInterest({
+          id: interestId,
           interestName: interestData.interestName
         }));
 
+        setInterestId(interestId + 1);
         setInterestData({
           interestName: ""
         });

@@ -6,13 +6,16 @@ export const educationSlice = createSlice({
   reducers: {
     addEducation: (state, action) => {
       state.push(action.payload);
+    },
+    deleteEducation: (state, action) => {
+      return state.filter(item => item.id !== action.payload);
     }
 
   }
 
 })
 
-export const { addEducation } = educationSlice.actions;
+export const { addEducation, deleteEducation } = educationSlice.actions;
 
 export const selectEducation = (state) => state.education;
 

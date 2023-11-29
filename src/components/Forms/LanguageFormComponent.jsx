@@ -6,8 +6,6 @@ import ButtonAtom from "../Atoms/ButtonAtom";
 import FormInputMolecule from "../Molecules/FormInputMolecule";
 import FormSelectMolecule from "../Molecules/FormSelectMolecule";
 
-// import "../../styles/style.css";
-
 
 const LanguageFormComponent = () => {
 
@@ -15,7 +13,7 @@ const LanguageFormComponent = () => {
     languageType: "",
     languageLevel: "",
   });
-
+  const [languageId, setLanguageId] = useState(0);
   const [error, setError] = useState("");
 
   const dispatch = useDispatch();
@@ -37,10 +35,12 @@ const LanguageFormComponent = () => {
       setError(""); // Clear error if data is correct
 
       dispatch(addLanguage({
+        id: languageId,
         languageType: languageData.languageType,
         languageLevel: languageData.languageLevel
       }));
 
+      setLanguageId(languageId + 1);
       setLanguageData((prevLanguageData) => ({
         ...prevLanguageData,
         languageType: "",

@@ -1,14 +1,22 @@
 import "../../styles/Card.css";
-import "../../styles/Button.css";
+import { useDispatch } from "react-redux";
+
+import DeleteButton from "../Atoms/DeleteButton";
+import { deleteExperience } from "../../features/experienceSlice";
 
 const ExperienceCardComponent = (props) => {
 
+  const dispatch = useDispatch();
+
+  const handleOnClickDelete = (event) => {
+    event.preventDefault();
+
+    dispatch(deleteExperience(props.data.id));
+  };
+
   return (
     <div className="card-container">
-      <span className="delete-button">
-        <div className="delete-button_stem"></div>
-        <div className="delete-button_stem right"></div>
-      </span>
+      <DeleteButton onClick={handleOnClickDelete} />
       <div className="table">
         <div className="tr">
           <div className="left">{props.data.jobTitle}</div>

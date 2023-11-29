@@ -1,14 +1,23 @@
 import "../../styles/Card.css";
-import "../../styles/Button.css";
+import { useDispatch } from "react-redux";
+
+import DeleteButton from "../Atoms/DeleteButton";
+import { deleteEducation } from "../../features/educationSlice";
 
 const EducationCardComponent = (props) => {
 
+  const dispatch = useDispatch();
+
+  const handleOnClickDelete = (event) => {
+    event.preventDefault();
+
+    dispatch(deleteEducation(props.data.id));
+  };
+
+
   return (
     <div className="card-container">
-      <span className="delete-button">
-        <div className="delete-button_stem"></div>
-        <div className="delete-button_stem right"></div>
-      </span>
+      <DeleteButton onClick={handleOnClickDelete} />
       <div className="table">
         <div className="tr">
           <div className="left">{props.data.degree} {props.data.studyTitle}</div>

@@ -6,13 +6,16 @@ export const languageSlice = createSlice({
   reducers: {
     addLanguage: (state, action) => {
       state.push(action.payload);
+    },
+    deleteLanguage: (state, action) => {
+      return state.filter(item => item.id !== action.payload);
     }
 
   }
 
 })
 
-export const { addLanguage } = languageSlice.actions;
+export const { addLanguage, deleteLanguage } = languageSlice.actions;
 
 export const selectLanguage = (state) => state.language;
 

@@ -50,6 +50,7 @@ const CVEducationFormComponent = () => {
   const dispatch = useDispatch();
 
   const numberEducations = useSelector(selectEducation).length;
+  const [educationId, setEducationId] = useState(0);
 
   // convert date format to desired MM/yyyy
   const convertDate = (inputDate) => {
@@ -123,6 +124,7 @@ const CVEducationFormComponent = () => {
         educationData.thesisTitle !== "") {
 
         dispatch(addEducation({
+          id: educationId,
           degree: educationData.degree,
           studyTitle: educationData.studyTitle,
           universityName: educationData.universityName,
@@ -133,6 +135,7 @@ const CVEducationFormComponent = () => {
           keyModules: educationKeyModuleList
         }));
 
+        setEducationId(educationId + 1);
         setEducationKeyModuleList([]);
         setErrorMaxKeyModules("");
 

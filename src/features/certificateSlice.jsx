@@ -8,7 +8,7 @@ export const certificateSlice = createSlice({
       state.push(action.payload);
     },
     deleteCertificate: (state, action) => {
-      state.remove(action.payload);
+      return state.filter(item => item.id !== action.payload);
     }
 
   }
