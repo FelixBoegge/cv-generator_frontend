@@ -4,6 +4,7 @@ import { useNavigate } from "react-router";
 import axios from "axios";
 
 import H2TitleAtom from "../components/Atoms/H2TitleAtom";
+import H2TitleWithLinkAtom from "../components/Atoms/H2TitleWithLinkAtom";
 import ButtonAtom from "../components/Atoms/ButtonAtom";
 
 import PersonalInfoCardComponent from "../components/Cards/PersonalInfoCardComponent";
@@ -115,7 +116,7 @@ const SummaryPage = () => {
       {/*____________________ Personal Information ____________________*/}
       <div className="h-100 p-5 mb-4 bg-body rounded-3">
         <div className="hint-info">
-          <H2TitleAtom text="Personal Information" />
+          <H2TitleWithLinkAtom text="Personal Information" address="/personal-info" />
         </div>
         <div>
           {(firstName !== "") && <PersonalInfoCardComponent />}
@@ -128,7 +129,7 @@ const SummaryPage = () => {
       {/*_________________________ Experience _________________________*/}
       <div className="h-100 p-5 mb-4 bg-body rounded-3">
         <div className="hint-info">
-          <H2TitleAtom text="Experience" />
+          <H2TitleWithLinkAtom text="Experience" address="/experience" />
         </div>
         <div>
           {experiences.map((experience) => (
@@ -145,7 +146,7 @@ const SummaryPage = () => {
       {/*_________________________ Education __________________________*/}
       <div className="h-100 p-5 mb-4 bg-body rounded-3">
         <div className="hint-info">
-          <H2TitleAtom text="Education" />
+          <H2TitleWithLinkAtom text="Education" address="/education" />
         </div>
         <div>
           {educations.map((education) => (
@@ -162,7 +163,7 @@ const SummaryPage = () => {
       {/*___________________________ Skills ___________________________*/}
       <div className="h-100 p-5 mb-4 bg-body rounded-3">
         <div className="hint-info">
-          <H2TitleAtom text="Skills" />
+          <H2TitleWithLinkAtom text="Skills" address="/skills" />
         </div>
         <div>{skills.length > 0 && <SkillCardComponent data={skills} />}</div>
         {errorMessageMissing.skills && (
@@ -173,7 +174,7 @@ const SummaryPage = () => {
       {/*________________________ Certificates ________________________*/}
       <div className="h-100 p-5 mb-4 bg-body rounded-3">
         <div className="hint-info">
-          <H2TitleAtom text="Certificates" />
+          <H2TitleWithLinkAtom text="Certificates" address="/skills" />
         </div>
         <div>
           {certificates.length > 0 && (
@@ -188,7 +189,7 @@ const SummaryPage = () => {
       {/*_________________________ Languages __________________________*/}
       <div className="h-100 p-5 mb-4 bg-body rounded-3">
         <div className="hint-info">
-          <H2TitleAtom text="Languages" />
+          <H2TitleWithLinkAtom text="Languages" address="/skills" />
         </div>
         <div>
           {languages.length > 0 && <LanguageCardComponent data={languages} />}
@@ -201,7 +202,7 @@ const SummaryPage = () => {
       {/*_________________________ Interests __________________________*/}
       <div className="h-100 p-5 mb-4 bg-body rounded-3">
         <div className="hint-info">
-          <H2TitleAtom text="Interests" />
+          <H2TitleWithLinkAtom text="Interests" address="/skills" />
         </div>
         <div>
           {interests.length > 0 && <InterestCardComponent data={interests} />}

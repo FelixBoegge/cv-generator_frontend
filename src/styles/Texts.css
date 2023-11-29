@@ -1,0 +1,8 @@
+.title-link {
+  text-decoration: none;
+  color: #222222;
+}
+
+.title-link:hover {
+  color: #555555;
+}

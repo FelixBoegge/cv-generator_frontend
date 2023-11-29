@@ -37,7 +37,7 @@ const EducationKeyModuleComponent = (props) => {
       label="Key module"
       errorMessage={error}
       useButton={true}
-      textOnButton="Add module"
+      textOnButton="add"
       onClickButton={passEducaitonKeyModuleData}
       lookButton="btn btn-success"
     />

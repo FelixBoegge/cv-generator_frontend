@@ -66,7 +66,7 @@ const SkillFormComponent = () => {
         label="Add skills"
         errorMessage={error}
         useButton={true}
-        textOnButton="Add skill"
+        textOnButton="add"
         onClickButton={sendSkillData}
         lookButton="btn btn-success"
       />

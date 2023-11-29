@@ -72,7 +72,7 @@ const InterestFormComponent = () => {
         label="Hobbies and interests:"
         errorMessage={error}
         useButton={true}
-        textOnButton="Add interest"
+        textOnButton="add"
         onClickButton={sendInterestData}
         lookButton="btn btn-success"
       />

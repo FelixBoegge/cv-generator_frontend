@@ -71,7 +71,7 @@ const CertificateFormComponent = () => {
         label="Add certificates"
         errorMessage={error}
         useButton={true}
-        textOnButton="Add certificate"
+        textOnButton="add"
         onClickButton={sendCertificateData}
         lookButton="btn btn-success"
       />

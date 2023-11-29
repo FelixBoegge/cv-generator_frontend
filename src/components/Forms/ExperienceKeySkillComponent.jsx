@@ -37,7 +37,7 @@ const ExperienceKeySkillComponent = (props) => {
       label="Key skills"
       errorMessage={error}
       useButton={true}
-      textOnButton="Add skill"
+      textOnButton="add"
       onClickButton={passExperienceKeySkillData}
       lookButton="btn btn-success"
     />
