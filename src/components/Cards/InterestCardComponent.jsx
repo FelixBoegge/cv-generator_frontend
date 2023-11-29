@@ -9,20 +9,17 @@ const InterestCardComponent = (props) => {
 
   const dispatch = useDispatch();
 
-  const handleOnClickDelete = (event) => {
-    event.preventDefault();
-
-    dispatch(deleteInterest(props.data.id));
-  };
-
 
   return (
     <div className="skill-card-container">
         <ul>
-        
           {props.data.map((interest) => (
-            <li className="skills-list-item" key={interest.id}>{interest.interestName}
-              <DeleteButtonSmall onClick={handleOnClickDelete} />
+            <li className="skills-list-item" key={interest.id}>
+              {interest.interestName}
+              <DeleteButtonSmall onClick={(event) => {
+                event.preventDefault();
+                dispatch(deleteInterest(interest.id));
+              }} />
             </li>
           ))}
         </ul>

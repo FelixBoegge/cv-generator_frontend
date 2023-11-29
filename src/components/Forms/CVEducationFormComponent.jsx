@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { addEducation, selectEducation } from "../../features/educationSlice";
+import { incrementEducationIdCounter, selectIdCounter } from "../../features/idCounterSlice";
 
 import EducationKeyModuleComponent from "./EducationKeyModuleComponent";
 
@@ -50,7 +51,7 @@ const CVEducationFormComponent = () => {
   const dispatch = useDispatch();
 
   const numberEducations = useSelector(selectEducation).length;
-  const [educationId, setEducationId] = useState(0);
+  const [educationId, setEducationId] = useState(useSelector(selectIdCounter).educationIdCounter);
 
   // convert date format to desired MM/yyyy
   const convertDate = (inputDate) => {
@@ -123,6 +124,8 @@ const CVEducationFormComponent = () => {
         educationData.endDate !== "" &&
         educationData.thesisTitle !== "") {
 
+        setEducationId(educationId + 1);
+
         dispatch(addEducation({
           id: educationId,
           degree: educationData.degree,
@@ -135,7 +138,7 @@ const CVEducationFormComponent = () => {
           keyModules: educationKeyModuleList
         }));
 
-        setEducationId(educationId + 1);
+        dispatch(incrementEducationIdCounter());
         setEducationKeyModuleList([]);
         setErrorMaxKeyModules("");
 

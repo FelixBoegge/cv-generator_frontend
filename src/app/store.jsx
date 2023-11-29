@@ -1,5 +1,4 @@
 import { configureStore } from '@reduxjs/toolkit';
-import counterReducer from '../features/counter/counterSlice';
 
 import personalInfoReducer from "../features/personalInfoSlice";
 import experienceReducer from "../features/experienceSlice";
@@ -7,7 +6,8 @@ import educationReducer from "../features/educationSlice";
 import skillReducer from "../features/skillSlice";
 import certificateReducer from "../features/certificateSlice";
 import languageReducer from "../features/languageSlice";
-import interestReducer from '../features/interestSlice';
+import interestReducer from "../features/interestSlice";
+import idCounterReducer from "../features/idCounterSlice";
 
 // WE MUST import store from './app/store'; IN index.js TO USE REACT!!!!!
 
@@ -15,14 +15,15 @@ import interestReducer from '../features/interestSlice';
 // we need to pass reducer as argument
 export default configureStore({
         reducer: {                  // - in here we pass reducers
-                counter: counterReducer,
                 personalInfo: personalInfoReducer,
                 experience: experienceReducer,
                 education: educationReducer,
                 skill: skillReducer,
                 certificate: certificateReducer,
                 language: languageReducer,
-                interest: interestReducer
+                interest: interestReducer,
+                idCounter: idCounterReducer
+
                 
                 // counter means we have state.counter section in Redux state object
                 // counterReducer is function which can update state.counter when dispatched

@@ -9,20 +9,17 @@ const LanguageCardComponent = (props) => {
 
   const dispatch = useDispatch();
 
-  const handleOnClickDelete = (event) => {
-    event.preventDefault();
-
-    dispatch(deleteLanguage(props.data.id));
-  };
-
 
   return (
     <div className="skill-card-container">
         <ul>
-        
           {props.data.map((language) => (
-            <li className="skills-list-item" key={language.id}>{language.languageType} - {language.languageLevel.toLowerCase()}
-              <DeleteButtonSmall onClick={handleOnClickDelete} />
+            <li className="skills-list-item" key={language.id}>
+              {language.languageType} - {language.languageLevel.toLowerCase()}
+              <DeleteButtonSmall onClick={(event) => {
+                event.preventDefault();
+                dispatch(deleteLanguage(language.id));
+              }} />
             </li>
           ))}
         </ul>

@@ -9,20 +9,17 @@ const CertificateCardComponent = (props) => {
 
   const dispatch = useDispatch();
 
-  const handleOnClickDelete = (event) => {
-    event.preventDefault();
-
-    dispatch(deleteCertificate(props.data.id));
-  };
-
 
   return (
     <div className="skill-card-container">
         <ul>
-        
           {props.data.map((certificate) => (
-            <li className="skills-list-item" key={certificate.id}>{certificate.certificateName}
-              <DeleteButtonSmall onClick={handleOnClickDelete} />
+            <li className="skills-list-item" key={certificate.id}>
+              {certificate.certificateName}
+              <DeleteButtonSmall onClick={(event) => {
+                event.preventDefault();
+                dispatch(deleteCertificate(certificate.id));
+              }} />
             </li>
           ))}
         </ul>

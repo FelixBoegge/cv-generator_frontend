@@ -1,14 +1,15 @@
 import { useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { addCertificate } from "../../features/certificateSlice";
 
 import FormInputMolecule from "../Molecules/FormInputMolecule";
+import { incrementCertificateIdCounter, selectIdCounter } from "../../features/idCounterSlice";
 
 
 const CertificateFormComponent = () => {
 
   const [certificateData, setCertificateData] = useState({ certificateName: "" });
-  const [certificateId, setCertificateId] = useState(0);
+  const [certificateId, setCertificateId] = useState(useSelector(selectIdCounter).certificateIdCounter);
   const [error, setError] = useState("");
 
   const dispatch = useDispatch();
@@ -29,13 +30,15 @@ const CertificateFormComponent = () => {
     } else {
       setError(""); // Clear error if data is correct
 
+      setCertificateId(certificateId + 1);
+
       dispatch(addCertificate({
         id: certificateId,
         certificateName: certificateData.certificateName
       }));
 
 
-      setCertificateId(certificateId + 1);
+      dispatch(incrementCertificateIdCounter());
       setCertificateData({
         certificateName: ""
       });

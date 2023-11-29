@@ -1,14 +1,15 @@
 import { useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { addSkill } from "../../features/skillSlice";
 
 import FormInputMolecule from "../Molecules/FormInputMolecule";
+import { incrementSkillIdCounter, selectIdCounter } from "../../features/idCounterSlice";
 
 
 const SkillFormComponent = () => {
 
   const [skillData, setSkillData] = useState({ competenceName: "" });
-  const [skillId, setSkillId] = useState(0);
+  const [skillId, setSkillId] = useState(useSelector(selectIdCounter).skillIdCounter);
   const [error, setError] = useState("");
 
   const dispatch = useDispatch();
@@ -29,12 +30,14 @@ const SkillFormComponent = () => {
     } else {
       setError(""); // Clear error if data is correct
 
+      setSkillId(skillId + 1);
+
       dispatch(addSkill({
         id: skillId,
         competenceName: skillData.competenceName
       }));
 
-      setSkillId(skillId + 1);
+      dispatch(incrementSkillIdCounter());
       setSkillData({
         competenceName: ""
       });

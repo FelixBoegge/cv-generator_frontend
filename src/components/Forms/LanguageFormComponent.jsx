@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { addLanguage } from "../../features/languageSlice";
 
 import ButtonAtom from "../Atoms/ButtonAtom";
 import FormInputMolecule from "../Molecules/FormInputMolecule";
 import FormSelectMolecule from "../Molecules/FormSelectMolecule";
+import { incrementLanguageIdCounter, selectIdCounter } from "../../features/idCounterSlice";
 
 
 const LanguageFormComponent = () => {
@@ -13,7 +14,7 @@ const LanguageFormComponent = () => {
     languageType: "",
     languageLevel: "",
   });
-  const [languageId, setLanguageId] = useState(0);
+  const [languageId, setLanguageId] = useState(useSelector(selectIdCounter).languageIdCounter);
   const [error, setError] = useState("");
 
   const dispatch = useDispatch();
@@ -34,13 +35,15 @@ const LanguageFormComponent = () => {
     } else {
       setError(""); // Clear error if data is correct
 
+      setLanguageId(languageId + 1);
+
       dispatch(addLanguage({
         id: languageId,
         languageType: languageData.languageType,
         languageLevel: languageData.languageLevel
       }));
 
-      setLanguageId(languageId + 1);
+      dispatch(incrementLanguageIdCounter());
       setLanguageData((prevLanguageData) => ({
         ...prevLanguageData,
         languageType: "",

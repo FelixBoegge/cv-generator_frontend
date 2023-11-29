@@ -9,20 +9,17 @@ const SkillCardComponent = (props) => {
 
   const dispatch = useDispatch();
 
-  const handleOnClickDelete = (event) => {
-    event.preventDefault();
-
-    dispatch(deleteSkill(props.data.id));
-  };
-
 
   return (
     <div className="skill-card-container">
-        <ul>
-        
+        <ul>      
           {props.data.map((skill) => (
-            <li className="skills-list-item" key={skill.id}>{skill.competenceName}
-              <DeleteButtonSmall onClick={handleOnClickDelete} />
+            <li className="skills-list-item" key={skill.id}>
+              {skill.competenceName}
+              <DeleteButtonSmall onClick={(event) => {
+                event.preventDefault();
+                dispatch(deleteSkill(skill.id));
+              }} />
             </li>
           ))}
         </ul>

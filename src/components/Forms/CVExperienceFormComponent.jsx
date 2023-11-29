@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { addExperience, selectExperience } from "../../features/experienceSlice";
+import { incrementExperienceIdCounter, selectIdCounter } from "../../features/idCounterSlice";
 
 import ExperienceKeySkillComponent from "./ExperienceKeySkillComponent";
-
 import FormInputMolecule from "../Molecules/FormInputMolecule";
 import ButtonAtom from "../Atoms/ButtonAtom";
 import LinkButtonAtom from "../Atoms/LinkButtonAtom";
@@ -47,7 +47,7 @@ const CVExperienceFormComponent = () => {
   const dispatch = useDispatch();
 
   const numberEperiences = useSelector(selectExperience).length;
-  const [experienceId, setExperienceId] = useState(0);
+  const [experienceId, setExperienceId] = useState(useSelector(selectIdCounter).experienceIdCounter);
 
   // convert date format to desired MM/yyyy
   const convertDate = (inputDate) => {
@@ -117,6 +117,8 @@ const CVExperienceFormComponent = () => {
         experienceData.startDate !== "" &&
         experienceData.endDate !== "") {
 
+        setExperienceId(experienceId + 1);
+
         dispatch(addExperience({
           id: experienceId,
           jobTitle: experienceData.jobTitle,
@@ -127,7 +129,7 @@ const CVExperienceFormComponent = () => {
           positionsFeatures: experienceKeySkillList
         }));
 
-        setExperienceId(experienceId + 1);
+        dispatch(incrementExperienceIdCounter());
         setExperienceKeySkillList([]);
         setErrorMaxKeySkills("");
 

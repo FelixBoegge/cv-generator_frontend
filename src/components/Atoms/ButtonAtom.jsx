@@ -6,7 +6,6 @@ const ButtonAtom = ({
     type,
     onClick
 }) => {
-    console.log(onClick);
     return (
         <button
             className={look}

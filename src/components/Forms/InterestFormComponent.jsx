@@ -3,12 +3,12 @@ import { useDispatch, useSelector } from "react-redux";
 import { addInterest, selectInterest } from "../../features/interestSlice";
 
 import FormInputMolecule from "../Molecules/FormInputMolecule";
-
+import { incrementInterestIdCounter, selectIdCounter } from "../../features/idCounterSlice";
 
 const InterestFormComponent = () => {
 
   const [interestData, setInterestData] = useState({ interestName: "" });
-  const [interestId, setInterestId] = useState(0);
+  const [interestId, setInterestId] = useState(useSelector(selectIdCounter).interestIdCounter);
   const [error, setError] = useState("");
   const [errorMaxInterest, setErrorMaxInterest] = useState("");
 
@@ -35,12 +35,14 @@ const InterestFormComponent = () => {
       } else {
         setError(""); // Clear error if data is correct
 
+        setInterestId(interestId + 1);
+
         dispatch(addInterest({
           id: interestId,
           interestName: interestData.interestName
         }));
 
-        setInterestId(interestId + 1);
+        dispatch(incrementInterestIdCounter());
         setInterestData({
           interestName: ""
         });
