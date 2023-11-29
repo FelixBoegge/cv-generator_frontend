@@ -1,19 +1,25 @@
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import {
   selectFirstName,
   selectLastName,
   selectLocation,
   selectProfilePicture,
   selectStream,
+  clearPersonalData
 } from "../../features/personalInfoSlice";
+import DeleteButton from "../Atoms/DeleteButton";
+
 
 const PersonalInfoCardComponent = () => {
+
   const firstName = useSelector(selectFirstName);
   const lastName = useSelector(selectLastName);
   const location = useSelector(selectLocation);
   const stream = useSelector(selectStream);
   // const profilePicture = useSelector(selectPicture);
   const profilePictureBase64 = useSelector(selectProfilePicture);
+
+  const dispatch = useDispatch();
 
   // Add <img> tag to display Base64 image
   const profilePictureElement = profilePictureBase64 ? (
@@ -24,13 +30,16 @@ const PersonalInfoCardComponent = () => {
     />
   ) : null;
 
+  const handleOnClickDelete = (event) => {
+    event.preventDefault();
+
+    dispatch(clearPersonalData());
+  };
+
+
   return (
     <div className="card-container">
-      <span className="delete-button">
-        <div className="delete-button_stem"></div>
-        <div className="delete-button_stem right"></div>
-      </span>
-
+      <DeleteButton onClick={handleOnClickDelete} />
       <div>
         {firstName} {lastName}
       </div>

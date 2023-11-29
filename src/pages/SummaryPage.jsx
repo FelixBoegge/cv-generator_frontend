@@ -69,7 +69,7 @@ const SummaryPage = () => {
       experience: experiences,
       education: educations,
       competence: skills,
-      certifcate: certificates,
+      certificate: certificates,
       language: languages,
       interest: interests,
     };
@@ -78,26 +78,13 @@ const SummaryPage = () => {
     setErrorMessageMissing((prevErrorMessageMissing) => ({
       ...prevErrorMessageMissing,
       personalData:
-        firstName === "" || lastName === "" || location === "" || stream === ""
-          ? "Please provide your personal data."
-          : "",
-      experiences:
-        experiences.length === 0
-          ? "Please provide at least one experience."
-          : "",
-      educations:
-        educations.length === 0 ? "Please provide at least one education." : "",
+        firstName === "" || lastName === "" || location === "" || stream === "" ? "Please provide your personal data." : "",
+      experiences: experiences.length === 0 ? "Please provide at least one experience." : "",
+      educations: educations.length === 0 ? "Please provide at least one education." : "",
       skills: skills.length === 0 ? "Please provide at least one skill." : "",
-      certificates:
-        certificates.length === 0
-          ? "Please provide at least one certificate."
-          : "",
-      languages:
-        languages.length === 0 ? "Please provide at least one language." : "",
-      interests:
-        interests.length === 0
-          ? "Please provide at least one hobby or interest."
-          : "",
+      certificates: certificates.length === 0 ? "Please provide at least one certificate." : "",
+      languages: languages.length === 0 ? "Please provide at least one language." : "",
+      interests: interests.length === 0 ? "Please provide at least one hobby or interest." : "",
     }));
 
     // make post request to backend, if all neccessary data is provided
@@ -131,7 +118,7 @@ const SummaryPage = () => {
           <H2TitleAtom text="Personal Information" />
         </div>
         <div>
-          <PersonalInfoCardComponent />
+          {(firstName !== "") && <PersonalInfoCardComponent />}
         </div>
         {errorMessageMissing.personalData && (
           <p className="error-message">{errorMessageMissing.personalData}</p>

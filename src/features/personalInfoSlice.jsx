@@ -27,12 +27,15 @@ export const personalInfoSlice = createSlice({
       // e.g. assign the ID of the saved image to the state.
       state.profilePicture = action.payload;
     },
-    resetFirsName: (state) => (state.firstName = ""),
-    resetLastName: (state) => (state.lastName = ""),
-    resetLocation: (state) => (state.location = ""),
-    resetStream: (state) => (state.stream = ""),
-    resetProfilePicture: (state) => (state.profilePicture = null),
-  },
+    clearPersonalData: (state) => {
+      state.firstName = "";
+      state.lastName = "";
+      state.location = "";
+      state.stream = "";
+      state.profilePicture = null;
+    }
+
+  }
 });
 
 export const {
@@ -41,18 +44,13 @@ export const {
   setLocation,
   setStream,
   setProfilePicture,
-  resetFirsName,
-  resetLastName,
-  resetLocation,
-  resetStream,
-  resetProfilePicture,
+  clearPersonalData
 } = personalInfoSlice.actions;
 
 export const selectFirstName = (state) => state.personalInfo.firstName;
 export const selectLastName = (state) => state.personalInfo.lastName;
 export const selectLocation = (state) => state.personalInfo.location;
 export const selectStream = (state) => state.personalInfo.stream;
-export const selectProfilePicture = (state) =>
-  state.personalInfo.profilePicture;
+export const selectProfilePicture = (state) => state.personalInfo.profilePicture;
 
 export default personalInfoSlice.reducer;

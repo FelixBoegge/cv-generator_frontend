@@ -1,12 +1,12 @@
 .card-container {
-  border: black solid 1px;
+  border: #ccc solid 1px;
   border-radius: 5px;
   padding: 1rem;
   margin: .7rem .5rem;
-  background-color: lightgray;
-  font-size: 1.3rem;
+  background-color: #fbfbfb;
+  font-size: 1.2rem;
   position: relative;
-  box-shadow: 8px 8px 15px black;
+  box-shadow: 6px 6px 15px black;
 }
 
 .table {
@@ -36,12 +36,12 @@
 }
 
 .skill-card-container {
-  border: black solid 1px;
+  border: #ccc solid 1px;
   border-radius: 5px;
   padding: .5rem;
   margin: 1.7rem .5rem;
-  background-color: lightgray;
-  font-size: 1rem;
+  background-color: #fbfbfb;
+  font-size: 1.2rem;
   position: relative;
   box-shadow: 5px 5px 10px black;
 }
