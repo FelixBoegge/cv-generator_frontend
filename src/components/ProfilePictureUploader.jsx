@@ -11,6 +11,7 @@ const ProfilePictureUploader = ({ onProfilePictureChange, errorMessage }) => {
   const [selectedFile, setSelectedFile] = useState(null);
   const [editor, setEditor] = useState(null);
   const [scale, setScale] = useState(1);
+  const [croppedBase64, setCroppedBase64] = useState(null);
   // const [roundedBlob, setRoundedBlob] = useState(null);
 
   const handleCvInputChange = async (e) => {
@@ -55,11 +56,28 @@ const ProfilePictureUploader = ({ onProfilePictureChange, errorMessage }) => {
       const roundedBlob = await cropImageToCircle(blob);
       // setRoundedBlob(roundedBlob);
 
-      const croppedFile = new File([roundedBlob], "croppedImage.png", {
-        type: "image/png",
-      });
+      // Konwersja do base64
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const base64Data = reader.result.split(",")[1];
+        setCroppedBase64(base64Data);
 
-      setSelectedFile(croppedFile);
+        // Przekazanie base64 dalej
+        onProfilePictureChange({
+          target: {
+            name: "profilePicture",
+            value: base64Data,
+          },
+        });
+      };
+
+      reader.readAsDataURL(roundedBlob);
+
+      // const croppedFile = new File([roundedBlob], "croppedImage.png", {
+      //   type: "image/png",
+      // });
+
+      // setSelectedFile(croppedFile);
 
       // // Adding an image to the body element
       // const image = new Image();
@@ -178,22 +196,24 @@ const ProfilePictureUploader = ({ onProfilePictureChange, errorMessage }) => {
           <button onClick={handleSave}>Save</button>
 
           <p>Size: {(selectedFile.size / (1024 * 1024)).toFixed(2)} MB</p>
-          <img
-            src={URL.createObjectURL(selectedFile)}
-            alt="Preview"
-            style={{
-              maxWidth: "15%",
-              height: "auto",
-              // border: "1px solid",
-              // borderColor: "black",
-            }}
-            // onClick={() => {
-            //   const newWindow = window.open();
-            //   newWindow.document.write(
-            //     '<img src="' + URL.createObjectURL(roundedBlob) + '" />'
-            //   );
-            // }}
-          />
+          {croppedBase64 && (
+            <img
+              src={`data:image/png;base64,${croppedBase64}`}
+              alt="Preview"
+              style={{
+                maxWidth: "15%",
+                height: "auto",
+                // border: "1px solid",
+                // borderColor: "black",
+              }}
+              // onClick={() => {
+              //   const newWindow = window.open();
+              //   newWindow.document.write(
+              //     '<img src="' + URL.createObjectURL(roundedBlob) + '" />'
+              //   );
+              // }}
+            />
+          )}
         </div>
       )}
     </div>
