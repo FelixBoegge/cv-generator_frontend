@@ -11,6 +11,7 @@ const ProfilePictureUploader = ({ onProfilePictureChange, errorMessage }) => {
   const [selectedFile, setSelectedFile] = useState(null);
   const [editor, setEditor] = useState(null);
   const [scale, setScale] = useState(1);
+  // const [roundedBlob, setRoundedBlob] = useState(null);
 
   const handleCvInputChange = async (e) => {
     const file = e.target.files[0];
@@ -22,7 +23,7 @@ const ProfilePictureUploader = ({ onProfilePictureChange, errorMessage }) => {
       const reader = new FileReader();
       reader.onload = async () => {
         const base64Data = reader.result.split(",")[1]; // Reading the Base64 content itself
-
+        console.log(base64Data);
         // Passing Base64 data instead of the file object itself
         onProfilePictureChange({
           target: {
@@ -52,12 +53,19 @@ const ProfilePictureUploader = ({ onProfilePictureChange, errorMessage }) => {
 
       // Cut to a circle
       const roundedBlob = await cropImageToCircle(blob);
+      // setRoundedBlob(roundedBlob);
 
       const croppedFile = new File([roundedBlob], "croppedImage.png", {
         type: "image/png",
       });
 
       setSelectedFile(croppedFile);
+
+      // // Adding an image to the body element
+      // const image = new Image();
+      // image.src = URL.createObjectURL(roundedBlob);
+      // document.body.appendChild(image);
+
       if (event && event.preventDefault) {
         event.preventDefault();
       }
@@ -179,6 +187,12 @@ const ProfilePictureUploader = ({ onProfilePictureChange, errorMessage }) => {
               // border: "1px solid",
               // borderColor: "black",
             }}
+            // onClick={() => {
+            //   const newWindow = window.open();
+            //   newWindow.document.write(
+            //     '<img src="' + URL.createObjectURL(roundedBlob) + '" />'
+            //   );
+            // }}
           />
         </div>
       )}
