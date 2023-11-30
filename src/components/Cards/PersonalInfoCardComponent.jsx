@@ -8,6 +8,7 @@ import {
   clearPersonalData
 } from "../../features/personalInfoSlice";
 import DeleteButton from "../Atoms/DeleteButton";
+import "../../styles/Card.css";
 
 
 const PersonalInfoCardComponent = () => {
@@ -40,14 +41,26 @@ const PersonalInfoCardComponent = () => {
   return (
     <div className="card-container">
       <DeleteButton onClick={handleOnClickDelete} />
-      <div>
-        {firstName} {lastName}
-      </div>
-      <div>{location.charAt(0) + location.substring(1).toLowerCase()}</div>
-      <div>{stream.charAt(0) + stream.substring(1).toLowerCase()}</div>
 
-      {/* Display the image instead of Base64 itself */}
-      <div>{profilePictureElement}</div>
+      <div className="row">
+        <div className="col-text">
+          <div className="key">Name:</div>
+          <div>{firstName} {lastName}</div>
+          <div className="key">Location:</div>
+          <div>{location.charAt(0) + location.substring(1).toLowerCase()}</div>
+          <div className="key">Stream:</div>
+          <div>{stream.charAt(0) + stream.substring(1).toLowerCase()}</div>
+        </div>
+          
+
+
+        <div className="col-img">
+          {/* Display the image instead of Base64 itself */}
+          <div className="img-container">{profilePictureElement}</div>
+        </div>
+
+      </div>
+
     </div>
   );
 };

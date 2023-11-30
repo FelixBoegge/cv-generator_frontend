@@ -32,6 +32,7 @@ const SummaryPage = () => {
   const apiPath = "http://localhost:8088/api/v1/cv-template";
   const navigate = useNavigate();
 
+  // error messages for missing entire input clusters
   const [errorMessageMissing, setErrorMessageMissing] = useState({
     personalData: "",
     experiences: "",
@@ -42,20 +43,14 @@ const SummaryPage = () => {
     interests: "",
   });
 
+  // fetch data from store
   const firstName = useSelector(selectFirstName);
   const lastName = useSelector(selectLastName);
   const location = useSelector(selectLocation);
   const stream = useSelector(selectStream);
   // const profilePicture = useSelector(selectPicture);
   const profilePictureBase64 = useSelector(selectProfilePicture);
-
-  const experiences = useSelector(selectExperience);
-  const educations = useSelector(selectEducation);
-  const skills = useSelector(selectSkill);
-  const certificates = useSelector(selectCertificate);
-  const languages = useSelector(selectLanguage);
-  const interests = useSelector(selectInterest);
-
+  
   const experiencesWithouIDs = [];
   const educationsWithouIDs = [];
   const skillsWithouIDs = [];
@@ -63,36 +58,60 @@ const SummaryPage = () => {
   const languagesWithouIDs = [];
   const interestsWithouIDs = [];
 
+  // remove IDs from all experiences
   useSelector(selectExperience).forEach(element => {
-    const companyTmp = { jobTitle: element.jobTitle, companyName: element.companyName, companyPlace: element.companyPlace, endDate: element.endDate, positionsFeatures: element.positionsFeatures, startDate: element.startDate }
-
+    const companyTmp = {
+      jobTitle: element.jobTitle,
+      companyName: element.companyName,
+      companyPlace: element.companyPlace,
+      endDate: element.endDate,
+      positionsFeatures: element.positionsFeatures,
+      startDate: element.startDate
+    }
     experiencesWithouIDs.push(companyTmp);
   });
 
+  // remove IDs from all educations
   useSelector(selectEducation).forEach(element => {
-    const educationTmp = { degree: element.degree, endDate: element.endDate, keyModules: element.keyModules, startDate: element.startDate, studyTitle: element.studyTitle, thesisTitle: element.thesisTitle, universityName: element.universityName, universityPlace: element.universityPlace }
-
+    const educationTmp = {
+      degree: element.degree,
+      endDate: element.endDate,
+      keyModules: element.keyModules,
+      startDate: element.startDate,
+      studyTitle: element.studyTitle,
+      thesisTitle: element.thesisTitle,
+      universityName: element.universityName,
+      universityPlace: element.universityPlace
+    }
     educationsWithouIDs.push(educationTmp);
   });
 
+  // remove IDs from all competences/skills
   useSelector(selectSkill).forEach(element => {
-    skillsWithouIDs.push(element.competenceName);
+    skillsWithouIDs.push({competenceName: element.competenceName});
   });
 
+  // remove IDs from all certificates
   useSelector(selectCertificate).forEach(element => {
-    certificatesWithouIDs.push(element.certificateName);
+    certificatesWithouIDs.push({certificateName: element.certificateName});
   });
 
+  // remove IDs from all languages
   useSelector(selectLanguage).forEach(element => {
-    const languageTmp = { languageType: element.languageType, languageLevel: element.languageLevel }
-
+    const languageTmp = {
+      languageType: element.languageType,
+      languageLevel: element.languageLevel
+    }
     languagesWithouIDs.push(languageTmp);
   });
+
+  // remove IDs from all interests
   useSelector(selectInterest).forEach(element => {
-    interestsWithouIDs.push(element.interestName);
+    interestsWithouIDs.push({interestName: element.interestName});
   });
 
 
+  // on click 'generate CV'
   const submitCV = (event) => {
     event.preventDefault();
 
@@ -116,12 +135,12 @@ const SummaryPage = () => {
       ...prevErrorMessageMissing,
       personalData:
         firstName === "" || lastName === "" || location === "" || stream === "" ? "Please provide your personal data." : "",
-      experiences: experiences.length === 0 ? "Please provide at least one experience." : "",
-      educations: educations.length === 0 ? "Please provide at least one education." : "",
-      skills: skills.length === 0 ? "Please provide at least one skill." : "",
-      certificates: certificates.length === 0 ? "Please provide at least one certificate." : "",
-      languages: languages.length === 0 ? "Please provide at least one language." : "",
-      interests: interests.length === 0 ? "Please provide at least one hobby or interest." : "",
+      experiences: experiencesWithouIDs.length === 0 ? "Please provide at least one experience." : "",
+      educations: educationsWithouIDs.length === 0 ? "Please provide at least one education." : "",
+      skills: skillsWithouIDs.length === 0 ? "Please provide at least one skill." : "",
+      certificates: certificatesWithouIDs.length === 0 ? "Please provide at least one certificate." : "",
+      languages: languagesWithouIDs.length === 0 ? "Please provide at least one language." : "",
+      interests: interestsWithouIDs.length === 0 ? "Please provide at least one hobby or interest." : "",
     }));
 
     // make post request to backend, if all neccessary data is provided
@@ -168,7 +187,7 @@ const SummaryPage = () => {
           <H2TitleWithLinkAtom text="Experience" address="/experience" />
         </div>
         <div>
-          {experiences.map((experience) => (
+          {experiencesWithouIDs.map((experience) => (
             <div className="single-card-container">
               <ExperienceCardComponent data={experience} />
             </div>
@@ -185,7 +204,7 @@ const SummaryPage = () => {
           <H2TitleWithLinkAtom text="Education" address="/education" />
         </div>
         <div>
-          {educations.map((education) => (
+          {educationsWithouIDs.map((education) => (
             <div className="single-card-container">
               <EducationCardComponent data={education} />
             </div>
@@ -201,7 +220,7 @@ const SummaryPage = () => {
         <div className="hint-info">
           <H2TitleWithLinkAtom text="Skills" address="/skills" />
         </div>
-        <div>{skills.length > 0 && <SkillCardComponent data={skills} />}</div>
+        <div>{skillsWithouIDs.length > 0 && <SkillCardComponent data={skillsWithouIDs} />}</div>
         {errorMessageMissing.skills && (
           <p className="error-message">{errorMessageMissing.skills}</p>
         )}
@@ -213,8 +232,8 @@ const SummaryPage = () => {
           <H2TitleWithLinkAtom text="Certificates" address="/skills" />
         </div>
         <div>
-          {certificates.length > 0 && (
-            <CertificateCardComponent data={certificates} />
+          {certificatesWithouIDs.length > 0 && (
+            <CertificateCardComponent data={certificatesWithouIDs} />
           )}
         </div>
         {errorMessageMissing.certificates && (
@@ -228,7 +247,7 @@ const SummaryPage = () => {
           <H2TitleWithLinkAtom text="Languages" address="/skills" />
         </div>
         <div>
-          {languages.length > 0 && <LanguageCardComponent data={languages} />}
+          {languagesWithouIDs.length > 0 && <LanguageCardComponent data={languagesWithouIDs} />}
         </div>
         {errorMessageMissing.languages && (
           <p className="error-message">{errorMessageMissing.languages}</p>
@@ -241,7 +260,7 @@ const SummaryPage = () => {
           <H2TitleWithLinkAtom text="Interests" address="/skills" />
         </div>
         <div>
-          {interests.length > 0 && <InterestCardComponent data={interests} />}
+          {interestsWithouIDs.length > 0 && <InterestCardComponent data={interestsWithouIDs} />}
         </div>
         {errorMessageMissing.interests && (
           <p className="error-message">{errorMessageMissing.interests}</p>
