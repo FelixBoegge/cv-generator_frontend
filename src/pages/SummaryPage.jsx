@@ -3,7 +3,6 @@ import { useSelector } from "react-redux";
 import { useNavigate } from "react-router";
 import axios from "axios";
 
-import H2TitleAtom from "../components/Atoms/H2TitleAtom";
 import H2TitleWithLinkAtom from "../components/Atoms/H2TitleWithLinkAtom";
 import ButtonAtom from "../components/Atoms/ButtonAtom";
 
