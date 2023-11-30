@@ -56,6 +56,43 @@ const SummaryPage = () => {
   const languages = useSelector(selectLanguage);
   const interests = useSelector(selectInterest);
 
+  const experiencesWithouIDs = [];
+  const educationsWithouIDs = [];
+  const skillsWithouIDs = [];
+  const certificatesWithouIDs = [];
+  const languagesWithouIDs = [];
+  const interestsWithouIDs = [];
+
+  useSelector(selectExperience).forEach(element => {
+    const companyTmp = { jobTitle: element.jobTitle, companyName: element.companyName, companyPlace: element.companyPlace, endDate: element.endDate, positionsFeatures: element.positionsFeatures, startDate: element.startDate }
+
+    experiencesWithouIDs.push(companyTmp);
+  });
+
+  useSelector(selectEducation).forEach(element => {
+    const educationTmp = { degree: element.degree, endDate: element.endDate, keyModules: element.keyModules, startDate: element.startDate, studyTitle: element.studyTitle, thesisTitle: element.thesisTitle, universityName: element.universityName, universityPlace: element.universityPlace }
+
+    educationsWithouIDs.push(educationTmp);
+  });
+
+  useSelector(selectSkill).forEach(element => {
+    skillsWithouIDs.push(element.competenceName);
+  });
+
+  useSelector(selectCertificate).forEach(element => {
+    certificatesWithouIDs.push(element.certificateName);
+  });
+
+  useSelector(selectLanguage).forEach(element => {
+    const languageTmp = { languageType: element.languageType, languageLevel: element.languageLevel }
+
+    languagesWithouIDs.push(languageTmp);
+  });
+  useSelector(selectInterest).forEach(element => {
+    interestsWithouIDs.push(element.interestName);
+  });
+
+
   const submitCV = (event) => {
     event.preventDefault();
 
@@ -66,12 +103,12 @@ const SummaryPage = () => {
       location: location,
       stream: stream,
       profilePicture: null,
-      experience: experiences,
-      education: educations,
-      competence: skills,
-      certificate: certificates,
-      language: languages,
-      interest: interests,
+      experience: experiencesWithouIDs,
+      education: educationsWithouIDs,
+      competence: skillsWithouIDs,
+      certificate: certificatesWithouIDs,
+      language: languagesWithouIDs,
+      interest: interestsWithouIDs,
     };
 
     // set error messages, if data is not provided
