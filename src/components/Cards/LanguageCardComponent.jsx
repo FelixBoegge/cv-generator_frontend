@@ -15,7 +15,7 @@ const LanguageCardComponent = (props) => {
         <ul>
           {props.data.map((language) => (
             <li className="skills-list-item" key={language.id}>
-              {language.languageType} - {language.languageLevel.toLowerCase()}
+              {language.languageType} - {language.languageLevel}
               <DeleteButtonSmall onClick={(event) => {
                 event.preventDefault();
                 dispatch(deleteLanguage(language.id));
