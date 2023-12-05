@@ -1,52 +1,101 @@
 import { Link } from "react-router-dom";
+import { useSelector } from "react-redux";
 import "../styles/NavSidebar.css";
+
+import { selectFirstName, selectLastName, selectLocation, selectStream, selectProfilePicture } from "../features/personalInfoSlice";
+import { selectExperience } from "../features/experienceSlice";
+import { selectEducation } from "../features/educationSlice";
+import { selectSkill } from "../features/skillSlice";
+import { selectCertificate } from "../features/certificateSlice";
+import { selectLanguage } from "../features/languageSlice";
+import { selectInterest } from "../features/interestSlice";
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSquareCheck } from '@fortawesome/free-solid-svg-icons';
 
+
+
 const NavSidebar = () => {
+
+  const hasFirstName = useSelector(selectFirstName).length > 0;
+  const hasLastName = useSelector(selectLastName).length > 0;
+  const hasLocation = useSelector(selectLocation).length > 0;
+  const hasStream = useSelector(selectStream).length > 0;
+  const hasProfilePicture = useSelector(selectProfilePicture) !== null;
+  const hasExperiences = useSelector(selectExperience).length > 0;
+  const hasEducations = useSelector(selectEducation).length > 0;
+  const hasSkills = useSelector(selectSkill).length > 0;
+  const hasCertificates = useSelector(selectCertificate).length > 0;
+  const hasLanguages = useSelector(selectLanguage).length > 0;
+  const hasInterests = useSelector(selectInterest).length > 0;
+
   return (
     <div id="navsidebar-container">
 
       <Link to="/" className="link">
-        <div class="d-flex w-100 align-items-center justify-content-between">
+        <div className="d-flex w-100 align-items-center justify-content-between">
           Home
-          <FontAwesomeIcon icon={faSquareCheck} />
         </div>
       </Link>
 
       <Link to="/personal-info" className="link">
-        <div class="d-flex w-100 align-items-center justify-content-between">
+        <div className="d-flex w-100 align-items-center justify-content-between">
           Personal Information
-          <FontAwesomeIcon icon={faSquareCheck} />
+          <FontAwesomeIcon
+            icon={faSquareCheck}
+            style={{ color: hasFirstName && hasLastName && hasLocation && hasStream && hasProfilePicture ? 'green' : '' }}
+          />
         </div>
       </Link>
 
       <Link to="/experience" className="link">
-        <div class="d-flex w-100 align-items-center justify-content-between">
+        <div className="d-flex w-100 align-items-center justify-content-between">
           Experience
-          <FontAwesomeIcon icon={faSquareCheck} />
+          <FontAwesomeIcon
+            icon={faSquareCheck}
+            style={{ color: hasExperiences ? 'green' : '' }}
+          />
         </div>
       </Link>
 
       <Link to="/education" className="link">
-        <div class="d-flex w-100 align-items-center justify-content-between">
+        <div className="d-flex w-100 align-items-center justify-content-between">
           Education
-          <FontAwesomeIcon icon={faSquareCheck} />
+          <FontAwesomeIcon
+            icon={faSquareCheck}
+            style={{ color: hasEducations ? 'green' : '' }}
+          />
         </div>
       </Link>
 
       <Link to="/skills" className="link">
-        <div class="d-flex w-100 align-items-center justify-content-between">
+        <div className="d-flex w-100 align-items-center justify-content-between">
           Skills
-          <FontAwesomeIcon icon={faSquareCheck} />
+          <FontAwesomeIcon
+            icon={faSquareCheck}
+            style={{ color: hasSkills && hasCertificates && hasLanguages && hasInterests ? 'green' : '' }}
+          />
         </div>
       </Link>
 
       <Link to="/summary" className="link">
-        <div class="d-flex w-100 align-items-center justify-content-between">
+        <div className="d-flex w-100 align-items-center justify-content-between">
           Summary
-          <FontAwesomeIcon icon={faSquareCheck} />
+          <FontAwesomeIcon
+            icon={faSquareCheck}
+            style={{ color:
+              hasFirstName &&
+              hasLastName &&
+              hasLocation &&
+              hasStream &&
+              hasProfilePicture &&
+              hasExperiences &&
+              hasEducations&&
+              hasSkills &&
+              hasCertificates &&
+              hasLanguages &&
+              hasInterests ? 'green' : '' }}
+          />
         </div>
       </Link>
 

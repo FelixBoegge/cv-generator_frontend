@@ -20,7 +20,10 @@ const FormInputMolecule = ({
     useButton,
     textOnButton,
     onClickButton,
-    lookButton
+    lookButton,
+    min,
+    max
+
 }) => {
     return (
         <div className="mb-3">
@@ -32,7 +35,7 @@ const FormInputMolecule = ({
                         <TextAreaAtom id={id} onChange={onChange} name={name} placeholder={placeholder} value={value}
                         />
                         :
-                        <InputAtom id={id} onChange={onChange} type={type} name={name} value={value} placeholder={placeholder} accept={accept} />}
+                        <InputAtom id={id} onChange={onChange} type={type} name={name} value={value} placeholder={placeholder} accept={accept} min={min} max={max} />}
                 </div>
                 {useButton &&
                     <div className="col-sm-auto d-sm-block">

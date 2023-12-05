@@ -42,7 +42,7 @@ const PersonalInfoCardComponent = () => {
     <div className="card-container">
       <DeleteButton onClick={handleOnClickDelete} />
 
-      <div className="row">
+      <div className="row-card">
         <div className="col-text">
           <div className="key">Name:</div>
           <div>{firstName} {lastName}</div>

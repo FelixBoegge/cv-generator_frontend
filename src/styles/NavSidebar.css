@@ -28,3 +28,7 @@
 .link:active {
   background-color: whitesmoke;
 }
+
+.green {
+  color: green;
+}

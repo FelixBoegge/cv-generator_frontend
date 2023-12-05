@@ -2,7 +2,9 @@ import { configureStore } from '@reduxjs/toolkit';
 
 import personalInfoReducer from "../features/personalInfoSlice";
 import experienceReducer from "../features/experienceSlice";
+import experienceDraftReducer from '../features/experienceDraftSlice';
 import educationReducer from "../features/educationSlice";
+import educationDraftReducer from "../features/educationDraftSlice";
 import skillReducer from "../features/skillSlice";
 import certificateReducer from "../features/certificateSlice";
 import languageReducer from "../features/languageSlice";
@@ -17,7 +19,9 @@ export default configureStore({
         reducer: {                  // - in here we pass reducers
                 personalInfo: personalInfoReducer,
                 experience: experienceReducer,
+                experienceDraft: experienceDraftReducer,
                 education: educationReducer,
+                educationDraft: educationDraftReducer,
                 skill: skillReducer,
                 certificate: certificateReducer,
                 language: languageReducer,

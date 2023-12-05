@@ -64,9 +64,9 @@ const SummaryPage = () => {
       jobTitle: element.jobTitle,
       companyName: element.companyName,
       companyPlace: element.companyPlace,
+      startDate: element.startDate,
       endDate: element.endDate,
-      positionsFeatures: element.positionsFeatures,
-      startDate: element.startDate
+      positionsFeatures: element.positionsFeatures
     }
     experiencesWithouIDs.push(companyTmp);
   });
@@ -75,13 +75,13 @@ const SummaryPage = () => {
   useSelector(selectEducation).forEach(element => {
     const educationTmp = {
       degree: element.degree,
-      endDate: element.endDate,
-      keyModules: element.keyModules,
-      startDate: element.startDate,
       studyTitle: element.studyTitle,
-      thesisTitle: element.thesisTitle,
       universityName: element.universityName,
-      universityPlace: element.universityPlace
+      universityPlace: element.universityPlace,
+      thesisTitle: element.thesisTitle,
+      startDate: element.startDate,
+      endDate: element.endDate,
+      keyModules: element.keyModules
     }
     educationsWithouIDs.push(educationTmp);
   });

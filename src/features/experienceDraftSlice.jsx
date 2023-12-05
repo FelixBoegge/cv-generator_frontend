@@ -1,0 +1,61 @@
+import { createSlice } from "@reduxjs/toolkit";
+
+export const experienceDraftSlice = createSlice({
+  name: "experienceDraft",
+  initialState: {
+    jobTitle: "",
+    companyName: "",
+    companyPlace: "",
+    startDate: "",
+    endDate: "",
+    positionsFeatures: []
+  },
+  reducers: {
+    setJobTitle: (state, action) => {
+      state.jobTitle = action.payload;
+    },
+    setCompanyName: (state, action) => {
+      state.companyName = action.payload;
+    },
+    setCompanyPlace: (state, action) => {
+      state.companyPlace = action.payload;
+    },
+    setStartDate: (state, action) => {
+      state.startDate = action.payload;
+    },
+    setEndDate: (state, action) => {
+      state.endDate = action.payload;
+    },
+    setPositionsFeatures: (state, action) => {
+      state.positionsFeatures = action.payload;
+    },
+    addPositionFeature: (state, action) => {
+      state.positionsFeatures.push(action.payload);
+    },
+    clearPositionsFeatures: (state) => {
+      state.positionsFeatures = [];
+    }
+
+  }
+
+});
+
+export const {
+  setJobTitle,
+  setCompanyName,
+  setCompanyPlace,
+  setStartDate,
+  setEndDate,
+  setPositionsFeatures,
+  addPositionFeature,
+  clearPositionsFeatures
+} = experienceDraftSlice.actions;
+
+export const selectDraftJobTitle = (state) => state.experienceDraft.jobTitle;
+export const selectDraftCompanyName = (state) => state.experienceDraft.companyName;
+export const selectDraftCompanyPlace = (state) => state.experienceDraft.companyPlace;
+export const selectDraftStartDate = (state) => state.experienceDraft.startDate;
+export const selectDraftEndDate = (state) => state.experienceDraft.endDate;
+export const selectDraftPositionsFeatures = (state) => state.experienceDraft.positionsFeatures;
+
+export default experienceDraftSlice.reducer;

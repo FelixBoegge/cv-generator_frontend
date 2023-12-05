@@ -89,7 +89,7 @@ const LanguageFormComponent = () => {
             value={languageData.languageLevel}
             onChange={handleInputChange}
             label="Level"
-            options={["C2", "C1", "B2", "B1", "A2", "A1"]}
+            options={["C2", "C1", "B2", "B1"]}
             errorMessage={null}
           />
         </div>

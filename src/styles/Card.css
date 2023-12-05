@@ -52,7 +52,7 @@
   margin: px 0px;
 }
 
-.row {
+.row-card {
   display: grid;
   grid-template-columns: 50% auto;
   gap: 10px;
