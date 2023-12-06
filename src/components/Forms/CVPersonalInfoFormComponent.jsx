@@ -21,6 +21,8 @@ import LinkButtonAtom from "../Atoms/LinkButtonAtom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeftLong } from "@fortawesome/free-solid-svg-icons";
 import { faArrowRightLong } from "@fortawesome/free-solid-svg-icons";
+import { toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const CVPersonalInfoFormComponent = () => {
   // personal data
@@ -79,7 +81,7 @@ const CVPersonalInfoFormComponent = () => {
         personalInfoData.profilePicture === null ? "Add profile picture." : "",
     }));
 
-    // pass personal data to stor
+    // pass personal data to store
     if (
       personalInfoData.firstName !== "" &&
       personalInfoData.lastName !== "" &&
@@ -92,7 +94,15 @@ const CVPersonalInfoFormComponent = () => {
       dispatch(setLocation(personalInfoData.location));
       dispatch(setStream(personalInfoData.stream));
       dispatch(setProfilePicture(personalInfoData.profilePicture));
-    }
+
+      toast.info("Personal Information was successfully submitted.", {
+        position: toast.POSITION.TOP_CENTER,
+        autoClose: 2000,
+        hideProgressBar: true,
+        style: { background: 'lightgreen' }
+
+      });
+    };
   };
 
   // form document
