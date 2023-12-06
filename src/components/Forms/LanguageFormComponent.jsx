@@ -76,9 +76,9 @@ const LanguageFormComponent = () => {
             onChange={handleInputChange}
             type="text"
             name="languageType"
-            placeholder="english"
+            placeholder="next language"
             value={languageData.languageType}
-            label="Language"
+            /* label="Language" */
             errorMessage={null}
           />
         </div>
@@ -88,14 +88,14 @@ const LanguageFormComponent = () => {
             name="languageLevel"
             value={languageData.languageLevel}
             onChange={handleInputChange}
-            label="Level"
+            /* label="Level" */
             options={["C2", "C1", "B2", "B1"]}
             errorMessage={null}
           />
         </div>
         <div className="col-md-auto d-md-block">
           <div className="mb-3">
-            <ButtonAtom textOnButton="add" onClick={sendLanguageData} look="btn btn-success" />
+            <ButtonAtom textOnButton="add" onClick={sendLanguageData} look="btn btn-success btn-black" />
           </div>
         </div>
         {error && <p className="error-message">{error}</p>}

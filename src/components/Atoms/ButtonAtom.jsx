@@ -2,6 +2,8 @@ import React from "react";
 
 const ButtonAtom = ({
     textOnButton,
+    className,
+    id,
     look,
     type,
     onClick

@@ -67,14 +67,14 @@ const InterestFormComponent = () => {
         onChange={handleInputChange}
         type="text"
         name="interestName"
-        placeholder="Suprise us!"
+        placeholder="next interest/ hobby"
         value={interestData.interestName}
-        label="Hobbies and interests:"
+        /* a */
         errorMessage={error}
         useButton={true}
         textOnButton="add"
         onClickButton={sendInterestData}
-        lookButton="btn btn-success"
+        lookButton="btn btn-success btn-black"
       />
       {errorMaxInterest && <p className="error-message">{errorMaxInterest}</p>}
       {/* <ButtonAtom textOnButton="Add interest" onClick={passInterestData} look="btn btn-primary" /> */}

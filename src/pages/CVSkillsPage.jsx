@@ -28,60 +28,60 @@ const CVSkillsPage = () => {
   const interests = useSelector(selectInterest);
 
   return (
-    <div className="container col-xl-10 col-xxl-8 px-4 py-5">
+    <div className="container col-xl-10 col-xxl-8 px-4 py-5 skill-container">
       {/*_____________________________________________ Skills ___________________________________________________*/}
-      <div className="h-100 p-5 mb-4 bg-body rounded-3">
-        <H2TitleAtom text="Skills" />
+      <div className="h-100 p-5 mb-4 bg-body rounded-3 col-skills">
+        {/* <H2TitleAtom text="Skills" /> */}
         <div>
           <SkillFormComponent />
-
           {skills.length > 0 && <SkillCardComponent data={skills} />}
-
         </div>
+      </div>
 
-
-        {/*_____________________________________________ Certificate ______________________________________________*/}
+      {/*_____________________________________________ Certificate ______________________________________________*/}
+      <div className="h-100 p-5 mb-4 bg-body rounded-3 col-skills">
         <div>
           <CertificateFormComponent />
-
           {certificates.length > 0 && <CertificateCardComponent data={certificates} />}
         </div>
+      </div>
 
-        {/*_____________________________________________ Language _________________________________________________*/}
+      {/*_____________________________________________ Language _________________________________________________*/}
+      <div className="h-100 p-5 mb-4 bg-body rounded-3 col-skills">
         <div>
           <LanguageFormComponent />
-
           {languages.length > 0 && <LanguageCardComponent data={languages} />}
         </div>
+      </div>
 
-        {/*_____________________________________________ Interest _________________________________________________*/}
+      {/*_____________________________________________ Interest _________________________________________________*/}
+      <div className="h-100 p-5 mb-4 bg-body rounded-3 col-skills">
         <div>
           <InterestFormComponent />
-
           {interests.length > 0 && <InterestCardComponent data={interests} />}
         </div>
+      </div>
 
-        {/*________________________ Submit Experience __________________________________*/}
-        <div className="row align-items-center text-center">
-          <div className="col-auto ">
-            <LinkButtonAtom
-              textOnButton="Education"
-              iconLeft={<FontAwesomeIcon icon={faArrowLeftLong} />}
-              address="/education"
-            />
-          </div>
+      {/*________________________ Submit Experience __________________________________*/}
+      <div className="row align-items-center text-center">
+        <div className="col-auto ">
+          <LinkButtonAtom
+            textOnButton="Education"
+            iconLeft={<FontAwesomeIcon icon={faArrowLeftLong} />}
+            address="/education"
+          />
+        </div>
 
-          <div className="col" >
-            <button className="btn btn-primary btn-lg" disabled>Disabled button</button>
-          </div>
+        <div className="col" >
+         {/*  <button className="btn btn-primary btn-lg" disabled>Disabled button</button> */}
+        </div>
 
-          <div className="col-auto">
-            <LinkButtonAtom
-              textOnButton="Summary"
-              iconRight={<FontAwesomeIcon icon={faArrowRightLong} />}
-              address="/summary"
-            />
-          </div>
+        <div className="col-auto">
+          <LinkButtonAtom
+            textOnButton="Summary"
+            iconRight={<FontAwesomeIcon icon={faArrowRightLong} />}
+            address="/summary"
+          />
         </div>
       </div>
     </div>

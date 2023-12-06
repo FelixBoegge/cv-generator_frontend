@@ -45,8 +45,8 @@
   background-color: red;
   border-radius: 10px;
   position: absolute;
-  top: 0px;
-  right: 0px;
+  top: 3px;
+  right: 28px;
   transition: .5s;
   box-shadow: 2px 2px 5px black;
 }
@@ -108,8 +108,8 @@
   background-color: blue;
   border-radius: 10px;
   position: absolute;
-  top: 0px;
-  right: -25px;
+  top: 3px;
+  right: 5px;
   transition: .5s;
   box-shadow: 2px 2px 5px black;
 }
@@ -123,4 +123,19 @@
 .edit-button-small-pen {
   color: white;
   font-size: .7rem;
+}
+
+#generate-cv-button {
+  width: 500px;
+}
+
+.btn-black {
+  background-color: #111;
+  border: 1px solid whitesmoke;
+  transition: .5s;
+}
+
+.btn-black:hover {
+  background-color: #555;
+  border: 1px solid #222;
 }

@@ -66,14 +66,14 @@ const CertificateFormComponent = () => {
         onChange={handleInputChange}
         type="text"
         name="certificateName"
-        placeholder="Protection of buildings from moisture, biological corrosion and fire"
+        placeholder="next certificate"
         value={certificateData.certificateName}
-        label="Add certificates"
+        /* label="Add certificates" */
         errorMessage={error}
         useButton={true}
         textOnButton="add"
         onClickButton={sendCertificateData}
-        lookButton="btn btn-success"
+        lookButton="btn btn-success btn-black"
       />
       {/* <ButtonAtom textOnButton="Add certificate" onClick={passCertificateData} look="btn btn-primary" /> */}
     </div>

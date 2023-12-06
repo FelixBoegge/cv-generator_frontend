@@ -61,14 +61,14 @@ const SkillFormComponent = () => {
         onChange={handleInputChange}
         type="text"
         name="competenceName"
-        placeholder="Negotiation skills"
+        placeholder="next skill"
         value={skillData.competenceName}
-        label="Add skills"
+        /* label="Skills" */
         errorMessage={error}
         useButton={true}
         textOnButton="add"
         onClickButton={sendSkillData}
-        lookButton="btn btn-success"
+        lookButton="btn btn-success btn-black"
       />
       {/* <ButtonAtom textOnButton="Add skill" onClick={passSkillData} look="btn btn-primary" /> */}
     </div>

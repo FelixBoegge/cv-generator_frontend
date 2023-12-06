@@ -28,6 +28,8 @@ import { selectCertificate } from "../features/certificateSlice";
 import { selectLanguage } from "../features/languageSlice";
 import { selectInterest } from "../features/interestSlice";
 
+import "../styles/style.css";
+
 const SummaryPage = () => {
   const apiPath = "http://localhost:8088/api/v1/cv-template";
   const navigate = useNavigate();
@@ -50,6 +52,13 @@ const SummaryPage = () => {
   const stream = useSelector(selectStream);
   // const profilePicture = useSelector(selectPicture);
   const profilePictureBase64 = useSelector(selectProfilePicture);
+
+  const experiences = useSelector(selectExperience);
+  const educations = useSelector(selectEducation);
+  const skills = useSelector(selectSkill);
+  const certificates = useSelector(selectCertificate);
+  const languages = useSelector(selectLanguage);
+  const interests = useSelector(selectInterest);
   
   const experiencesWithouIDs = [];
   const educationsWithouIDs = [];
@@ -145,13 +154,24 @@ const SummaryPage = () => {
 
     // make post request to backend, if all neccessary data is provided
     if (
-      errorMessageMissing.personalData === "" &&
+      firstName !== "" &&
+      lastName !== "" &&
+      location !== "" &&
+      stream !== "" &&
+      /* profilePicture !== null && */
+      experiences.length > 0 &&
+      educations.length > 0 &&
+      skills.length > 0 &&
+      certificates.length > 0 &&
+      languages.length > 0 &&
+      interests.length > 0
+      /* errorMessageMissing.personalData === "" &&
       errorMessageMissing.experiences === "" &&
       errorMessageMissing.educations === "" &&
       errorMessageMissing.skills === "" &&
       errorMessageMissing.certificates === "" &&
       errorMessageMissing.languages === "" &&
-      errorMessageMissing.interests === ""
+      errorMessageMissing.interests === "" */
     ) {
       axios
         .post(apiPath, JSON.stringify(CVData), {
@@ -187,7 +207,7 @@ const SummaryPage = () => {
           <H2TitleWithLinkAtom text="Experience" address="/experience" />
         </div>
         <div>
-          {experiencesWithouIDs.map((experience) => (
+          {experiences.map((experience) => (
             <div className="single-card-container">
               <ExperienceCardComponent data={experience} />
             </div>
@@ -204,7 +224,7 @@ const SummaryPage = () => {
           <H2TitleWithLinkAtom text="Education" address="/education" />
         </div>
         <div>
-          {educationsWithouIDs.map((education) => (
+          {educations.map((education) => (
             <div className="single-card-container">
               <EducationCardComponent data={education} />
             </div>
@@ -215,61 +235,66 @@ const SummaryPage = () => {
         )}
       </div>
 
-      {/*___________________________ Skills ___________________________*/}
-      <div className="h-100 p-5 mb-4 bg-body rounded-3">
-        <div className="hint-info">
-          <H2TitleWithLinkAtom text="Skills" address="/skills" />
-        </div>
-        <div>{skillsWithouIDs.length > 0 && <SkillCardComponent data={skillsWithouIDs} />}</div>
-        {errorMessageMissing.skills && (
-          <p className="error-message">{errorMessageMissing.skills}</p>
-        )}
-      </div>
+      <div className="skills-container">
 
-      {/*________________________ Certificates ________________________*/}
-      <div className="h-100 p-5 mb-4 bg-body rounded-3">
-        <div className="hint-info">
-          <H2TitleWithLinkAtom text="Certificates" address="/skills" />
-        </div>
-        <div>
-          {certificatesWithouIDs.length > 0 && (
-            <CertificateCardComponent data={certificatesWithouIDs} />
+        {/*___________________________ Skills ___________________________*/}
+        <div className="h-100 p-5 mb-4 bg-body rounded-3 col-skills">
+          <div className="hint-info">
+            <H2TitleWithLinkAtom text="Skills" address="/skills" />
+          </div>
+          <div>{skills.length > 0 && <SkillCardComponent data={skills} />}</div>
+          {errorMessageMissing.skills && (
+            <p className="error-message">{errorMessageMissing.skills}</p>
           )}
         </div>
-        {errorMessageMissing.certificates && (
-          <p className="error-message">{errorMessageMissing.certificates}</p>
-        )}
-      </div>
 
-      {/*_________________________ Languages __________________________*/}
-      <div className="h-100 p-5 mb-4 bg-body rounded-3">
-        <div className="hint-info">
-          <H2TitleWithLinkAtom text="Languages" address="/skills" />
+        {/*________________________ Certificates ________________________*/}
+        <div className="h-100 p-5 mb-4 bg-body rounded-3">
+          <div className="hint-info">
+            <H2TitleWithLinkAtom text="Certificates" address="/skills" />
+          </div>
+          <div>
+            {certificates.length > 0 && (
+              <CertificateCardComponent data={certificates} />
+            )}
+          </div>
+          {errorMessageMissing.certificates && (
+            <p className="error-message">{errorMessageMissing.certificates}</p>
+          )}
         </div>
-        <div>
-          {languagesWithouIDs.length > 0 && <LanguageCardComponent data={languagesWithouIDs} />}
-        </div>
-        {errorMessageMissing.languages && (
-          <p className="error-message">{errorMessageMissing.languages}</p>
-        )}
-      </div>
 
-      {/*_________________________ Interests __________________________*/}
-      <div className="h-100 p-5 mb-4 bg-body rounded-3">
-        <div className="hint-info">
-          <H2TitleWithLinkAtom text="Interests" address="/skills" />
+        {/*_________________________ Languages __________________________*/}
+        <div className="h-100 p-5 mb-4 bg-body rounded-3">
+          <div className="hint-info">
+            <H2TitleWithLinkAtom text="Languages" address="/skills" />
+          </div>
+          <div>
+            {languages.length > 0 && <LanguageCardComponent data={languages} />}
+          </div>
+          {errorMessageMissing.languages && (
+            <p className="error-message">{errorMessageMissing.languages}</p>
+          )}
         </div>
-        <div>
-          {interestsWithouIDs.length > 0 && <InterestCardComponent data={interestsWithouIDs} />}
+
+        {/*_________________________ Interests __________________________*/}
+        <div className="h-100 p-5 mb-4 bg-body rounded-3">
+          <div className="hint-info">
+            <H2TitleWithLinkAtom text="Interests" address="/skills" />
+          </div>
+          <div>
+            {interests.length > 0 && <InterestCardComponent data={interests} />}
+          </div>
+          {errorMessageMissing.interests && (
+            <p className="error-message">{errorMessageMissing.interests}</p>
+          )}
         </div>
-        {errorMessageMissing.interests && (
-          <p className="error-message">{errorMessageMissing.interests}</p>
-        )}
+
       </div>
 
       {/*__________________________ Submit ____________________________*/}
-      <div>
+      <div id="generate-cv-button-container">
         <ButtonAtom
+          id="generate-cv-button"
           textOnButton="Generate CV"
           onClick={submitCV}
           look="btn btn-primary"
