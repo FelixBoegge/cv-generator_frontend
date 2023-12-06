@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router";
 import axios from "axios";
@@ -33,6 +33,11 @@ import "../styles/style.css";
 const SummaryPage = () => {
   const apiPath = "http://localhost:8088/api/v1/cv-template";
   const navigate = useNavigate();
+
+  const personalDataElementRef = useRef(null);
+  const experienceDataElementRef = useRef(null);
+  const educationDataElementRef = useRef(null);
+  const skillsDataElementRef = useRef(null);
 
   // error messages for missing entire input clusters
   const [errorMessageMissing, setErrorMessageMissing] = useState({
@@ -152,6 +157,38 @@ const SummaryPage = () => {
       interests: interestsWithouIDs.length === 0 ? "Please provide at least one hobby or interest." : "",
     }));
 
+    if (personalDataElementRef && (firstName === "" || lastName === "" || location === "" || stream === "")) {
+      personalDataElementRef.current.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+      return;
+    }
+
+    if (experienceDataElementRef && experiences.length === 0) {
+      experienceDataElementRef.current.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+      return;
+    }
+
+    if (educationDataElementRef && educations.length === 0) {
+      educationDataElementRef.current.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+      return;
+    }
+
+    if (skillsDataElementRef && (skills.length === 0 || certificates.length === 0 || languages.length === 0 || interests.length === 0)) {
+      skillsDataElementRef.current.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+      return;
+    }
+
     // make post request to backend, if all neccessary data is provided
     if (
       firstName !== "" &&
@@ -165,13 +202,6 @@ const SummaryPage = () => {
       certificates.length > 0 &&
       languages.length > 0 &&
       interests.length > 0
-      /* errorMessageMissing.personalData === "" &&
-      errorMessageMissing.experiences === "" &&
-      errorMessageMissing.educations === "" &&
-      errorMessageMissing.skills === "" &&
-      errorMessageMissing.certificates === "" &&
-      errorMessageMissing.languages === "" &&
-      errorMessageMissing.interests === "" */
     ) {
       axios
         .post(apiPath, JSON.stringify(CVData), {
@@ -189,7 +219,7 @@ const SummaryPage = () => {
   return (
     <div>
       {/*____________________ Personal Information ____________________*/}
-      <div className="h-100 p-5 mb-4 bg-body rounded-3">
+      <div ref={personalDataElementRef} className="h-100 p-5 mb-4 bg-body rounded-3">
         <div className="hint-info">
           <H2TitleWithLinkAtom text="Personal Information" address="/personal-info" />
         </div>
@@ -202,7 +232,7 @@ const SummaryPage = () => {
       </div>
 
       {/*_________________________ Experience _________________________*/}
-      <div className="h-100 p-5 mb-4 bg-body rounded-3">
+      <div ref={experienceDataElementRef} className="h-100 p-5 mb-4 bg-body rounded-3">
         <div className="hint-info">
           <H2TitleWithLinkAtom text="Experience" address="/experience" />
         </div>
@@ -219,7 +249,7 @@ const SummaryPage = () => {
       </div>
 
       {/*_________________________ Education __________________________*/}
-      <div className="h-100 p-5 mb-4 bg-body rounded-3">
+      <div ref={educationDataElementRef} className="h-100 p-5 mb-4 bg-body rounded-3">
         <div className="hint-info">
           <H2TitleWithLinkAtom text="Education" address="/education" />
         </div>
@@ -235,7 +265,7 @@ const SummaryPage = () => {
         )}
       </div>
 
-      <div className="skills-container">
+      <div ref={skillsDataElementRef} className="skills-container">
 
         {/*___________________________ Skills ___________________________*/}
         <div className="h-100 p-5 mb-4 bg-body rounded-3 col-skills">
