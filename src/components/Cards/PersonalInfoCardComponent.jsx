@@ -1,4 +1,6 @@
 import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
+
 import {
   selectFirstName,
   selectLastName,
@@ -8,6 +10,7 @@ import {
   clearPersonalData
 } from "../../features/personalInfoSlice";
 import DeleteButton from "../Atoms/DeleteButton";
+import EditButton from "../Atoms/EditButton";
 import "../../styles/Card.css";
 
 
@@ -21,6 +24,7 @@ const PersonalInfoCardComponent = () => {
   const profilePictureBase64 = useSelector(selectProfilePicture);
 
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   // Add <img> tag to display Base64 image
   const profilePictureElement = profilePictureBase64 ? (
@@ -37,10 +41,16 @@ const PersonalInfoCardComponent = () => {
     dispatch(clearPersonalData());
   };
 
+  const handleOnClickEdit = (event) => {
+    event.preventDefault();
+    navigate("/personal-info");
+  };
+
 
   return (
     <div className="card-container">
       <DeleteButton onClick={handleOnClickDelete} />
+      <EditButton onClick={handleOnClickEdit}/>
 
       <div className="row-card">
         <div className="col-text">

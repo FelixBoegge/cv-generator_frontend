@@ -3,10 +3,13 @@ import { useDispatch } from "react-redux";
 
 import DeleteButton from "../Atoms/DeleteButton";
 import { deleteEducation } from "../../features/educationSlice";
+import EditButton from "../Atoms/EditButton";
+import { useNavigate } from "react-router-dom";
 
 const EducationCardComponent = (props) => {
 
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const handleOnClickDelete = (event) => {
     event.preventDefault();
@@ -14,10 +17,16 @@ const EducationCardComponent = (props) => {
     dispatch(deleteEducation(props.data.id));
   };
 
+  const handleOnClickEdit = (event) => {
+    event.preventDefault();
+    navigate("/education");
+  };
 
   return (
     <div className="card-container">
       <DeleteButton onClick={handleOnClickDelete} />
+      <EditButton onClick={handleOnClickEdit}/>
+
       <div className="table">
         <div className="tr">
           <div className="left">{props.data.degree} {props.data.studyTitle}</div>

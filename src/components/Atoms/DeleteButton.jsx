@@ -9,7 +9,7 @@ const DeleteButton = ({ onClick }) => {
           <div className="delete-button_stem right"></div>
       </span>
     </div>
-  )
-}
+  );
+};
 
 export default DeleteButton;

@@ -19,17 +19,26 @@ import {
   selectDraftPositionsFeatures,
   selectDraftStartDate
 } from "../../features/experienceDraftSlice";
+import DateRangePicker from "../Molecules/DateRangePicker";
+import { error } from "jquery";
+import { format, parseISO } from "date-fns";
+
 
 
 const CVExperienceFormComponent = () => {
 
+  const dispatch = useDispatch();
+  //const experienceDraft = useSelector((state) => state.experienceDraft);
+
   // experience data
+  const startDateDraft = useSelector(selectDraftStartDate);
+  const endDateDraft = useSelector(selectDraftEndDate);
   const [experienceData, setExperienceData] = useState({
     jobTitle: useSelector(selectDraftJobTitle),
     companyName: useSelector(selectDraftCompanyName),
     companyPlace: useSelector(selectDraftCompanyPlace),
-    startDate: useSelector(selectDraftStartDate),
-    endDate: useSelector(selectDraftEndDate),
+    startDate: startDateDraft ? startDateDraft : "",
+    endDate: endDateDraft ? endDateDraft : "",
     positionsFeatures: useSelector(selectDraftPositionsFeatures)
   });
 
@@ -49,13 +58,12 @@ const CVExperienceFormComponent = () => {
   const [errorMaxExperiences, setErrorMaxExperiences] = useState("");
   const [errorMaxKeySkills, setErrorMaxKeySkills] = useState("");
 
-  const dispatch = useDispatch();
 
   const numberEperiences = useSelector(selectExperience).length;
   const numberDraftPositionFeatures = useSelector(selectDraftPositionsFeatures).length;
   const [experienceId, setExperienceId] = useState(useSelector(selectIdCounter).experienceIdCounter);
 
-  // convert date format to desired MM/yyyy
+  // convert date format to MM/yyyy
   const convertDateToMonthYear = (inputDate) => {
     const dateObject = new Date(inputDate);
     const month = dateObject.getMonth() + 1;
@@ -70,9 +78,13 @@ const CVExperienceFormComponent = () => {
     return outputDate;
   };
 
-  // date displayed in input calender (can't handle our MM/yyyy format)
+  // date displayed in input calender (can't handle MM/yyyy format)
   const [formStartDate, setFormStartDate] = useState(convertDateToYearMonth(useSelector(selectDraftStartDate)));
   const [formEndDate, setFormEndDate] = useState(convertDateToYearMonth(useSelector(selectDraftEndDate)));
+
+  /* useEffect(() => {
+    setExperienceData(experienceDraft);
+  }, [experienceDraft]); */
 
   // dispatches draft content to state
   useEffect(() => {
@@ -90,20 +102,45 @@ const CVExperienceFormComponent = () => {
   const handleInputChange = (event) => {
     const { name, value } = event.target;
     setErrorMessage({ ...errorMessage, [name]: "" });
+    setExperienceData({ ...experienceData, [name]: value });
     if (name === 'startDate') {
-      if (!experienceData.endDate || new Date(value) < new Date(experienceData.endDate)) {
+      //if (!experienceData.endDate || new Date(value) < new Date(experienceData.endDate)) {
         setExperienceData({ ...experienceData, [name]: convertDateToMonthYear(value) });
         setFormStartDate(value);
-      }
+      //}
     } else if (name === 'endDate') {
-      if (!experienceData.startDate || new Date(value) > new Date(experienceData.startDate)) {
+      //if (!experienceData.startDate || new Date(value) > new Date(experienceData.startDate)) {
         setExperienceData({ ...experienceData, [name]: convertDateToMonthYear(value) });
         setFormEndDate(value);
-      }  
+      //}  
     } else {
       setExperienceData({ ...experienceData, [name]: value });
     };
   };
+
+  /* const handleDateChange = ({ startDate, endDate }) => {
+    setExperienceData({
+      ...experienceData,
+      startDate: startDate && format(parseISO(startDate), 'MM/yyyy'),
+      endDate: endDate && format(parseISO(endDate), 'MM/yyyy')
+    });
+  };
+
+  const handleStartDateChange = (date) => {
+    const formattedDate = date ? date.toLocaleDateString('en-US', { month: '2-digit', year: 'numeric' }) : '';
+    setExperienceData({
+      ...experienceData,
+      startDate: formattedDate
+    });
+  };
+
+  const handleEndDateChange = (date) => {
+    const formattedDate = date ? date.toLocaleDateString('en-US', { month: '2-digit', year: 'numeric' }) : '';
+    setExperienceData({
+      ...experienceData,
+      endDate: formattedDate
+    });
+  }; */
 
   // add ExperienceKeySkill to Experience
   const addExperienceKeySkillToList = (newKeySkill) => {
@@ -136,8 +173,8 @@ const CVExperienceFormComponent = () => {
         jobTitle: experienceData.jobTitle.trim() === "" ? "Provide a job title." : "",
         companyName: experienceData.companyName.trim() === "" ? "Provide a company name." : "",
         companyPlace: experienceData.companyPlace.trim() === "" ? "Provide a company place." : "",
-        startDate: experienceData.startDate.trim() === "" ? "Provide a start date." : "",
-        endDate: experienceData.endDate.trim() === "" ? "Provide an end date." : "",
+        startDate: experienceData.startDate === "" ? "Provide a start date." : "",
+        endDate: experienceData.endDate === "" ? "Provide an end date." : "",
       }));
 
       // pass experience data to cv template
@@ -189,7 +226,7 @@ const CVExperienceFormComponent = () => {
         onChange={handleInputChange}
         type="text"
         name="jobTitle"
-        placeholder="Junior frontend engineer"
+        placeholder="job title"
         value={experienceData.jobTitle}
         label="Job title"
         errorMessage={errorMessage.jobTitle}
@@ -201,7 +238,7 @@ const CVExperienceFormComponent = () => {
         onChange={handleInputChange}
         type="text"
         name="companyName"
-        placeholder="FDM Group"
+        placeholder="company name"
         value={experienceData.companyName}
         label="Company name"
         errorMessage={errorMessage.companyName}
@@ -213,7 +250,7 @@ const CVExperienceFormComponent = () => {
         onChange={handleInputChange}
         type="text"
         name="companyPlace"
-        placeholder="Crackow, Poland"
+        placeholder="company place"
         value={experienceData.companyPlace}
         label="Company place"
         errorMessage={errorMessage.companyPlace}
@@ -229,8 +266,8 @@ const CVExperienceFormComponent = () => {
         value={formStartDate}
         label="Start date"
         errorMessage={errorMessage.startDate}
-        max={experienceData.endDate || undefined}
-      />
+/*         max={experienceData.endDate || undefined}
+ */      />
 
       {/*____________________________ End Date ____________________________________*/}
       <FormInputMolecule
@@ -242,8 +279,18 @@ const CVExperienceFormComponent = () => {
         value={formEndDate}
         label="End date"
         errorMessage={errorMessage.endDate}
-        min={experienceData.startDate || undefined}
-      />
+/*         min={experienceData.startDate || undefined}
+ */      />
+
+      {/* ______________________________________________________ */}
+      {/* <DateRangePicker
+        startDate={experienceData.startDate}
+        endDate={experienceData.endDate}
+        ontStartDateChange={handleStartDateChange}
+        onEndDateChange={handleEndDateChange}
+        errorMessageStartDate={errorMessage.startDate}
+        errorMessageEndDate={errorMessage.endDate}
+      /> */}
 
       {/*____________________________ Key Skills __________________________________*/}
       <div id="key-skills">

@@ -72,3 +72,55 @@
   -webkit-transform: rotate(45deg); /* Chrome, Safari, Opera */
   transform: rotate(45deg);
 }
+
+.edit-button {
+  display:flex;
+  justify-content: center;
+  align-items: center;
+  width: 30px;
+  height: 30px;
+  background-color: blue;
+  border-radius: 15px;
+  position: absolute;
+  top: 23px;
+  right: -12px;
+  transition: .5s;
+  box-shadow: 8px 8px 15px black;
+}
+
+.edit-button:hover {
+  background-color: darkblue;
+  transition: .5s;
+  cursor: pointer;
+}
+
+.edit-button-pen {
+  color: white;
+  font-size: .9rem;
+}
+
+.edit-button-small {
+  display:flex;
+  justify-content: center;
+  align-items: center;
+  width: 20px;
+  height: 20px;
+  background-color: blue;
+  border-radius: 10px;
+  position: absolute;
+  top: 0px;
+  right: -25px;
+  transition: .5s;
+  box-shadow: 2px 2px 5px black;
+}
+
+.edit-button-small:hover {
+  background-color: darkblue;
+  transition: .5s;
+  cursor: pointer;
+}
+
+.edit-button-small-pen {
+  color: white;
+  font-size: .7rem;
+}
