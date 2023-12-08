@@ -55,7 +55,6 @@ const SummaryPage = () => {
   const lastName = useSelector(selectLastName);
   const location = useSelector(selectLocation);
   const stream = useSelector(selectStream);
-  // const profilePicture = useSelector(selectPicture);
   const profilePictureBase64 = useSelector(selectProfilePicture);
 
   const experiences = useSelector(selectExperience);
@@ -64,7 +63,7 @@ const SummaryPage = () => {
   const certificates = useSelector(selectCertificate);
   const languages = useSelector(selectLanguage);
   const interests = useSelector(selectInterest);
-  
+
   const experiencesWithouIDs = [];
   const educationsWithouIDs = [];
   const skillsWithouIDs = [];
@@ -73,20 +72,20 @@ const SummaryPage = () => {
   const interestsWithouIDs = [];
 
   // remove IDs from all experiences
-  useSelector(selectExperience).forEach(element => {
+  useSelector(selectExperience).forEach((element) => {
     const companyTmp = {
       jobTitle: element.jobTitle,
       companyName: element.companyName,
       companyPlace: element.companyPlace,
       startDate: element.startDate,
       endDate: element.endDate,
-      positionsFeatures: element.positionsFeatures
-    }
+      positionsFeatures: element.positionsFeatures,
+    };
     experiencesWithouIDs.push(companyTmp);
   });
 
   // remove IDs from all educations
-  useSelector(selectEducation).forEach(element => {
+  useSelector(selectEducation).forEach((element) => {
     const educationTmp = {
       degree: element.degree,
       studyTitle: element.studyTitle,
@@ -95,35 +94,34 @@ const SummaryPage = () => {
       thesisTitle: element.thesisTitle,
       startDate: element.startDate,
       endDate: element.endDate,
-      keyModules: element.keyModules
-    }
+      keyModules: element.keyModules,
+    };
     educationsWithouIDs.push(educationTmp);
   });
 
   // remove IDs from all competences/skills
-  useSelector(selectSkill).forEach(element => {
-    skillsWithouIDs.push({competenceName: element.competenceName});
+  useSelector(selectSkill).forEach((element) => {
+    skillsWithouIDs.push({ competenceName: element.competenceName });
   });
 
   // remove IDs from all certificates
-  useSelector(selectCertificate).forEach(element => {
-    certificatesWithouIDs.push({certificateName: element.certificateName});
+  useSelector(selectCertificate).forEach((element) => {
+    certificatesWithouIDs.push({ certificateName: element.certificateName });
   });
 
   // remove IDs from all languages
-  useSelector(selectLanguage).forEach(element => {
+  useSelector(selectLanguage).forEach((element) => {
     const languageTmp = {
       languageType: element.languageType,
-      languageLevel: element.languageLevel
-    }
+      languageLevel: element.languageLevel,
+    };
     languagesWithouIDs.push(languageTmp);
   });
 
   // remove IDs from all interests
-  useSelector(selectInterest).forEach(element => {
-    interestsWithouIDs.push({interestName: element.interestName});
+  useSelector(selectInterest).forEach((element) => {
+    interestsWithouIDs.push({ interestName: element.interestName });
   });
-
 
   // on click 'generate CV'
   const submitCV = (event) => {
@@ -135,7 +133,7 @@ const SummaryPage = () => {
       lastName: lastName,
       location: location,
       stream: stream,
-      profilePicture: null,
+      profilePicture: profilePictureBase64,
       experience: experiencesWithouIDs,
       education: educationsWithouIDs,
       competence: skillsWithouIDs,
@@ -148,43 +146,78 @@ const SummaryPage = () => {
     setErrorMessageMissing((prevErrorMessageMissing) => ({
       ...prevErrorMessageMissing,
       personalData:
-        firstName === "" || lastName === "" || location === "" || stream === "" ? "Please provide your personal data." : "",
-      experiences: experiencesWithouIDs.length === 0 ? "Please provide at least one experience." : "",
-      educations: educationsWithouIDs.length === 0 ? "Please provide at least one education." : "",
-      skills: skillsWithouIDs.length === 0 ? "Please provide at least one skill." : "",
-      certificates: certificatesWithouIDs.length === 0 ? "Please provide at least one certificate." : "",
-      languages: languagesWithouIDs.length === 0 ? "Please provide at least one language." : "",
-      interests: interestsWithouIDs.length === 0 ? "Please provide at least one hobby or interest." : "",
+        firstName === "" || lastName === "" || location === "" || stream === ""
+          ? "Please provide your personal data."
+          : "",
+      experiences:
+        experiencesWithouIDs.length === 0
+          ? "Please provide at least one experience."
+          : "",
+      educations:
+        educationsWithouIDs.length === 0
+          ? "Please provide at least one education."
+          : "",
+      skills:
+        skillsWithouIDs.length === 0
+          ? "Please provide at least one skill."
+          : "",
+      certificates:
+        certificatesWithouIDs.length === 0
+          ? "Please provide at least one certificate."
+          : "",
+      languages:
+        languagesWithouIDs.length === 0
+          ? "Please provide at least one language."
+          : "",
+      interests:
+        interestsWithouIDs.length === 0
+          ? "Please provide at least one hobby or interest."
+          : "",
     }));
 
-    if (personalDataElementRef && (firstName === "" || lastName === "" || location === "" || stream === "")) {
+    if (
+      personalDataElementRef &&
+      (firstName === "" ||
+        lastName === "" ||
+        location === "" ||
+        stream === "" ||
+        profilePictureBase64 === null)
+    ) {
       personalDataElementRef.current.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
+        behavior: "smooth",
+        block: "start",
       });
       return;
     }
 
+    console.log(typeof CVData.profilePicture);
+
     if (experienceDataElementRef && experiences.length === 0) {
       experienceDataElementRef.current.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
+        behavior: "smooth",
+        block: "start",
       });
       return;
     }
 
     if (educationDataElementRef && educations.length === 0) {
       educationDataElementRef.current.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
+        behavior: "smooth",
+        block: "start",
       });
       return;
     }
 
-    if (skillsDataElementRef && (skills.length === 0 || certificates.length === 0 || languages.length === 0 || interests.length === 0)) {
+    if (
+      skillsDataElementRef &&
+      (skills.length === 0 ||
+        certificates.length === 0 ||
+        languages.length === 0 ||
+        interests.length === 0)
+    ) {
       skillsDataElementRef.current.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
+        behavior: "smooth",
+        block: "start",
       });
       return;
     }
@@ -195,7 +228,7 @@ const SummaryPage = () => {
       lastName !== "" &&
       location !== "" &&
       stream !== "" &&
-      /* profilePicture !== null && */
+      profilePictureBase64 !== null &&
       experiences.length > 0 &&
       educations.length > 0 &&
       skills.length > 0 &&
@@ -219,20 +252,27 @@ const SummaryPage = () => {
   return (
     <div>
       {/*____________________ Personal Information ____________________*/}
-      <div ref={personalDataElementRef} className="h-100 p-5 mb-4 bg-body rounded-3">
+      <div
+        ref={personalDataElementRef}
+        className="h-100 p-5 mb-4 bg-body rounded-3"
+      >
         <div className="hint-info">
-          <H2TitleWithLinkAtom text="Personal Information" address="/personal-info" />
+          <H2TitleWithLinkAtom
+            text="Personal Information"
+            address="/personal-info"
+          />
         </div>
-        <div>
-          {(firstName !== "") && <PersonalInfoCardComponent />}
-        </div>
+        <div>{firstName !== "" && <PersonalInfoCardComponent />}</div>
         {errorMessageMissing.personalData && (
           <p className="error-message">{errorMessageMissing.personalData}</p>
         )}
       </div>
 
       {/*_________________________ Experience _________________________*/}
-      <div ref={experienceDataElementRef} className="h-100 p-5 mb-4 bg-body rounded-3">
+      <div
+        ref={experienceDataElementRef}
+        className="h-100 p-5 mb-4 bg-body rounded-3"
+      >
         <div className="hint-info">
           <H2TitleWithLinkAtom text="Experience" address="/experience" />
         </div>
@@ -249,7 +289,10 @@ const SummaryPage = () => {
       </div>
 
       {/*_________________________ Education __________________________*/}
-      <div ref={educationDataElementRef} className="h-100 p-5 mb-4 bg-body rounded-3">
+      <div
+        ref={educationDataElementRef}
+        className="h-100 p-5 mb-4 bg-body rounded-3"
+      >
         <div className="hint-info">
           <H2TitleWithLinkAtom text="Education" address="/education" />
         </div>
@@ -266,7 +309,6 @@ const SummaryPage = () => {
       </div>
 
       <div ref={skillsDataElementRef} className="skills-container">
-
         {/*___________________________ Skills ___________________________*/}
         <div className="h-100 p-5 mb-4 bg-body rounded-3 col-skills">
           <div className="hint-info">
@@ -318,7 +360,6 @@ const SummaryPage = () => {
             <p className="error-message">{errorMessageMissing.interests}</p>
           )}
         </div>
-
       </div>
 
       {/*__________________________ Submit ____________________________*/}
