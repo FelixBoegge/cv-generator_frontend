@@ -34,7 +34,7 @@ const CVExperiencePage = () => {
 
         <div>
           {experiences.map((experience) => (
-            <div className="single-card-container">
+            <div key={experience.id} className="single-card-container">
               <ExperienceCardComponent data={experience} />
             </div>
           ))}

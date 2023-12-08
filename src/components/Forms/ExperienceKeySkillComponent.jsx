@@ -32,14 +32,14 @@ const ExperienceKeySkillComponent = (props) => {
       onChange={handleInputChange}
       type="text"
       name="keySkill"
-      placeholder="JavaScript"
+      placeholder="next position feature"
       value={keySkill}
-      label="Key skills"
+      label="Key position features"
       errorMessage={error}
       useButton={true}
       textOnButton="add"
       onClickButton={passExperienceKeySkillData}
-      lookButton="btn btn-success"
+      lookButton="btn btn-success btn-black"
     />
   )
 }

@@ -31,7 +31,7 @@ const CVSkillsPage = () => {
     <div className="container col-xl-10 col-xxl-8 px-4 py-5 skill-container">
       {/*_____________________________________________ Skills ___________________________________________________*/}
       <div className="h-100 p-5 mb-4 bg-body rounded-3 col-skills">
-        {/* <H2TitleAtom text="Skills" /> */}
+        <H2TitleAtom text="Skills" />
         <div>
           <SkillFormComponent />
           {skills.length > 0 && <SkillCardComponent data={skills} />}
@@ -40,6 +40,7 @@ const CVSkillsPage = () => {
 
       {/*_____________________________________________ Certificate ______________________________________________*/}
       <div className="h-100 p-5 mb-4 bg-body rounded-3 col-skills">
+        <H2TitleAtom text="Certificates" />
         <div>
           <CertificateFormComponent />
           {certificates.length > 0 && <CertificateCardComponent data={certificates} />}
@@ -48,6 +49,7 @@ const CVSkillsPage = () => {
 
       {/*_____________________________________________ Language _________________________________________________*/}
       <div className="h-100 p-5 mb-4 bg-body rounded-3 col-skills">
+        <H2TitleAtom text="Languages" />
         <div>
           <LanguageFormComponent />
           {languages.length > 0 && <LanguageCardComponent data={languages} />}
@@ -56,6 +58,7 @@ const CVSkillsPage = () => {
 
       {/*_____________________________________________ Interest _________________________________________________*/}
       <div className="h-100 p-5 mb-4 bg-body rounded-3 col-skills">
+        <H2TitleAtom text="Interests & Hobbies" />
         <div>
           <InterestFormComponent />
           {interests.length > 0 && <InterestCardComponent data={interests} />}

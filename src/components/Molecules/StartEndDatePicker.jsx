@@ -1,0 +1,71 @@
+import { useState } from "react";
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
+import "../../styles/DatePicker.css";
+
+
+const StartEndDatePicker = ({
+  prevStartDate, prevEndDate, 
+  callbackStartDateChange,
+  callbackEndDateChange,
+  errorMessageStartDate,
+  errorMessageEndDate
+}) => {
+
+
+  const [startDate, setStartDate] = useState(prevStartDate);
+  const [endDate, setEndDate] = useState(prevEndDate);
+
+
+  const handleStartDateChange = (date) => {
+    setStartDate(date);
+    callbackStartDateChange(date);
+  };
+
+  const handleEndDateChange = (date) => {
+    setEndDate(date);
+    callbackEndDateChange(date);
+  };
+
+  
+  return (
+    <div className="row-datepicker">
+
+      <div className="col-datepicker start-date">
+        <label className="datepicker-label">Start Date:</label>
+        <DatePicker
+          className="datepicker-inputfield"
+          selectsStart
+          selected={startDate}
+          onChange={handleStartDateChange}
+          startDate={startDate}
+          endDate={endDate}
+          dateFormat="MM/yyyy"
+          maxDate={endDate}
+          showMonthYearPicker
+        />
+        {errorMessageStartDate &&  <p className="error-message">{errorMessageStartDate}</p>}
+      </div>
+
+      <div className="col-datepicker end-date">
+        <label className="datepicker-label">End Date:</label>
+        <DatePicker
+          className="datepicker-inputfield"
+          selectsEnd
+          selected={endDate}
+          onChange={handleEndDateChange}
+          startDate={startDate}
+          endDate={endDate}
+          dateFormat="MM/yyyy"
+          minDate={startDate}
+          maxDate={new Date()}
+          showMonthYearPicker
+        />
+        {errorMessageEndDate &&  <p className="error-message">{errorMessageEndDate}</p>}
+      </div>
+
+    </div>
+  );
+};
+
+export default StartEndDatePicker;

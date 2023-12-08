@@ -25,14 +25,8 @@ import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 const CVPersonalInfoFormComponent = () => {
-  // personal data
-  const [personalInfoData, setPersonalInfoData] = useState({
-    firstName: useSelector(selectFirstName),
-    lastName: useSelector(selectLastName),
-    location: useSelector(selectLocation),
-    stream: useSelector(selectStream),
-    profilePicture: useSelector(selectProfilePicture),
-  });
+
+  const dispatch = useDispatch();
 
   // error message
   const [errorMessage, setErrorMessage] = useState({
@@ -43,7 +37,15 @@ const CVPersonalInfoFormComponent = () => {
     profilePicture: null,
   });
 
-  const dispatch = useDispatch();
+  // personal data
+  const [personalInfoData, setPersonalInfoData] = useState({
+    firstName: useSelector(selectFirstName),
+    lastName: useSelector(selectLastName),
+    location: useSelector(selectLocation),
+    stream: useSelector(selectStream),
+    profilePicture: useSelector(selectProfilePicture),
+  });
+
 
   // update input changes
   const handleInputChange = (event) => {
@@ -57,6 +59,7 @@ const CVPersonalInfoFormComponent = () => {
       reader.onload = async () => {
         const base64Data = reader.result.split(",")[1];
         setPersonalInfoData({ ...personalInfoData, [name]: base64Data });
+        dispatch(setProfilePicture(base64Data));
       };
 
       reader.readAsDataURL(file);

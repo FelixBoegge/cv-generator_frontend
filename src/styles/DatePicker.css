@@ -1,0 +1,18 @@
+.row-datepicker {
+  display: grid;
+  grid-template-columns: 50% auto;
+  gap: 10px;
+}
+
+.start-date {
+  text-align: right;
+}
+
+.datepicker-label {
+  padding-right: 10px;
+}
+
+.datepicker-inputfield {
+  border: #CCC 1px solid;
+  border-radius: 5px;
+}

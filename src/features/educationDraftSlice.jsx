@@ -10,7 +10,7 @@ export const educationDraftSlice = createSlice({
     thesisTitle: "",
     startDate: "",
     endDate: "",
-    keyModules: ""
+    keyModules: []
   },
   reducers: {
     setDegree: (state, action) => {
@@ -36,6 +36,12 @@ export const educationDraftSlice = createSlice({
     },
     setKeyModules: (state, action) => {
       state.keyModules = action.payload;
+    },
+    addKeyModule: (state, action) => {
+      state.keyModules.push(action.payload);
+    },
+    clearKeyModules: (state) => {
+      state.keyModules = [];
     }
 
   }
@@ -50,16 +56,18 @@ export const {
   setThesisTitle,
   setStartDate,
   setEndDate,
-  setKeyModules
+  setKeyModules,
+  addKeyModule,
+  clearKeyModules
 } = educationDraftSlice.actions;
 
-export const selectDegree = (state) => state.educationDraft.degree;
-export const selectStudyTitle = (state) => state.educationDraft.studyTitle;
-export const selectUniversityName = (state) => state.educationDraft.universityName;
-export const selectUniversityPlace = (state) => state.educationDraft.universityPlace;
-export const selectThesisTitle = (state) => state.educationDraft.thesisTitle;
-export const selectStartDate = (state) => state.educationDraft.startDate;
-export const selectEndDate = (state) => state.educationDraft.endDate;
-export const selectPositionsFeatures = (state) => state.educationDraft.keyModules;
+export const selectDraftDegree = (state) => state.educationDraft.degree;
+export const selectDraftStudyTitle = (state) => state.educationDraft.studyTitle;
+export const selectDraftUniversityName = (state) => state.educationDraft.universityName;
+export const selectDraftUniversityPlace = (state) => state.educationDraft.universityPlace;
+export const selectDraftThesisTitle = (state) => state.educationDraft.thesisTitle;
+export const selectDraftStartDate = (state) => state.educationDraft.startDate;
+export const selectDraftEndDate = (state) => state.educationDraft.endDate;
+export const selectDraftKeyModules = (state) => state.educationDraft.keyModules;
 
 export default educationDraftSlice.reducer;

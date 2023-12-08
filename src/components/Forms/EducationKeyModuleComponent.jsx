@@ -32,14 +32,14 @@ const EducationKeyModuleComponent = (props) => {
       onChange={handleInputChange}
       type="text"
       name="keyModule"
-      placeholder="analitical chemistry"
+      placeholder="next key module"
       value={keyModule}
       label="Key module"
       errorMessage={error}
       useButton={true}
       textOnButton="add"
       onClickButton={passEducaitonKeyModuleData}
-      lookButton="btn btn-success"
+      lookButton="btn btn-success btn-black"
     />
 
   )

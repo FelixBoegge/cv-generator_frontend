@@ -1,26 +1,45 @@
 import "../../styles/Card.css";
 import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
 import DeleteButton from "../Atoms/DeleteButton";
-import { deleteExperience } from "../../features/experienceSlice";
 import EditButton from "../Atoms/EditButton";
-import { useNavigate } from "react-router-dom";
+
+import { deleteExperience } from "../../features/experienceSlice";
+import {
+  setJobTitle, setCompanyName, setCompanyPlace,
+  setEndDate, setStartDate, setPositionsFeatures
+} from "../../features/experienceDraftSlice";
+
 
 const ExperienceCardComponent = (props) => {
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
+
+  // handle delete event
   const handleOnClickDelete = (event) => {
     event.preventDefault();
-
     dispatch(deleteExperience(props.data.id));
   };
 
+
+  // handle edit event
   const handleOnClickEdit = (event) => {
     event.preventDefault();
+
+    dispatch(setJobTitle(props.data.jobTitle));
+    dispatch(setCompanyName(props.data.companyName));
+    dispatch(setCompanyPlace(props.data.companyPlace));
+    dispatch(setStartDate(props.data.startDate));
+    dispatch(setEndDate(props.data.endDate));
+    dispatch(setPositionsFeatures(props.data.positionsFeatures));
+
+    dispatch(deleteExperience(props.data.id));
     navigate("/experience");
   };
+
 
   return (
     <div className="card-container">
@@ -43,7 +62,7 @@ const ExperienceCardComponent = (props) => {
         ))}
       </ul>
     </div>
-  )
-}
+  );
+};
 
 export default ExperienceCardComponent;

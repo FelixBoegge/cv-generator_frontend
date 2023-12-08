@@ -2,36 +2,49 @@ import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { addEducation, selectEducation } from "../../features/educationSlice";
 import { incrementEducationIdCounter, selectIdCounter } from "../../features/idCounterSlice";
+import {
+  setDegree, setStudyTitle, setUniversityName, setUniversityPlace,
+  setThesisTitle, setStartDate, setEndDate,
+  setKeyModules, addKeyModule, clearKeyModules,
+  selectDraftDegree, selectDraftStudyTitle,
+  selectDraftUniversityName, selectDraftUniversityPlace,
+  selectDraftThesisTitle, selectDraftStartDate,
+  selectDraftEndDate, selectDraftKeyModules
+} from "../../features/educationDraftSlice";
 
 import EducationKeyModuleComponent from "./EducationKeyModuleComponent";
-
 import FormInputMolecule from "../Molecules/FormInputMolecule";
 import ButtonAtom from "../Atoms/ButtonAtom";
 import LinkButtonAtom from "../Atoms/LinkButtonAtom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeftLong } from '@fortawesome/free-solid-svg-icons';
 import { faArrowRightLong } from '@fortawesome/free-solid-svg-icons';
+import StartEndDatePicker from "../Molecules/StartEndDatePicker";
+
 
 const CVEducationFormComponent = () => {
 
-  // education data
-  const [educationData, setEducationData] = useState({
-    degree: "",
-    studyTitle: "",
-    universityName: "",
-    universityPlace: "",
-    startDate: "",
-    endDate: "",
-    thesisTitle: "",
-    keyModules: []
-  });
+  const dispatch = useDispatch();
 
-  // education key modules data
-  const [educationKeyModuleList, setEducationKeyModuleList] = useState([]);
 
-  // date displayed in input calender (can't handle our MM/yyyy format)
-  const [formStartDate, setFormStartDate] = useState("");
-  const [formEndDate, setFormEndDate] = useState("");
+  // convert Date-Object to String (MM/yyyy)
+  const convertDateToString = (inputDate) => {
+    const DateObject = new Date(inputDate);
+    const month = DateObject.getMonth() + 1;
+    const year = DateObject.getFullYear();
+    return `${month < 10 ? '0' : ''}${month}/${year}`;
+  };
+
+  // convert String (MM/yyyy) to Date-Object
+  const convertStringToDate = (inputString) => {
+    if (inputString === "") {
+      return null;
+    };
+    const [month, year] = inputString.split('/');
+    const convertedDate = new Date(parseInt(year, 10), parseInt(month, 10) -1);
+    return convertedDate;
+  };
+
 
   // error message
   const [errorMessage, setErrorMessage] = useState({
@@ -48,49 +61,74 @@ const CVEducationFormComponent = () => {
   const [errorMaxEducations, setErrorMaxEducations] = useState("");
   const [errorMaxKeyModules, setErrorMaxKeyModules] = useState("");
 
-  const dispatch = useDispatch();
+
+  // education data
+  const [educationData, setEducationData] = useState({
+    degree: useSelector(selectDraftDegree),
+    studyTitle: useSelector(selectDraftStudyTitle),
+    universityName: useSelector(selectDraftUniversityName),
+    universityPlace: useSelector(selectDraftUniversityPlace),
+    startDate: convertStringToDate(useSelector(selectDraftStartDate)),
+    endDate: convertStringToDate(useSelector(selectDraftEndDate)),
+    thesisTitle: useSelector(selectDraftThesisTitle),
+    keyModules: useSelector(selectDraftKeyModules)
+  });
+
+  // education key modules data
+  const [educationKeyModuleList, setEducationKeyModuleList] = useState([]);
 
   const numberEducations = useSelector(selectEducation).length;
+  const numberDraftKeyModules = useSelector(selectDraftKeyModules).length;
   const [educationId, setEducationId] = useState(useSelector(selectIdCounter).educationIdCounter);
 
-  // convert date format to desired MM/yyyy
-  const convertDate = (inputDate) => {
-    const dateObject = new Date(inputDate);
-    const month = dateObject.getMonth() + 1;
-    const year = dateObject.getFullYear();
-    return `${month < 10 ? '0' : ''}${month}/${year}`;
-  };
 
-  // update input changes
+  // handle input changes _________________________________________________________________________
   const handleInputChange = (event) => {
     const { name, value } = event.target;
+    setErrorMessage({ ...errorMessage, [name]: "" });
     setEducationData({ ...educationData, [name]: value });
-    setErrorMessage({ ...errorMessage, [name]: "" });
+    if (name === "degree") {
+      dispatch(setDegree(value));
+    };
+    if (name === "studyTitle") {
+      dispatch(setStudyTitle(value));
+    };
+    if (name === "universityName") {
+      dispatch(setUniversityName(value));
+    };
+    if (name === "universityPlace") {
+      dispatch(setUniversityPlace(value));
+    };
+    if (name === "thesisTitle") {
+      dispatch(setThesisTitle(value));
+    };
   };
 
-  // update date input changes
-  const handleDateInputChange = (event) => {
-    const { name, value } = event.target;
-    setEducationData({ ...educationData, [name]: convertDate(value) });
-    setErrorMessage({ ...errorMessage, [name]: "" });
-    if (name === 'startDate') {
-      setFormStartDate(value);
-    };
-    if (name === 'endDate') {
-      setFormEndDate(value);
-    };
+  const handleStartDateChange = (date) => {
+    setErrorMessage({ ...errorMessage, startDate: "" });
+    setEducationData({ ...educationData, startDate: date });
+    dispatch(setStartDate(convertDateToString(date))); 
   };
 
-  // add EducationKeyModule to Education
+  const handleEndDateChange = (date) => {
+    setErrorMessage({ ...errorMessage, endDate: "" });
+    setEducationData({ ...educationData, endDate: date });
+    dispatch(setEndDate(convertDateToString(date)));
+  };
+
+
+  // add EducationKeyModule to Education __________________________________________________________
   const addEducationKeyModulelToList = (newKeyModule) => {
     if (educationKeyModuleList.length >= 3) {
       setErrorMaxKeyModules("You reached the max. number of key features for this education.");
     } else {
       setEducationKeyModuleList([...educationKeyModuleList, newKeyModule]);
+      dispatch(addKeyModule(newKeyModule));
     };
   };
 
-  // save data to store, set error messages, reset local variables
+
+  // save data to store, set error messages, reset local variables ________________________________
   const sendEducationData = (event) => {
     event.preventDefault();
 
@@ -110,8 +148,8 @@ const CVEducationFormComponent = () => {
         studyTitle: educationData.studyTitle.trim() === "" ? "Provide a study title." : "",
         universityName: educationData.universityName.trim() === "" ? "Provide a university name." : "",
         universityPlace: educationData.universityPlace.trim() === "" ? "Provide a university place." : "",
-        startDate: educationData.startDate.trim() === "" ? "Provide a start date." : "",
-        endDate: educationData.endDate.trim() === "" ? "Provide an end date." : "",
+        startDate: educationData.startDate === null ? "Provide a start date." : "",
+        endDate: educationData.endDate === null ? "Provide an end date." : "",
         thesisTitle: educationData.thesisTitle.trim() === "" ? "Provid a thesis title." : "",
       }));
 
@@ -120,8 +158,8 @@ const CVEducationFormComponent = () => {
         educationData.studyTitle !== "" &&
         educationData.universityName !== "" &&
         educationData.universityPlace !== "" &&
-        educationData.startDate !== "" &&
-        educationData.endDate !== "" &&
+        educationData.startDate !== null &&
+        educationData.endDate !== null &&
         educationData.thesisTitle !== "") {
 
         setEducationId(educationId + 1);
@@ -132,137 +170,135 @@ const CVEducationFormComponent = () => {
           studyTitle: educationData.studyTitle,
           universityName: educationData.universityName,
           universityPlace: educationData.universityPlace,
-          startDate: educationData.startDate,
-          endDate: educationData.endDate,
+          startDate: convertDateToString(educationData.startDate),
+          endDate: convertDateToString(educationData.endDate),
           thesisTitle: educationData.thesisTitle,
           keyModules: educationKeyModuleList
+          //keyModules: educationData.keyModules
         }));
 
         dispatch(incrementEducationIdCounter());
-        setEducationKeyModuleList([]);
-        setErrorMaxKeyModules("");
+        
+        // clear store draft object
+        dispatch(setDegree(""));
+        dispatch(setStudyTitle(""));
+        dispatch(setUniversityName(""));
+        dispatch(setUniversityPlace(""));
+        dispatch(setStudyTitle(""));
+        dispatch(setStartDate(""));
+        dispatch(setEndDate(""));
+        dispatch(clearKeyModules());
 
+        // clear local draft object
         setEducationData((prevEducationData) => ({
           ...prevEducationData,
           degree: "",
           studyTitle: "",
           universityName: "",
           universityPlace: "",
-          startDate: "",
-          endDate: "",
+          startDate: null,
+          endDate: null,
           thesisTitle: "",
           keyModules: []
         }));
-        setFormStartDate("");
-        setFormEndDate("");
+        setEducationKeyModuleList([]);
+        setErrorMaxKeyModules("");
       };
     };
   };
 
 
-
-
-  // form document ----------------------------------------------------------------------
+  // form document ________________________________________________________________________________
   return (
     <div>
-      {/*_____________________________________ Degree ________________________________*/}
+      {/*_________________________________________ Degree ______________________________________*/}
       <FormInputMolecule
         id="degree"
         onChange={handleInputChange}
         type="text"
         name="degree"
-        placeholder="Master of science"
+        placeholder="degree"
         value={educationData.degree}
-        label="Academic degree"
+        label="Degree"
         errorMessage={errorMessage.degree}
       />
 
-      {/*__________________________________ Study Title ______________________________*/}
+      {/*______________________________________ Study Title ____________________________________*/}
       <FormInputMolecule
         id="studyTitle"
         onChange={handleInputChange}
         type="text"
         name="studyTitle"
-        placeholder="Biotechnology"
+        placeholder="study title"
         value={educationData.studyTitle}
-        label="Study Title"
+        label="Study title"
         errorMessage={errorMessage.studyTitle}
       />
 
-      {/*_______________________________ University Name _____________________________*/}
+      {/*___________________________________ University Name ___________________________________*/}
       <FormInputMolecule
         id="universityName"
         onChange={handleInputChange}
         type="text"
         name="universityName"
-        placeholder="University of Oxford"
+        placeholder="university name"
         value={educationData.universityName}
-        label="University Name"
+        label="University name"
         errorMessage={errorMessage.universityName}
       />
 
-      {/*_____________________________ University Place ______________________________*/}
+      {/*___________________________________ University Place __________________________________*/}
       <FormInputMolecule
         id="universityPlace"
         onChange={handleInputChange}
         type="text"
         name="universityPlace"
-        placeholder="Oxford, UK"
+        placeholder="university place"
         value={educationData.universityPlace}
-        label="Place of study"
+        label="University place"
         errorMessage={errorMessage.universityPlace}
       />
 
-      {/*______________________________ Thesis Title _________________________________*/}
+      {/*____________________________________ Thesis Title _____________________________________*/}
       <FormInputMolecule
         id="thesisTitle"
         onChange={handleInputChange}
         type="text"
         name="thesisTitle"
-        placeholder="Assessment of the impact of drought stress on the quality of onion seeds"
+        placeholder="thesis title"
         value={educationData.thesisTitle}
-        label="Thesis Title"
+        label="Thesis title"
         errorMessage={errorMessage.thesisTitle}
       />
 
-      {/*_______________________________ Start Date __________________________________*/}
-      <FormInputMolecule
-        id="startDate"
-        onChange={handleDateInputChange}
-        type="month"
-        name="startDate"
-        placeholder="yyyy-mm"
-        value={formStartDate}
-        label="Start date"
-        errorMessage={errorMessage.startDate}
+      {/* ____________________________ Start-/ End- Date Picker _______________________________ */}
+      <StartEndDatePicker
+        prevStartDate={convertStringToDate(useSelector(selectDraftStartDate))}
+        prevEndDate={convertStringToDate(useSelector(selectDraftEndDate))}
+        /* prevStartDate={educationData.startDate ? educationData.startDate : new Date()}
+        prevEndDate={educationData.endDate ? educationData.endDate : new Date()} */
+        callbackStartDateChange={handleStartDateChange}
+        callbackEndDateChange={handleEndDateChange}
+        errorMessageStartDate={errorMessage.startDate}
+        errorMessageEndDate={errorMessage.endDate}
       />
 
-      {/*_______________________________ End Date ____________________________________*/}
-      <FormInputMolecule
-        id="endDate"
-        onChange={handleDateInputChange}
-        type="month"
-        name="endDate"
-        placeholder="yyyy-mm"
-        value={formEndDate}
-        label="End date"
-        errorMessage={errorMessage.endDate}
-      />
 
-      {/*____________________________ Key Modules ____________________________________*/}
+      {/*____________________________________ Key Modules ______________________________________*/}
       <div id="key-modules">
         <ul>
-          {educationKeyModuleList.map((keyModule) => (
+          {useSelector(selectDraftKeyModules).map((keyModule) => (
             <li key={keyModule.id}>{keyModule}</li>
           ))}
         </ul>
         <EducationKeyModuleComponent callback={addEducationKeyModulelToList} />
         {errorMessage.keyModules && <p className="error-message">{errorMessage.keyModules}</p>}
         {errorMaxKeyModules && <p className="error-message">{errorMaxKeyModules}</p>}
-
       </div>
 
-      {/*________________________ Submit Experience __________________________________*/}
+      {/*______________________ Back-button | Submit | Next-button _____________________________*/}
+      {errorMaxEducations && <p className="error-message">{errorMaxEducations}</p>}
+
       <div className="row align-items-center text-center">
         <div className="col-auto ">
           <LinkButtonAtom
@@ -274,7 +310,6 @@ const CVEducationFormComponent = () => {
 
         <div className="col">
           <ButtonAtom textOnButton="Add education" onClick={sendEducationData} look="btn btn-primary btn-lg" />
-          {errorMaxEducations && <p className="error-message">{errorMaxEducations}</p>}
         </div>
 
         <div className="col-auto">
@@ -285,7 +320,7 @@ const CVEducationFormComponent = () => {
           />
         </div>
       </div>
-    </div >
+    </div>
   );
 };
 

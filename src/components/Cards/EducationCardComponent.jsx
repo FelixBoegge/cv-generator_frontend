@@ -1,26 +1,49 @@
 import "../../styles/Card.css";
 import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
 import DeleteButton from "../Atoms/DeleteButton";
-import { deleteEducation } from "../../features/educationSlice";
 import EditButton from "../Atoms/EditButton";
-import { useNavigate } from "react-router-dom";
+
+import { deleteEducation } from "../../features/educationSlice";
+import {
+  setDegree, setStudyTitle,
+  setUniversityName, setUniversityPlace,
+  setStartDate, setEndDate,
+  setThesisTitle, setKeyModules
+} from "../../features/educationDraftSlice";
+
 
 const EducationCardComponent = (props) => {
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
+
+  // handle delete event
   const handleOnClickDelete = (event) => {
     event.preventDefault();
-
     dispatch(deleteEducation(props.data.id));
   };
 
+
+  // handle edit event
   const handleOnClickEdit = (event) => {
     event.preventDefault();
+
+    dispatch(setDegree(props.data.degree));
+    dispatch(setStudyTitle(props.data.studyTitle));
+    dispatch(setUniversityName(props.data.universityName));
+    dispatch(setUniversityPlace(props.data.universityPlace));
+    dispatch(setThesisTitle(props.data.thesisTitle));
+    dispatch(setStartDate(props.data.startDate));
+    dispatch(setEndDate(props.data.endDate));
+    dispatch(setKeyModules(props.data.keyModules));
+
+    dispatch(deleteEducation(props.data.id));
     navigate("/education");
   };
+
 
   return (
     <div className="card-container">
@@ -47,7 +70,7 @@ const EducationCardComponent = (props) => {
         ))}
       </ul>
     </div>
-  )
-}
+  );
+};
 
 export default EducationCardComponent;
