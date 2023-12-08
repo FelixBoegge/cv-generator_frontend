@@ -119,7 +119,7 @@ const CVEducationFormComponent = () => {
 
   // add EducationKeyModule to Education __________________________________________________________
   const addEducationKeyModulelToList = (newKeyModule) => {
-    if (educationKeyModuleList.length >= 3) {
+    if (numberDraftKeyModules >= 3) {
       setErrorMaxKeyModules("You reached the max. number of key features for this education.");
     } else {
       setEducationKeyModuleList([...educationKeyModuleList, newKeyModule]);
