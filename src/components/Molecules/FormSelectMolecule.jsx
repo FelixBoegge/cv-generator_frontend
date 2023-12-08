@@ -16,14 +16,20 @@ const FormSelectMolecule = ({
     useButton,
     textOnButton,
     onClickButton,
-    lookButton
+    lookButton,
+    showHideHandler, 
 }) => {
+    const handleChange = (event) => {
+        onChange && onChange(event);
+        showHideHandler && showHideHandler(event);
+    };
+
     return (
         <div className="mb-3">
             <LabelAtom boundTo={id} label={label} />
             <div className={useButton && "row g-3"}>
                 <div className={useButton && "col"}>
-                    <SelectAtom id={id} onChange={onChange} name={name} value={value} options={options} />
+                    <SelectAtom id={id} onChange={handleChange} name={name} value={value} options={options} />
                 </div>
                 {useButton &&
                     <div className="col-sm-auto d-sm-block">
