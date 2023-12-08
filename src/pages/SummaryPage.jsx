@@ -262,7 +262,11 @@ const SummaryPage = () => {
             address="/personal-info"
           />
         </div>
-        <div>{firstName !== "" && <PersonalInfoCardComponent />}</div>
+        <div>
+          {firstName !== "" && (
+            <PersonalInfoCardComponent profilePicture={profilePictureBase64} />
+          )}
+        </div>
         {errorMessageMissing.personalData && (
           <p className="error-message">{errorMessageMissing.personalData}</p>
         )}
