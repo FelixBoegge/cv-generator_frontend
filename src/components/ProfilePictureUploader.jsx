@@ -56,17 +56,22 @@ const ProfilePictureUploader = ({ onProfilePictureChange, errorMessage }) => {
       const roundedBlob = await cropImageToCircle(blob);
       // setRoundedBlob(roundedBlob);
 
-      // Konwersja do base64
+      // Transfer to base64
       const reader = new FileReader();
       reader.onload = async () => {
         const base64Data = reader.result.split(",")[1];
         setCroppedBase64(base64Data);
 
-        // Przekazanie base64 dalej
+        console.log("Image Type:", selectedFile.type);
+
+        // Pass base64
         onProfilePictureChange({
           target: {
             name: "profilePicture",
-            value: base64Data,
+            value: {
+              base64: base64Data,
+              type: selectedFile.type, // info about type of pic
+            },
           },
         });
       };
