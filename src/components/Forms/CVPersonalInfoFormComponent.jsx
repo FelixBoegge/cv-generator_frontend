@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux/";
 import {
   setFirsName,
@@ -44,6 +44,13 @@ const CVPersonalInfoFormComponent = () => {
   });
 
   const dispatch = useDispatch();
+
+  const[showhide, setShowhide]=useState('')
+
+  const handleShowhide=(e)=>{
+    const getLocation = (e.target.value);
+    setShowhide(getLocation);
+  }
 
   // update input changes
   const handleInputChange = (event) => {
@@ -113,7 +120,10 @@ const CVPersonalInfoFormComponent = () => {
         id="location"
         name="location"
         value={personalInfoData.location}
-        onChange={handleInputChange}
+        onChange={(e) => {
+          handleInputChange(e);
+          handleShowhide(e);
+        }}
         label="Location"
         options={["Germany", "International", "Poland"]}
         errorMessage={errorMessage.location}
@@ -155,10 +165,12 @@ const CVPersonalInfoFormComponent = () => {
       />
 
       {/* Profile Picture */}
+      {showhide !==  'POLAND' && (
       <ProfilePictureUploader
         onProfilePictureChange={handleInputChange}
         errorMessage={errorMessage.profilePicture}
       />
+      )}
 
       {/*________________________ Submit Personal data __________________________________*/}
       <div className="row align-items-center text-center">

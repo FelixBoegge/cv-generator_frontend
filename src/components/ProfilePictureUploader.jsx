@@ -24,8 +24,7 @@ const ProfilePictureUploader = ({ onProfilePictureChange, errorMessage }) => {
       const reader = new FileReader();
       reader.onload = async () => {
         const base64Data = reader.result.split(",")[1]; // Reading the Base64 content itself
-        // check if pic is convert properly
-        // console.log(base64Data);
+        console.log(base64Data);
         // Passing Base64 data instead of the file object itself
         onProfilePictureChange({
           target: {
@@ -57,13 +56,13 @@ const ProfilePictureUploader = ({ onProfilePictureChange, errorMessage }) => {
       const roundedBlob = await cropImageToCircle(blob);
       // setRoundedBlob(roundedBlob);
 
-      // Conversion to base64
+      // Konwersja do base64
       const reader = new FileReader();
       reader.onload = async () => {
         const base64Data = reader.result.split(",")[1];
         setCroppedBase64(base64Data);
 
-        // Passing base64 on
+        // Przekazanie base64 dalej
         onProfilePictureChange({
           target: {
             name: "profilePicture",
