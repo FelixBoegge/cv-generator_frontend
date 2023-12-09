@@ -51,7 +51,8 @@ const CVExperienceFormComponent = () => {
     companyName: "",
     companyPlace: "",
     startDate: "",
-    endDate: ""
+    endDate: "",
+    positionsFeatures: ""
   });
 
   // error message when max limit is reached
@@ -69,8 +70,7 @@ const CVExperienceFormComponent = () => {
     positionsFeatures: useSelector(selectDraftPositionsFeatures)
   });
 
-  // experience key skill data
-  const [experienceKeySkillList, setExperienceKeySkillList] = useState([]);
+  console.log("Experience Data: ", experienceData);
 
   const numberEperiences = useSelector(selectExperience).length;
   const numberDraftPositionFeatures = useSelector(selectDraftPositionsFeatures).length;
@@ -78,6 +78,7 @@ const CVExperienceFormComponent = () => {
 
 
   // handle input changes _________________________________________________________________________
+  // text input changes
   const handleInputChange = (event) => {
     const { name, value } = event.target;
     setErrorMessage({ ...errorMessage, [name]: "" });
@@ -93,6 +94,7 @@ const CVExperienceFormComponent = () => {
     };
   };
 
+  // date input changes
   const handleStartDateChange = (date) => {
     setErrorMessage({ ...errorMessage, startDate: "" });
     setExperienceData({ ...experienceData, startDate: date });
@@ -106,12 +108,15 @@ const CVExperienceFormComponent = () => {
   };
 
  
-  // add ExperienceKeySkill to Experience _________________________________________________________
-  const addExperienceKeySkillToList = (newKeySkill) => {
+  // add key skill
+  const handleAddKeySkill = (newKeySkill) => {
     if (numberDraftPositionFeatures >= 3) {
       setErrorMaxKeySkills("You reached the max. number of key features for this experience.")
     } else {
-      setExperienceKeySkillList([...experienceKeySkillList, newKeySkill]);
+      setExperienceData(prevState => ({
+        ...prevState,
+        positionsFeatures: [...prevState.positionsFeatures, newKeySkill]
+      }));
       dispatch(addPositionFeature(newKeySkill));
     };
   };
@@ -124,15 +129,6 @@ const CVExperienceFormComponent = () => {
     if (numberEperiences >= 3) {
       setErrorMaxExperiences("You reached the max. number of experiences.");
     } else {
-      let tmpExperienceData = {
-        ...experienceData,
-        positionsFeatures: experienceKeySkillList
-      };
-      setExperienceData(tmpExperienceData);
-
-      console.log("experienceKeySkillList: ", experienceKeySkillList);
-      console.log("experienceData.positionsFeatures", experienceData.positionsFeatures);
-
       // set error message if corresponding field is empty
       setErrorMessage((prevErrorMessage) => ({
         ...prevErrorMessage,
@@ -141,6 +137,7 @@ const CVExperienceFormComponent = () => {
         companyPlace: experienceData.companyPlace.trim() === "" ? "Provide a company place." : "",
         startDate: experienceData.startDate === null ? "Provide a start date." : "",
         endDate: experienceData.endDate === null ? "Provide an end date." : "",
+        positionsFeatures: experienceData.positionsFeatures.length < 1 ? "Provide at least one position feature." : ""
       }));
 
       // pass experience data to cv template
@@ -148,11 +145,10 @@ const CVExperienceFormComponent = () => {
         experienceData.companyName !== "" &&
         experienceData.companyPlace !== "" &&
         experienceData.startDate !== null &&
-        experienceData.endDate !== null) {
+        experienceData.endDate !== null &&
+        experienceData.positionsFeatures.length > 0) {
 
         setExperienceId(experienceId + 1);
-
-        console.log("experienceData.positionsFeatures2: ", experienceData.positionsFeatures);
 
         dispatch(addExperience({
           id: experienceId,
@@ -161,8 +157,7 @@ const CVExperienceFormComponent = () => {
           companyPlace: experienceData.companyPlace,
           startDate: convertDateToString(experienceData.startDate),
           endDate: convertDateToString(experienceData.endDate),
-          positionsFeatures: experienceKeySkillList
-          //positionsFeatures: experienceData.positionsFeatures
+          positionsFeatures: experienceData.positionsFeatures
         }));
 
         dispatch(incrementExperienceIdCounter());
@@ -185,7 +180,6 @@ const CVExperienceFormComponent = () => {
           endDate: null,
           positionsFeatures: []
         }));
-        setExperienceKeySkillList([]);
         setErrorMaxKeySkills("");
       };
     };
@@ -233,10 +227,8 @@ const CVExperienceFormComponent = () => {
 
       {/* ____________________________ Start-/ End- Date Picker _______________________________ */}
       <StartEndDatePicker
-        prevStartDate={convertStringToDate(useSelector(selectDraftStartDate))}
-        prevEndDate={convertStringToDate(useSelector(selectDraftEndDate))}
-        /* prevStartDate={experienceData.startDate ? experienceData.startDate : new Date()}
-        prevEndDate={experienceData.endDate ? experienceData.endDate : new Date()} */
+        selectedStartDate={experienceData.startDate}
+        selectedEndDate={experienceData.endDate}
         callbackStartDateChange={handleStartDateChange}
         callbackEndDateChange={handleEndDateChange}
         errorMessageStartDate={errorMessage.startDate}
@@ -250,7 +242,7 @@ const CVExperienceFormComponent = () => {
             <li key={keySkill.id}>{keySkill}</li>
           ))}
         </ul>
-        <ExperienceKeySkillComponent callback={addExperienceKeySkillToList} />
+        <ExperienceKeySkillComponent callback={handleAddKeySkill} />
         {errorMessage.positionsFeatures && <p className="error-message">{errorMessage.positionsFeatures}</p>}
         {errorMaxKeySkills && <p className="error-message">{errorMaxKeySkills}</p>}
       </div>

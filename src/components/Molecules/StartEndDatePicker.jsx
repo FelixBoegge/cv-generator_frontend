@@ -5,7 +5,7 @@ import "../../styles/DatePicker.css";
 
 
 const StartEndDatePicker = ({
-  prevStartDate, prevEndDate, 
+  selectedStartDate, selectedEndDate,
   callbackStartDateChange,
   callbackEndDateChange,
   errorMessageStartDate,
@@ -13,9 +13,10 @@ const StartEndDatePicker = ({
 }) => {
 
 
-  const [startDate, setStartDate] = useState(prevStartDate);
-  const [endDate, setEndDate] = useState(prevEndDate);
+  const [startDate, setStartDate] = useState(selectedStartDate);
+  const [endDate, setEndDate] = useState(selectedEndDate);
 
+  console.log("start date from within date picker component: ", startDate);
 
   const handleStartDateChange = (date) => {
     setStartDate(date);
@@ -36,7 +37,7 @@ const StartEndDatePicker = ({
         <DatePicker
           className="datepicker-inputfield"
           selectsStart
-          selected={startDate}
+          selected={selectedStartDate}
           onChange={handleStartDateChange}
           startDate={startDate}
           endDate={endDate}
@@ -52,7 +53,7 @@ const StartEndDatePicker = ({
         <DatePicker
           className="datepicker-inputfield"
           selectsEnd
-          selected={endDate}
+          selected={selectedEndDate}
           onChange={handleEndDateChange}
           startDate={startDate}
           endDate={endDate}
