@@ -4,6 +4,9 @@ export const skillSlice = createSlice({
   name: 'skill',
   initialState: [],
   reducers: {
+    setSkill: (state, action) => {
+      return action.payload;
+    },
     addSkill: (state, action) => {
       state.push(action.payload);
     },
@@ -15,7 +18,7 @@ export const skillSlice = createSlice({
 
 })
 
-export const { addSkill, deleteSkill } = skillSlice.actions;
+export const { setSkill, addSkill, deleteSkill } = skillSlice.actions;
 
 export const selectSkill = (state) => state.skill;
 

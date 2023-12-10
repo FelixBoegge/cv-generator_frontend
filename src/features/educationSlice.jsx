@@ -7,6 +7,9 @@ export const educationSlice = createSlice({
     addEducation: (state, action) => {
       state.push(action.payload);
     },
+    setEducation: (state, action) => {
+      return action.payload;
+    },
     deleteEducation: (state, action) => {
       return state.filter(item => item.id !== action.payload);
     }
@@ -15,7 +18,7 @@ export const educationSlice = createSlice({
 
 })
 
-export const { addEducation, deleteEducation } = educationSlice.actions;
+export const { addEducation, setEducation, deleteEducation } = educationSlice.actions;
 
 export const selectEducation = (state) => state.education;
 

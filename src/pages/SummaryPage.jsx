@@ -77,7 +77,7 @@ const SummaryPage = () => {
 
   // remove IDs from all experiences
   useSelector(selectExperience).forEach((element) => {
-    const companyTmp = {
+    const experienceTmp = {
       jobTitle: element.jobTitle,
       companyName: element.companyName,
       companyPlace: element.companyPlace,
@@ -85,7 +85,7 @@ const SummaryPage = () => {
       endDate: element.endDate,
       positionsFeatures: element.positionsFeatures,
     };
-    experiencesWithouIDs.push(companyTmp);
+    experiencesWithouIDs.push(experienceTmp);
   });
 
   // remove IDs from all educations
@@ -150,7 +150,7 @@ const SummaryPage = () => {
       profilePicture: profilePictureBase64,
       experience: experiencesWithouIDs,
       education: educationsWithouIDs,
-      competence: streamSkills.concat(skillsWithouIDs),
+      competence: skillsWithouIDs,
       certificate: certificatesWithouIDs,
       language: languagesWithouIDs,
       interest: interestsWithouIDs,

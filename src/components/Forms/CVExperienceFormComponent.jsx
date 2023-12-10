@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { addExperience, selectExperience } from "../../features/experienceSlice";
 import { incrementExperienceIdCounter, selectIdCounter } from "../../features/idCounterSlice";
@@ -21,6 +21,7 @@ import { faArrowRightLong } from '@fortawesome/free-solid-svg-icons';
 import StartEndDatePicker from "../Molecules/StartEndDatePicker";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { useLocation } from "react-router-dom";
 
 
 const CVExperienceFormComponent = () => {
@@ -60,7 +61,6 @@ const CVExperienceFormComponent = () => {
   const [errorMaxExperiences, setErrorMaxExperiences] = useState("");
   const [errorMaxKeySkills, setErrorMaxKeySkills] = useState("");
 
-
   // experience data
   const [experienceData, setExperienceData] = useState({
     jobTitle: useSelector(selectDraftJobTitle),
@@ -71,7 +71,7 @@ const CVExperienceFormComponent = () => {
     positionsFeatures: useSelector(selectDraftPositionsFeatures)
   });
 
-  console.log("Experience Data: ", experienceData);
+  //console.log("Experience Data: ", experienceData);
 
   const numberEperiences = useSelector(selectExperience).length;
   const numberDraftPositionFeatures = useSelector(selectDraftPositionsFeatures).length;

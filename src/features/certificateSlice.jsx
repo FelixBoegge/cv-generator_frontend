@@ -4,6 +4,9 @@ export const certificateSlice = createSlice({
   name: 'certificate',
   initialState: [],
   reducers: {
+    setCertificate: (state, action) => {
+      return action.payload;
+    },
     addCertificate: (state, action) => {
       state.push(action.payload);
     },
@@ -15,7 +18,7 @@ export const certificateSlice = createSlice({
 
 })
 
-export const { addCertificate, deleteCertificate } = certificateSlice.actions;
+export const { setCertificate, addCertificate, deleteCertificate } = certificateSlice.actions;
 
 export const selectCertificate = (state) => state.certificate;
 

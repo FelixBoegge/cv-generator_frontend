@@ -16,8 +16,7 @@ const StartEndDatePicker = ({
   const [startDate, setStartDate] = useState(selectedStartDate);
   const [endDate, setEndDate] = useState(selectedEndDate);
 
-  console.log("start date from within date picker component: ", startDate);
-
+  
   const handleStartDateChange = (date) => {
     setStartDate(date);
     callbackStartDateChange(date);

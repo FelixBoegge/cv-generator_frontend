@@ -7,6 +7,9 @@ export const experienceSlice = createSlice({
     addExperience: (state, action) => {
       state.push(action.payload);
     },
+    setExperience: (state, action) => {
+      return action.payload;
+    },
     deleteExperience: (state, action) => {
       return state.filter(item => item.id !== action.payload);
     }
@@ -15,7 +18,7 @@ export const experienceSlice = createSlice({
 
 })
 
-export const { addExperience, deleteExperience } = experienceSlice.actions;
+export const { addExperience, setExperience, deleteExperience } = experienceSlice.actions;
 
 export const selectExperience = (state) => state.experience;
 

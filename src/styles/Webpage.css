@@ -5,7 +5,7 @@
 }
 
 .homepage-title {
-  padding: 150px 80px 50px;
+  padding: 60px 80px 50px;
   text-align: center;
   font-size: 4rem;
   align-content: center;
@@ -23,7 +23,43 @@
 }
 
 #generate-cv-button-container {
-  padding-bottom: 40px;
+  padding-bottom: 30px;
   width: auto;
   text-align: center;
+}
+
+.all-cvs-container {
+  padding: 25px 100px;
+}
+
+.single-cv-container {
+  margin: 5px;
+  border: 1px solid blue;
+  border-radius: 100px;
+  background-color: lightblue;
+  text-align: left;
+  width: 400px;
+  vertical-align: center;
+  transition: .5s;
+}
+
+.single-cv-container:hover {
+  cursor: pointer;
+  background-color: blue;
+  border: 1px solid lightblue;
+  transition: .5s;
+}
+
+.cv-link {
+  padding: 6px 6px 4px 30px;
+  text-decoration: none;
+  font-size: 1.2rem;
+  color: #222;
+  display: block;
+  transition: .5s;
+}
+
+.cv-link:hover {
+  color: #f1f1f1;
+  transition: .5s;
 }

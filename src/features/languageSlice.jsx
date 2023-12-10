@@ -4,6 +4,9 @@ export const languageSlice = createSlice({
   name: 'language',
   initialState: [],
   reducers: {
+    setLanguage: (state, action) => {
+      return action.payload;
+    },
     addLanguage: (state, action) => {
       state.push(action.payload);
     },
@@ -15,7 +18,7 @@ export const languageSlice = createSlice({
 
 })
 
-export const { addLanguage, deleteLanguage } = languageSlice.actions;
+export const { setLanguage, addLanguage, deleteLanguage } = languageSlice.actions;
 
 export const selectLanguage = (state) => state.language;
 

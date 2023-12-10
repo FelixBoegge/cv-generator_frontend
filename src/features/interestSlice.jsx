@@ -4,6 +4,9 @@ export const interestSlice = createSlice({
   name: 'interest',
   initialState: [],
   reducers: {
+    setInterest: (state, action) => {
+      return action.payload;
+    },
     addInterest: (state, action) => {
       state.push(action.payload);
     },
@@ -15,7 +18,7 @@ export const interestSlice = createSlice({
 
 })
 
-export const { addInterest, deleteInterest } = interestSlice.actions;
+export const { setInterest, addInterest, deleteInterest } = interestSlice.actions;
 
 export const selectInterest = (state) => state.interest;
 
