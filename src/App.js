@@ -24,7 +24,7 @@ function App() {
           <Route path="/personal-info" element={<CVPersonalInfoPage />} />
           <Route path="/experience" element={<CVExperiencePage />} />
           <Route path="/education" element={<CVEducationPage />} />
-          <Route path="/skills" element={<CVSkillsPage />} />
+          <Route path="/skills/*" element={<CVSkillsPage />} />
           <Route path="/summary" element={<SummaryPage />} />
         </Routes>
       </main>

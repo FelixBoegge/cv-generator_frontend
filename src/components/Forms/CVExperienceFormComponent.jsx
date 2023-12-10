@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { addExperience, selectExperience } from "../../features/experienceSlice";
 import { incrementExperienceIdCounter, selectIdCounter } from "../../features/idCounterSlice";
@@ -19,12 +19,12 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeftLong } from '@fortawesome/free-solid-svg-icons';
 import { faArrowRightLong } from '@fortawesome/free-solid-svg-icons';
 import StartEndDatePicker from "../Molecules/StartEndDatePicker";
-
+import { toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const CVExperienceFormComponent = () => {
 
   const dispatch = useDispatch();
-
 
   // convert Date-Object to String (MM/yyyy)
   const convertDateToString = (inputDate) => {
@@ -161,6 +161,13 @@ const CVExperienceFormComponent = () => {
         }));
 
         dispatch(incrementExperienceIdCounter());
+
+        toast.info("Added Experience", {
+          position: toast.POSITION.TOP_CENTER,
+          autoClose: 2000,
+          hideProgressBar: true,
+          style: { background: 'lightgreen' }
+        });
         
         // clear store draft object
         dispatch(setJobTitle(""));
@@ -196,7 +203,7 @@ const CVExperienceFormComponent = () => {
         type="text"
         name="jobTitle"
         placeholder="job title"
-        value={experienceData.jobTitle}
+        value={useSelector(selectDraftJobTitle)}
         label="Job title"
         errorMessage={errorMessage.jobTitle}
       />
@@ -208,7 +215,7 @@ const CVExperienceFormComponent = () => {
         type="text"
         name="companyName"
         placeholder="company name"
-        value={experienceData.companyName}
+        value={useSelector(selectDraftCompanyName)}
         label="Company name"
         errorMessage={errorMessage.companyName}
       />
@@ -220,15 +227,15 @@ const CVExperienceFormComponent = () => {
         type="text"
         name="companyPlace"
         placeholder="company place"
-        value={experienceData.companyPlace}
+        value={useSelector(selectDraftCompanyPlace)}
         label="Company place"
         errorMessage={errorMessage.companyPlace}
       />
 
       {/* ____________________________ Start-/ End- Date Picker _______________________________ */}
       <StartEndDatePicker
-        selectedStartDate={experienceData.startDate}
-        selectedEndDate={experienceData.endDate}
+        selectedStartDate={convertStringToDate(useSelector(selectDraftStartDate))}
+        selectedEndDate={convertStringToDate(useSelector(selectDraftEndDate))}
         callbackStartDateChange={handleStartDateChange}
         callbackEndDateChange={handleEndDateChange}
         errorMessageStartDate={errorMessage.startDate}

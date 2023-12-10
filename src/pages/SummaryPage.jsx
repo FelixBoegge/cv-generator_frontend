@@ -150,28 +150,28 @@ const SummaryPage = () => {
           ? "Please provide your personal data."
           : "",
       experiences:
-        experiencesWithouIDs.length === 0
+        experiencesWithouIDs.length < 1
           ? "Please provide at least one experience."
           : "",
       educations:
-        educationsWithouIDs.length === 0
+        educationsWithouIDs.length < 1
           ? "Please provide at least one education."
           : "",
       skills:
-        skillsWithouIDs.length === 0
-          ? "Please provide at least one skill."
+        skillsWithouIDs.length < 3
+          ? "Please provide at least 3 competences."
           : "",
       certificates:
-        certificatesWithouIDs.length === 0
+        certificatesWithouIDs.length < 1
           ? "Please provide at least one certificate."
           : "",
       languages:
-        languagesWithouIDs.length === 0
+        languagesWithouIDs.length < 1
           ? "Please provide at least one language."
           : "",
       interests:
-        interestsWithouIDs.length === 0
-          ? "Please provide at least one hobby or interest."
+        interestsWithouIDs.length < 2
+          ? "Please provide at least 2 interests or hobbies."
           : "",
     }));
 
@@ -229,12 +229,12 @@ const SummaryPage = () => {
       location !== "" &&
       stream !== "" &&
       profilePictureBase64 !== null &&
-      experiences.length > 0 &&
-      educations.length > 0 &&
-      skills.length > 0 &&
-      certificates.length > 0 &&
-      languages.length > 0 &&
-      interests.length > 0
+      experiences.length >= 1 &&
+      educations.length >= 1 &&
+      skills.length >= 3 &&
+      certificates.length >= 1 &&
+      languages.length >= 1 &&
+      interests.length >= 2
     ) {
       axios
         .post(apiPath, JSON.stringify(CVData), {
@@ -316,7 +316,7 @@ const SummaryPage = () => {
         {/*___________________________ Skills ___________________________*/}
         <div className="h-100 p-5 mb-4 bg-body rounded-3 col-skills">
           <div className="hint-info">
-            <H2TitleWithLinkAtom text="Skills" address="/skills" />
+            <H2TitleWithLinkAtom text="Competences" address="/skills/competence" />
           </div>
           <div>{skills.length > 0 && <SkillCardComponent data={skills} />}</div>
           {errorMessageMissing.skills && (
@@ -327,7 +327,7 @@ const SummaryPage = () => {
         {/*________________________ Certificates ________________________*/}
         <div className="h-100 p-5 mb-4 bg-body rounded-3">
           <div className="hint-info">
-            <H2TitleWithLinkAtom text="Certificates" address="/skills" />
+            <H2TitleWithLinkAtom text="Certificates" address="/skills/certificate" />
           </div>
           <div>
             {certificates.length > 0 && (
@@ -342,7 +342,7 @@ const SummaryPage = () => {
         {/*_________________________ Languages __________________________*/}
         <div className="h-100 p-5 mb-4 bg-body rounded-3">
           <div className="hint-info">
-            <H2TitleWithLinkAtom text="Languages" address="/skills" />
+            <H2TitleWithLinkAtom text="Languages" address="/skills/language" />
           </div>
           <div>
             {languages.length > 0 && <LanguageCardComponent data={languages} />}
@@ -355,7 +355,7 @@ const SummaryPage = () => {
         {/*_________________________ Interests __________________________*/}
         <div className="h-100 p-5 mb-4 bg-body rounded-3">
           <div className="hint-info">
-            <H2TitleWithLinkAtom text="Interests" address="/skills" />
+            <H2TitleWithLinkAtom text="Interests" address="/skills/interest" />
           </div>
           <div>
             {interests.length > 0 && <InterestCardComponent data={interests} />}

@@ -37,7 +37,8 @@ const ExperienceCardComponent = (props) => {
     dispatch(setPositionsFeatures(props.data.positionsFeatures));
 
     dispatch(deleteExperience(props.data.id));
-    navigate("/experience", { state: { key: Math.random().toString() } });
+    //navigate("/experience", { state: { key: Math.random().toString() } });
+    navigate("/experience");
   };
 
 

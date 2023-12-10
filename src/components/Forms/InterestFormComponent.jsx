@@ -5,16 +5,21 @@ import { addInterest, selectInterest } from "../../features/interestSlice";
 import FormInputMolecule from "../Molecules/FormInputMolecule";
 import { incrementInterestIdCounter, selectIdCounter } from "../../features/idCounterSlice";
 
+import { toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
+
 const InterestFormComponent = () => {
+
+  const dispatch = useDispatch();
 
   const [interestData, setInterestData] = useState({ interestName: "" });
   const [interestId, setInterestId] = useState(useSelector(selectIdCounter).interestIdCounter);
   const [error, setError] = useState("");
   const [errorMaxInterest, setErrorMaxInterest] = useState("");
-
-  const dispatch = useDispatch();
-
   const numberInterests = useSelector(selectInterest).length;
+  const [isHintShown, setIsHintShown] = useState(false);
+
 
   // update input changes
   const handleInputChange = (event) => {
@@ -23,26 +28,35 @@ const InterestFormComponent = () => {
     setError("");
   };
 
-  // update input changes
+
+  // save data to store, set error messages, reset local variables
   const sendInterestData = (event) => {
     event.preventDefault();
 
-    if (numberInterests >= 3) {
-      setErrorMaxInterest("You reached the max. number of Interests & Hobbies.")
+    
+    if (interestData.interestName.trim() === "") {
+      setError("Provide an interest or hobby to submit.");
     } else {
-      if (interestData.interestName.trim() === "") {
-        setError("The interest name must not be empty.");
+      setError("");
+      if (numberInterests >= 4) {
+        setErrorMaxInterest("You reached the max. number of Interests & Hobbies (4).")
       } else {
-        setError(""); // Clear error if data is correct
-
+        setErrorMaxInterest("");
         setInterestId(interestId + 1);
-
         dispatch(addInterest({
           id: interestId,
           interestName: interestData.interestName
         }));
 
         dispatch(incrementInterestIdCounter());
+
+        toast.info("Added Interest & Hobby", {
+          position: toast.POSITION.TOP_CENTER,
+          autoClose: 2000,
+          hideProgressBar: true,
+          style: { background: 'lightgreen' }
+        });
+
         setInterestData({
           interestName: ""
         });
@@ -50,7 +64,6 @@ const InterestFormComponent = () => {
     };
   };
 
-  const [isHintShown, setIsHintShown] = useState(false);
 
   return (
     <div>

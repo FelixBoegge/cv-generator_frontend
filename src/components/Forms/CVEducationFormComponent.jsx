@@ -20,6 +20,8 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeftLong } from '@fortawesome/free-solid-svg-icons';
 import { faArrowRightLong } from '@fortawesome/free-solid-svg-icons';
 import StartEndDatePicker from "../Molecules/StartEndDatePicker";
+import { toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 
 const CVEducationFormComponent = () => {
@@ -179,6 +181,13 @@ const CVEducationFormComponent = () => {
 
         dispatch(incrementEducationIdCounter());
         
+        toast.info("Added Education", {
+          position: toast.POSITION.TOP_CENTER,
+          autoClose: 2000,
+          hideProgressBar: true,
+          style: { background: 'lightgreen' }
+        });
+
         // clear store draft object
         dispatch(setDegree(""));
         dispatch(setStudyTitle(""));

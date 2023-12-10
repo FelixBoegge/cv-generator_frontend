@@ -22,12 +22,12 @@ const NavSidebar = () => {
   const hasLocation = useSelector(selectLocation).length > 0;
   const hasStream = useSelector(selectStream).length > 0;
   const hasProfilePicture = useSelector(selectProfilePicture) !== null;
-  const hasExperiences = useSelector(selectExperience).length > 0;
-  const hasEducations = useSelector(selectEducation).length > 0;
-  const hasSkills = useSelector(selectSkill).length > 0;
-  const hasCertificates = useSelector(selectCertificate).length > 0;
-  const hasLanguages = useSelector(selectLanguage).length > 0;
-  const hasInterests = useSelector(selectInterest).length > 0;
+  const hasExperiences = useSelector(selectExperience).length >= 1;
+  const hasEducations = useSelector(selectEducation).length >= 1;
+  const hasSkills = useSelector(selectSkill).length >= 3;
+  const hasCertificates = useSelector(selectCertificate).length >= 1;
+  const hasLanguages = useSelector(selectLanguage).length >= 1;
+  const hasInterests = useSelector(selectInterest).length >= 2;
 
   return (
     <div id="navsidebar-container">

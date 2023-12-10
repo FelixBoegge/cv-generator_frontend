@@ -105,14 +105,14 @@ const CVPersonalInfoFormComponent = () => {
       dispatch(setStream(personalInfoData.stream));
       dispatch(setProfilePicture(personalInfoData.profilePicture));
 
-      toast.info("Personal Information was successfully submitted.", {
+      toast.info("Added Personal Information", {
         position: toast.POSITION.TOP_CENTER,
         autoClose: 2000,
         hideProgressBar: true,
         style: { background: 'lightgreen' }
-
       });
     };
+
   };
 
   // form document

@@ -18,20 +18,67 @@ import { selectInterest } from "../features/interestSlice";
 import LinkButtonAtom from "../components/Atoms/LinkButtonAtom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeftLong, faArrowRightLong } from "@fortawesome/free-solid-svg-icons";
+import { useEffect, useRef } from "react";
+import { useLocation } from "react-router-dom";
 
 
 const CVSkillsPage = () => {
+
+  const skillElementRef = useRef(null);
+  const certificateElementRef = useRef(null);
+  const languageElementRef = useRef(null);
+  const interestelementRef = useRef(null);
+
+  const location = useLocation();
 
   const skills = useSelector(selectSkill);
   const certificates = useSelector(selectCertificate);
   const languages = useSelector(selectLanguage);
   const interests = useSelector(selectInterest);
 
+  useEffect(() => {
+    const target = location.pathname.split('/').pop();
+
+    switch (target) {
+
+      case 'competence':
+        skillElementRef.current?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+        break;
+
+      case 'certificate':
+        certificateElementRef.current?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+        break;
+
+      case 'language':
+      languageElementRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+      break;
+
+    case 'interest':
+      interestelementRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+      break;
+    
+    default:
+      break;
+    }
+  }, [location.pathname]);
+
   return (
     <div className="container col-xl-10 col-xxl-8 px-4 py-5 skill-container">
       {/*_____________________________________________ Skills ___________________________________________________*/}
-      <div className="h-100 p-5 mb-4 bg-body rounded-3 col-skills">
-        <H2TitleAtom text="Skills" />
+      <div className="h-100 p-5 mb-4 bg-body rounded-3 col-skills" ref={skillElementRef}>
+        <H2TitleAtom text="Competences" />
         <div>
           <SkillFormComponent />
           {skills.length > 0 && <SkillCardComponent data={skills} />}
@@ -39,7 +86,7 @@ const CVSkillsPage = () => {
       </div>
 
       {/*_____________________________________________ Certificate ______________________________________________*/}
-      <div className="h-100 p-5 mb-4 bg-body rounded-3 col-skills">
+      <div className="h-100 p-5 mb-4 bg-body rounded-3 col-skills" ref={certificateElementRef}>
         <H2TitleAtom text="Certificates" />
         <div>
           <CertificateFormComponent />
@@ -48,7 +95,7 @@ const CVSkillsPage = () => {
       </div>
 
       {/*_____________________________________________ Language _________________________________________________*/}
-      <div className="h-100 p-5 mb-4 bg-body rounded-3 col-skills">
+      <div className="h-100 p-5 mb-4 bg-body rounded-3 col-skills" ref={languageElementRef}>
         <H2TitleAtom text="Languages" />
         <div>
           <LanguageFormComponent />
@@ -57,7 +104,7 @@ const CVSkillsPage = () => {
       </div>
 
       {/*_____________________________________________ Interest _________________________________________________*/}
-      <div className="h-100 p-5 mb-4 bg-body rounded-3 col-skills">
+      <div className="h-100 p-5 mb-4 bg-body rounded-3 col-skills" ref={interestelementRef}>
         <H2TitleAtom text="Interests & Hobbies" />
         <div>
           <InterestFormComponent />

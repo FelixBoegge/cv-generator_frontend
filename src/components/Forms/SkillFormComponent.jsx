@@ -1,19 +1,26 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { addSkill } from "../../features/skillSlice";
+import { addSkill, selectSkill } from "../../features/skillSlice";
 
 import FormInputMolecule from "../Molecules/FormInputMolecule";
 import { incrementSkillIdCounter, selectIdCounter } from "../../features/idCounterSlice";
 
+import { toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
 
 const SkillFormComponent = () => {
+
+  const dispatch = useDispatch();
 
   const [skillData, setSkillData] = useState({ competenceName: "" });
   const [skillId, setSkillId] = useState(useSelector(selectIdCounter).skillIdCounter);
   const [error, setError] = useState("");
+  const [errorMaxSkill, setErrorMaxSkill] = useState("");
+  const numberSkills = useSelector(selectSkill).length;
+  const [isHintShown, setIsHintShown] = useState(false);
 
-  const dispatch = useDispatch();
-
+  
   // update input changes
   const handleInputChange = (event) => {
     const { name, value } = event.target;
@@ -21,31 +28,41 @@ const SkillFormComponent = () => {
     setError("");
   };
 
-  // update input changes
+  // save data to store, set error messages, reset local variables
   const sendSkillData = (event) => {
     event.preventDefault();
 
     if (skillData.competenceName.trim() === "") {
-      setError("The skill name must not be empty.");
+      setError("Provide a competence to submit.");
     } else {
-      setError(""); // Clear error if data is correct
+      setError("");
+      if (numberSkills >= 8) {
+        setErrorMaxSkill("You reached the max. number of Competences (8).");
+      } else {
+        setErrorMaxSkill("");
+        setSkillId(skillId + 1);
+        dispatch(addSkill({
+          id: skillId,
+          competenceName: skillData.competenceName
+        }));
 
-      setSkillId(skillId + 1);
+        dispatch(incrementSkillIdCounter());
 
-      dispatch(addSkill({
-        id: skillId,
-        competenceName: skillData.competenceName
-      }));
+        toast.info("Added Competence", {
+          position: toast.POSITION.TOP_CENTER,
+          autoClose: 2000,
+          hideProgressBar: true,
+          style: { background: 'lightgreen' }
+        });
 
-      dispatch(incrementSkillIdCounter());
-      setSkillData({
-        competenceName: ""
-      });
-    }
+        setSkillData({
+          competenceName: ""
+        });
+      }
+    };
   };
 
-  const [isHintShown, setIsHintShown] = useState(false);
-
+  
   return (
     <div>
       <div className="hint-info">
@@ -61,7 +78,7 @@ const SkillFormComponent = () => {
         onChange={handleInputChange}
         type="text"
         name="competenceName"
-        placeholder="next skill"
+        placeholder="next competence"
         value={skillData.competenceName}
         /* label="Skills" */
         errorMessage={error}
@@ -70,6 +87,7 @@ const SkillFormComponent = () => {
         onClickButton={sendSkillData}
         lookButton="btn btn-success btn-black"
       />
+      {errorMaxSkill && <p className="error-message">{errorMaxSkill}</p>}
       {/* <ButtonAtom textOnButton="Add skill" onClick={passSkillData} look="btn btn-primary" /> */}
     </div>
   );

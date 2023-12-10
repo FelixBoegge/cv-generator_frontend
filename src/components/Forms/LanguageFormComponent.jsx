@@ -1,14 +1,19 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { addLanguage } from "../../features/languageSlice";
+import { addLanguage, selectLanguage } from "../../features/languageSlice";
 
 import ButtonAtom from "../Atoms/ButtonAtom";
 import FormInputMolecule from "../Molecules/FormInputMolecule";
 import FormSelectMolecule from "../Molecules/FormSelectMolecule";
 import { incrementLanguageIdCounter, selectIdCounter } from "../../features/idCounterSlice";
 
+import { toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
 
 const LanguageFormComponent = () => {
+
+  const dispatch = useDispatch();
 
   const [languageData, setLanguageData] = useState({
     languageType: "",
@@ -16,9 +21,11 @@ const LanguageFormComponent = () => {
   });
   const [languageId, setLanguageId] = useState(useSelector(selectIdCounter).languageIdCounter);
   const [error, setError] = useState("");
+  const [errorMaxLanguage, setErrorMaxLanguage] = useState("");
+  const numberLanguages = useSelector(selectLanguage).length;
+  const [isHintShown, setIsHintShown] = useState(false);
 
-  const dispatch = useDispatch();
-
+  
   // update input changes
   const handleInputChange = (event) => {
     const { name, value } = event.target;
@@ -31,28 +38,38 @@ const LanguageFormComponent = () => {
     event.preventDefault();
 
     if (languageData.languageType.trim() === "" || languageData.languageLevel === "") {
-      setError("Enter a language and select a level of proficiency.");
+      setError("Provide a language and select a level of proficiency.");
     } else {
-      setError(""); // Clear error if data is correct
+      setError("");
+      if (numberLanguages >= 5) {
+        setErrorMaxLanguage("You reached the max. number of Languages (5).");
+      } else {
+        setErrorMaxLanguage("");
+        setLanguageId(languageId + 1);
+        dispatch(addLanguage({
+          id: languageId,
+          languageType: languageData.languageType,
+          languageLevel: languageData.languageLevel
+        }));
 
-      setLanguageId(languageId + 1);
+        dispatch(incrementLanguageIdCounter());
 
-      dispatch(addLanguage({
-        id: languageId,
-        languageType: languageData.languageType,
-        languageLevel: languageData.languageLevel
-      }));
+        toast.info("Added Language", {
+          position: toast.POSITION.TOP_CENTER,
+          autoClose: 2000,
+          hideProgressBar: true,
+          style: { background: 'lightgreen' }
+        });
 
-      dispatch(incrementLanguageIdCounter());
-      setLanguageData((prevLanguageData) => ({
-        ...prevLanguageData,
-        languageType: "",
-        languageLevel: "",
-      }));
-    }
+        setLanguageData((prevLanguageData) => ({
+          ...prevLanguageData,
+          languageType: "",
+          languageLevel: "",
+        }));
+      }
+    };
   };
 
-  const [isHintShown, setIsHintShown] = useState(false);
 
   return (
     <div>
@@ -98,6 +115,7 @@ const LanguageFormComponent = () => {
             <ButtonAtom textOnButton="add" onClick={sendLanguageData} look="btn btn-success btn-black" />
           </div>
         </div>
+        {errorMaxLanguage && <p className="error-message">{errorMaxLanguage}</p>}
         {error && <p className="error-message">{error}</p>}
       </div >
     </div>

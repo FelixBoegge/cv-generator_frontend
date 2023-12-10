@@ -1,18 +1,25 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { addCertificate } from "../../features/certificateSlice";
+import { addCertificate, selectCertificate } from "../../features/certificateSlice";
 
 import FormInputMolecule from "../Molecules/FormInputMolecule";
 import { incrementCertificateIdCounter, selectIdCounter } from "../../features/idCounterSlice";
 
+import { toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
 
 const CertificateFormComponent = () => {
+
+  const dispatch = useDispatch();
 
   const [certificateData, setCertificateData] = useState({ certificateName: "" });
   const [certificateId, setCertificateId] = useState(useSelector(selectIdCounter).certificateIdCounter);
   const [error, setError] = useState("");
+  const [errorMaxCertificate, setErrorMaxCertificate] = useState("");
+  const numberCertificates = useSelector(selectCertificate).length;
+  const [isHintShown, setIsHintShown] = useState(false);
 
-  const dispatch = useDispatch();
 
   // update input changes
   const handleInputChange = (event) => {
@@ -21,32 +28,42 @@ const CertificateFormComponent = () => {
     setError("");
   };
 
+  
   // save data to store, set error messages, reset local variables
   const sendCertificateData = (event) => {
     event.preventDefault();
 
     if (certificateData.certificateName.trim() === "") {
-      setError("The certificate name must not be empty.");
+      setError("Provide a certificate to submit.");
     } else {
-      setError(""); // Clear error if data is correct
+      setError("");
+      if (numberCertificates >= 8) {
+        setErrorMaxCertificate("You reached the max. number of Interests & Hobbies (8).");
+      } else {
+        setErrorMaxCertificate("");
+        setCertificateId(certificateId + 1);
+        dispatch(addCertificate({
+          id: certificateId,
+          certificateName: certificateData.certificateName
+        }));
+  
+        dispatch(incrementCertificateIdCounter());
 
-      setCertificateId(certificateId + 1);
+        toast.info("Added Certificate", {
+          position: toast.POSITION.TOP_CENTER,
+          autoClose: 2000,
+          hideProgressBar: true,
+          style: { background: 'lightgreen' }
+        });
 
-      dispatch(addCertificate({
-        id: certificateId,
-        certificateName: certificateData.certificateName
-      }));
-
-
-      dispatch(incrementCertificateIdCounter());
-      setCertificateData({
-        certificateName: ""
-      });
-    }
+        setCertificateData({
+          certificateName: ""
+        });
+      }
+    };
   };
 
-  const [isHintShown, setIsHintShown] = useState(false);
-
+  
   return (
     <div>
       <div className="hint-info">
@@ -75,6 +92,7 @@ const CertificateFormComponent = () => {
         onClickButton={sendCertificateData}
         lookButton="btn btn-success btn-black"
       />
+      {errorMaxCertificate && <p className="error-message">{errorMaxCertificate}</p>}
       {/* <ButtonAtom textOnButton="Add certificate" onClick={passCertificateData} look="btn btn-primary" /> */}
     </div>
   );
