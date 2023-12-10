@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { addExperience, selectExperience } from "../../features/experienceSlice";
 import { incrementExperienceIdCounter, selectIdCounter } from "../../features/idCounterSlice";
@@ -21,6 +21,7 @@ import { faArrowRightLong } from '@fortawesome/free-solid-svg-icons';
 import StartEndDatePicker from "../Molecules/StartEndDatePicker";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+
 
 const CVExperienceFormComponent = () => {
 
@@ -111,11 +112,11 @@ const CVExperienceFormComponent = () => {
   // add key skill
   const handleAddKeySkill = (newKeySkill) => {
     if (numberDraftPositionFeatures >= 3) {
-      setErrorMaxKeySkills("You reached the max. number of key features for this experience.")
+      setErrorMaxKeySkills("You reached the max. number of key features for this experience (3).")
     } else {
       setExperienceData(prevState => ({
         ...prevState,
-        positionsFeatures: [...prevState.positionsFeatures, newKeySkill]
+        positionsFeatures: [ ...prevState.positionsFeatures, newKeySkill ]
       }));
       dispatch(addPositionFeature(newKeySkill));
     };
@@ -127,8 +128,9 @@ const CVExperienceFormComponent = () => {
     event.preventDefault();
 
     if (numberEperiences >= 3) {
-      setErrorMaxExperiences("You reached the max. number of experiences.");
+      setErrorMaxExperiences("You reached the max. number of experiences (3).");
     } else {
+      
       // set error message if corresponding field is empty
       setErrorMessage((prevErrorMessage) => ({
         ...prevErrorMessage,

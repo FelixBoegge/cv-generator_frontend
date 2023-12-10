@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router";
 import axios from "axios";
@@ -27,8 +27,10 @@ import { selectSkill } from "../features/skillSlice";
 import { selectCertificate } from "../features/certificateSlice";
 import { selectLanguage } from "../features/languageSlice";
 import { selectInterest } from "../features/interestSlice";
+import { selectStreamDependentSkills } from "../features/streamSkillSlice";
 
 import "../styles/style.css";
+
 
 const SummaryPage = () => {
   const apiPath = "http://localhost:8088/api/v1/cv-template";
@@ -63,6 +65,8 @@ const SummaryPage = () => {
   const certificates = useSelector(selectCertificate);
   const languages = useSelector(selectLanguage);
   const interests = useSelector(selectInterest);
+
+  const streamDependentSkills = useSelector(selectStreamDependentSkills);
 
   const experiencesWithouIDs = [];
   const educationsWithouIDs = [];
@@ -123,9 +127,19 @@ const SummaryPage = () => {
     interestsWithouIDs.push({ interestName: element.interestName });
   });
 
+  // scroll to top of the page when entering the page
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   // on click 'generate CV'
   const submitCV = (event) => {
     event.preventDefault();
+
+    // adding up skills given by the stream and the submitted skills
+    const streamSkills = streamDependentSkills.map((skill) => ({
+      competenceName: skill
+    }));
 
     // request body
     let CVData = {
@@ -136,7 +150,7 @@ const SummaryPage = () => {
       profilePicture: profilePictureBase64,
       experience: experiencesWithouIDs,
       education: educationsWithouIDs,
-      competence: skillsWithouIDs,
+      competence: streamSkills.concat(skillsWithouIDs),
       certificate: certificatesWithouIDs,
       language: languagesWithouIDs,
       interest: interestsWithouIDs,
@@ -318,7 +332,7 @@ const SummaryPage = () => {
           <div className="hint-info">
             <H2TitleWithLinkAtom text="Competences" address="/skills/competence" />
           </div>
-          <div>{skills.length > 0 && <SkillCardComponent data={skills} />}</div>
+          <div>{(skills.length > 0 || streamDependentSkills.length > 0) && <SkillCardComponent data={skills} streamSkills={streamDependentSkills} />}</div>
           {errorMessageMissing.skills && (
             <p className="error-message">{errorMessageMissing.skills}</p>
           )}

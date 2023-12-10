@@ -1,4 +1,5 @@
 import { useSelector } from "react-redux";
+import { useEffect } from "react";
 
 import H2TitleAtom from "../components/Atoms/H2TitleAtom";
 import CVEducationFormComponent from "../components/Forms/CVEducationFormComponent";
@@ -10,13 +11,17 @@ import { selectEducation } from "../features/educationSlice";
 import { useState } from "react";
 
 
-
-
 const CVEducationPage = () => {
 
   const educations = useSelector(selectEducation);
 
   const [isHintShown, setIsHintShown] = useState(false);
+
+  // scroll to top of the page when entering the page
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
 
   return (
     <div className="container col-xl-10 col-xxl-8 px-4 py-5">

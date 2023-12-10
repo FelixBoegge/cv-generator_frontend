@@ -34,7 +34,7 @@ const EducationKeyModuleComponent = (props) => {
       name="keyModule"
       placeholder="next key module"
       value={keyModule}
-      label="Key module"
+      label="Key modules"
       errorMessage={error}
       useButton={true}
       textOnButton="add"

@@ -33,7 +33,7 @@ const StartEndDatePicker = ({
     <div className="row-datepicker">
 
       <div className="col-datepicker start-date">
-        <label className="datepicker-label">Start Date:</label>
+        <label className="datepicker-label">Start date</label>
         <DatePicker
           className="datepicker-inputfield"
           selectsStart
@@ -49,7 +49,7 @@ const StartEndDatePicker = ({
       </div>
 
       <div className="col-datepicker end-date">
-        <label className="datepicker-label">End Date:</label>
+        <label className="datepicker-label">End date</label>
         <DatePicker
           className="datepicker-inputfield"
           selectsEnd

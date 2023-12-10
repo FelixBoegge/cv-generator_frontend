@@ -10,7 +10,14 @@ const SkillCardComponent = (props) => {
 
   return (
     <div className="skill-card-container">
-        <ul>      
+        <ul>
+
+          {props.streamSkills && props.streamSkills.map((streamSkill, index) => (
+            <li className="skill-list-item" key={index}>
+              {streamSkill}
+            </li>
+          ))}   
+
           {props.data.map((skill) => (
             <li className="skills-list-item" key={skill.id}>
               {skill.competenceName}
@@ -20,6 +27,7 @@ const SkillCardComponent = (props) => {
               }} />
             </li>
           ))}
+
         </ul>
     </div>
   )

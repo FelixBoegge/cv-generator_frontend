@@ -23,6 +23,7 @@ import { faArrowLeftLong } from "@fortawesome/free-solid-svg-icons";
 import { faArrowRightLong } from "@fortawesome/free-solid-svg-icons";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { setStreamDependentSkills } from "../../features/streamSkillSlice";
 
 const CVPersonalInfoFormComponent = () => {
 
@@ -46,6 +47,10 @@ const CVPersonalInfoFormComponent = () => {
     profilePicture: useSelector(selectProfilePicture),
   });
 
+  const streamSkills = {
+    technical: ["Java", "HTML/CSS/JavaScript", "Junit", "Eclipse", "Maven", "Git", "MySQL", "UML"],
+    business: ["MySQL", "BPMN", "UML"]
+  };
 
   const[showhide, setShowhide]=useState('')
 
@@ -105,6 +110,10 @@ const CVPersonalInfoFormComponent = () => {
       dispatch(setStream(personalInfoData.stream));
       dispatch(setProfilePicture(personalInfoData.profilePicture));
 
+      // set stream dependent skills
+      const streamKey = personalInfoData.stream === 'TECHNICAL' ? "technical" : "business";
+      dispatch(setStreamDependentSkills(streamSkills[streamKey]));
+
       toast.info("Added Personal Information", {
         position: toast.POSITION.TOP_CENTER,
         autoClose: 2000,
@@ -149,7 +158,7 @@ const CVPersonalInfoFormComponent = () => {
         onChange={handleInputChange}
         type="text"
         name="firstName"
-        placeholder="John"
+        placeholder="first name"
         value={personalInfoData.firstName}
         label="First Name"
         errorMessage={errorMessage.firstName}
@@ -161,7 +170,7 @@ const CVPersonalInfoFormComponent = () => {
         onChange={handleInputChange}
         type="text"
         name="lastName"
-        placeholder="Doe"
+        placeholder="last name"
         value={personalInfoData.lastName}
         label="Last Name"
         errorMessage={errorMessage.lastName}

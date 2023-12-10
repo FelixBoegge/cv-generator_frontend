@@ -28,7 +28,6 @@ const CVEducationFormComponent = () => {
 
   const dispatch = useDispatch();
 
-
   // convert Date-Object to String (MM/yyyy)
   const convertDateToString = (inputDate) => {
     const DateObject = new Date(inputDate);
@@ -56,7 +55,8 @@ const CVEducationFormComponent = () => {
     universityPlace: "",
     startDate: "",
     endDate: "",
-    thesisTitle: ""
+    thesisTitle: "",
+    keyModules: ""
   });
 
   // error message when max limit is reached
@@ -76,8 +76,6 @@ const CVEducationFormComponent = () => {
     keyModules: useSelector(selectDraftKeyModules)
   });
 
-  // education key modules data
-  const [educationKeyModuleList, setEducationKeyModuleList] = useState([]);
 
   const numberEducations = useSelector(selectEducation).length;
   const numberDraftKeyModules = useSelector(selectDraftKeyModules).length;
@@ -85,6 +83,7 @@ const CVEducationFormComponent = () => {
 
 
   // handle input changes _________________________________________________________________________
+  // text input changes
   const handleInputChange = (event) => {
     const { name, value } = event.target;
     setErrorMessage({ ...errorMessage, [name]: "" });
@@ -106,6 +105,7 @@ const CVEducationFormComponent = () => {
     };
   };
 
+  // date input changes
   const handleStartDateChange = (date) => {
     setErrorMessage({ ...errorMessage, startDate: "" });
     setEducationData({ ...educationData, startDate: date });
@@ -119,12 +119,15 @@ const CVEducationFormComponent = () => {
   };
 
 
-  // add EducationKeyModule to Education __________________________________________________________
-  const addEducationKeyModulelToList = (newKeyModule) => {
+  // add key module
+  const handleAddKeyModule = (newKeyModule) => {
     if (numberDraftKeyModules >= 3) {
-      setErrorMaxKeyModules("You reached the max. number of key features for this education.");
+      setErrorMaxKeyModules("You reached the max. number of key features for this education (3).");
     } else {
-      setEducationKeyModuleList([...educationKeyModuleList, newKeyModule]);
+      setEducationData(prevState => ({
+        ...prevState,
+        keyModules: [ ...prevState.keyModules, newKeyModule ]
+      }));
       dispatch(addKeyModule(newKeyModule));
     };
   };
@@ -135,13 +138,8 @@ const CVEducationFormComponent = () => {
     event.preventDefault();
 
     if (numberEducations >= 3) {
-      setErrorMaxEducations("You reached the max. number of educations.");
+      setErrorMaxEducations("You reached the max. number of educations (3).");
     } else {
-      let tmpEducationData = {
-        ...educationData,
-        keyModules: educationKeyModuleList
-      };
-      setEducationData(tmpEducationData);
 
       // set error message if corresponding field is empty
       setErrorMessage((prevErrorMessage) => ({
@@ -153,6 +151,7 @@ const CVEducationFormComponent = () => {
         startDate: educationData.startDate === null ? "Provide a start date." : "",
         endDate: educationData.endDate === null ? "Provide an end date." : "",
         thesisTitle: educationData.thesisTitle.trim() === "" ? "Provid a thesis title." : "",
+        keyModules: educationData.keyModules.length < 1 ? "Provide at least one key module." : ""
       }));
 
       // pass experience data to cv template
@@ -162,7 +161,8 @@ const CVEducationFormComponent = () => {
         educationData.universityPlace !== "" &&
         educationData.startDate !== null &&
         educationData.endDate !== null &&
-        educationData.thesisTitle !== "") {
+        educationData.thesisTitle !== "" &&
+        educationData.keyModules.length > 0) {
 
         setEducationId(educationId + 1);
 
@@ -175,8 +175,7 @@ const CVEducationFormComponent = () => {
           startDate: convertDateToString(educationData.startDate),
           endDate: convertDateToString(educationData.endDate),
           thesisTitle: educationData.thesisTitle,
-          keyModules: educationKeyModuleList
-          //keyModules: educationData.keyModules
+          keyModules: educationData.keyModules
         }));
 
         dispatch(incrementEducationIdCounter());
@@ -210,7 +209,6 @@ const CVEducationFormComponent = () => {
           thesisTitle: "",
           keyModules: []
         }));
-        setEducationKeyModuleList([]);
         setErrorMaxKeyModules("");
       };
     };
@@ -227,7 +225,7 @@ const CVEducationFormComponent = () => {
         type="text"
         name="degree"
         placeholder="degree"
-        value={educationData.degree}
+        value={useSelector(selectDraftDegree)}
         label="Degree"
         errorMessage={errorMessage.degree}
       />
@@ -239,7 +237,7 @@ const CVEducationFormComponent = () => {
         type="text"
         name="studyTitle"
         placeholder="study title"
-        value={educationData.studyTitle}
+        value={useSelector(selectDraftStudyTitle)}
         label="Study title"
         errorMessage={errorMessage.studyTitle}
       />
@@ -251,7 +249,7 @@ const CVEducationFormComponent = () => {
         type="text"
         name="universityName"
         placeholder="university name"
-        value={educationData.universityName}
+        value={useSelector(selectDraftUniversityName)}
         label="University name"
         errorMessage={errorMessage.universityName}
       />
@@ -263,7 +261,7 @@ const CVEducationFormComponent = () => {
         type="text"
         name="universityPlace"
         placeholder="university place"
-        value={educationData.universityPlace}
+        value={useSelector(selectDraftUniversityPlace)}
         label="University place"
         errorMessage={errorMessage.universityPlace}
       />
@@ -275,23 +273,20 @@ const CVEducationFormComponent = () => {
         type="text"
         name="thesisTitle"
         placeholder="thesis title"
-        value={educationData.thesisTitle}
+        value={useSelector(selectDraftThesisTitle)}
         label="Thesis title"
         errorMessage={errorMessage.thesisTitle}
       />
 
       {/* ____________________________ Start-/ End- Date Picker _______________________________ */}
       <StartEndDatePicker
-        prevStartDate={convertStringToDate(useSelector(selectDraftStartDate))}
-        prevEndDate={convertStringToDate(useSelector(selectDraftEndDate))}
-        /* prevStartDate={educationData.startDate ? educationData.startDate : new Date()}
-        prevEndDate={educationData.endDate ? educationData.endDate : new Date()} */
+        selectedStartDate={convertStringToDate(useSelector(selectDraftStartDate))}
+        selectedEndDate={convertStringToDate(useSelector(selectDraftEndDate))}
         callbackStartDateChange={handleStartDateChange}
         callbackEndDateChange={handleEndDateChange}
         errorMessageStartDate={errorMessage.startDate}
         errorMessageEndDate={errorMessage.endDate}
       />
-
 
       {/*____________________________________ Key Modules ______________________________________*/}
       <div id="key-modules">
@@ -300,7 +295,7 @@ const CVEducationFormComponent = () => {
             <li key={keyModule.id}>{keyModule}</li>
           ))}
         </ul>
-        <EducationKeyModuleComponent callback={addEducationKeyModulelToList} />
+        <EducationKeyModuleComponent callback={handleAddKeyModule} />
         {errorMessage.keyModules && <p className="error-message">{errorMessage.keyModules}</p>}
         {errorMaxKeyModules && <p className="error-message">{errorMaxKeyModules}</p>}
       </div>

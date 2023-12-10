@@ -1,11 +1,17 @@
 import H2TitleAtom from "../components/Atoms/H2TitleAtom";
 import CVPersonalInfoFormComponent from "../components/Forms/CVPersonalInfoFormComponent";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 const CVPersonalInfoPage = () => {
 
   const [isHintShown, setIsHintShown] = useState(false);
+
+  // scroll to top of the page when entering the page
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+  
 
   return (
     <div className="container col-xl-10 col-xxl-8 px-4 py-5">

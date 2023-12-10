@@ -6,6 +6,7 @@ import experienceDraftReducer from '../features/experienceDraftSlice';
 import educationReducer from "../features/educationSlice";
 import educationDraftReducer from "../features/educationDraftSlice";
 import skillReducer from "../features/skillSlice";
+import streamSkillSliceReducer from "../features/streamSkillSlice";
 import certificateReducer from "../features/certificateSlice";
 import languageReducer from "../features/languageSlice";
 import interestReducer from "../features/interestSlice";
@@ -23,6 +24,7 @@ export default configureStore({
                 education: educationReducer,
                 educationDraft: educationDraftReducer,
                 skill: skillReducer,
+                streamDependentSkills: streamSkillSliceReducer,
                 certificate: certificateReducer,
                 language: languageReducer,
                 interest: interestReducer,

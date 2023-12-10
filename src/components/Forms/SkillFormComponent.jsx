@@ -37,7 +37,7 @@ const SkillFormComponent = () => {
     } else {
       setError("");
       if (numberSkills >= 8) {
-        setErrorMaxSkill("You reached the max. number of Competences (8).");
+        setErrorMaxSkill("You reached the max. number of additonal Competences (8).");
       } else {
         setErrorMaxSkill("");
         setSkillId(skillId + 1);

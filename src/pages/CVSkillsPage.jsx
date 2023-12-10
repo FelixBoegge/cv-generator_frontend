@@ -14,6 +14,7 @@ import { selectSkill } from "../features/skillSlice";
 import { selectCertificate } from "../features/certificateSlice";
 import { selectLanguage } from "../features/languageSlice";
 import { selectInterest } from "../features/interestSlice";
+import { selectStreamDependentSkills } from "../features/streamSkillSlice";
 
 import LinkButtonAtom from "../components/Atoms/LinkButtonAtom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -27,7 +28,7 @@ const CVSkillsPage = () => {
   const skillElementRef = useRef(null);
   const certificateElementRef = useRef(null);
   const languageElementRef = useRef(null);
-  const interestelementRef = useRef(null);
+  const interestElementRef = useRef(null);
 
   const location = useLocation();
 
@@ -35,6 +36,14 @@ const CVSkillsPage = () => {
   const certificates = useSelector(selectCertificate);
   const languages = useSelector(selectLanguage);
   const interests = useSelector(selectInterest);
+
+  const streamDependentSkills = useSelector(selectStreamDependentSkills);
+
+  // scroll to top of the page when entering the page
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
 
   useEffect(() => {
     const target = location.pathname.split('/').pop();
@@ -63,7 +72,7 @@ const CVSkillsPage = () => {
       break;
 
     case 'interest':
-      interestelementRef.current?.scrollIntoView({
+      interestElementRef.current?.scrollIntoView({
         behavior: 'smooth',
         block: 'start'
       });
@@ -74,6 +83,7 @@ const CVSkillsPage = () => {
     }
   }, [location.pathname]);
 
+  
   return (
     <div className="container col-xl-10 col-xxl-8 px-4 py-5 skill-container">
       {/*_____________________________________________ Skills ___________________________________________________*/}
@@ -81,7 +91,7 @@ const CVSkillsPage = () => {
         <H2TitleAtom text="Competences" />
         <div>
           <SkillFormComponent />
-          {skills.length > 0 && <SkillCardComponent data={skills} />}
+          {(skills.length > 0 || streamDependentSkills.length > 0) && <SkillCardComponent data={skills} streamSkills={streamDependentSkills} />}
         </div>
       </div>
 
@@ -104,7 +114,7 @@ const CVSkillsPage = () => {
       </div>
 
       {/*_____________________________________________ Interest _________________________________________________*/}
-      <div className="h-100 p-5 mb-4 bg-body rounded-3 col-skills" ref={interestelementRef}>
+      <div className="h-100 p-5 mb-4 bg-body rounded-3 col-skills" ref={interestElementRef}>
         <H2TitleAtom text="Interests & Hobbies" />
         <div>
           <InterestFormComponent />
