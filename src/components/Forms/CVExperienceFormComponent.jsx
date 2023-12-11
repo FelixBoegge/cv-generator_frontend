@@ -108,6 +108,12 @@ const CVExperienceFormComponent = () => {
     dispatch(setEndDate(convertDateToString(date)));
   };
 
+  /* const handleOngoingChange = () => {
+    setErrorMessage({ ...errorMessage, endDate: "" });
+    setExperienceData({ ...experienceData, endDate: new Date() });
+    dispatch(setEndDate("ongoing"));
+  }; */
+
  
   // add key skill
   const handleAddKeySkill = (newKeySkill) => {
@@ -240,6 +246,8 @@ const CVExperienceFormComponent = () => {
         selectedEndDate={convertStringToDate(useSelector(selectDraftEndDate))}
         callbackStartDateChange={handleStartDateChange}
         callbackEndDateChange={handleEndDateChange}
+        /* callbackOngoingChange={handleOngoingChange}
+        wasOngoing = {useSelector(selectDraftEndDate) === "ongoing" ? true : false} */
         errorMessageStartDate={errorMessage.startDate}
         errorMessageEndDate={errorMessage.endDate}
       />

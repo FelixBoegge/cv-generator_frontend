@@ -5,11 +5,15 @@ const LinkButtonAtom = ({
     textOnButton,
     iconLeft,
     iconRight,
-    address
+    address,
+    onclick
 }) => {
+
+    
     return (
         <Link to={address}>
             <button
+                onclick={onclick}
                 className="btn btn-outline-primary"
             >
                 {iconLeft && <span className="me-2">

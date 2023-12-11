@@ -34,6 +34,14 @@ export const experienceDraftSlice = createSlice({
     },
     clearPositionsFeatures: (state) => {
       state.positionsFeatures = [];
+    },
+    clearExperienceDraft: (state) => {
+      state.jobTitle = "";
+      state.companyName = "";
+      state.companyPlace = "";
+      state.startDate = "";
+      state.endDate = "";
+      state.positionsFeatures = [];
     }
 
   }
@@ -48,7 +56,8 @@ export const {
   setEndDate,
   setPositionsFeatures,
   addPositionFeature,
-  clearPositionsFeatures
+  clearPositionsFeatures,
+  clearExperienceDraft
 } = experienceDraftSlice.actions;
 
 export const selectDraftJobTitle = (state) => state.experienceDraft.jobTitle;

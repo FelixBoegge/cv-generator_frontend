@@ -4,28 +4,26 @@ import "react-datepicker/dist/react-datepicker.css";
 import "../../styles/DatePicker.css";
 
 
-const StartEndDatePicker = ({
-  selectedStartDate, selectedEndDate,
-  callbackStartDateChange,
-  callbackEndDateChange,
-  errorMessageStartDate,
-  errorMessageEndDate
-}) => {
+const StartEndDatePicker = (props) => {
 
-
-  const [startDate, setStartDate] = useState(selectedStartDate);
-  const [endDate, setEndDate] = useState(selectedEndDate);
+  const [startDate, setStartDate] = useState(props.selectedStartDate);
+  const [endDate, setEndDate] = useState(props.selectedEndDate);
+  /* const [isOngoing, setIsOngoing] = useState(props.wasOngoing); */
 
   
   const handleStartDateChange = (date) => {
     setStartDate(date);
-    callbackStartDateChange(date);
+    props.callbackStartDateChange(date);
   };
 
   const handleEndDateChange = (date) => {
     setEndDate(date);
-    callbackEndDateChange(date);
+    props.callbackEndDateChange(date);
   };
+
+  /* const handleOngoingChange = () => {
+    setIsOngoing(!isOngoing);
+  }; */
 
   
   return (
@@ -36,7 +34,7 @@ const StartEndDatePicker = ({
         <DatePicker
           className="datepicker-inputfield"
           selectsStart
-          selected={selectedStartDate}
+          selected={props.selectedStartDate}
           onChange={handleStartDateChange}
           startDate={startDate}
           endDate={endDate}
@@ -44,7 +42,7 @@ const StartEndDatePicker = ({
           maxDate={endDate}
           showMonthYearPicker
         />
-        {errorMessageStartDate &&  <p className="error-message">{errorMessageStartDate}</p>}
+        {props.errorMessageStartDate &&  <p className="error-message">{props.errorMessageStartDate}</p>}
       </div>
 
       <div className="col-datepicker end-date">
@@ -52,7 +50,7 @@ const StartEndDatePicker = ({
         <DatePicker
           className="datepicker-inputfield"
           selectsEnd
-          selected={selectedEndDate}
+          selected={props.selectedEndDate}
           onChange={handleEndDateChange}
           startDate={startDate}
           endDate={endDate}
@@ -60,8 +58,17 @@ const StartEndDatePicker = ({
           minDate={startDate}
           maxDate={new Date()}
           showMonthYearPicker
+          /* disabled={isOngoing} */
         />
-        {errorMessageEndDate &&  <p className="error-message">{errorMessageEndDate}</p>}
+
+        {/* <input
+          type="checkbox"
+          checked={isOngoing}
+          onChange={handleOngoingChange}
+        />
+        <label className="datepicker-label">ongoing</label> */}
+
+        {props.errorMessageEndDate &&  <p className="error-message">{props.errorMessageEndDate}</p>}
       </div>
 
     </div>

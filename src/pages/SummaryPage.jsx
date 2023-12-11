@@ -1,10 +1,11 @@
 import { useState, useRef, useEffect } from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router";
 import axios from "axios";
 
 import H2TitleWithLinkAtom from "../components/Atoms/H2TitleWithLinkAtom";
 import ButtonAtom from "../components/Atoms/ButtonAtom";
+import "../styles/style.css";
 
 import PersonalInfoCardComponent from "../components/Cards/PersonalInfoCardComponent";
 import ExperienceCardComponent from "../components/Cards/ExperienceCardComponent";
@@ -29,12 +30,23 @@ import { selectLanguage } from "../features/languageSlice";
 import { selectInterest } from "../features/interestSlice";
 import { selectStreamDependentSkills } from "../features/streamSkillSlice";
 
-import "../styles/style.css";
+import { setFirsName, setLastName, setLocation, setProfilePicture, setStream } from "../features/personalInfoSlice";
+import { setExperience } from "../features/experienceSlice";
+import { setEducation } from "../features/educationSlice";
+import { setSkill } from "../features/skillSlice";
+import { setCertificate } from "../features/certificateSlice";
+import { setLanguage } from "../features/languageSlice";
+import { setInterest } from "../features/interestSlice";
+import { clearExperienceDraft } from "../features/experienceDraftSlice";
+import { clearEducationDraft } from "../features/educationDraftSlice";
+import { setStreamDependentSkills } from "../features/streamSkillSlice";
 
 
 const SummaryPage = () => {
+  
   const apiPath = "http://localhost:8088/api/v1/cv-template";
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   const personalDataElementRef = useRef(null);
   const experienceDataElementRef = useRef(null);
@@ -250,6 +262,23 @@ const SummaryPage = () => {
       languages.length >= 1 &&
       interests.length >= 2
     ) {
+
+      // clear form
+      dispatch(clearExperienceDraft());
+      dispatch(clearEducationDraft());
+      dispatch(setStreamDependentSkills([]));
+      dispatch(setFirsName(""));
+      dispatch(setLastName(""));
+      dispatch(setLocation(""));
+      dispatch(setStream(""));
+      dispatch(setProfilePicture(null));
+      dispatch(setExperience([]));
+      dispatch(setEducation([]));
+      dispatch(setSkill([]));
+      dispatch(setCertificate([]));
+      dispatch(setLanguage([]));
+      dispatch(setInterest([]));
+
       axios
         .post(apiPath, JSON.stringify(CVData), {
           headers: {

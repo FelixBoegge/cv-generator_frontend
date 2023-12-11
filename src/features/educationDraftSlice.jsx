@@ -42,6 +42,16 @@ export const educationDraftSlice = createSlice({
     },
     clearKeyModules: (state) => {
       state.keyModules = [];
+    },
+    clearEducationDraft: (state) => {
+      state.degree = "";
+      state.studyTitle = "";
+      state.universityName = "";
+      state.universityPlace = "";
+      state.thesisTitle = "";
+      state.startDate = "";
+      state.endDate = "";
+      state.keyModules = [];
     }
 
   }
@@ -58,7 +68,8 @@ export const {
   setEndDate,
   setKeyModules,
   addKeyModule,
-  clearKeyModules
+  clearKeyModules,
+  clearEducationDraft
 } = educationDraftSlice.actions;
 
 export const selectDraftDegree = (state) => state.educationDraft.degree;

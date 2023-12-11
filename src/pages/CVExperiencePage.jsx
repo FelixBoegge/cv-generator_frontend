@@ -12,13 +12,22 @@ import { useState } from "react";
 const CVExperiencePage = () => {
 
   const experiences = useSelector(selectExperience);
-
   const [isHintShown, setIsHintShown] = useState(false);
 
   // scroll to top of the page when entering the page
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  /* // sort experiences by startDate descending
+  function compareByStartDate (a, b) {
+    const [monthA, yearA] = a.startDate.split("/");
+    const {monthB, yearB} = b.startDate.split("/");
+    const dateA = new Date(Number(yearA), Number(monthA) -1);
+    const dateB = new Date(Number(yearB), Number(monthB) -1);
+    return dateA - dateB;
+  };
+  experiences.sort(compareByStartDate); */
 
 
   return (

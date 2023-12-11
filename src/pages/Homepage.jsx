@@ -1,10 +1,28 @@
-import axios from "axios";
-import LinkButtonAtom from "../components/Atoms/LinkButtonAtom";
-import "../styles/Webpage.css";
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import axios from "axios";
+
+import "../styles/Webpage.css";
 import CVCard from "../components/Cards/CVCard";
+import ButtonAtom from "../components/Atoms/ButtonAtom";
+
+import { setFirsName, setLastName, setLocation, setProfilePicture, setStream } from "../features/personalInfoSlice";
+import { setExperience } from "../features/experienceSlice";
+import { setEducation } from "../features/educationSlice";
+import { setSkill } from "../features/skillSlice";
+import { setCertificate } from "../features/certificateSlice";
+import { setLanguage } from "../features/languageSlice";
+import { setInterest } from "../features/interestSlice";
+import { clearExperienceDraft } from "../features/experienceDraftSlice";
+import { clearEducationDraft } from "../features/educationDraftSlice";
+import { setStreamDependentSkills } from "../features/streamSkillSlice";
+
 
 const Homepage = () => {
+
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const apiPathGetCVs = "http://localhost:8088/api/v1/cv-template";
 
@@ -22,6 +40,28 @@ const Homepage = () => {
     .catch((error) => console.error("CVs could not be retrieved.", error));
   }, []);
 
+  const ClickNewCV = (event) => {
+    event.preventDefault();
+
+    // clear form
+    dispatch(clearExperienceDraft());
+    dispatch(clearEducationDraft());
+    dispatch(setStreamDependentSkills([]));
+    dispatch(setFirsName(""));
+    dispatch(setLastName(""));
+    dispatch(setLocation(""));
+    dispatch(setStream(""));
+    dispatch(setProfilePicture(null));
+    dispatch(setExperience([]));
+    dispatch(setEducation([]));
+    dispatch(setSkill([]));
+    dispatch(setCertificate([]));
+    dispatch(setLanguage([]));
+    dispatch(setInterest([]));
+
+    navigate("/personal-info");
+  };
+
  
   return (
     <div id="body">
@@ -30,9 +70,10 @@ const Homepage = () => {
       </div>
 
       <div className="col-auto start-btn">
-        <LinkButtonAtom
-          textOnButton="Start filling your CV"
-          address="/personal-info"
+        <ButtonAtom
+          textOnButton="Create new CV"
+          look="btn btn-primary btn-lg"
+          onClick={ClickNewCV}
         />
       </div>
 
