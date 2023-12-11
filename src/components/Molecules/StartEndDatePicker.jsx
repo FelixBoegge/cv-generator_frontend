@@ -39,7 +39,7 @@ const StartEndDatePicker = (props) => {
           startDate={startDate}
           endDate={endDate}
           dateFormat="MM/yyyy"
-          maxDate={endDate}
+          maxDate={endDate ? endDate : new Date()}
           showMonthYearPicker
         />
         {props.errorMessageStartDate &&  <p className="error-message">{props.errorMessageStartDate}</p>}
