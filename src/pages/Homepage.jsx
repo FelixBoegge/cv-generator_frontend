@@ -7,7 +7,13 @@ import "../styles/Webpage.css";
 import CVCard from "../components/Cards/CVCard";
 import ButtonAtom from "../components/Atoms/ButtonAtom";
 
-import { setFirsName, setLastName, setLocation, setProfilePicture, setStream } from "../features/personalInfoSlice";
+import {
+  setFirsName,
+  setLastName,
+  setLocation,
+  setProfilePicture,
+  setStream,
+} from "../features/personalInfoSlice";
 import { setExperience } from "../features/experienceSlice";
 import { setEducation } from "../features/educationSlice";
 import { setSkill } from "../features/skillSlice";
@@ -18,9 +24,28 @@ import { clearExperienceDraft } from "../features/experienceDraftSlice";
 import { clearEducationDraft } from "../features/educationDraftSlice";
 import { setStreamDependentSkills } from "../features/streamSkillSlice";
 
+const handleGetProfilePicture = async (profilePictureId) => {
+  try {
+    const response = await axios.get(
+      `http://localhost:8088/api/v1/profile-picture/${profilePictureId}`,
+      {
+        responseType: "arraybuffer",
+      }
+    );
+
+    const contentType = response.headers["content-type"];
+    const arrayBufferView = new Uint8Array(response.data);
+    const blob = new Blob([arrayBufferView], { type: contentType });
+    const imageUrl = URL.createObjectURL(blob);
+
+    return imageUrl;
+  } catch (error) {
+    console.error("Error fetching profile picture:", error);
+    return null;
+  }
+};
 
 const Homepage = () => {
-
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -29,15 +54,24 @@ const Homepage = () => {
   const [allCVs, setAllCVs] = useState([]);
 
   const streamSkills = {
-    technical: ["Java", "HTML/CSS/JavaScript", "Junit", "Eclipse", "Maven", "Git", "MySQL", "UML"],
-    business: ["MySQL", "BPMN", "UML"]
+    technical: [
+      "Java",
+      "HTML/CSS/JavaScript",
+      "Junit",
+      "Eclipse",
+      "Maven",
+      "Git",
+      "MySQL",
+      "UML",
+    ],
+    business: ["MySQL", "BPMN", "UML"],
   };
 
   useEffect(() => {
     axios
-    .get(apiPathGetCVs)
-    .then((response) => setAllCVs(response.data))
-    .catch((error) => console.error("CVs could not be retrieved.", error));
+      .get(apiPathGetCVs)
+      .then((response) => setAllCVs(response.data))
+      .catch((error) => console.error("CVs could not be retrieved.", error));
   }, []);
 
   const ClickNewCV = (event) => {
@@ -62,12 +96,9 @@ const Homepage = () => {
     navigate("/personal-info");
   };
 
- 
   return (
     <div id="body">
-      <div className="homepage-title">
-        Welcome to the FDM CV Generator
-      </div>
+      <div className="homepage-title">Welcome to the FDM CV Generator</div>
 
       <div className="col-auto start-btn">
         <ButtonAtom
@@ -83,12 +114,13 @@ const Homepage = () => {
             <CVCard
               data={CV}
               streamSkills={streamSkills[CV.stream]}
+              handleGetProfilePicture={handleGetProfilePicture}
             />
           </div>
         ))}
       </div>
     </div>
-  )
-}
+  );
+};
 
 export default Homepage;
