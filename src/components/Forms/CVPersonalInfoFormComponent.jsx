@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux/";
-import personalInfoSlice, {
+import {
   setFirsName,
   setLastName,
   setLocation,

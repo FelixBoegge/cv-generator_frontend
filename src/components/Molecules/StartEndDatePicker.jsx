@@ -8,7 +8,7 @@ const StartEndDatePicker = (props) => {
 
   const [startDate, setStartDate] = useState(props.selectedStartDate);
   const [endDate, setEndDate] = useState(props.selectedEndDate);
-  /* const [isOngoing, setIsOngoing] = useState(props.wasOngoing); */
+  const [isOngoing, setIsOngoing] = useState(props.isOngoing);
 
   
   const handleStartDateChange = (date) => {
@@ -21,9 +21,10 @@ const StartEndDatePicker = (props) => {
     props.callbackEndDateChange(date);
   };
 
-  /* const handleOngoingChange = () => {
+  const handleOngoingChange = () => {
     setIsOngoing(!isOngoing);
-  }; */
+    props.callbackOngoingChange();
+  };
 
   
   return (

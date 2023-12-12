@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { addExperience, selectExperience } from "../../features/experienceSlice";
 import { incrementExperienceIdCounter, selectIdCounter } from "../../features/idCounterSlice";
@@ -8,7 +8,7 @@ import {
   addPositionFeature, clearPositionsFeatures,
   selectDraftCompanyName, selectDraftCompanyPlace,
   selectDraftEndDate, selectDraftJobTitle,
-  selectDraftPositionsFeatures, selectDraftStartDate
+  selectDraftPositionsFeatures, selectDraftStartDate,/* selectDraftIsOngoing,  setIsOngoing, toogleIsOngoing, resetIsOngoing */
 } from "../../features/experienceDraftSlice";
 
 import ExperienceKeySkillComponent from "./ExperienceKeySkillComponent";
@@ -69,10 +69,12 @@ const CVExperienceFormComponent = () => {
     companyPlace: useSelector(selectDraftCompanyPlace),
     startDate: convertStringToDate(useSelector(selectDraftStartDate)),
     endDate: convertStringToDate(useSelector(selectDraftEndDate)),
+   /*  isOngoing: useSelector(selectDraftIsOngoing), */
     positionsFeatures: useSelector(selectDraftPositionsFeatures)
   });
 
-  //console.log("Experience Data: ", experienceData);
+  /* console.log("is ongoing?: ", experienceData.isOngoing); */
+
 
   const numberEperiences = useSelector(selectExperience).length;
   const numberDraftPositionFeatures = useSelector(selectDraftPositionsFeatures).length;
@@ -111,8 +113,8 @@ const CVExperienceFormComponent = () => {
 
   /* const handleOngoingChange = () => {
     setErrorMessage({ ...errorMessage, endDate: "" });
-    setExperienceData({ ...experienceData, endDate: new Date() });
-    dispatch(setEndDate("ongoing"));
+    dispatch(toogleIsOngoing());
+    setExperienceData({ ...experienceData, isOngoing: !experienceData.isOngoing });
   }; */
 
  
@@ -145,7 +147,7 @@ const CVExperienceFormComponent = () => {
         companyName: experienceData.companyName.trim() === "" ? "Provide a company name." : "",
         companyPlace: experienceData.companyPlace.trim() === "" ? "Provide a company place." : "",
         startDate: experienceData.startDate === null ? "Provide a start date." : "",
-        endDate: experienceData.endDate === null ? "Provide an end date." : "",
+        endDate: (experienceData.endDate === null /* && !experienceData.isOngoing */) ? "Provide an end date." : "",
         positionsFeatures: experienceData.positionsFeatures.length < 1 ? "Provide at least one position feature." : ""
       }));
 
@@ -154,7 +156,7 @@ const CVExperienceFormComponent = () => {
         experienceData.companyName !== "" &&
         experienceData.companyPlace !== "" &&
         experienceData.startDate !== null &&
-        experienceData.endDate !== null &&
+        (experienceData.endDate !== null /* || experienceData.isOngoing */) &&
         experienceData.positionsFeatures.length > 0) {
 
         setExperienceId(experienceId + 1);
@@ -165,7 +167,7 @@ const CVExperienceFormComponent = () => {
           companyName: experienceData.companyName,
           companyPlace: experienceData.companyPlace,
           startDate: convertDateToString(experienceData.startDate),
-          endDate: convertDateToString(experienceData.endDate),
+          endDate: /* experienceData.isOngoing ? "ongoing" :  */convertDateToString(experienceData.endDate),
           positionsFeatures: experienceData.positionsFeatures
         }));
 
@@ -184,6 +186,7 @@ const CVExperienceFormComponent = () => {
         dispatch(setCompanyPlace(""));
         dispatch(setStartDate(""));
         dispatch(setEndDate(""));
+        /* dispatch(resetIsOngoing()); */
         dispatch(clearPositionsFeatures());
 
         // clear local draft object
@@ -194,6 +197,7 @@ const CVExperienceFormComponent = () => {
           companyPlace: "",
           startDate: null,
           endDate: null,
+          /* isOngoing: false, */
           positionsFeatures: []
         }));
         setErrorMaxKeySkills("");
@@ -248,7 +252,7 @@ const CVExperienceFormComponent = () => {
         callbackStartDateChange={handleStartDateChange}
         callbackEndDateChange={handleEndDateChange}
         /* callbackOngoingChange={handleOngoingChange}
-        wasOngoing = {useSelector(selectDraftEndDate) === "ongoing" ? true : false} */
+        isOngoing = {useSelector(selectDraftIsOngoing)} */
         errorMessageStartDate={errorMessage.startDate}
         errorMessageEndDate={errorMessage.endDate}
       />
