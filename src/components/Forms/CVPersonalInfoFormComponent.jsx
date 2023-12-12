@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux/";
-import {
+import personalInfoSlice, {
   setFirsName,
   setLastName,
   setLocation,
@@ -52,12 +52,12 @@ const CVPersonalInfoFormComponent = () => {
     business: ["MySQL", "BPMN", "UML"]
   };
 
-  const[showhide, setShowhide]=useState('')
+  /* const[showhide, setShowhide]=useState('')
 
   const handleShowhide=(e)=>{
     const getLocation = (e.target.value);
     setShowhide(getLocation);
-  }
+  }; */
 
   // update input changes
   const handleInputChange = (event) => {
@@ -93,8 +93,10 @@ const CVPersonalInfoFormComponent = () => {
         personalInfoData.location.trim() === "" ? "Select location." : "",
       stream: personalInfoData.stream.trim() === "" ? "Select stream." : "",
       profilePicture:
-        personalInfoData.profilePicture === null ? "Add profile picture." : "",
+        (personalInfoData.profilePicture === null && personalInfoData.location.trim() === "GERMANY") ? "Add profile picture." : "",
     }));
+
+    const isPictureMandatory = personalInfoData.location === "GERMANY" ? true : false;
 
     // pass personal data to store
     if (
@@ -102,7 +104,7 @@ const CVPersonalInfoFormComponent = () => {
       personalInfoData.lastName !== "" &&
       personalInfoData.location !== "" &&
       personalInfoData.stream !== "" &&
-      personalInfoData.profilePicture !== null
+      ((personalInfoData.profilePicture !== null && isPictureMandatory) || (!isPictureMandatory))
     ) {
       dispatch(setFirsName(personalInfoData.firstName));
       dispatch(setLastName(personalInfoData.lastName));
@@ -134,7 +136,7 @@ const CVPersonalInfoFormComponent = () => {
         value={personalInfoData.location}
         onChange={(e) => {
           handleInputChange(e);
-          handleShowhide(e);
+          /* handleShowhide(e); */
         }}
         label="Location"
         options={["Germany", "International", "Poland"]}
@@ -177,12 +179,11 @@ const CVPersonalInfoFormComponent = () => {
       />
 
       {/* Profile Picture */}
-      {showhide !==  'POLAND' && (
       <ProfilePictureUploader
         onProfilePictureChange={handleInputChange}
         errorMessage={errorMessage.profilePicture}
       />
-      )}
+      
 
       {/*________________________ Submit Personal data __________________________________*/}
       <div className="row align-items-center text-center">

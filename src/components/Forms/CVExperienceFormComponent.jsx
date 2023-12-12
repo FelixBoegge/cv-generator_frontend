@@ -27,6 +27,7 @@ import { useLocation } from "react-router-dom";
 const CVExperienceFormComponent = () => {
 
   const dispatch = useDispatch();
+  const location = useLocation();
 
   // convert Date-Object to String (MM/yyyy)
   const convertDateToString = (inputDate) => {
@@ -136,7 +137,7 @@ const CVExperienceFormComponent = () => {
     if (numberEperiences >= 3) {
       setErrorMaxExperiences("You reached the max. number of experiences (3).");
     } else {
-      
+
       // set error message if corresponding field is empty
       setErrorMessage((prevErrorMessage) => ({
         ...prevErrorMessage,
