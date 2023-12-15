@@ -283,9 +283,16 @@ const SummaryPage = () => {
         .post(apiPath, JSON.stringify(CVData), {
           headers: {
             "Content-Type": "application/json",
-          },
+          },responseType: "blob",
         })
-        .then((response) => navigate("/"))
+        .then((response) => {
+          const blob = new Blob([response.data]);
+          const link = document.createElement("a");
+          link.href = window.URL.createObjectURL(blob); //temporary URL that represents the binary data of the file
+          link.download = `CV_${firstName}_${lastName}_${stream.toLowerCase()}_${location.toLowerCase()}.docx`;
+          link.click(); // trigger a click to download the file
+          navigate("/");
+        })
         .catch((error) =>
           console.error("CV data could not be submitted to backend", error)
         );
