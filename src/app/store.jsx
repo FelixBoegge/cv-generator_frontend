@@ -11,6 +11,7 @@ import certificateReducer from "../features/certificateSlice";
 import languageReducer from "../features/languageSlice";
 import interestReducer from "../features/interestSlice";
 import idCounterReducer from "../features/idCounterSlice";
+import minMaxNumberInputReducer from '../features/minMaxNumberInputSlice';
 
 // WE MUST import store from './app/store'; IN index.js TO USE REACT!!!!!
 
@@ -28,7 +29,8 @@ export default configureStore({
                 certificate: certificateReducer,
                 language: languageReducer,
                 interest: interestReducer,
-                idCounter: idCounterReducer
+                idCounter: idCounterReducer,
+                minMaxNumberInput: minMaxNumberInputReducer
 
                 
                 // counter means we have state.counter section in Redux state object

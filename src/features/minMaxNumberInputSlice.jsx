@@ -1,0 +1,101 @@
+import { createSlice } from "@reduxjs/toolkit";
+
+export const minMaxNumberInputSlice = createSlice({
+  name: "minMaxNumberInput",
+  initialState: {
+    minExperience: 0,
+    maxExperience: 0,
+    minEducation: 0,
+    maxEducation: 0,
+    minPositionFeature: 0,
+    maxPositionFeature: 0,
+    minKeyModule: 0,
+    maxKeyModule: 0,
+    minCompetence: 0,
+    maxCompetence: 0,
+    minCertificate: 0,
+    maxCertificate: 0,
+    minLanguage: 0,
+    maxLanguage: 0,
+    minInterest: 0,
+    maxInterest: 0
+  },
+  reducers: {
+    setMinExperience: (state, action) => {
+      state.minExperience = action.payload;
+    },
+    setMaxExperience: (state, action) => {
+      state.maxExperience = action.payload;
+    },
+    setMinEducation: (state, action) => {
+      state.minEducation = action.payload;
+    },
+    setMaxEducation: (state, action) => {
+      state.maxEducation = action.payload;
+    },
+    setMinPositionFeature: (state, action) => {
+      state.minPositionFeature = action.payload;
+    },
+    setMaxPositionFeature: (state, action) => {
+      state.maxPositionFeature = action.payload;
+    },
+    setMinKeyModule: (state, action) => {
+      state.minKeyModule = action.payload;
+    },
+    setMaxKeyModule: (state, action) => {
+      state.maxKeyModule = action.payload;
+    },
+    setMinCompetence: (state, action) => {
+      state.minCompetence = action.payload;
+    },
+    setMaxCompetence: (state, action) => {
+      state.maxCompetence = action.payload;
+    },
+    setMinCertificate: (state, action) => {
+      state.minCertificate = action.payload;
+    },
+    setMaxCertificate: (state, action) => {
+      state.maxCertificate = action.payload;
+    },
+    setMinLanguage: (state, action) => {
+      state.minLanguage = action.payload;
+    },
+    setMaxLanguage: (state, action) => {
+      state.maxLanguage = action.payload;
+    },
+    setMinInterest: (state, action) => {
+      state.minInterest = action.payload;
+    },
+    setMaxInterest: (state, action) => {
+      state.maxInterest = action.payload;
+    }
+
+  }
+});
+
+export const { 
+  setMinExperience, setMaxExperience, setMinEducation, setMaxEducation,
+  setMinPositionFeature, setMaxPositionFeature, setMinKeyModule, setMaxKeyModule,
+  setMinCompetence, setMaxCompetence, setMinCertificate, setMaxCertificate,
+  setMinLanguage, setMaxLanguage, setMinInterest, setMaxInterest
+} = minMaxNumberInputSlice.actions;
+
+export const selectMinExperience = (state) => state.minMaxNumberInput.minExperience;
+export const selectMaxExperience = (state) => state.minMaxNumberInput.maxExperience;
+
+export const selectMinEducation = (state) => state.minMaxNumberInput.minEducation;
+export const selectMaxEducation = (state) => state.minMaxNumberInput.maxEducation;
+export const selectMinPositionFeature = (state) => state.minMaxNumberInput.minPositionFeature;
+export const selectMaxPositionFeature = (state) => state.minMaxNumberInput.maxPositionFeature;
+export const selectMinKeyModule = (state) => state.minMaxNumberInput.minKeyModule;
+export const selectMaxKeyModule = (state) => state.minMaxNumberInput.maxKeyModule;
+export const selectMinCompetence = (state) => state.minMaxNumberInput.minCompetence;
+export const selectMaxCompetence = (state) => state.minMaxNumberInput.maxCompetence;
+export const selectMinCertificate = (state) => state.minMaxNumberInput.minCertificate;
+export const selectMaxCertificate = (state) => state.minMaxNumberInput.maxCertificate;
+export const selectMinLanguage = (state) => state.minMaxNumberInput.minLanguage;
+export const selectMaxLanguage = (state) => state.minMaxNumberInput.maxLanguage;
+export const selectMinInterest = (state) => state.minMaxNumberInput.minInterest;
+export const selectMaxInterest = (state) => state.minMaxNumberInput.maxInterest;
+
+export default minMaxNumberInputSlice.reducer;
