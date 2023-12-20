@@ -40,6 +40,7 @@ import { setInterest } from "../features/interestSlice";
 import { clearExperienceDraft } from "../features/experienceDraftSlice";
 import { clearEducationDraft } from "../features/educationDraftSlice";
 import { setStreamDependentSkills } from "../features/streamSkillSlice";
+import { selectMinCertificate, selectMinCompetence, selectMinEducation, selectMinExperience, selectMinInterest, selectMinLanguage } from "../features/minMaxNumberInputSlice";
 
 
 const SummaryPage = () => {
@@ -79,6 +80,14 @@ const SummaryPage = () => {
   const interests = useSelector(selectInterest);
 
   const streamDependentSkills = useSelector(selectStreamDependentSkills);
+
+  // min number of inputs
+  const minNumberExperiences = useSelector(selectMinExperience);
+  const minNumberEducations = useSelector(selectMinEducation);
+  const minNumberCompetences = useSelector(selectMinCompetence);
+  const minNumberCertifcates = useSelector(selectMinCertificate);
+  const minNumberLanguages = useSelector(selectMinLanguage);
+  const minNumberInterests = useSelector(selectMinInterest);
 
   const experiencesWithouIDs = [];
   const educationsWithouIDs = [];
@@ -176,28 +185,28 @@ const SummaryPage = () => {
           ? "Please provide your personal data."
           : "",
       experiences:
-        experiencesWithouIDs.length < 1
-          ? "Please provide at least one experience."
+        experiencesWithouIDs.length < minNumberExperiences
+          ? `Please provide at least ${minNumberExperiences} experience.`
           : "",
       educations:
-        educationsWithouIDs.length < 1
-          ? "Please provide at least one education."
+        educationsWithouIDs.length < minNumberEducations
+          ? `Please provide at least ${minNumberEducations} education.`
           : "",
       skills:
-        skillsWithouIDs.length < 3
-          ? "Please provide at least 3 competences."
+        skillsWithouIDs.length < minNumberCompetences
+          ? `Please provide at least ${minNumberCompetences} competences.`
           : "",
       certificates:
-        certificatesWithouIDs.length < 1
-          ? "Please provide at least one certificate."
+        certificatesWithouIDs.length < minNumberCertifcates
+          ? `Please provide at least ${minNumberCertifcates} certificate.`
           : "",
       languages:
-        languagesWithouIDs.length < 1
-          ? "Please provide at least one language."
+        languagesWithouIDs.length < minNumberLanguages
+          ? `Please provide at least ${minNumberLanguages} language.`
           : "",
       interests:
-        interestsWithouIDs.length < 2
-          ? "Please provide at least 2 interests or hobbies."
+        interestsWithouIDs.length < minNumberInterests
+          ? `Please provide at least ${minNumberInterests} interests or hobbies.`
           : "",
     }));
 
@@ -255,12 +264,12 @@ const SummaryPage = () => {
       location !== "" &&
       stream !== "" &&
       profilePictureBase64 !== null &&
-      experiences.length >= 1 &&
-      educations.length >= 1 &&
-      skills.length >= 3 &&
-      certificates.length >= 1 &&
-      languages.length >= 1 &&
-      interests.length >= 2
+      experiences.length >= minNumberExperiences &&
+      educations.length >= minNumberEducations &&
+      skills.length >= minNumberCompetences &&
+      certificates.length >= minNumberCertifcates &&
+      languages.length >= minNumberLanguages &&
+      interests.length >= minNumberInterests
     ) {
 
       // clear form

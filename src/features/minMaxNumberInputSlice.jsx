@@ -82,7 +82,6 @@ export const {
 
 export const selectMinExperience = (state) => state.minMaxNumberInput.minExperience;
 export const selectMaxExperience = (state) => state.minMaxNumberInput.maxExperience;
-
 export const selectMinEducation = (state) => state.minMaxNumberInput.minEducation;
 export const selectMaxEducation = (state) => state.minMaxNumberInput.maxEducation;
 export const selectMinPositionFeature = (state) => state.minMaxNumberInput.minPositionFeature;

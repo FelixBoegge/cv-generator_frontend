@@ -11,11 +11,14 @@ import CVSkillsPage from "./pages/CVSkillsPage";
 import SummaryPage from "./pages/SummaryPage";
 import NavSidebar from "./components/NavSidebar";
 import { useEffect } from "react";
+import { useDispatch } from "react-redux";
+import { setMaxCertificate, setMaxCompetence, setMaxEducation, setMaxExperience, setMaxInterest, setMaxKeyModule, setMaxLanguage, setMaxPositionFeature, setMinCertificate, setMinCompetence, setMinEducation, setMinExperience, setMinInterest, setMinKeyModule, setMinLanguage, setMinPositionFeature } from "./features/minMaxNumberInputSlice";
 
 
 function App() {
 
   const apiPathMinMaxNumberInput = "http://localhost:8088/api/v1/min-max-number-input";
+  const dispatch = useDispatch();
 
   useEffect(() => {
     axios
@@ -25,6 +28,22 @@ function App() {
   }, []);
 
   const setMinMaxNumberInput = (data) => {
+    dispatch(setMinExperience(data.minExperience));
+    dispatch(setMaxExperience(data.maxExperience));
+    dispatch(setMinEducation(data.minEducation));
+    dispatch(setMaxEducation(data.maxEducation));
+    dispatch(setMinPositionFeature(data.minPositionFeature));
+    dispatch(setMaxPositionFeature(data.maxPositionFeature));
+    dispatch(setMinKeyModule(data.minKeyModule));
+    dispatch(setMaxKeyModule(data.maxKeyModule));
+    dispatch(setMinCompetence(data.minCompetence));
+    dispatch(setMaxCompetence(data.maxCompetence));
+    dispatch(setMinCertificate(data.minCertificate));
+    dispatch(setMaxCertificate(data.maxCertificate));
+    dispatch(setMinLanguage(data.minLanguage));
+    dispatch(setMaxLanguage(data.maxLanguage));
+    dispatch(setMinInterest(data.minInterest));
+    dispatch(setMaxInterest(data.maxInterest));
     console.log(data);
   };
 

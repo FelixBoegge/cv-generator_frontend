@@ -22,6 +22,7 @@ import { faArrowRightLong } from '@fortawesome/free-solid-svg-icons';
 import StartEndDatePicker from "../Molecules/StartEndDatePicker";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { selectMaxEducation, selectMaxKeyModule, selectMinKeyModule } from "../../features/minMaxNumberInputSlice";
 
 
 const CVEducationFormComponent = () => {
@@ -80,6 +81,9 @@ const CVEducationFormComponent = () => {
   const numberEducations = useSelector(selectEducation).length;
   const numberDraftKeyModules = useSelector(selectDraftKeyModules).length;
   const [educationId, setEducationId] = useState(useSelector(selectIdCounter).educationIdCounter);
+  const maxNumberEducations = useSelector(selectMaxEducation);
+  const minNumberKeyModules = useSelector(selectMinKeyModule);
+  const maxNumberKeyModules = useSelector(selectMaxKeyModule);
 
 
   // handle input changes _________________________________________________________________________
@@ -121,8 +125,8 @@ const CVEducationFormComponent = () => {
 
   // add key module
   const handleAddKeyModule = (newKeyModule) => {
-    if (numberDraftKeyModules >= 3) {
-      setErrorMaxKeyModules("You reached the max. number of key features for this education (3).");
+    if (numberDraftKeyModules >= maxNumberKeyModules) {
+      setErrorMaxKeyModules(`You reached the max. number of key modules for this education (${maxNumberKeyModules}).`);
     } else {
       setEducationData(prevState => ({
         ...prevState,
@@ -137,8 +141,8 @@ const CVEducationFormComponent = () => {
   const sendEducationData = (event) => {
     event.preventDefault();
 
-    if (numberEducations >= 3) {
-      setErrorMaxEducations("You reached the max. number of educations (3).");
+    if (numberEducations >= maxNumberEducations) {
+      setErrorMaxEducations(`You reached the max. number of educations (${maxNumberEducations}).`);
     } else {
 
       // set error message if corresponding field is empty
@@ -151,7 +155,7 @@ const CVEducationFormComponent = () => {
         startDate: educationData.startDate === null ? "Provide a start date." : "",
         endDate: educationData.endDate === null ? "Provide an end date." : "",
         thesisTitle: educationData.thesisTitle.trim() === "" ? "Provid a thesis title." : "",
-        keyModules: educationData.keyModules.length < 1 ? "Provide at least one key module." : ""
+        keyModules: educationData.keyModules.length < minNumberKeyModules ? `Provide at least ${minNumberKeyModules} key module.` : ""
       }));
 
       // pass experience data to cv template

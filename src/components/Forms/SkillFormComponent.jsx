@@ -7,6 +7,7 @@ import { incrementSkillIdCounter, selectIdCounter } from "../../features/idCount
 
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { selectMaxCompetence } from "../../features/minMaxNumberInputSlice";
 
 
 const SkillFormComponent = () => {
@@ -19,6 +20,7 @@ const SkillFormComponent = () => {
   const [errorMaxSkill, setErrorMaxSkill] = useState("");
   const numberSkills = useSelector(selectSkill).length;
   const [isHintShown, setIsHintShown] = useState(false);
+  const maxNumberCompetences = useSelector(selectMaxCompetence);
 
   
   // update input changes
@@ -36,8 +38,8 @@ const SkillFormComponent = () => {
       setError("Provide a competence to submit.");
     } else {
       setError("");
-      if (numberSkills >= 8) {
-        setErrorMaxSkill("You reached the max. number of additonal Competences (8).");
+      if (numberSkills >= maxNumberCompetences) {
+        setErrorMaxSkill(`You reached the max. number of additonal Competences (${maxNumberCompetences}).`);
       } else {
         setErrorMaxSkill("");
         setSkillId(skillId + 1);

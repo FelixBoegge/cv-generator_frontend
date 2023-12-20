@@ -7,6 +7,7 @@ import { incrementCertificateIdCounter, selectIdCounter } from "../../features/i
 
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { selectMaxCertificate } from "../../features/minMaxNumberInputSlice";
 
 
 const CertificateFormComponent = () => {
@@ -19,6 +20,7 @@ const CertificateFormComponent = () => {
   const [errorMaxCertificate, setErrorMaxCertificate] = useState("");
   const numberCertificates = useSelector(selectCertificate).length;
   const [isHintShown, setIsHintShown] = useState(false);
+  const maxNumberCertificates = useSelector(selectMaxCertificate);
 
 
   // update input changes
@@ -37,8 +39,8 @@ const CertificateFormComponent = () => {
       setError("Provide a certificate to submit.");
     } else {
       setError("");
-      if (numberCertificates >= 8) {
-        setErrorMaxCertificate("You reached the max. number of Interests & Hobbies (8).");
+      if (numberCertificates >= maxNumberCertificates) {
+        setErrorMaxCertificate(`You reached the max. number of Certificates (${maxNumberCertificates}).`);
       } else {
         setErrorMaxCertificate("");
         setCertificateId(certificateId + 1);

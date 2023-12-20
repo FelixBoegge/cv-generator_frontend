@@ -7,6 +7,7 @@ import { incrementInterestIdCounter, selectIdCounter } from "../../features/idCo
 
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { selectMaxInterest } from "../../features/minMaxNumberInputSlice";
 
 
 const InterestFormComponent = () => {
@@ -19,6 +20,7 @@ const InterestFormComponent = () => {
   const [errorMaxInterest, setErrorMaxInterest] = useState("");
   const numberInterests = useSelector(selectInterest).length;
   const [isHintShown, setIsHintShown] = useState(false);
+  const maxNumberInterests = useSelector(selectMaxInterest);
 
 
   // update input changes
@@ -38,8 +40,8 @@ const InterestFormComponent = () => {
       setError("Provide an interest or hobby to submit.");
     } else {
       setError("");
-      if (numberInterests >= 4) {
-        setErrorMaxInterest("You reached the max. number of Interests & Hobbies (4).")
+      if (numberInterests >= maxNumberInterests) {
+        setErrorMaxInterest(`You reached the max. number of Interests & Hobbies (${maxNumberInterests}).`);
       } else {
         setErrorMaxInterest("");
         setInterestId(interestId + 1);

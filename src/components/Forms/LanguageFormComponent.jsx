@@ -9,6 +9,7 @@ import { incrementLanguageIdCounter, selectIdCounter } from "../../features/idCo
 
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { selectMaxLanguage } from "../../features/minMaxNumberInputSlice";
 
 
 const LanguageFormComponent = () => {
@@ -24,6 +25,7 @@ const LanguageFormComponent = () => {
   const [errorMaxLanguage, setErrorMaxLanguage] = useState("");
   const numberLanguages = useSelector(selectLanguage).length;
   const [isHintShown, setIsHintShown] = useState(false);
+  const maxNumberLanguages = useSelector(selectMaxLanguage);
 
   
   // update input changes
@@ -41,8 +43,8 @@ const LanguageFormComponent = () => {
       setError("Provide a language and select a level of proficiency.");
     } else {
       setError("");
-      if (numberLanguages >= 5) {
-        setErrorMaxLanguage("You reached the max. number of Languages (5).");
+      if (numberLanguages >= maxNumberLanguages) {
+        setErrorMaxLanguage(`You reached the max. number of Languages (${maxNumberLanguages}).`);
       } else {
         setErrorMaxLanguage("");
         setLanguageId(languageId + 1);

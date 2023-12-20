@@ -22,6 +22,7 @@ import StartEndDatePicker from "../Molecules/StartEndDatePicker";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useLocation } from "react-router-dom";
+import { selectMaxExperience, selectMaxPositionFeature, selectMinPositionFeature } from "../../features/minMaxNumberInputSlice";
 
 
 const CVExperienceFormComponent = () => {
@@ -79,6 +80,9 @@ const CVExperienceFormComponent = () => {
   const numberEperiences = useSelector(selectExperience).length;
   const numberDraftPositionFeatures = useSelector(selectDraftPositionsFeatures).length;
   const [experienceId, setExperienceId] = useState(useSelector(selectIdCounter).experienceIdCounter);
+  const maxNumberExperiences = useSelector(selectMaxExperience);
+  const minNumberPositionFeatures = useSelector(selectMinPositionFeature);
+  const maxNumberPositionFeatures = useSelector(selectMaxPositionFeature);
 
 
   // handle input changes _________________________________________________________________________
@@ -120,8 +124,8 @@ const CVExperienceFormComponent = () => {
  
   // add key skill
   const handleAddKeySkill = (newKeySkill) => {
-    if (numberDraftPositionFeatures >= 3) {
-      setErrorMaxKeySkills("You reached the max. number of key features for this experience (3).")
+    if (numberDraftPositionFeatures >= maxNumberPositionFeatures) {
+      setErrorMaxKeySkills(`You reached the max. number of position features for this experience (${maxNumberPositionFeatures}).`);
     } else {
       setExperienceData(prevState => ({
         ...prevState,
@@ -136,8 +140,8 @@ const CVExperienceFormComponent = () => {
   const sendExperienceData = (event) => {
     event.preventDefault();
 
-    if (numberEperiences >= 3) {
-      setErrorMaxExperiences("You reached the max. number of experiences (3).");
+    if (numberEperiences >= maxNumberExperiences) {
+      setErrorMaxExperiences(`You reached the max. number of experiences (${maxNumberExperiences}).`);
     } else {
 
       // set error message if corresponding field is empty
@@ -148,7 +152,7 @@ const CVExperienceFormComponent = () => {
         companyPlace: experienceData.companyPlace.trim() === "" ? "Provide a company place." : "",
         startDate: experienceData.startDate === null ? "Provide a start date." : "",
         endDate: (experienceData.endDate === null /* && !experienceData.isOngoing */) ? "Provide an end date." : "",
-        positionsFeatures: experienceData.positionsFeatures.length < 1 ? "Provide at least one position feature." : ""
+        positionsFeatures: experienceData.positionsFeatures.length < minNumberPositionFeatures ? `Provide at least ${minNumberPositionFeatures} position feature.` : ""
       }));
 
       // pass experience data to cv template
