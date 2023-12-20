@@ -308,6 +308,38 @@ const SummaryPage = () => {
     }
   };
 
+  const saveCV = (event) => {
+    event.preventDefault();
+    const CVData = {
+      firstName,
+      lastName,
+      location,
+      stream,
+      profilePicture: profilePictureBase64,
+      experience: experiencesWithouIDs,
+      education: educationsWithouIDs,
+      competence: skillsWithouIDs,
+      certificate: certificatesWithouIDs,
+      language: languagesWithouIDs,
+      interest: interestsWithouIDs,
+    };
+
+    axios
+      .post(apiPath, JSON.stringify(CVData), {
+        headers: {
+          "Content-Type": "application/json",
+        },
+        responseType: "blob",
+      })
+      .then((response) => {
+        console.log("CV saved successfully");
+        navigate("/");
+      })
+      .catch((error) => {
+        console.error("CV could not be saved to the database", error);
+      });
+  };
+
   return (
     <div>
       {/*____________________ Personal Information ____________________*/}
@@ -427,6 +459,12 @@ const SummaryPage = () => {
 
       {/*__________________________ Submit ____________________________*/}
       <div id="generate-cv-button-container">
+        <ButtonAtom
+          id="save-cv-button"
+          textOnButton="Save"
+          onClick={saveCV}
+          look="btn btn-primary"
+        />
         <ButtonAtom
           id="generate-cv-button"
           textOnButton="Generate CV"
