@@ -53,20 +53,6 @@ const Homepage = () => {
 
   const [allCVs, setAllCVs] = useState([]);
 
-  const streamSkills = {
-    technical: [
-      "Java",
-      "HTML/CSS/JavaScript",
-      "Junit",
-      "Eclipse",
-      "Maven",
-      "Git",
-      "MySQL",
-      "UML",
-    ],
-    business: ["MySQL", "BPMN", "UML"],
-  };
-
   useEffect(() => {
     axios
       .get(apiPathGetCVs)
@@ -113,7 +99,7 @@ const Homepage = () => {
           <div className="single-cv-container" key={CV.id}>
             <CVCard
               data={CV}
-              streamSkills={streamSkills[CV.stream]}
+              /* streamSkills={streamSkills[CV.stream]} */
               handleGetProfilePicture={handleGetProfilePicture}
             />
           </div>

@@ -12,7 +12,11 @@ import SummaryPage from "./pages/SummaryPage";
 import NavSidebar from "./components/NavSidebar";
 import { useEffect } from "react";
 import { useDispatch } from "react-redux";
-import { setMaxCertificate, setMaxCompetence, setMaxEducation, setMaxExperience, setMaxInterest, setMaxKeyModule, setMaxLanguage, setMaxPositionFeature, setMinCertificate, setMinCompetence, setMinEducation, setMinExperience, setMinInterest, setMinKeyModule, setMinLanguage, setMinPositionFeature } from "./features/minMaxNumberInputSlice";
+import {
+  setMaxCertificate, setMaxCompetence, setMaxEducation, setMaxExperience, setMaxInterest,
+  setMaxKeyModule, setMaxLanguage, setMaxPositionFeature, setMinCertificate, setMinCompetence,
+  setMinEducation, setMinExperience, setMinInterest, setMinKeyModule, setMinLanguage, setMinPositionFeature
+} from "./features/minMaxNumberInputSlice";
 
 
 function App() {
@@ -44,7 +48,6 @@ function App() {
     dispatch(setMaxLanguage(data.maxLanguage));
     dispatch(setMinInterest(data.minInterest));
     dispatch(setMaxInterest(data.maxInterest));
-    console.log(data);
   };
 
 

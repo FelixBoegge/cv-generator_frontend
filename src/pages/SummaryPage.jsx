@@ -40,7 +40,10 @@ import { setInterest } from "../features/interestSlice";
 import { clearExperienceDraft } from "../features/experienceDraftSlice";
 import { clearEducationDraft } from "../features/educationDraftSlice";
 import { setStreamDependentSkills } from "../features/streamSkillSlice";
-import { selectMinCertificate, selectMinCompetence, selectMinEducation, selectMinExperience, selectMinInterest, selectMinLanguage } from "../features/minMaxNumberInputSlice";
+import {
+  selectMinCertificate, selectMinCompetence, selectMinEducation,
+  selectMinExperience, selectMinInterest, selectMinLanguage
+} from "../features/minMaxNumberInputSlice";
 
 
 const SummaryPage = () => {

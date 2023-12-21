@@ -1,4 +1,5 @@
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
+import axios from "axios";
 import { Link } from "react-router-dom";
 import {
   setFirsName,
@@ -16,23 +17,18 @@ import { setInterest } from "../../features/interestSlice";
 import { setStreamDependentSkills } from "../../features/streamSkillSlice";
 
 const CVCard = (props) => {
+
+  const apiPathStreamSpecifics = "http://localhost:8088/api/v1/stream-specifics";
   const dispatch = useDispatch();
 
-  const streamSkills = {
-    technical: [
-      "Java",
-      "HTML/CSS/JavaScript",
-      "Junit",
-      "Eclipse",
-      "Maven",
-      "Git",
-      "MySQL",
-      "UML",
-    ],
-    business: ["MySQL", "BPMN", "UML"],
-  };
-
   const handleClickSelectCV = async () => {
+
+    const streamKey = props.data.stream === 'TECHNICAL' ? "technical" : "business";
+      axios
+        .get(`${apiPathStreamSpecifics}/${streamKey}`)
+        .then((response) => dispatch(setStreamDependentSkills(response.data.presetCompetences)))
+        .catch((error) => console.error("Stream Specifics with " + streamKey + " could not be retrieved.", error));
+
     let imageUrl = "";
 
     if (props.data.profilePicture) {
@@ -51,17 +47,11 @@ const CVCard = (props) => {
     dispatch(setExperience(props.data.experience));
     dispatch(setEducation(props.data.education));
     dispatch(setSkill(props.data.competence));
-    dispatch(
-      setStreamDependentSkills(
-        streamSkills[
-          props.data.stream === "TECHNICAL" ? "technical" : "business"
-        ]
-      )
-    );
     dispatch(setCertificate(props.data.certificate));
     dispatch(setLanguage(props.data.language));
     dispatch(setInterest(props.data.interest));
   };
+
 
   return (
     <div>

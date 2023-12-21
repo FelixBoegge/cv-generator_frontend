@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useSelector, useDispatch } from "react-redux/";
 import {
   setFirsName,
@@ -24,9 +24,11 @@ import { faArrowRightLong } from "@fortawesome/free-solid-svg-icons";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { setStreamDependentSkills } from "../../features/streamSkillSlice";
+import axios from "axios";
 
 const CVPersonalInfoFormComponent = () => {
 
+  const apiPathStreamSpecifics = "http://localhost:8088/api/v1/stream-specifics";
   const dispatch = useDispatch();
 
   // error message
@@ -47,17 +49,6 @@ const CVPersonalInfoFormComponent = () => {
     profilePicture: useSelector(selectProfilePicture),
   });
 
-  const streamSkills = {
-    technical: ["Java", "HTML/CSS/JavaScript", "Junit", "Eclipse", "Maven", "Git", "MySQL", "UML"],
-    business: ["MySQL", "BPMN", "UML"]
-  };
-
-  /* const[showhide, setShowhide]=useState('')
-
-  const handleShowhide=(e)=>{
-    const getLocation = (e.target.value);
-    setShowhide(getLocation);
-  }; */
 
   // update input changes
   const handleInputChange = (event) => {
@@ -75,8 +66,18 @@ const CVPersonalInfoFormComponent = () => {
       };
 
       reader.readAsDataURL(file);
-    }
+    };
+
+    // set stream dependent competences when stream gets selected
+    if (name === "stream") {
+      const streamKey = value === 'TECHNICAL' ? "technical" : "business";
+      axios
+        .get(`${apiPathStreamSpecifics}/${streamKey}`)
+        .then((response) => dispatch(setStreamDependentSkills(response.data.presetCompetences)))
+        .catch((error) => console.error("Stream Specifics with " + streamKey + " could not be retrieved.", error));
+    };
   };
+
 
   // save data to store, set error messages, reset local variables
   const sendPersonalData = (event) => {
@@ -111,10 +112,6 @@ const CVPersonalInfoFormComponent = () => {
       dispatch(setLocation(personalInfoData.location));
       dispatch(setStream(personalInfoData.stream));
       dispatch(setProfilePicture(personalInfoData.profilePicture));
-
-      // set stream dependent skills
-      const streamKey = personalInfoData.stream === 'TECHNICAL' ? "technical" : "business";
-      dispatch(setStreamDependentSkills(streamSkills[streamKey]));
 
       toast.info("Added Personal Information", {
         position: toast.POSITION.TOP_CENTER,
