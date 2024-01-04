@@ -1,18 +1,20 @@
 import "../../styles/Card.css";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import DeleteButtonSmall from "../Atoms/DeleteButtonSmall";
 import { deleteSkill } from "../../features/skillSlice";
+import { selectStreamDependentSkills } from "../../features/streamSkillSlice";
 
 
 const SkillCardComponent = (props) => {
 
   const dispatch = useDispatch();
+  const streamSkills = useSelector(selectStreamDependentSkills);
 
   return (
     <div className="skill-card-container">
         <ul>
 
-          {props.streamSkills && props.streamSkills.map((streamSkill, index) => (
+          {streamSkills && streamSkills.map((streamSkill, index) => (
             <li className="skill-list-item" key={index}>
               {streamSkill}
             </li>

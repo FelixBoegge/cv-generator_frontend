@@ -2,7 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 
 export const streamSkillSlice = createSlice({
   name: 'streamDependentSkills',
-  initialState: {},
+  initialState: [],
   reducers: {
     setStreamDependentSkills: (state, action) => {
       return action.payload;
