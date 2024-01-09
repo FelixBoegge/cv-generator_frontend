@@ -8,7 +8,7 @@ import {
   addPositionFeature, clearPositionsFeatures,
   selectDraftCompanyName, selectDraftCompanyPlace,
   selectDraftEndDate, selectDraftJobTitle,
-  selectDraftPositionsFeatures, selectDraftStartDate,/* selectDraftIsOngoing,  setIsOngoing, toogleIsOngoing, resetIsOngoing */
+  selectDraftPositionsFeatures, selectDraftStartDate, selectDraftIsOngoing, toogleIsOngoing, resetIsOngoing
 } from "../../features/experienceDraftSlice";
 
 import ExperienceKeySkillComponent from "./ExperienceKeySkillComponent";
@@ -21,14 +21,12 @@ import { faArrowRightLong } from '@fortawesome/free-solid-svg-icons';
 import StartEndDatePicker from "../Molecules/StartEndDatePicker";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { useLocation } from "react-router-dom";
 import { selectMaxExperience, selectMaxPositionFeature, selectMinPositionFeature } from "../../features/minMaxNumberInputSlice";
 
 
 const CVExperienceFormComponent = () => {
 
   const dispatch = useDispatch();
-  const location = useLocation();
 
   // convert Date-Object to String (MM/yyyy)
   const convertDateToString = (inputDate) => {
@@ -70,11 +68,9 @@ const CVExperienceFormComponent = () => {
     companyPlace: useSelector(selectDraftCompanyPlace),
     startDate: convertStringToDate(useSelector(selectDraftStartDate)),
     endDate: convertStringToDate(useSelector(selectDraftEndDate)),
-   /*  isOngoing: useSelector(selectDraftIsOngoing), */
+    isOngoing: useSelector(selectDraftIsOngoing),
     positionsFeatures: useSelector(selectDraftPositionsFeatures)
   });
-
-  /* console.log("is ongoing?: ", experienceData.isOngoing); */
 
 
   const numberEperiences = useSelector(selectExperience).length;
@@ -115,11 +111,11 @@ const CVExperienceFormComponent = () => {
     dispatch(setEndDate(convertDateToString(date)));
   };
 
-  /* const handleOngoingChange = () => {
+  const handleOngoingChange = () => {
     setErrorMessage({ ...errorMessage, endDate: "" });
     dispatch(toogleIsOngoing());
     setExperienceData({ ...experienceData, isOngoing: !experienceData.isOngoing });
-  }; */
+  };
 
  
   // add key skill
@@ -152,7 +148,7 @@ const CVExperienceFormComponent = () => {
     dispatch(setCompanyPlace(""));
     dispatch(setStartDate(""));
     dispatch(setEndDate(""));
-    /* dispatch(resetIsOngoing()); */
+    dispatch(resetIsOngoing());
     dispatch(clearPositionsFeatures());
 
     // clear local draft object
@@ -163,7 +159,7 @@ const CVExperienceFormComponent = () => {
       companyPlace: "",
       startDate: null,
       endDate: null,
-      /* isOngoing: false, */
+      isOngoing: false,
       positionsFeatures: []
     }));
   };
@@ -184,7 +180,7 @@ const CVExperienceFormComponent = () => {
         companyName: experienceData.companyName.trim() === "" ? "Provide a company name." : "",
         companyPlace: experienceData.companyPlace.trim() === "" ? "Provide a company place." : "",
         startDate: experienceData.startDate === null ? "Provide a start date." : "",
-        endDate: (experienceData.endDate === null /* && !experienceData.isOngoing */) ? "Provide an end date." : "",
+        endDate: (experienceData.endDate === null && !experienceData.isOngoing) ? "Provide an end date." : "",
         positionsFeatures: experienceData.positionsFeatures.length < minNumberPositionFeatures ? `Provide at least ${minNumberPositionFeatures} position feature.` : ""
       }));
 
@@ -193,7 +189,7 @@ const CVExperienceFormComponent = () => {
         experienceData.companyName !== "" &&
         experienceData.companyPlace !== "" &&
         experienceData.startDate !== null &&
-        (experienceData.endDate !== null /* || experienceData.isOngoing */) &&
+        (experienceData.endDate !== null || experienceData.isOngoing) &&
         experienceData.positionsFeatures.length > 0) {
 
         setExperienceId(experienceId + 1);
@@ -204,7 +200,7 @@ const CVExperienceFormComponent = () => {
           companyName: experienceData.companyName,
           companyPlace: experienceData.companyPlace,
           startDate: convertDateToString(experienceData.startDate),
-          endDate: /* experienceData.isOngoing ? "ongoing" :  */convertDateToString(experienceData.endDate),
+          endDate: experienceData.isOngoing ? "ongoing" : convertDateToString(experienceData.endDate),
           positionsFeatures: experienceData.positionsFeatures
         }));
 
@@ -223,7 +219,7 @@ const CVExperienceFormComponent = () => {
         dispatch(setCompanyPlace(""));
         dispatch(setStartDate(""));
         dispatch(setEndDate(""));
-        /* dispatch(resetIsOngoing()); */
+        dispatch(resetIsOngoing());
         dispatch(clearPositionsFeatures());
 
         // clear local draft object
@@ -234,7 +230,7 @@ const CVExperienceFormComponent = () => {
           companyPlace: "",
           startDate: null,
           endDate: null,
-          /* isOngoing: false, */
+          isOngoing: false,
           positionsFeatures: []
         }));
         setErrorMaxKeySkills("");
@@ -288,8 +284,8 @@ const CVExperienceFormComponent = () => {
         selectedEndDate={convertStringToDate(useSelector(selectDraftEndDate))}
         callbackStartDateChange={handleStartDateChange}
         callbackEndDateChange={handleEndDateChange}
-        /* callbackOngoingChange={handleOngoingChange}
-        isOngoing = {useSelector(selectDraftIsOngoing)} */
+        callbackOngoingChange={handleOngoingChange}
+        isOngoing={useSelector(selectDraftIsOngoing)}
         errorMessageStartDate={errorMessage.startDate}
         errorMessageEndDate={errorMessage.endDate}
       />

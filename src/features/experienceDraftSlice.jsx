@@ -27,12 +27,15 @@ export const experienceDraftSlice = createSlice({
     setEndDate: (state, action) => {
       state.endDate = action.payload;
     },
-    /* toogleIsOngoing: (state) => {
+    toogleIsOngoing: (state) => {
       state.isOngoing = !state.isOngoing;
+    },
+    setIsOngoing: (state) => {
+      state.isOngoing = true;
     },
     resetIsOngoing: (state) => {
       state.isOngoing = false;
-    }, */
+    },
     setPositionsFeatures: (state, action) => {
       state.positionsFeatures = action.payload;
     },
@@ -61,8 +64,9 @@ export const {
   setCompanyPlace,
   setStartDate,
   setEndDate,
-  /* toogleIsOngoing,
-  resetIsOngoing, */
+  toogleIsOngoing,
+  setIsOngoing,
+  resetIsOngoing,
   setPositionsFeatures,
   addPositionFeature,
   clearPositionsFeatures,
@@ -74,7 +78,7 @@ export const selectDraftCompanyName = (state) => state.experienceDraft.companyNa
 export const selectDraftCompanyPlace = (state) => state.experienceDraft.companyPlace;
 export const selectDraftStartDate = (state) => state.experienceDraft.startDate;
 export const selectDraftEndDate = (state) => state.experienceDraft.endDate;
-/* export const selectDraftIsOngoing = (state) => state.experienceDraft.isOngoing; */
+export const selectDraftIsOngoing = (state) => state.experienceDraft.isOngoing;
 export const selectDraftPositionsFeatures = (state) => state.experienceDraft.positionsFeatures;
 
 export default experienceDraftSlice.reducer;

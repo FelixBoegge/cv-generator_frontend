@@ -10,6 +10,7 @@ export const educationDraftSlice = createSlice({
     thesisTitle: "",
     startDate: "",
     endDate: "",
+    isOngoing: false,
     keyModules: []
   },
   reducers: {
@@ -33,6 +34,15 @@ export const educationDraftSlice = createSlice({
     },
     setEndDate: (state, action) => {
       state.endDate = action.payload;
+    },
+    toogleIsOngoing: (state) => {
+      state.isOngoing = !state.isOngoing;
+    },
+    setIsOngoing: (state) => {
+      state.isOngoing = true;
+    },
+    resetIsOngoing: (state) => {
+      state.isOngoing = false;
     },
     setKeyModules: (state, action) => {
       state.keyModules = action.payload;
@@ -66,6 +76,9 @@ export const {
   setThesisTitle,
   setStartDate,
   setEndDate,
+  toogleIsOngoing,
+  setIsOngoing,
+  resetIsOngoing,
   setKeyModules,
   addKeyModule,
   clearKeyModules,
@@ -79,6 +92,7 @@ export const selectDraftUniversityPlace = (state) => state.educationDraft.univer
 export const selectDraftThesisTitle = (state) => state.educationDraft.thesisTitle;
 export const selectDraftStartDate = (state) => state.educationDraft.startDate;
 export const selectDraftEndDate = (state) => state.educationDraft.endDate;
+export const selectDraftIsOngoing = (state) => state.educationDraft.isOngoing;
 export const selectDraftKeyModules = (state) => state.educationDraft.keyModules;
 
 export default educationDraftSlice.reducer;

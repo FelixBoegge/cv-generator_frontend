@@ -10,7 +10,7 @@ import {
   setDegree, setStudyTitle,
   setUniversityName, setUniversityPlace,
   setStartDate, setEndDate,
-  setThesisTitle, setKeyModules
+  setThesisTitle, setKeyModules, setIsOngoing
 } from "../../features/educationDraftSlice";
 
 
@@ -37,7 +37,13 @@ const EducationCardComponent = (props) => {
     dispatch(setUniversityPlace(props.data.universityPlace));
     dispatch(setThesisTitle(props.data.thesisTitle));
     dispatch(setStartDate(props.data.startDate));
-    dispatch(setEndDate(props.data.endDate));
+    
+    if (props.data.endDate === "ongoing") {
+      dispatch(setIsOngoing());
+    } else {
+      dispatch(setEndDate(props.data.endDate));
+    };
+
     dispatch(setKeyModules(props.data.keyModules));
 
     dispatch(deleteEducation(props.data.id));

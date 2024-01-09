@@ -8,7 +8,7 @@ import EditButton from "../Atoms/EditButton";
 import { deleteExperience } from "../../features/experienceSlice";
 import {
   setJobTitle, setCompanyName, setCompanyPlace,
-  setEndDate, setStartDate, setPositionsFeatures
+  setEndDate, setStartDate, setPositionsFeatures, setIsOngoing
 } from "../../features/experienceDraftSlice";
 
 
@@ -33,11 +33,16 @@ const ExperienceCardComponent = (props) => {
     dispatch(setCompanyName(props.data.companyName));
     dispatch(setCompanyPlace(props.data.companyPlace));
     dispatch(setStartDate(props.data.startDate));
-    dispatch(setEndDate(props.data.endDate));
+
+    if (props.data.endDate === "ongoing") {
+      dispatch(setIsOngoing());
+    } else {
+      dispatch(setEndDate(props.data.endDate));
+    };
+    
     dispatch(setPositionsFeatures(props.data.positionsFeatures));
 
     dispatch(deleteExperience(props.data.id));
-    //navigate("/experience", { state: { key: Math.random().toString() } });
     navigate("/experience");
   };
 

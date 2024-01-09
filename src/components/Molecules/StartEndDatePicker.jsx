@@ -8,8 +8,6 @@ const StartEndDatePicker = (props) => {
 
   const [startDate, setStartDate] = useState(props.selectedStartDate);
   const [endDate, setEndDate] = useState(props.selectedEndDate);
-  const [isOngoing, setIsOngoing] = useState(props.isOngoing);
-
   
   const handleStartDateChange = (date) => {
     setStartDate(date);
@@ -22,7 +20,6 @@ const StartEndDatePicker = (props) => {
   };
 
   const handleOngoingChange = () => {
-    setIsOngoing(!isOngoing);
     props.callbackOngoingChange();
   };
 
@@ -59,15 +56,15 @@ const StartEndDatePicker = (props) => {
           minDate={startDate}
           maxDate={new Date()}
           showMonthYearPicker
-          /* disabled={isOngoing} */
+          disabled={props.isOngoing}
         />
 
-        {/* <input
+        <input
           type="checkbox"
-          checked={isOngoing}
+          checked={props.isOngoing}
           onChange={handleOngoingChange}
         />
-        <label className="datepicker-label">ongoing</label> */}
+        <label className="datepicker-label">ongoing</label>
 
         {props.errorMessageEndDate &&  <p className="error-message">{props.errorMessageEndDate}</p>}
       </div>

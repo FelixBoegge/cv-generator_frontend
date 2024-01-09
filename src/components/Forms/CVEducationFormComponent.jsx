@@ -5,11 +5,11 @@ import { incrementEducationIdCounter, selectIdCounter } from "../../features/idC
 import {
   setDegree, setStudyTitle, setUniversityName, setUniversityPlace,
   setThesisTitle, setStartDate, setEndDate,
-  setKeyModules, addKeyModule, clearKeyModules,
+  addKeyModule, clearKeyModules,
   selectDraftDegree, selectDraftStudyTitle,
   selectDraftUniversityName, selectDraftUniversityPlace,
   selectDraftThesisTitle, selectDraftStartDate,
-  selectDraftEndDate, selectDraftKeyModules
+  selectDraftEndDate, selectDraftKeyModules, selectDraftIsOngoing, toogleIsOngoing, resetIsOngoing
 } from "../../features/educationDraftSlice";
 
 import EducationKeyModuleComponent from "./EducationKeyModuleComponent";
@@ -73,6 +73,7 @@ const CVEducationFormComponent = () => {
     universityPlace: useSelector(selectDraftUniversityPlace),
     startDate: convertStringToDate(useSelector(selectDraftStartDate)),
     endDate: convertStringToDate(useSelector(selectDraftEndDate)),
+    isOngoing: useSelector(selectDraftIsOngoing),
     thesisTitle: useSelector(selectDraftThesisTitle),
     keyModules: useSelector(selectDraftKeyModules)
   });
@@ -122,6 +123,12 @@ const CVEducationFormComponent = () => {
     dispatch(setEndDate(convertDateToString(date)));
   };
 
+  const handleOngoingChange = () => {
+    setErrorMessage({ ...errorMessage, endDate: "" });
+    dispatch(toogleIsOngoing());
+    setEducationData({ ...educationData, isOngoing: !educationData.isOngoing });
+  };
+
 
   // add key module
   const handleAddKeyModule = (newKeyModule) => {
@@ -156,6 +163,7 @@ const CVEducationFormComponent = () => {
     dispatch(setStudyTitle(""));
     dispatch(setStartDate(""));
     dispatch(setEndDate(""));
+    dispatch(resetIsOngoing());
     dispatch(clearKeyModules());
 
     // clear local draft object
@@ -168,6 +176,7 @@ const CVEducationFormComponent = () => {
       startDate: null,
       endDate: null,
       thesisTitle: "",
+      isOngoing: false,
       keyModules: []
     }));
   };
@@ -189,7 +198,7 @@ const CVEducationFormComponent = () => {
         universityName: educationData.universityName.trim() === "" ? "Provide a university name." : "",
         universityPlace: educationData.universityPlace.trim() === "" ? "Provide a university place." : "",
         startDate: educationData.startDate === null ? "Provide a start date." : "",
-        endDate: educationData.endDate === null ? "Provide an end date." : "",
+        endDate: (educationData.endDate === null && !educationData.isOngoing) ? "Provide an end date." : "",
         thesisTitle: educationData.thesisTitle.trim() === "" ? "Provid a thesis title." : "",
         keyModules: educationData.keyModules.length < minNumberKeyModules ? `Provide at least ${minNumberKeyModules} key module.` : ""
       }));
@@ -200,7 +209,7 @@ const CVEducationFormComponent = () => {
         educationData.universityName !== "" &&
         educationData.universityPlace !== "" &&
         educationData.startDate !== null &&
-        educationData.endDate !== null &&
+        (educationData.endDate !== null || educationData.isOngoing) &&
         educationData.thesisTitle !== "" &&
         educationData.keyModules.length > 0) {
 
@@ -213,7 +222,7 @@ const CVEducationFormComponent = () => {
           universityName: educationData.universityName,
           universityPlace: educationData.universityPlace,
           startDate: convertDateToString(educationData.startDate),
-          endDate: convertDateToString(educationData.endDate),
+          endDate: educationData.isOngoing ? "ongoing" : convertDateToString(educationData.endDate),
           thesisTitle: educationData.thesisTitle,
           keyModules: educationData.keyModules
         }));
@@ -235,6 +244,7 @@ const CVEducationFormComponent = () => {
         dispatch(setStudyTitle(""));
         dispatch(setStartDate(""));
         dispatch(setEndDate(""));
+        dispatch(resetIsOngoing());
         dispatch(clearKeyModules());
 
         // clear local draft object
@@ -246,6 +256,7 @@ const CVEducationFormComponent = () => {
           universityPlace: "",
           startDate: null,
           endDate: null,
+          isOngoing: false,
           thesisTitle: "",
           keyModules: []
         }));
@@ -324,6 +335,8 @@ const CVEducationFormComponent = () => {
         selectedEndDate={convertStringToDate(useSelector(selectDraftEndDate))}
         callbackStartDateChange={handleStartDateChange}
         callbackEndDateChange={handleEndDateChange}
+        callbackOngoingChange={handleOngoingChange}
+        isOngoing={useSelector(selectDraftIsOngoing)}
         errorMessageStartDate={errorMessage.startDate}
         errorMessageEndDate={errorMessage.endDate}
       />
