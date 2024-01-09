@@ -79,6 +79,29 @@ const CVPersonalInfoFormComponent = () => {
   };
 
 
+   // clear form
+   const handleClearForm = (event) => {
+    event.preventDefault();
+
+    toast.info("Cleared Form", {
+      position: toast.POSITION.TOP_CENTER,
+      autoClose: 2000,
+      hideProgressBar: true,
+      style: { background: '#ff9980' }
+    });
+    
+    // clear local draft object
+    setPersonalInfoData((prevPersonalInfoData) => ({
+      ...prevPersonalInfoData,
+      firstName: "",
+      lastName: "",
+      location: "",
+      stream: "",
+      profilePicture: null
+    }));
+  };
+
+
   // save data to store, set error messages, reset local variables
   const sendPersonalData = (event) => {
     event.preventDefault();
@@ -190,6 +213,10 @@ const CVPersonalInfoFormComponent = () => {
             iconLeft={<FontAwesomeIcon icon={faArrowLeftLong} />}
             address="/"
           />
+        </div>
+
+        <div className="col">
+          <ButtonAtom textOnButton="clear form" onClick={handleClearForm} look="btn btn-danger btn-lg" />
         </div>
 
         <div className="col">
