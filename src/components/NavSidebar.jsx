@@ -18,11 +18,14 @@ import { selectMinCertificate, selectMinCompetence, selectMinEducation, selectMi
 
 const NavSidebar = () => {
 
+  const location = useSelector(selectLocation);
+  const profilePicture = useSelector(selectProfilePicture);
+
   const hasFirstName = useSelector(selectFirstName).length > 0;
   const hasLastName = useSelector(selectLastName).length > 0;
   const hasLocation = useSelector(selectLocation).length > 0;
   const hasStream = useSelector(selectStream).length > 0;
-  const hasProfilePicture = useSelector(selectProfilePicture) !== null;
+  const hasProfilePicture = (location.toLowerCase() === 'germany') ? (profilePicture !== null) : true;
   const hasExperiences = useSelector(selectExperience).length >= useSelector(selectMinExperience);
   const hasEducations = useSelector(selectEducation).length >= useSelector(selectMinEducation);
   const hasSkills = useSelector(selectSkill).length >= useSelector(selectMinCompetence);
