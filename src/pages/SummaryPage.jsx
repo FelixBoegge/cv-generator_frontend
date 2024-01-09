@@ -219,7 +219,7 @@ const SummaryPage = () => {
         lastName === "" ||
         location === "" ||
         stream === "" ||
-        profilePictureBase64 === null)
+        (profilePictureBase64 === null && location === "GERMANY"))
     ) {
       personalDataElementRef.current.scrollIntoView({
         behavior: "smooth",
@@ -266,7 +266,7 @@ const SummaryPage = () => {
       lastName !== "" &&
       location !== "" &&
       stream !== "" &&
-      profilePictureBase64 !== null &&
+      (profilePictureBase64 || (profilePictureBase64 ===null && location!=="GERMANY")) &&
       experiences.length >= minNumberExperiences &&
       educations.length >= minNumberEducations &&
       skills.length >= minNumberCompetences &&
