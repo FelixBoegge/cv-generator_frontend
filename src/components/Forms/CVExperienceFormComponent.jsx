@@ -135,6 +135,39 @@ const CVExperienceFormComponent = () => {
     };
   };
 
+  // clear form
+  const handleClearForm = (event) => {
+    event.preventDefault();
+
+    toast.info("Cleared Form", {
+      position: toast.POSITION.TOP_CENTER,
+      autoClose: 2000,
+      hideProgressBar: true,
+      style: { background: '#ff9980' }
+    });
+
+    // clear store draft object
+    dispatch(setJobTitle(""));
+    dispatch(setCompanyName(""));
+    dispatch(setCompanyPlace(""));
+    dispatch(setStartDate(""));
+    dispatch(setEndDate(""));
+    /* dispatch(resetIsOngoing()); */
+    dispatch(clearPositionsFeatures());
+
+    // clear local draft object
+    setExperienceData((prevExperienceData) => ({
+      ...prevExperienceData,
+      jobTitle: "",
+      companyName: "",
+      companyPlace: "",
+      startDate: null,
+      endDate: null,
+      /* isOngoing: false, */
+      positionsFeatures: []
+    }));
+  };
+
 
   // save data to store, set error messages, reset local variables ________________________________
   const sendExperienceData = (event) => {
@@ -283,6 +316,10 @@ const CVExperienceFormComponent = () => {
             iconLeft={<FontAwesomeIcon icon={faArrowLeftLong} />}
             address="/personal-info"
           />
+        </div>
+
+        <div className="col">
+          <ButtonAtom textOnButton="clear form" onClick={handleClearForm} look="btn btn-danger btn-lg" />
         </div>
 
         <div className="col">

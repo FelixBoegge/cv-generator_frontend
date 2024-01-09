@@ -137,6 +137,42 @@ const CVEducationFormComponent = () => {
   };
 
 
+   // clear form
+   const handleClearForm = (event) => {
+    event.preventDefault();
+
+    toast.info("Cleared Form", {
+      position: toast.POSITION.TOP_CENTER,
+      autoClose: 2000,
+      hideProgressBar: true,
+      style: { background: '#ff9980' }
+    });
+
+    // clear store draft object
+    dispatch(setDegree(""));
+    dispatch(setStudyTitle(""));
+    dispatch(setUniversityName(""));
+    dispatch(setUniversityPlace(""));
+    dispatch(setStudyTitle(""));
+    dispatch(setStartDate(""));
+    dispatch(setEndDate(""));
+    dispatch(clearKeyModules());
+
+    // clear local draft object
+    setEducationData((prevEducationData) => ({
+      ...prevEducationData,
+      degree: "",
+      studyTitle: "",
+      universityName: "",
+      universityPlace: "",
+      startDate: null,
+      endDate: null,
+      thesisTitle: "",
+      keyModules: []
+    }));
+  };
+
+
   // save data to store, set error messages, reset local variables ________________________________
   const sendEducationData = (event) => {
     event.preventDefault();
@@ -314,6 +350,10 @@ const CVEducationFormComponent = () => {
             iconLeft={<FontAwesomeIcon icon={faArrowLeftLong} />}
             address="/experience"
           />
+        </div>
+
+        <div className="col">
+          <ButtonAtom textOnButton="clear form" onClick={handleClearForm} look="btn btn-danger btn-lg" />
         </div>
 
         <div className="col">
