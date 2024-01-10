@@ -160,7 +160,7 @@ const CVEducationFormComponent = () => {
     dispatch(setStudyTitle(""));
     dispatch(setUniversityName(""));
     dispatch(setUniversityPlace(""));
-    dispatch(setStudyTitle(""));
+    dispatch(setThesisTitle(""));
     dispatch(setStartDate(""));
     dispatch(setEndDate(""));
     dispatch(resetIsOngoing());
@@ -241,7 +241,7 @@ const CVEducationFormComponent = () => {
         dispatch(setStudyTitle(""));
         dispatch(setUniversityName(""));
         dispatch(setUniversityPlace(""));
-        dispatch(setStudyTitle(""));
+        dispatch(setThesisTitle(""));
         dispatch(setStartDate(""));
         dispatch(setEndDate(""));
         dispatch(resetIsOngoing());
