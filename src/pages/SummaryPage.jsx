@@ -47,7 +47,7 @@ import {
 
 
 const SummaryPage = () => {
-  
+
   const apiPath = "http://localhost:8088/api/v1/cv-template";
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -98,6 +98,7 @@ const SummaryPage = () => {
   const certificatesWithouIDs = [];
   const languagesWithouIDs = [];
   const interestsWithouIDs = [];
+  const profilePictureBase64WithouIDs = (profilePictureBase64 ? { base64: profilePictureBase64.base64, type: profilePictureBase64.type } : null);
 
   // remove IDs from all experiences
   useSelector(selectExperience).forEach((element) => {
@@ -172,7 +173,7 @@ const SummaryPage = () => {
       lastName: lastName,
       location: location,
       stream: stream,
-      profilePicture: profilePictureBase64,
+      profilePicture: profilePictureBase64WithouIDs,
       experience: experiencesWithouIDs,
       education: educationsWithouIDs,
       competence: skillsWithouIDs,
@@ -220,7 +221,7 @@ const SummaryPage = () => {
         lastName === "" ||
         location === "" ||
         stream === "" ||
-        (profilePictureBase64 === null && location === "GERMANY"))
+        (profilePictureBase64WithouIDs === null && location === "GERMANY"))
     ) {
       personalDataElementRef.current.scrollIntoView({
         behavior: "smooth",
@@ -228,8 +229,6 @@ const SummaryPage = () => {
       });
       return;
     }
-
-    console.log(typeof CVData.profilePicture);
 
     if (experienceDataElementRef && experiences.length === 0) {
       experienceDataElementRef.current.scrollIntoView({
@@ -267,7 +266,7 @@ const SummaryPage = () => {
       lastName !== "" &&
       location !== "" &&
       stream !== "" &&
-      (profilePictureBase64 || (profilePictureBase64 ===null && location!=="GERMANY")) &&
+      (profilePictureBase64WithouIDs || (profilePictureBase64WithouIDs === null && location !== "GERMANY")) &&
       experiences.length >= minNumberExperiences &&
       educations.length >= minNumberEducations &&
       skills.length >= minNumberCompetences &&
@@ -296,7 +295,7 @@ const SummaryPage = () => {
         .post(apiPath, JSON.stringify(CVData), {
           headers: {
             "Content-Type": "application/json",
-          },responseType: "blob",
+          }, responseType: "blob",
         })
         .then((response) => {
           const blob = new Blob([response.data]);
@@ -319,7 +318,7 @@ const SummaryPage = () => {
       lastName,
       location,
       stream,
-      profilePicture: profilePictureBase64,
+      profilePicture: profilePictureBase64WithouIDs,
       experience: experiencesWithouIDs,
       education: educationsWithouIDs,
       competence: skillsWithouIDs,
