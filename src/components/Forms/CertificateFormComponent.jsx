@@ -30,7 +30,7 @@ const CertificateFormComponent = () => {
     setError("");
   };
 
-  
+
   // save data to store, set error messages, reset local variables
   const sendCertificateData = (event) => {
     event.preventDefault();
@@ -48,7 +48,7 @@ const CertificateFormComponent = () => {
           id: certificateId,
           certificateName: certificateData.certificateName
         }));
-  
+
         dispatch(incrementCertificateIdCounter());
 
         toast.info("Added Certificate", {
@@ -65,21 +65,24 @@ const CertificateFormComponent = () => {
     };
   };
 
-  
+
   return (
     <div>
       <div className="hint-info">
-        <div className="green-box" onClick={() => setIsHintShown(!isHintShown)}>
-          <span className="white-icon">!</span>
-          {isHintShown && <dialog open>
-            In the "Certificates" section, enter the name of the certificate you have. If you want to add more certificates press the "Add certifiacte" button.
-            <hr />
-            <i>
-              If you do not have any certificates leave this section empty.
-            </i>
-          </dialog>}
+        <div className="green-box" onMouseEnter={() => setIsHintShown(true)}
+          onMouseLeave={() => setIsHintShown(false)}>
+          <span className="white-icon">?</span>
         </div>
       </div>
+      {isHintShown && <div className="hint-message">
+        <p>
+          In the "Certificates" section, enter the name of the certificate you have. If you want to add more certificates press the "Add certifiacte" button.
+          <hr />
+          <i>
+            If you do not have any certificates leave this section empty.
+          </i>
+        </p>
+      </div>}
       <FormInputMolecule
         id="certificate"
         onChange={handleInputChange}

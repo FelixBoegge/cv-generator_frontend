@@ -35,7 +35,7 @@ const InterestFormComponent = () => {
   const sendInterestData = (event) => {
     event.preventDefault();
 
-    
+
     if (interestData.interestName.trim() === "") {
       setError("Provide an interest or hobby to submit.");
     } else {
@@ -70,13 +70,18 @@ const InterestFormComponent = () => {
   return (
     <div>
       <div className="hint-info">
-        <div className="green-box" onClick={() => setIsHintShown(!isHintShown)}>
+        <div className="green-box"
+          onMouseEnter={() => setIsHintShown(true)}
+          onMouseLeave={() => setIsHintShown(false)}>
           <span className="white-icon">!</span>
-          {isHintShown && <dialog open>
-            In the "Interests" section, it is mandatory to fill in at least one interest. Adding more interests you will do by pressing the "Add interest" button.
-          </dialog>}
         </div>
       </div>
+      {isHintShown && <div className="hint-message">
+        <p>
+          In the "Interests" section, it is mandatory to fill in at least one interest. Adding more interests you will do by pressing the "Add interest" button.
+        </p>
+      </div>}
+
       <FormInputMolecule
         id="interestName"
         onChange={handleInputChange}

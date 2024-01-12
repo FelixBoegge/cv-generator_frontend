@@ -35,15 +35,20 @@ const CVExperiencePage = () => {
       <div className="h-100 p-5 mb-4 bg-body rounded-3">
         <div className="hint-info">
           <H2TitleAtom text="Experience" />
-          <div className="green-box" onClick={() => setIsHintShown(!isHintShown)}>
-            <span className="white-icon">!</span>
-            {isHintShown && <dialog open>
-              In the "Experience" section, it is mandatory to complete all data. You can add more positions of your experience using the button "Add experience". <hr />
-              <i>
-                In the "key skill" field, enter what responsibilities you had for the position. By clicking the "Add" button, you will add more items describing your work experience.
-              </i>
-            </dialog>}
+          <div className="green-box"
+            onMouseEnter={() => setIsHintShown(true)}
+            onMouseLeave={() => setIsHintShown(false)}>
+            <span className="white-icon">?</span>
           </div>
+          {isHintShown && <div className="green-hint-message">
+            <p>
+              In the "Experience" section, it is mandatory to complete all data. You can add more positions of your experience using the button "Add experience".
+              <hr />
+              <i>
+                * In the "key skill" field, enter what responsibilities you had for the position. By clicking the "Add" button, you will add more items describing your work experience.
+              </i>
+            </p>
+          </div>}
         </div>
 
         <CVExperienceFormComponent />
@@ -55,7 +60,6 @@ const CVExperiencePage = () => {
             </div>
           ))}
         </div>
-
       </div>
     </div>
   )
