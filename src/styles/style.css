@@ -102,7 +102,7 @@ label {
 
   .hint-info {
     display: flex;
-    align-items: center;
+    align-items: start;
     position: relative;
   }
   
@@ -113,8 +113,8 @@ label {
   }
   
   .green-box {
-    width: 24px;
-    height: 24px;
+    width: 2rem;
+    height: 2rem;
     background-color: green;
     display: flex;
     align-items: center;
@@ -125,31 +125,24 @@ label {
   
   .white-icon {
     color: white;
-    font-size: 18px;
+    font-size: 1.5rem;
     font-weight: bolder;
   }
   
-  .hint-message {
+  .green-hint-message {
     position: absolute;
-    background-color: lightgoldenrodyellow;
-    border: 1px solid black;
-    padding: 5px;
-    border-radius: 4px;
-    top: 20px; /* Position over green square */
-    transform: translateX(60%); 
-    opacity: 0; /* By default it is invisible */
-    transition: opacity 0.3s;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    background-color: lightgreen;
+    border-radius: 1rem;
+    width: 50%;
+    z-index: 1;
+    left: 50%;
+    padding: 1rem;
   }
-  
-  
-  .green-box:hover .hint-message {
-    opacity: 1; /* Show hint when hover over green exclamation mark icon */
+
+  .hint-message {
+    width: 100%;
+    padding: 1rem;
   }
-  
-  
   
   .single-card-container {
     padding: 8px 0px;

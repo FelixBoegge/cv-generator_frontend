@@ -28,16 +28,19 @@ const CVEducationPage = () => {
       <div className="h-100 p-5 mb-4 bg-body rounded-3">
         <div className="hint-info">
           <H2TitleAtom text="Education" />
-          <div className="green-box" onClick={() => setIsHintShown(!isHintShown)} >
-            <span className="white-icon">!</span>
-            {isHintShown && <dialog open>
-              In the "Education" section, it is mandatory to complete all data. You can add more positions of your education using the button "Add education". <hr />
-              <i>
-                In the "key modul" field, enter the specialization of your field of study. You can also add information about Erasmus, if you have one, by clicking the "Add" button.
-              </i>
-            </dialog>}
+          <div className="green-box" onMouseEnter={() => setIsHintShown(true)}
+            onMouseLeave={() => setIsHintShown(false)} >
+            <span className="white-icon">?</span>
           </div>
         </div>
+        {isHintShown && <div className="hint-message">
+          <p>
+            In the "Education" section, it is mandatory to complete all data. You can add more positions of your education using the button "Add education". <hr />
+            <i>
+              In the "key modul" field, enter the specialization of your field of study. You can also add information about Erasmus, if you have one, by clicking the "Add" button.
+            </i>
+          </p>
+        </div>}
 
         <CVEducationFormComponent />
 
