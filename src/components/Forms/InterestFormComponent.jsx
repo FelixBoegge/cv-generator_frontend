@@ -19,7 +19,6 @@ const InterestFormComponent = () => {
   const [error, setError] = useState("");
   const [errorMaxInterest, setErrorMaxInterest] = useState("");
   const numberInterests = useSelector(selectInterest).length;
-  const [isHintShown, setIsHintShown] = useState(false);
   const maxNumberInterests = useSelector(selectMaxInterest);
 
 
@@ -69,19 +68,6 @@ const InterestFormComponent = () => {
 
   return (
     <div>
-      <div className="hint-info">
-        <div className="green-box"
-          onMouseEnter={() => setIsHintShown(true)}
-          onMouseLeave={() => setIsHintShown(false)}>
-          <span className="white-icon">!</span>
-        </div>
-      </div>
-      {isHintShown && <div className="hint-message">
-        <p>
-          In the "Interests" section, it is mandatory to fill in at least one interest. Adding more interests you will do by pressing the "Add interest" button.
-        </p>
-      </div>}
-
       <FormInputMolecule
         id="interestName"
         onChange={handleInputChange}
