@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { addExperience, selectExperience } from "../../features/experienceSlice";
 import { incrementExperienceIdCounter, selectIdCounter } from "../../features/idCounterSlice";
@@ -27,6 +27,27 @@ import { selectMaxExperience, selectMaxPositionFeature, selectMinPositionFeature
 const CVExperienceFormComponent = () => {
 
   const dispatch = useDispatch();
+
+  const draftJobTitle = useSelector(selectDraftJobTitle);
+  const draftCompanyName = useSelector(selectDraftCompanyName);
+  const draftCompanyPlace = useSelector(selectDraftCompanyPlace);
+  const draftStartDate = useSelector(selectDraftStartDate);
+  const draftEndDate = useSelector(selectDraftEndDate);
+  const draftIsOngoing = useSelector(selectDraftIsOngoing);
+  const draftPositionsFeatures = useSelector(selectDraftPositionsFeatures);
+
+  useEffect(() => {
+    setExperienceData({
+      jobTitle: draftJobTitle,
+      companyName: draftCompanyName,
+      companyPlace: draftCompanyPlace,
+      startDate: convertStringToDate(draftStartDate),
+      endDate: convertStringToDate(draftEndDate),
+      isOngoing: draftIsOngoing,
+      positionsFeatures: draftPositionsFeatures
+    });
+  }, [draftJobTitle, draftCompanyName, draftCompanyPlace, draftStartDate, draftEndDate, draftIsOngoing, draftPositionsFeatures]);
+
 
   // convert Date-Object to String (MM/yyyy)
   const convertDateToString = (inputDate) => {
