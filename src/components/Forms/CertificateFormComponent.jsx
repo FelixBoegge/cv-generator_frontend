@@ -19,7 +19,6 @@ const CertificateFormComponent = () => {
   const [error, setError] = useState("");
   const [errorMaxCertificate, setErrorMaxCertificate] = useState("");
   const numberCertificates = useSelector(selectCertificate).length;
-  const [isHintShown, setIsHintShown] = useState(false);
   const maxNumberCertificates = useSelector(selectMaxCertificate);
 
 
@@ -68,21 +67,6 @@ const CertificateFormComponent = () => {
 
   return (
     <div>
-      <div className="hint-info">
-        <div className="green-box" onMouseEnter={() => setIsHintShown(true)}
-          onMouseLeave={() => setIsHintShown(false)}>
-          <span className="white-icon">?</span>
-        </div>
-      </div>
-      {isHintShown && <div className="hint-message">
-        <p>
-          In the "Certificates" section, enter the name of the certificate you have. If you want to add more certificates press the "Add certifiacte" button.
-          <hr />
-          <i>
-            If you do not have any certificates leave this section empty.
-          </i>
-        </p>
-      </div>}
       <FormInputMolecule
         id="certificate"
         onChange={handleInputChange}
