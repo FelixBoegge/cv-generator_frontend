@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { addExperience, selectExperience } from "../../features/experienceSlice";
 import { incrementExperienceIdCounter, selectIdCounter } from "../../features/idCounterSlice";
@@ -8,7 +8,7 @@ import {
   addPositionFeature, clearPositionsFeatures,
   selectDraftCompanyName, selectDraftCompanyPlace,
   selectDraftEndDate, selectDraftJobTitle,
-  selectDraftPositionsFeatures, selectDraftStartDate, selectDraftIsOngoing, toogleIsOngoing, resetIsOngoing
+  selectDraftPositionsFeatures, selectDraftStartDate, selectDraftIsOngoing, toogleIsOngoing, resetIsOngoing, deletePositionFeature
 } from "../../features/experienceDraftSlice";
 
 import ExperienceKeySkillComponent from "./ExperienceKeySkillComponent";
@@ -22,6 +22,7 @@ import StartEndDatePicker from "../Molecules/StartEndDatePicker";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { selectMaxExperience, selectMaxPositionFeature, selectMinPositionFeature } from "../../features/minMaxNumberInputSlice";
+import DraftKeyFeatureCardComponent from "../Cards/DraftKeyFeatureCardComponent";
 
 
 const CVExperienceFormComponent = () => {
@@ -38,7 +39,7 @@ const CVExperienceFormComponent = () => {
 
   // convert String (MM/yyyy) to Date-Object
   const convertStringToDate = (inputString) => {
-    if (inputString === "") {
+    if (inputString === "" || typeof inputString !== 'string') {
       return null;
     };
     const [month, year] = inputString.split('/');
@@ -72,9 +73,18 @@ const CVExperienceFormComponent = () => {
     positionsFeatures: useSelector(selectDraftPositionsFeatures)
   });
 
+  useEffect(() => {
 
-  const numberEperiences = useSelector(selectExperience).length;
-  const numberDraftPositionFeatures = useSelector(selectDraftPositionsFeatures).length;
+  }, []);
+
+  console.log("direct " + useSelector(selectDraftPositionsFeatures));
+  console.log("from experienceData " + experienceData.positionsFeatures);
+
+  const experiences = useSelector(selectExperience);
+  const draftKeyFeatures = useSelector(selectDraftPositionsFeatures);
+
+  const numberEperiences = experiences ? experiences.length : 0;
+  const numberDraftPositionFeatures = draftKeyFeatures ? draftKeyFeatures.length : 0;
   const [experienceId, setExperienceId] = useState(useSelector(selectIdCounter).experienceIdCounter);
   const maxNumberExperiences = useSelector(selectMaxExperience);
   const minNumberPositionFeatures = useSelector(selectMinPositionFeature);
@@ -118,8 +128,8 @@ const CVExperienceFormComponent = () => {
   };
 
  
-  // add key skill
-  const handleAddKeySkill = (newKeySkill) => {
+  // add key feature
+  const handleAddKeyFeature = (newKeySkill) => {
     if (numberDraftPositionFeatures >= maxNumberPositionFeatures) {
       setErrorMaxKeySkills(`You reached the max. number of position features for this experience (${maxNumberPositionFeatures}).`);
     } else {
@@ -129,6 +139,16 @@ const CVExperienceFormComponent = () => {
       }));
       dispatch(addPositionFeature(newKeySkill));
     };
+  };
+
+  // delete key feature
+  const handleDeleteKeyFeature = (id) => {
+    dispatch(deletePositionFeature(id));
+    setExperienceData(prevState => ({
+      ...prevState,
+      positionsFeatures: [ prevState.positionsFeatures.filter((item) => item.id !== id) ]
+    }));
+    setErrorMaxKeySkills("");
   };
 
   // clear form
@@ -201,7 +221,7 @@ const CVExperienceFormComponent = () => {
           companyPlace: experienceData.companyPlace,
           startDate: convertDateToString(experienceData.startDate),
           endDate: experienceData.isOngoing ? "ongoing" : convertDateToString(experienceData.endDate),
-          positionsFeatures: experienceData.positionsFeatures
+          positionsFeatures: experienceData.positionsFeatures.map((item) => item.feature)
         }));
 
         dispatch(incrementExperienceIdCounter());
@@ -293,11 +313,17 @@ const CVExperienceFormComponent = () => {
       {/*__________________________________ Key Skills _________________________________________*/}
       <div id="key-skills">
         <ul>
-          {useSelector(selectDraftPositionsFeatures).map((keySkill) => (
-            <li key={keySkill.id}>{keySkill}</li>
-          ))}
+          {draftKeyFeatures ? draftKeyFeatures.map((keySkill) => (
+            <li key={keySkill.id}>
+              <DraftKeyFeatureCardComponent
+                keyFeature={keySkill.feature}
+                id={keySkill.id}
+                deleteKeyFeature={handleDeleteKeyFeature}
+              />
+            </li>
+          )) : ""}
         </ul>
-        <ExperienceKeySkillComponent callback={handleAddKeySkill} />
+        <ExperienceKeySkillComponent callback={handleAddKeyFeature} />
         {errorMessage.positionsFeatures && <p className="error-message">{errorMessage.positionsFeatures}</p>}
         {errorMaxKeySkills && <p className="error-message">{errorMaxKeySkills}</p>}
       </div>

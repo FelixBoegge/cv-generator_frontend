@@ -1,10 +1,10 @@
 import "../../styles/Button.css";
 
-const DeleteButtonSmall = ({ onClick }) => {
+const DeleteButtonSmall = (props) => {
 
   return (
     <div>
-      <span className="delete-button-small" onClick={onClick}>
+      <span className={props.className} onClick={props.onClick}>
         <div className="delete-button-small_stem"></div>
         <div className="delete-button-small_stem right"></div>
       </span>

@@ -14,10 +14,13 @@ const LanguageCardComponent = (props) => {
           {props.data.map((language) => (
             <li className="skills-list-item" key={language.id}>
               {language.languageType} - {language.languageLevel}
-              <DeleteButtonSmall onClick={(event) => {
-                event.preventDefault();
-                dispatch(deleteLanguage(language.id));
-              }} />
+              <DeleteButtonSmall
+                className="delete-button-small"
+                onClick={(event) => {
+                  event.preventDefault();
+                  dispatch(deleteLanguage(language.id));
+                }}
+              />
             </li>
           ))}
         </ul>

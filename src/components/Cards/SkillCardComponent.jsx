@@ -23,10 +23,13 @@ const SkillCardComponent = (props) => {
           {props.data.map((skill) => (
             <li className="skills-list-item" key={skill.id}>
               {skill.competenceName}
-              <DeleteButtonSmall onClick={(event) => {
-                event.preventDefault();
-                dispatch(deleteSkill(skill.id));
-              }} />
+              <DeleteButtonSmall
+                className="delete-button-small"
+                onClick={(event) => {
+                  event.preventDefault();
+                  dispatch(deleteSkill(skill.id));
+                }}
+              />
             </li>
           ))}
 

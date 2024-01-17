@@ -14,10 +14,13 @@ const InterestCardComponent = (props) => {
           {props.data.map((interest) => (
             <li className="skills-list-item" key={interest.id}>
               {interest.interestName}
-              <DeleteButtonSmall onClick={(event) => {
-                event.preventDefault();
-                dispatch(deleteInterest(interest.id));
-              }} />
+              <DeleteButtonSmall
+                className="delete-button-small"
+                onClick={(event) => {
+                  event.preventDefault();
+                  dispatch(deleteInterest(interest.id));
+                }}
+              />
             </li>
           ))}
         </ul>

@@ -9,7 +9,8 @@ export const experienceDraftSlice = createSlice({
     startDate: "",
     endDate: "",
     isOngoing: false,
-    positionsFeatures: []
+    positionsFeatures: [],
+    featureIdCounter: 0
   },
   reducers: {
     setJobTitle: (state, action) => {
@@ -40,10 +41,18 @@ export const experienceDraftSlice = createSlice({
       state.positionsFeatures = action.payload;
     },
     addPositionFeature: (state, action) => {
-      state.positionsFeatures.push(action.payload);
+      state.positionsFeatures.push({
+        id: state.featureIdCounter,
+        feature: action.payload
+      });
+      state.featureIdCounter++;
+    },
+    deletePositionFeature: (state, action) => {
+      state.positionsFeatures = state.positionsFeatures.filter(item => item.id !== action.payload);
     },
     clearPositionsFeatures: (state) => {
       state.positionsFeatures = [];
+      state.featureIdCounter = 0;
     },
     clearExperienceDraft: (state) => {
       state.jobTitle = "";
@@ -52,6 +61,7 @@ export const experienceDraftSlice = createSlice({
       state.startDate = "";
       state.endDate = "";
       state.positionsFeatures = [];
+      state.featureIdCounter = 0;
     }
 
   }
@@ -68,6 +78,7 @@ export const {
   setIsOngoing,
   resetIsOngoing,
   setPositionsFeatures,
+  deletePositionFeature,
   addPositionFeature,
   clearPositionsFeatures,
   clearExperienceDraft
