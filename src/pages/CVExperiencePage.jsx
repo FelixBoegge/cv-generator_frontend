@@ -20,20 +20,6 @@ const CVExperiencePage = () => {
     window.scrollTo(0, 0);
   }, []);
 
-<<<<<<< HEAD
-  
-=======
-  /* // sort experiences by startDate descending
-  function compareByStartDate (a, b) {
-    const [monthA, yearA] = a.startDate.split("/");
-    const {monthB, yearB} = b.startDate.split("/");
-    const dateA = new Date(Number(yearA), Number(monthA) -1);
-    const dateB = new Date(Number(yearB), Number(monthB) -1);
-    return dateA - dateB;
-  };
-  experiences.sort(compareByStartDate); */
-
->>>>>>> 13f9a8c3bb7dcb6c6bee685df57376086f6b8001
   return (
     <div className="container col-xl-10 col-xxl-8 px-4 py-5">
       <div className="h-100 p-5 mb-4 bg-body rounded-3">
