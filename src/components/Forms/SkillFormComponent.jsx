@@ -19,10 +19,9 @@ const SkillFormComponent = () => {
   const [error, setError] = useState("");
   const [errorMaxSkill, setErrorMaxSkill] = useState("");
   const numberSkills = useSelector(selectSkill).length;
-  const [isHintShown, setIsHintShown] = useState(false);
   const maxNumberCompetences = useSelector(selectMaxCompetence);
 
-  
+
   // update input changes
   const handleInputChange = (event) => {
     const { name, value } = event.target;
@@ -64,17 +63,9 @@ const SkillFormComponent = () => {
     };
   };
 
-  
+
   return (
     <div>
-      <div className="hint-info">
-        <div className="green-box" onClick={() => setIsHintShown(!isHintShown)}>
-          <span className="white-icon">!</span>
-          {isHintShown && <dialog open>
-            In the "Skills" section, it is mandatory to fill in at least one skill. Adding more skills you will do by pressing the "Add skill" button.
-          </dialog>}
-        </div>
-      </div>
       <FormInputMolecule
         id="competenceName"
         onChange={handleInputChange}

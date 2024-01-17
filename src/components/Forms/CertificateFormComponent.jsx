@@ -19,7 +19,6 @@ const CertificateFormComponent = () => {
   const [error, setError] = useState("");
   const [errorMaxCertificate, setErrorMaxCertificate] = useState("");
   const numberCertificates = useSelector(selectCertificate).length;
-  const [isHintShown, setIsHintShown] = useState(false);
   const maxNumberCertificates = useSelector(selectMaxCertificate);
 
 
@@ -30,7 +29,7 @@ const CertificateFormComponent = () => {
     setError("");
   };
 
-  
+
   // save data to store, set error messages, reset local variables
   const sendCertificateData = (event) => {
     event.preventDefault();
@@ -48,7 +47,7 @@ const CertificateFormComponent = () => {
           id: certificateId,
           certificateName: certificateData.certificateName
         }));
-  
+
         dispatch(incrementCertificateIdCounter());
 
         toast.info("Added Certificate", {
@@ -65,21 +64,9 @@ const CertificateFormComponent = () => {
     };
   };
 
-  
+
   return (
     <div>
-      <div className="hint-info">
-        <div className="green-box" onClick={() => setIsHintShown(!isHintShown)}>
-          <span className="white-icon">!</span>
-          {isHintShown && <dialog open>
-            In the "Certificates" section, enter the name of the certificate you have. If you want to add more certificates press the "Add certifiacte" button.
-            <hr />
-            <i>
-              If you do not have any certificates leave this section empty.
-            </i>
-          </dialog>}
-        </div>
-      </div>
       <FormInputMolecule
         id="certificate"
         onChange={handleInputChange}

@@ -22,12 +22,11 @@ const CVCard = (props) => {
   const dispatch = useDispatch();
 
   const handleClickSelectCV = async () => {
-
     const streamKey = props.data.stream === 'TECHNICAL' ? "technical" : "business";
-      axios
-        .get(`${apiPathStreamSpecifics}/${streamKey}`)
-        .then((response) => dispatch(setStreamDependentSkills(response.data.presetCompetences)))
-        .catch((error) => console.error("Stream Specifics with " + streamKey + " could not be retrieved.", error));
+    axios
+      .get(`${apiPathStreamSpecifics}/${streamKey}`)
+      .then((response) => dispatch(setStreamDependentSkills(response.data.presetCompetences)))
+      .catch((error) => console.error("Stream Specifics with " + streamKey + " could not be retrieved.", error));
 
     let imageUrl = "";
 

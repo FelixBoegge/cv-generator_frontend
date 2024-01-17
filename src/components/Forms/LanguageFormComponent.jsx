@@ -24,10 +24,9 @@ const LanguageFormComponent = () => {
   const [error, setError] = useState("");
   const [errorMaxLanguage, setErrorMaxLanguage] = useState("");
   const numberLanguages = useSelector(selectLanguage).length;
-  const [isHintShown, setIsHintShown] = useState(false);
   const maxNumberLanguages = useSelector(selectMaxLanguage);
 
-  
+
   // update input changes
   const handleInputChange = (event) => {
     const { name, value } = event.target;
@@ -75,19 +74,6 @@ const LanguageFormComponent = () => {
 
   return (
     <div>
-      <div className="hint-info">
-        <div className="green-box" onClick={() => setIsHintShown(!isHintShown)}>
-          <span className="white-icon">!</span>
-          {isHintShown && <dialog open>
-            In the "Languages" section, enter the name of the language you know. It is mandatory to fill in at least one language. Select the level of language proficiency from the provided list.
-            <hr />
-            <i>
-              You will add more elements using the "Add Language" button.
-            </i>
-          </dialog>}
-        </div>
-      </div>
-
       <div className="row g-3 align-items-end">
         <div className="col">
           <FormInputMolecule

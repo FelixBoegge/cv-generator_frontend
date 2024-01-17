@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { addEducation, selectEducation } from "../../features/educationSlice";
 import { incrementEducationIdCounter, selectIdCounter } from "../../features/idCounterSlice";
@@ -29,6 +29,30 @@ const CVEducationFormComponent = () => {
 
   const dispatch = useDispatch();
 
+  const draftDegree= useSelector(selectDraftDegree);
+  const draftStudyTitle = useSelector(selectDraftStudyTitle);
+  const draftUniversityName = useSelector(selectDraftUniversityName);
+  const draftUniversityPlace = useSelector(selectDraftUniversityPlace);
+  const draftThesisTitle = useSelector(selectDraftThesisTitle);
+  const draftStartDate = useSelector(selectDraftStartDate);
+  const draftEndDate = useSelector(selectDraftEndDate);
+  const draftIsOngoing = useSelector(selectDraftIsOngoing);
+  const draftKeyModules = useSelector(selectDraftKeyModules);
+
+  useEffect(() => {
+    setEducationData({
+      degree: draftDegree,
+      studyTitle: draftStudyTitle,
+      universityName: draftUniversityName,
+      universityPlace: draftUniversityPlace,
+      startDate: convertStringToDate(draftStartDate),
+      endDate: convertStringToDate(draftEndDate),
+      isOngoing: draftIsOngoing,
+      thesisTitle: draftThesisTitle,
+      keyModules: draftKeyModules
+    });
+  }, [draftDegree, draftStudyTitle, draftUniversityName, draftUniversityPlace, draftStartDate, draftEndDate, draftIsOngoing, draftThesisTitle, draftKeyModules]);
+  
   // convert Date-Object to String (MM/yyyy)
   const convertDateToString = (inputDate) => {
     const DateObject = new Date(inputDate);
