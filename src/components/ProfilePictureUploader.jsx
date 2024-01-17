@@ -24,7 +24,7 @@ const ProfilePictureUploader = ({ onProfilePictureChange, errorMessage }) => {
       const reader = new FileReader();
       reader.onload = async () => {
         const base64Data = reader.result.split(",")[1]; // Reading the Base64 content itself
-        console.log(base64Data);
+
         // Passing Base64 data instead of the file object itself
         onProfilePictureChange({
           target: {
@@ -62,15 +62,13 @@ const ProfilePictureUploader = ({ onProfilePictureChange, errorMessage }) => {
         const base64Data = reader.result.split(",")[1];
         setCroppedBase64(base64Data);
 
-        console.log("Image Type:", selectedFile.type);
-
         // Pass base64
         onProfilePictureChange({
           target: {
             name: "profilePicture",
             value: {
               base64: base64Data,
-              type: selectedFile.type, // info about type of pic
+              // type: selectedFile.type, // info about type of pic
             },
           },
         });
@@ -211,12 +209,12 @@ const ProfilePictureUploader = ({ onProfilePictureChange, errorMessage }) => {
                 // border: "1px solid",
                 // borderColor: "black",
               }}
-              // onClick={() => {
-              //   const newWindow = window.open();
-              //   newWindow.document.write(
-              //     '<img src="' + URL.createObjectURL(roundedBlob) + '" />'
-              //   );
-              // }}
+            // onClick={() => {
+            //   const newWindow = window.open();
+            //   newWindow.document.write(
+            //     '<img src="' + URL.createObjectURL(roundedBlob) + '" />'
+            //   );
+            // }}
             />
           )}
         </div>
