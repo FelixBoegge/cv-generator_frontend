@@ -112,7 +112,7 @@ const SummaryPage = () => {
     };
     experiencesWithouIDs.push(experienceTmp);
   });
-  
+
 
   // remove IDs from all educations
   useSelector(selectEducation).forEach((element) => {
