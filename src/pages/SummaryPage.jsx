@@ -1,6 +1,9 @@
 import { useState, useRef, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router";
+import DropdownButton from "react-bootstrap/DropdownButton";
+import Dropdown from "react-bootstrap/Dropdown";
+
 import axios from "axios";
 
 import H2TitleWithLinkAtom from "../components/Atoms/H2TitleWithLinkAtom";
@@ -30,7 +33,13 @@ import { selectLanguage } from "../features/languageSlice";
 import { selectInterest } from "../features/interestSlice";
 import { selectStreamDependentSkills } from "../features/streamSkillSlice";
 
-import { setFirsName, setLastName, setLocation, setProfilePicture, setStream } from "../features/personalInfoSlice";
+import {
+  setFirsName,
+  setLastName,
+  setLocation,
+  setProfilePicture,
+  setStream,
+} from "../features/personalInfoSlice";
 import { setExperience } from "../features/experienceSlice";
 import { setEducation } from "../features/educationSlice";
 import { setSkill } from "../features/skillSlice";
@@ -41,16 +50,33 @@ import { clearExperienceDraft } from "../features/experienceDraftSlice";
 import { clearEducationDraft } from "../features/educationDraftSlice";
 import { setStreamDependentSkills } from "../features/streamSkillSlice";
 import {
-  selectMinCertificate, selectMinCompetence, selectMinEducation,
-  selectMinExperience, selectMinInterest, selectMinLanguage
+  selectMinCertificate,
+  selectMinCompetence,
+  selectMinEducation,
+  selectMinExperience,
+  selectMinInterest,
+  selectMinLanguage,
 } from "../features/minMaxNumberInputSlice";
 
-
 const SummaryPage = () => {
-
   const apiPath = "http://localhost:8088/api/v1/cv-template";
   const navigate = useNavigate();
   const dispatch = useDispatch();
+
+  // State to track the dropdown visibility
+  const [dropdownVisible, setDropdownVisible] = useState(false);
+  const [selectedFormat, setSelectedFormat] = useState("Word");
+
+  const handleFormatChange = (format) => {
+    return (event) => {
+      event.preventDefault();
+      setSelectedFormat(format);
+      setDropdownVisible(false); // Hide the dropdown after selection
+
+      // Pass the selected format to the submitCV function
+      submitCV(event, format);
+    };
+  };
 
   const personalDataElementRef = useRef(null);
   const experienceDataElementRef = useRef(null);
@@ -113,7 +139,6 @@ const SummaryPage = () => {
     experiencesWithouIDs.push(experienceTmp);
   });
 
-
   // remove IDs from all educations
   useSelector(selectEducation).forEach((element) => {
     const educationTmp = {
@@ -159,7 +184,7 @@ const SummaryPage = () => {
   }, []);
 
   // on click 'generate CV'
-  const submitCV = (event) => {
+  const submitCV = (event, format) => {
     event.preventDefault();
 
     // adding up skills given by the stream and the submitted skills
@@ -274,7 +299,6 @@ const SummaryPage = () => {
       languages.length >= minNumberLanguages &&
       interests.length >= minNumberInterests
     ) {
-
       // clear form
       dispatch(clearExperienceDraft());
       dispatch(clearEducationDraft());
@@ -295,19 +319,27 @@ const SummaryPage = () => {
         .post(apiPath, JSON.stringify(CVData), {
           headers: {
             "Content-Type": "application/json",
-          }, responseType: "blob",
+          },
+          params: { format },
+          responseType: "blob",
         })
         .then((response) => {
           const blob = new Blob([response.data]);
           const link = document.createElement("a");
-          link.href = window.URL.createObjectURL(blob); //temporary URL that represents the binary data of the file
-          link.download = `CV_${firstName}_${lastName}_${stream.toLowerCase()}_${location.toLowerCase()}.docx`;
-          link.click(); // trigger a click to download the file
+          link.href = window.URL.createObjectURL(blob);
+
+          if (format === "Word") {
+            link.download = `CV_${firstName}_${lastName}_${stream.toLowerCase()}_${location.toLowerCase()}.docx`;
+          } else if (format === "PDF") {
+            link.download = `CV_${firstName}_${lastName}_${stream.toLowerCase()}_${location.toLowerCase()}.pdf`;
+          }
+
+          link.click();
           navigate("/");
         })
-        .catch((error) =>
-          console.error("CV data could not be submitted to backend", error)
-        );
+        .catch((error) => {
+          console.error("Error generating file", error);
+        });
     }
   };
 
@@ -410,9 +442,19 @@ const SummaryPage = () => {
         {/*___________________________ Skills ___________________________*/}
         <div className="h-100 p-5 mb-4 bg-body rounded-3 col-skills">
           <div className="hint-info">
-            <H2TitleWithLinkAtom text="Competences" address="/skills/competence" />
+            <H2TitleWithLinkAtom
+              text="Competences"
+              address="/skills/competence"
+            />
           </div>
-          <div>{(skills.length > 0 || streamDependentSkills.length > 0) && <SkillCardComponent data={skills} streamSkills={streamDependentSkills} />}</div>
+          <div>
+            {(skills.length > 0 || streamDependentSkills.length > 0) && (
+              <SkillCardComponent
+                data={skills}
+                streamSkills={streamDependentSkills}
+              />
+            )}
+          </div>
           {errorMessageMissing.skills && (
             <p className="error-message">{errorMessageMissing.skills}</p>
           )}
@@ -421,7 +463,10 @@ const SummaryPage = () => {
         {/*________________________ Certificates ________________________*/}
         <div className="h-100 p-5 mb-4 bg-body rounded-3">
           <div className="hint-info">
-            <H2TitleWithLinkAtom text="Certificates" address="/skills/certificate" />
+            <H2TitleWithLinkAtom
+              text="Certificates"
+              address="/skills/certificate"
+            />
           </div>
           <div>
             {certificates.length > 0 && (
@@ -468,12 +513,19 @@ const SummaryPage = () => {
           onClick={saveCV}
           look="btn btn-primary"
         />
-        <ButtonAtom
+        
+        {/* Dropdown button for Word/PDF */}
+        <DropdownButton
           id="generate-cv-button"
-          textOnButton="Generate CV"
-          onClick={submitCV}
           look="btn btn-primary"
-        />
+          title="Generate CV"
+          style={{ marginTop: '10px' }} 
+        >
+          <Dropdown.Item onClick={handleFormatChange("Word")}>
+            Word
+          </Dropdown.Item>
+          <Dropdown.Item onClick={handleFormatChange("PDF")}>PDF</Dropdown.Item>
+        </DropdownButton>
       </div>
     </div>
   );
