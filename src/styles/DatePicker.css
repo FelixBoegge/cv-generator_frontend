@@ -4,15 +4,21 @@
   gap: 10px;
 }
 
-.start-date {
-  text-align: right;
+.col-datepicker {
+  display: flex;
+  flex-direction: column;
 }
 
-.datepicker-label {
-  padding-right: 10px;
+.ongoing-label {
+  padding-left: 10px;
 }
 
 .datepicker-inputfield {
   border: #CCC 1px solid;
   border-radius: 5px;
+}
+
+.checkbox-container {
+  margin-top:5px;
+  display: flex;
 }

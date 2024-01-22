@@ -28,7 +28,7 @@ const StartEndDatePicker = (props) => {
     <div className="row-datepicker">
 
       <div className="col-datepicker start-date">
-        <label className="datepicker-label">Start date</label>
+        <label>Start date</label>
         <DatePicker
           className="datepicker-inputfield"
           selectsStart
@@ -44,7 +44,7 @@ const StartEndDatePicker = (props) => {
       </div>
 
       <div className="col-datepicker end-date">
-        <label className="datepicker-label">End date</label>
+        <label>End date</label>
         <DatePicker
           className="datepicker-inputfield"
           selectsEnd
@@ -58,13 +58,14 @@ const StartEndDatePicker = (props) => {
           showMonthYearPicker
           disabled={props.isOngoing}
         />
-
-        <input
-          type="checkbox"
-          checked={props.isOngoing}
-          onChange={handleOngoingChange}
-        />
-        <label className="datepicker-label">ongoing</label>
+        <div className="checkbox-container">
+          <input
+            type="checkbox"
+            checked={props.isOngoing}
+            onChange={handleOngoingChange}
+          />
+          <label className="ongoing-label">ongoing</label>
+        </div>
 
         {props.errorMessageEndDate &&  <p className="error-message">{props.errorMessageEndDate}</p>}
       </div>
