@@ -45,7 +45,30 @@ import "react-toastify/dist/ReactToastify.css";
 import { selectMaxExperience, selectMaxPositionFeature, selectMinPositionFeature } from "../../features/minMaxNumberInputSlice";
 import DraftKeyFeatureCardComponent from "../Cards/DraftKeyFeatureCardComponent";
 
-
+/**
+ * CVExperienceFormComponent
+ *
+ * The CVExperienceFormComponent allows users to input and submit experience information.
+ * Users can add experiences, and the component provides feedback on the max limit of experiences.
+ *
+ * @component
+ * @returns {JSX.Element} - React element
+ *
+ * @remarks
+ * This component utilizes the following features:
+ * - The {@link FormInputMolecule} component for individual form input fields.
+ * - Utilizes Redux state management from the {@link experienceSlice} and {@link idCounterSlice}.
+ * - Integrates React Toastify for displaying informative messages to the user.
+ *
+ * @see {@link FormInputMolecule}
+ * @see {@link experienceSlice}
+ * @see {@link idCounterSlice}
+ * @see {@link toast}
+ *
+ * @example
+ * // Example usage of CVExperienceFormComponent
+ * <CVExperienceFormComponent />
+ */
 const CVExperienceFormComponent = () => {
 
   const dispatch = useDispatch();
