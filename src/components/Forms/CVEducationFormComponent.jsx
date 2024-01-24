@@ -82,7 +82,12 @@ const CVEducationFormComponent = () => {
     });
   }, [draftDegree, draftStudyTitle, draftUniversityName, draftUniversityPlace, draftStartDate, draftEndDate, draftIsOngoing, draftThesisTitle, draftKeyModules]);
 
-  // convert Date-Object to String (MM/yyyy)
+   /**
+   * Converts Date-Object to String (MM/yyyy).
+   *
+   * @param {Date} inputDate - The input Date object.
+   * @returns {string} - The formatted date string (MM/yyyy).
+   */
   const convertDateToString = (inputDate) => {
     const DateObject = new Date(inputDate);
     const month = DateObject.getMonth() + 1;
@@ -90,7 +95,12 @@ const CVEducationFormComponent = () => {
     return `${month < 10 ? '0' : ''}${month}/${year}`;
   };
 
-  // convert String (MM/yyyy) to Date-Object
+   /**
+   * Converts String (MM/yyyy) to Date-Object.
+   *
+   * @param {string} inputString - The input date string (MM/yyyy).
+   * @returns {Date|null} - The converted Date object or null if the input is empty.
+   */
   const convertStringToDate = (inputString) => {
     if (inputString === "") {
       return null;
@@ -139,9 +149,14 @@ const CVEducationFormComponent = () => {
   const minNumberKeyModules = useSelector(selectMinKeyModule);
   const maxNumberKeyModules = useSelector(selectMaxKeyModule);
 
-
-  // handle input changes _________________________________________________________________________
-  // text input changes
+  /**
+   * Handles input changes for text inputs (degree, study title, university name, etc.).
+   *
+   * @param {object} event - The input change event.
+   * @param {string} event.target.name - The name of the input field.
+   * @param {string} event.target.value - The value entered in the input field.
+   * @returns {void}
+   */
   const handleInputChange = (event) => {
     const { name, value } = event.target;
     setErrorMessage({ ...errorMessage, [name]: "" });
@@ -163,19 +178,35 @@ const CVEducationFormComponent = () => {
     };
   };
 
-  // date input changes
+  /**
+   * Handles start date change in the StartEndDatePicker component.
+   *
+   * @param {Date} date - The selected start date.
+   * @returns {void}
+   */
   const handleStartDateChange = (date) => {
     setErrorMessage({ ...errorMessage, startDate: "" });
     setEducationData({ ...educationData, startDate: date });
     dispatch(setStartDate(convertDateToString(date)));
   };
 
+  /**
+   * Handles end date change in the StartEndDatePicker component.
+   *
+   * @param {Date} date - The selected end date.
+   * @returns {void}
+   */
   const handleEndDateChange = (date) => {
     setErrorMessage({ ...errorMessage, endDate: "" });
     setEducationData({ ...educationData, endDate: date });
     dispatch(setEndDate(convertDateToString(date)));
   };
 
+  /**
+   * Handles the change in the "Ongoing" checkbox in the StartEndDatePicker component.
+   *
+   * @returns {void}
+   */
   const handleOngoingChange = () => {
     setErrorMessage({ ...errorMessage, endDate: "" });
     dispatch(toogleIsOngoing());
@@ -183,7 +214,12 @@ const CVEducationFormComponent = () => {
   };
 
 
-  // add key module
+  /**
+   * Handles the addition of a key module.
+   *
+   * @param {object} newKeyModule - The new key module to be added.
+   * @returns {void}
+   */
   const handleAddKeyModule = (newKeyModule) => {
     if (numberDraftKeyModules >= maxNumberKeyModules) {
       setErrorMaxKeyModules(`You reached the max. number of key modules for this education (${maxNumberKeyModules}).`);
@@ -196,7 +232,12 @@ const CVEducationFormComponent = () => {
     };
   };
 
-  // delete key module
+  /**
+   * Handles the deletion of a key module.
+   *
+   * @param {number} id - The ID of the key module to be deleted.
+   * @returns {void}
+   */
   const handleDeleteKeyModule = (id) => {
     dispatch(deleteKeyModule(id));
     setEducationData(prevState => ({
@@ -206,7 +247,12 @@ const CVEducationFormComponent = () => {
     setErrorMaxKeyModules("");
   };
 
-   // clear form
+   /**
+   * Clears the form by resetting Redux store and local state.
+   *
+   * @param {object} event - The form submission event.
+   * @returns {void}
+   */
    const handleClearForm = (event) => {
     event.preventDefault();
 
@@ -244,7 +290,12 @@ const CVEducationFormComponent = () => {
   };
 
 
-  // save data to store, set error messages, reset local variables ________________________________
+  /**
+   * Saves education data to the store, sets error messages, and resets local variables.
+   *
+   * @param {object} event - The form submission event.
+   * @returns {void}
+   */  
   const sendEducationData = (event) => {
     event.preventDefault();
 
