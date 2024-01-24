@@ -11,6 +11,27 @@ import {
   selectDraftPositionsFeatures, selectDraftStartDate, selectDraftIsOngoing, toogleIsOngoing, resetIsOngoing, deletePositionFeature
 } from "../../features/experienceDraftSlice";
 
+/**
+ * CVExperienceFormComponent
+ *
+ * The CVExperienceFormComponent features a form for capturing work experience details, including job title, company name, company place, start and end dates, and key skills.
+ *
+ * @component
+ * @returns {JSX.Element} - React element
+ *
+ * @remarks
+ * This component allows users to input details about their work experience.
+ * - Users can add key skills related to the experience using the {@link ExperienceKeySkillComponent}.
+ * - Upon successful submission, the experience details are added to the CV template, and users are directed to the "Education" page.
+ *
+ * @usedIn {@link FormInputMolecule}
+ * @usedIn {@link StartEndDatePicker}
+ * @usedIn {@link DraftKeyFeatureCardComponent}
+ * @usedIn {@link ExperienceKeySkillComponent}
+ * @usedIn {@link LinkButtonAtom}
+ * @usedIn {@link ButtonAtom}
+ */
+
 import ExperienceKeySkillComponent from "./ExperienceKeySkillComponent";
 import FormInputMolecule from "../Molecules/FormInputMolecule";
 import ButtonAtom from "../Atoms/ButtonAtom";
@@ -147,7 +168,7 @@ const CVExperienceFormComponent = () => {
   const handleStartDateChange = (date) => {
     setErrorMessage({ ...errorMessage, startDate: "" });
     setExperienceData({ ...experienceData, startDate: date });
-    dispatch(setStartDate(convertDateToString(date))); 
+    dispatch(setStartDate(convertDateToString(date)));
   };
 
   const handleEndDateChange = (date) => {
@@ -162,7 +183,7 @@ const CVExperienceFormComponent = () => {
     setExperienceData({ ...experienceData, isOngoing: !experienceData.isOngoing });
   };
 
- 
+
   // add key feature
   const handleAddKeyFeature = (newKeySkill) => {
     if (numberDraftPositionFeatures >= maxNumberPositionFeatures) {
@@ -267,7 +288,7 @@ const CVExperienceFormComponent = () => {
           hideProgressBar: true,
           style: { background: 'lightgreen' }
         });
-        
+
         // clear store draft object
         dispatch(setJobTitle(""));
         dispatch(setCompanyName(""));

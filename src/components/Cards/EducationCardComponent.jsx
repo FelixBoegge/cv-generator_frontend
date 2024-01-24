@@ -13,6 +13,33 @@ import {
   setThesisTitle, setKeyModules, setIsOngoing
 } from "../../features/educationDraftSlice";
 
+/**
+ * EducationCardComponent
+ *
+ * The EducationCardComponent represents an individual card displaying education details.
+ * It includes buttons for deleting and editing the education entry.
+ *
+ * @component
+ * @param {Object} props - The properties of the component.
+ * @param {Object} props.data - The education data to be displayed on the card.
+ * @param {string} props.data.degree - The academic degree.
+ * @param {string} props.data.studyTitle - The study title.
+ * @param {string} props.data.universityName - The name of the university.
+ * @param {string} props.data.universityPlace - The location of the university.
+ * @param {string} props.data.startDate - The start date of the education.
+ * @param {string} props.data.endDate - The end date of the education. Can be "ongoing".
+ * @param {string} props.data.thesisTitle - The title of the final thesis.
+ * @param {Array} props.data.keyModules - An array of key modules related to the education.
+ * @returns {JSX.Element} - React element
+ *
+ * @remarks
+ * This component utilizes the {@link DeleteButton} and {@link EditButton} atoms for the delete and edit functionality.
+ * The education details are presented in a card format with a table-like structure.
+ * Buttons trigger actions to delete the education entry or edit it, redirecting to the education form.
+ * The education details include degree, study title, university name, university place, start and end date.
+ * Additionally, it displays the title of the final thesis and a list of key modules associated with the education.
+ * The card is styled using the "Card.css" stylesheet.
+ */
 
 const EducationCardComponent = (props) => {
 
@@ -37,7 +64,7 @@ const EducationCardComponent = (props) => {
     dispatch(setUniversityPlace(props.data.universityPlace));
     dispatch(setThesisTitle(props.data.thesisTitle));
     dispatch(setStartDate(props.data.startDate));
-    
+
     if (props.data.endDate === "ongoing") {
       dispatch(setIsOngoing());
     } else {
