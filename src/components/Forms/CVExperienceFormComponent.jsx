@@ -37,6 +37,7 @@ const CVExperienceFormComponent = () => {
   const draftIsOngoing = useSelector(selectDraftIsOngoing);
   const draftPositionsFeatures = useSelector(selectDraftPositionsFeatures);
 
+
   useEffect(() => {
     setExperienceData({
       jobTitle: draftJobTitle,
@@ -48,7 +49,6 @@ const CVExperienceFormComponent = () => {
       positionsFeatures: draftPositionsFeatures
     });
   }, [draftJobTitle, draftCompanyName, draftCompanyPlace, draftStartDate, draftEndDate, draftIsOngoing, draftPositionsFeatures]);
-
 
   // convert Date-Object to String (MM/yyyy)
   const convertDateToString = (inputDate) => {
@@ -94,18 +94,9 @@ const CVExperienceFormComponent = () => {
     positionsFeatures: useSelector(selectDraftPositionsFeatures)
   });
 
-  useEffect(() => {
-
-  }, []);
-
-  console.log("direct " + useSelector(selectDraftPositionsFeatures));
-  console.log("from experienceData " + experienceData.positionsFeatures);
-
   const experiences = useSelector(selectExperience);
-  const draftKeyFeatures = useSelector(selectDraftPositionsFeatures);
-
   const numberEperiences = experiences ? experiences.length : 0;
-  const numberDraftPositionFeatures = draftKeyFeatures ? draftKeyFeatures.length : 0;
+  const numberDraftPositionFeatures = draftPositionsFeatures ? draftPositionsFeatures.length : 0;
   const [experienceId, setExperienceId] = useState(useSelector(selectIdCounter).experienceIdCounter);
   const maxNumberExperiences = useSelector(selectMaxExperience);
   const minNumberPositionFeatures = useSelector(selectMinPositionFeature);
@@ -334,7 +325,7 @@ const CVExperienceFormComponent = () => {
       {/*__________________________________ Key Skills _________________________________________*/}
       <div id="key-skills">
         <ul>
-          {draftKeyFeatures ? draftKeyFeatures.map((keySkill) => (
+          {draftPositionsFeatures ? draftPositionsFeatures.map((keySkill) => (
             <li key={keySkill.id}>
               <DraftKeyFeatureCardComponent
                 keyFeature={keySkill.feature}
@@ -349,7 +340,7 @@ const CVExperienceFormComponent = () => {
         {errorMaxKeySkills && <p className="error-message">{errorMaxKeySkills}</p>}
       </div>
 
-      {/*______________________ Back-button | Submit | Next-button _____________________________*/}
+      {/*_______________ Back-button | Clear Form | Submit | Next-button _______________________*/}
       {errorMaxExperiences && <p className="error-message">{errorMaxExperiences}</p>}
 
       <div className="row align-items-center text-center">

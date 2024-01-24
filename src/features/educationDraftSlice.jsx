@@ -11,7 +11,8 @@ export const educationDraftSlice = createSlice({
     startDate: "",
     endDate: "",
     isOngoing: false,
-    keyModules: []
+    keyModules: [],
+    featureIdCounter: 0
   },
   reducers: {
     setDegree: (state, action) => {
@@ -45,13 +46,28 @@ export const educationDraftSlice = createSlice({
       state.isOngoing = false;
     },
     setKeyModules: (state, action) => {
-      state.keyModules = action.payload;
+      state.featureIdCounter = 0;
+      action.payload.forEach((element) => {
+        state.keyModules.push({
+          id: state.featureIdCounter,
+          feature: element
+        });
+        state.featureIdCounter++;
+      });
     },
     addKeyModule: (state, action) => {
-      state.keyModules.push(action.payload);
+      state.keyModules.push({
+        id: state.featureIdCounter,
+        feature: action.payload
+      });
+      state.featureIdCounter++;
+    },
+    deleteKeyModule: (state, action) => {
+      state.keyModules = state.keyModules.filter(item => item.id !== action.payload);
     },
     clearKeyModules: (state) => {
       state.keyModules = [];
+      state.featureIdCounter = 0;
     },
     clearEducationDraft: (state) => {
       state.degree = "";
@@ -62,6 +78,7 @@ export const educationDraftSlice = createSlice({
       state.startDate = "";
       state.endDate = "";
       state.keyModules = [];
+      state.featureIdCounter = 0;
     }
 
   }
@@ -81,6 +98,7 @@ export const {
   resetIsOngoing,
   setKeyModules,
   addKeyModule,
+  deleteKeyModule,
   clearKeyModules,
   clearEducationDraft
 } = educationDraftSlice.actions;

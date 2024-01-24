@@ -38,7 +38,13 @@ export const experienceDraftSlice = createSlice({
       state.isOngoing = false;
     },
     setPositionsFeatures: (state, action) => {
-      state.positionsFeatures = action.payload;
+      state.featureIdCounter = 0;
+      action.payload.forEach((element) => {
+        state.positionsFeatures.push({
+          id: state.featureIdCounter, feature: element
+        });
+        state.featureIdCounter++;
+      });
     },
     addPositionFeature: (state, action) => {
       state.positionsFeatures.push({
@@ -78,8 +84,8 @@ export const {
   setIsOngoing,
   resetIsOngoing,
   setPositionsFeatures,
-  deletePositionFeature,
   addPositionFeature,
+  deletePositionFeature,
   clearPositionsFeatures,
   clearExperienceDraft
 } = experienceDraftSlice.actions;

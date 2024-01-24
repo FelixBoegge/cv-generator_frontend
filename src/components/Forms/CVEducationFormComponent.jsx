@@ -9,7 +9,7 @@ import {
   selectDraftDegree, selectDraftStudyTitle,
   selectDraftUniversityName, selectDraftUniversityPlace,
   selectDraftThesisTitle, selectDraftStartDate,
-  selectDraftEndDate, selectDraftKeyModules, selectDraftIsOngoing, toogleIsOngoing, resetIsOngoing
+  selectDraftEndDate, selectDraftKeyModules, selectDraftIsOngoing, toogleIsOngoing, resetIsOngoing, deleteKeyModule
 } from "../../features/educationDraftSlice";
 
 import EducationKeyModuleComponent from "./EducationKeyModuleComponent";
@@ -23,6 +23,7 @@ import StartEndDatePicker from "../Molecules/StartEndDatePicker";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { selectMaxEducation, selectMaxKeyModule, selectMinKeyModule } from "../../features/minMaxNumberInputSlice";
+import DraftKeyFeatureCardComponent from "../Cards/DraftKeyFeatureCardComponent";
 
 
 const CVEducationFormComponent = () => {
@@ -102,9 +103,9 @@ const CVEducationFormComponent = () => {
     keyModules: useSelector(selectDraftKeyModules)
   });
 
-
-  const numberEducations = useSelector(selectEducation).length;
-  const numberDraftKeyModules = useSelector(selectDraftKeyModules).length;
+  const educations = useSelector(selectEducation);
+  const numberEducations = educations ? educations.length : 0;
+  const numberDraftKeyModules = draftKeyModules ? draftKeyModules.length : 0;
   const [educationId, setEducationId] = useState(useSelector(selectIdCounter).educationIdCounter);
   const maxNumberEducations = useSelector(selectMaxEducation);
   const minNumberKeyModules = useSelector(selectMinKeyModule);
@@ -167,6 +168,15 @@ const CVEducationFormComponent = () => {
     };
   };
 
+  // delete key module
+  const handleDeleteKeyModule = (id) => {
+    dispatch(deleteKeyModule(id));
+    setEducationData(prevState => ({
+      ...prevState,
+      keyModules: [ prevState.keyModules.filter((item) => item.id !== id) ]
+    }));
+    setErrorMaxKeyModules("");
+  };
 
    // clear form
    const handleClearForm = (event) => {
@@ -248,7 +258,7 @@ const CVEducationFormComponent = () => {
           startDate: convertDateToString(educationData.startDate),
           endDate: educationData.isOngoing ? "ongoing" : convertDateToString(educationData.endDate),
           thesisTitle: educationData.thesisTitle,
-          keyModules: educationData.keyModules
+          keyModules: educationData.keyModules.map((item) => item.feature)
         }));
 
         dispatch(incrementEducationIdCounter());
@@ -368,16 +378,22 @@ const CVEducationFormComponent = () => {
       {/*____________________________________ Key Modules ______________________________________*/}
       <div id="key-modules">
         <ul>
-          {useSelector(selectDraftKeyModules).map((keyModule) => (
-            <li key={keyModule.id}>{keyModule}</li>
-          ))}
+          {draftKeyModules ? draftKeyModules.map((keyModule) => (
+            <li key={keyModule.id}>
+              <DraftKeyFeatureCardComponent
+                keyFeature={keyModule.feature}
+                id={keyModule.id}
+                deleteKeyFeature={handleDeleteKeyModule}
+              />
+            </li>
+          )) : ""}
         </ul>
         <EducationKeyModuleComponent callback={handleAddKeyModule} />
         {errorMessage.keyModules && <p className="error-message">{errorMessage.keyModules}</p>}
         {errorMaxKeyModules && <p className="error-message">{errorMaxKeyModules}</p>}
       </div>
 
-      {/*______________________ Back-button | Submit | Next-button _____________________________*/}
+      {/*_______________ Back-button | Clear Form | Submit | Next-button _______________________*/}
       {errorMaxEducations && <p className="error-message">{errorMaxEducations}</p>}
 
       <div className="row align-items-center text-center">
