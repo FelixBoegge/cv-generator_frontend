@@ -5,8 +5,7 @@ import reportWebVitals from './reportWebVitals';
 import { BrowserRouter } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 import "react-toastify/dist/ReactToastify.css";
-
-// we must import Provider to use useSelector() in counter.jsx!!!!! 
+ 
 import { Provider } from 'react-redux';
 
 // we must import our Redux store!!!!!!
@@ -16,7 +15,6 @@ const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
     <BrowserRouter>
-      {/* Any React component which call useSelector or useDispatch will talko with Redux store we gave to Provider !!!!!*/}
       <Provider store={store}>
         <App />
         <ToastContainer />

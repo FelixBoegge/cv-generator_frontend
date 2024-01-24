@@ -99,7 +99,6 @@ const Homepage = () => {
           <div className="single-cv-container" key={CV.id}>
             <CVCard
               data={CV}
-              /* streamSkills={streamSkills[CV.stream]} */
               handleGetProfilePicture={handleGetProfilePicture}
             />
           </div>
