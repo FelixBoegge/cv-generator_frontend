@@ -9,7 +9,30 @@ import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { selectMaxInterest } from "../../features/minMaxNumberInputSlice";
 
-
+/**
+ * InterestFormComponent
+ *
+ * The InterestFormComponent allows users to input and submit their interests or hobbies.
+ * Users can add interests, and the component provides feedback on errors and the max limit of interests.
+ *
+ * @component
+ * @returns {JSX.Element} - React element representing the InterestFormComponent.
+ *
+ * @remarks
+ * This component utilizes the following features:
+ * - The {@link FormInputMolecule} component for individual form input fields.
+ * - Utilizes Redux state management from the {@link interestSlice} and {@link idCounterSlice}.
+ * - Integrates React Toastify for displaying informative messages to the user.
+ *
+ * @see {@link FormInputMolecule}
+ * @see {@link interestSlice}
+ * @see {@link idCounterSlice}
+ * @see {@link toast}
+ *
+ * @example
+ * // Example usage of InterestFormComponent
+ * <InterestFormComponent />
+ */
 const InterestFormComponent = () => {
 
   const dispatch = useDispatch();

@@ -9,7 +9,30 @@ import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { selectMaxCompetence } from "../../features/minMaxNumberInputSlice";
 
-
+/**
+ * SkillFormComponent
+ *
+ * The SkillFormComponent allows users to input and submit competence information.
+ * Users can add competences, and the component provides feedback on errors and the max limit of competences.
+ *
+ * @component
+ * @returns {JSX.Element} - React element representing the SkillFormComponent.
+ *
+ * @remarks
+ * This component utilizes the following features:
+ * - The {@link FormInputMolecule} component for individual form input fields.
+ * - Utilizes Redux state management from the {@link skillSlice} and {@link idCounterSlice}.
+ * - Integrates React Toastify for displaying informative messages to the user.
+ *
+ * @see {@link FormInputMolecule}
+ * @see {@link skillSlice}
+ * @see {@link idCounterSlice}
+ * @see {@link toast}
+ *
+ * @example
+ * // Example usage of SkillFormComponent
+ * <SkillFormComponent />
+ */
 const SkillFormComponent = () => {
 
   const dispatch = useDispatch();

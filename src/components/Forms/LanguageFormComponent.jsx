@@ -11,7 +11,32 @@ import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { selectMaxLanguage } from "../../features/minMaxNumberInputSlice";
 
-
+/**
+ * LanguageFormComponent
+ *
+ * The LanguageFormComponent allows users to input and submit language information.
+ * Users can add languages, and the component provides feedback on errors and the max limit of languages.
+ *
+ * @component
+ * @returns {JSX.Element} - React element representing the LanguageFormComponent.
+ *
+ * @remarks
+ * This component utilizes the following features:
+ * - The {@link FormInputMolecule} component for individual form input fields.
+ * - The {@link FormSelectMolecule} component for selecting the language proficiency level.
+ * - Utilizes Redux state management from the {@link languageSlice} and {@link idCounterSlice}.
+ * - Integrates React Toastify for displaying informative messages to the user.
+ *
+ * @see {@link FormInputMolecule}
+ * @see {@link FormSelectMolecule}
+ * @see {@link languageSlice}
+ * @see {@link idCounterSlice}
+ * @see {@link toast}
+ *
+ * @example
+ * // Example usage of LanguageFormComponent
+ * <LanguageFormComponent />
+ */
 const LanguageFormComponent = () => {
 
   const dispatch = useDispatch();
