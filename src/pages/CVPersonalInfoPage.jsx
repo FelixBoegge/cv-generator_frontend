@@ -3,6 +3,19 @@ import CVPersonalInfoFormComponent from "../components/Forms/CVPersonalInfoFormC
 import { useEffect } from "react";
 import TitleHintMolecule from "../components/Molecules/TitleHintMolecule";
 
+/**
+ * CVPersonalInfoPage Component
+ *
+ * The CVPersonalInfoPage features capturing personal information of the trainee using the CVPersonalInfoFormComponent.
+ *
+ * @component
+ * @returns {JSX.Element} - React element
+ *
+ * @remarks
+ * This page includes a form component ({@link CVPersonalInfoFormComponent}) to collect essential personal information of the trainee.
+ * - Information about the form is provided to the user using the {@link TitleHintMolecule} component.
+ */
+
 const CVPersonalInfoPage = () => {
 
   // scroll to top of the page when entering the page

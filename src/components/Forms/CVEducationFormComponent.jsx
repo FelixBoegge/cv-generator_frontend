@@ -12,6 +12,34 @@ import {
   selectDraftEndDate, selectDraftKeyModules, selectDraftIsOngoing, toogleIsOngoing, resetIsOngoing, deleteKeyModule
 } from "../../features/educationDraftSlice";
 
+/**
+ * CVEducationFormComponent
+ *
+ * The CVEducationFormComponent allows users to input and submit education information.
+ * It includes various form inputs for academic degree, study title, university details, thesis title,
+ * start and end dates, and key modules.
+ * Users can navigate between different sections of the CV using back, clear, and next buttons.
+ *
+ * @component
+ * @returns {JSX.Element} - React element
+ *
+ * @remarks
+ * This component utilizes several subcomponents and features:
+ * - The {@link FormInputMolecule} component for individual form input fields.
+ * - The {@link EducationKeyModuleComponent} component for managing key modules.
+ * - The {@link StartEndDatePicker} component for selecting start and end dates.
+ * - The {@link ButtonAtom} and {@link LinkButtonAtom} components for various button actions.
+ * - Utilizes Redux state management for handling and storing education-related data.
+ * - Integrates React Toastify for displaying informative messages to the user.
+ * - The education data is validated, and error messages are displayed for missing or invalid information.
+ *
+ * @see {@link FormInputMolecule}
+ * @see {@link EducationKeyModuleComponent}
+ * @see {@link StartEndDatePicker}
+ * @see {@link ButtonAtom}
+ * @see {@link LinkButtonAtom}
+ */
+
 import EducationKeyModuleComponent from "./EducationKeyModuleComponent";
 import FormInputMolecule from "../Molecules/FormInputMolecule";
 import ButtonAtom from "../Atoms/ButtonAtom";
@@ -53,7 +81,7 @@ const CVEducationFormComponent = () => {
       keyModules: draftKeyModules
     });
   }, [draftDegree, draftStudyTitle, draftUniversityName, draftUniversityPlace, draftStartDate, draftEndDate, draftIsOngoing, draftThesisTitle, draftKeyModules]);
-  
+
   // convert Date-Object to String (MM/yyyy)
   const convertDateToString = (inputDate) => {
     const DateObject = new Date(inputDate);
@@ -139,7 +167,7 @@ const CVEducationFormComponent = () => {
   const handleStartDateChange = (date) => {
     setErrorMessage({ ...errorMessage, startDate: "" });
     setEducationData({ ...educationData, startDate: date });
-    dispatch(setStartDate(convertDateToString(date))); 
+    dispatch(setStartDate(convertDateToString(date)));
   };
 
   const handleEndDateChange = (date) => {
@@ -262,7 +290,7 @@ const CVEducationFormComponent = () => {
         }));
 
         dispatch(incrementEducationIdCounter());
-        
+
         toast.info("Added Education", {
           position: toast.POSITION.TOP_CENTER,
           autoClose: 2000,
