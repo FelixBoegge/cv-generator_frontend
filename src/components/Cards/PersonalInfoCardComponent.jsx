@@ -13,6 +13,25 @@ import DeleteButton from "../Atoms/DeleteButton";
 import EditButton from "../Atoms/EditButton";
 import "../../styles/Card.css";
 
+/**
+ * PersonalInfoCardComponent Component
+ *
+ * The PersonalInfoCardComponent is a card component used to display the user's personal information.
+ * It includes details such as name, location, stream, and a profile picture.
+ * Users have the option to delete their personal data or edit the information.
+ *
+ * @component
+ * @returns {JSX.Element} - React element
+ *
+ * @remarks
+ * The PersonalInfoCardComponent is used in the {@link SummaryPage} where a user's basic personal information
+ * are displayed. It provides options for deleting the personal
+ * data or navigating to the personal information editing page.
+ *
+ * @see {@link DeleteButton}
+ * @see {@link EditButton}
+ */
+
 const PersonalInfoCardComponent = () => {
   const firstName = useSelector(selectFirstName);
   const lastName = useSelector(selectLastName);
