@@ -3,6 +3,30 @@ import AvatarEditor from "react-avatar-editor";
 
 import FormInputMolecule from "./FormInputMolecule";
 
+
+/**
+ * ProfilePictureUploader Component
+ *
+ * The ProfilePictureUploader component allows users to upload and edit their profile picture.
+ * It includes functionalities such as choosing an image file, cropping, and adjusting the zoom level.
+ * The component uses the AvatarEditor library to provide a user-friendly interface for image manipulation.
+ *
+ * @component
+ * @param {Object} props - The properties of the component.
+ * @param {function} props.onProfilePictureChange - Callback function to handle changes to the profile picture.
+ * @param {string} props.errorMessage - Error message to display for profile picture validation.
+ * @returns {JSX.Element} - React element
+ *
+ * @remarks
+ * The ProfilePictureUploader component is composed of a file input for selecting an image, an AvatarEditor for cropping and scaling,
+ * and additional controls for adjusting zoom and saving the edited image. It utilizes state hooks to manage selected files,
+ * editor instance, scale, and cropped image data.
+ *
+ * @see {@link FormInputMolecule}
+ * @see {@link AvatarEditor}
+ */
+
+
 // const FileInputAtom = ({ onChange, value, ...restProps }) => (
 //   <input type="file" onChange={onChange} value={value} {...restProps} />
 // );

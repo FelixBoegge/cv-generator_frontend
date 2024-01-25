@@ -14,6 +14,31 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSquareCheck } from '@fortawesome/free-solid-svg-icons';
 import { selectMinCertificate, selectMinCompetence, selectMinEducation, selectMinExperience, selectMinInterest, selectMinLanguage } from "../../features/minMaxNumberInputSlice";
 
+/**
+ * NavSidebar Component
+ *
+ * The NavSidebar is a sidebar navigation component is fixated on the left side of the screen and provides links to different sections of the user's profile.
+ * It displays checkmarks next to completed sections based on the user's input and profile completeness criteria.
+ *
+ * @component
+ * @returns {JSX.Element} - React element
+ *
+ * @remarks
+ * The NavSidebar serves as a visual indicator of profile completeness, showing checkmarks for sections that meet the required criteria.
+ * It retrieves information from the Redux store using selectors to determine the completeness of each profile section.
+ * The sidebar includes links to Home, Personal Information, Experience, Education, Skills, and Summary sections.
+ *
+ * @see {@link Link}
+ * @see {@link FontAwesomeIcon}
+ * @see {@link personalInfoSlice}
+ * @see {@link experienceSlice}
+ * @see {@link educationSlice}
+ * @see {@link skillSlice}
+ * @see {@link certificateSlice}
+ * @see {@link languageSlice}
+ * @see {@link interestSlice}
+ * @see {@link minMaxNumberInputSlice}
+ */
 
 
 const NavSidebar = () => {
