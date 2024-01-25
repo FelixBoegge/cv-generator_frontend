@@ -1,5 +1,13 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+/**
+ * Interest Slice
+ *
+ * The interestSlice is a Redux slice responsible for managing interests.
+ * It provides actions to set interests, add new interests, and delete existing interests.
+ *
+ * @type {Slice}
+ */
 export const interestSlice = createSlice({
   name: 'interest',
   initialState: [],

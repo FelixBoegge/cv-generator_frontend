@@ -1,5 +1,13 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+/**
+ * Skill Slice
+ *
+ * The skillSlice is a Redux slice responsible for managing skill data.
+ * It includes reducers to set skills, add a new skill, and delete a skill.
+ *
+ * @type {Slice}
+ */
 export const skillSlice = createSlice({
   name: 'skill',
   initialState: [],

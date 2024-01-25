@@ -1,5 +1,13 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+/**
+ * Education Draft Slice
+ *
+ * The educationDraftSlice is a Redux slice responsible for managing draft education data in the Redux store.
+ * It provides actions to set, add, delete, and clear education draft information.
+ *
+ * @type {Slice}
+ */
 export const educationDraftSlice = createSlice({
   name: "educationDraft",
   initialState: {
