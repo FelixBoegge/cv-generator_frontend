@@ -45,7 +45,7 @@ Our CV Generator incorporates a dynamic form builder that guides users through t
 To enhance the user experience, the front-end includes a real-time preview feature. As users input their details, they can instantly see how the CV will look, allowing for quick adjustments and ensuring the final result meets their expectations.
 
 4. Responsive Design<br>
-The application is built with responsiveness in mind, ensuring that users can create and preview their CVs seamlessly across a variety of devices, including desktops, tablets, and smartphones.
+The application is built with responsiveness in mind, ensuring that users can create and preview their CVs seamlessly across desktops.
 
 5. Integration with Back-End<br>
 The front-end seamlessly communicates with the back-end to store and retrieve user data securely. This integration allows for a cohesive experience, ensuring that the front-end and back-end work together harmoniously.
@@ -159,7 +159,7 @@ Once satisfied with the created CV, use the save or download functionality to st
 The application provideq different file format options for downloading (Word and PDF).
 
 * Responsive Design:
-Test the application's responsiveness by accessing it from various devices, including desktops, tablets, and smartphones.
+Test the application's responsiveness by accessing it from desktops.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
