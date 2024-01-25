@@ -1,5 +1,13 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+/**
+ * Min Max Number Input Slice
+ *
+ * The minMaxNumberInputSlice is a Redux slice responsible for managing minimum and maximum numbers for various input fields.
+ * It provides actions to set minimum and maximum values for different input fields.
+ *
+ * @type {Slice}
+ */
 export const minMaxNumberInputSlice = createSlice({
   name: "minMaxNumberInput",
   initialState: {

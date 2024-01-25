@@ -2,17 +2,17 @@ import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 import "../styles/NavSidebar.css";
 
-import { selectFirstName, selectLastName, selectLocation, selectStream, selectProfilePicture } from "../features/personalInfoSlice";
-import { selectExperience } from "../features/experienceSlice";
-import { selectEducation } from "../features/educationSlice";
-import { selectSkill } from "../features/skillSlice";
-import { selectCertificate } from "../features/certificateSlice";
-import { selectLanguage } from "../features/languageSlice";
-import { selectInterest } from "../features/interestSlice";
+import { selectFirstName, selectLastName, selectLocation, selectStream, selectProfilePicture } from "../../features/personalInfoSlice";
+import { selectExperience } from "../../features/experienceSlice";
+import { selectEducation } from "../../features/educationSlice";
+import { selectSkill } from "../../features/skillSlice";
+import { selectCertificate } from "../../features/certificateSlice";
+import { selectLanguage } from "../../features/languageSlice";
+import { selectInterest } from "../../features/interestSlice";
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSquareCheck } from '@fortawesome/free-solid-svg-icons';
-import { selectMinCertificate, selectMinCompetence, selectMinEducation, selectMinExperience, selectMinInterest, selectMinLanguage } from "../features/minMaxNumberInputSlice";
+import { selectMinCertificate, selectMinCompetence, selectMinEducation, selectMinExperience, selectMinInterest, selectMinLanguage } from "../../features/minMaxNumberInputSlice";
 
 /**
  * NavSidebar Component
