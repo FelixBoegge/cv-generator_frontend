@@ -160,10 +160,7 @@ Test the application's responsiveness by accessing it from desktops.
 
 ## Documentation
 
-The  documentation is generated using JSDoc, and the documentation is integrated into the codebase. You can find detailed documentation throughout the codebase, providing insights into functions, classes, and modules. This approach ensures that the documentation stays synchronized with the codebase and is easily accessible to developers while they work.
-
-For comprehensive information on specific functionalities, please refer to the JSDoc comments within the code files.
-
+The documentation for the CV Generator Front-End is generated using JSDoc and is available within the application itself. You can access it by navigating to [http://localhost:3000/docs/index.html](http://localhost:3000/docs/index.html) while the application is running.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
