@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: components/Cards/PersonalInfoCardComponent.jsx</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: components/Cards/PersonalInfoCardComponent.jsx</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
+
+import {
+  selectFirstName,
+  selectLastName,
+  selectLocation,
+  selectProfilePicture,
+  selectStream,
+  clearPersonalData,
+} from "../../features/personalInfoSlice";
+import DeleteButton from "../Atoms/DeleteButton";
+import EditButton from "../Atoms/EditButton";
+import "../../styles/Card.css";
+
+/**
+ * PersonalInfoCardComponent Component
+ *
+ * The PersonalInfoCardComponent is a card component used to display the user's personal information.
+ * It includes details such as name, location, stream, and a profile picture.
+ * Users have the option to delete their personal data or edit the information.
+ *
+ * @component
+ * @returns {JSX.Element} - React element
+ *
+ * @remarks
+ * The PersonalInfoCardComponent is used in the {@link SummaryPage} where a user's basic personal information
+ * are displayed. It provides options for deleting the personal
+ * data or navigating to the personal information editing page.
+ *
+ * @see {@link DeleteButton}
+ * @see {@link EditButton}
+ */
+
+const PersonalInfoCardComponent = () => {
+  const firstName = useSelector(selectFirstName);
+  const lastName = useSelector(selectLastName);
+  const location = useSelector(selectLocation);
+  const stream = useSelector(selectStream);
+  const profilePicture = useSelector(selectProfilePicture);
+
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  // // Add &lt;img> tag to display Base64 image
+  // const profilePictureElement = profilePictureBase64 ? (
+  //   &lt;img
+  //     src={`data:image/png;base64, ${profilePictureBase64}`}
+  //     alt="Profile"
+  //     style={{ maxWidth: "100%", height: "auto" }}
+  //   />
+  // ) : null;
+
+  const handleOnClickDelete = (event) => {
+    event.preventDefault();
+
+    dispatch(clearPersonalData());
+  };
+
+  const handleOnClickEdit = (event) => {
+    event.preventDefault();
+    navigate("/personal-info");
+  };
+
+  return (
+    &lt;div className="card-container">
+      &lt;DeleteButton onClick={handleOnClickDelete} />
+      &lt;EditButton onClick={handleOnClickEdit} />
+
+      &lt;div className="row-card">
+        &lt;div className="col-text">
+          &lt;div className="key">Name:&lt;/div>
+          &lt;div>
+            {firstName} {lastName}
+          &lt;/div>
+          &lt;div className="key">Location:&lt;/div>
+          &lt;div>{location.charAt(0) + location.substring(1).toLowerCase()}&lt;/div>
+          &lt;div className="key">Stream:&lt;/div>
+          &lt;div>{stream.charAt(0) + stream.substring(1).toLowerCase()}&lt;/div>
+        &lt;/div>
+
+        &lt;div className="col-img">
+          {/* Display the image instead of Base64 itself */}
+          &lt;div>
+            {profilePicture &amp;&amp; (
+              &lt;img
+                src={`data:${profilePicture.type};base64,${profilePicture.base64}`}
+                alt="Profile"
+                style={{
+                  maxWidth: "40%",
+                  height: "auto",
+                  marginLeft: "auto",
+                  display: "block",
+                }}
+              />
+            )}
+          &lt;/div>
+        &lt;/div>
+      &lt;/div>
+    &lt;/div>
+  );
+};
+
+export default PersonalInfoCardComponent;
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Global</h3><ul><li><a href="global.html#App">App</a></li><li><a href="global.html#CVCard">CVCard</a></li><li><a href="global.html#CVEducationPage">CVEducationPage</a></li><li><a href="global.html#CVExperienceFormComponent">CVExperienceFormComponent</a></li><li><a href="global.html#CVExperiencePage">CVExperiencePage</a></li><li><a href="global.html#CVPersonalInfoFormComponent">CVPersonalInfoFormComponent</a></li><li><a href="global.html#CVPersonalInfoPage">CVPersonalInfoPage</a></li><li><a href="global.html#CertificateCardComponent">CertificateCardComponent</a></li><li><a href="global.html#CertificateFormComponent">CertificateFormComponent</a></li><li><a href="global.html#DraftKeyFeatureCardComponent">DraftKeyFeatureCardComponent</a></li><li><a href="global.html#EducationCardComponent">EducationCardComponent</a></li><li><a href="global.html#EducationKeyModuleComponent">EducationKeyModuleComponent</a></li><li><a href="global.html#ExperienceCardComponent">ExperienceCardComponent</a></li><li><a href="global.html#ExperienceKeySkillComponent">ExperienceKeySkillComponent</a></li><li><a href="global.html#FormInputMolecule">FormInputMolecule</a></li><li><a href="global.html#FormSelectMolecule">FormSelectMolecule</a></li><li><a href="global.html#InterestCardComponent">InterestCardComponent</a></li><li><a href="global.html#InterestFormComponent">InterestFormComponent</a></li><li><a href="global.html#LanguageCardComponent">LanguageCardComponent</a></li><li><a href="global.html#LanguageFormComponent">LanguageFormComponent</a></li><li><a href="global.html#NavSidebar">NavSidebar</a></li><li><a href="global.html#PersonalInfoCardComponent">PersonalInfoCardComponent</a></li><li><a href="global.html#ProfilePictureUploader">ProfilePictureUploader</a></li><li><a href="global.html#SkillCardComponent">SkillCardComponent</a></li><li><a href="global.html#SkillFormComponent">SkillFormComponent</a></li><li><a href="global.html#StartEndDatePicker">StartEndDatePicker</a></li><li><a href="global.html#SummaryPage">SummaryPage</a></li><li><a href="global.html#TitleHintMolecule">TitleHintMolecule</a></li><li><a href="global.html#certificateSlice">certificateSlice</a></li><li><a href="global.html#educationDraftSlice">educationDraftSlice</a></li><li><a href="global.html#educationSlice">educationSlice</a></li><li><a href="global.html#experienceDraftSlice">experienceDraftSlice</a></li><li><a href="global.html#experienceSlice">experienceSlice</a></li><li><a href="global.html#handleGetProfilePicture">handleGetProfilePicture</a></li><li><a href="global.html#idCounterSlice">idCounterSlice</a></li><li><a href="global.html#interestSlice">interestSlice</a></li><li><a href="global.html#languageSlice">languageSlice</a></li><li><a href="global.html#minMaxNumberInputSlice">minMaxNumberInputSlice</a></li><li><a href="global.html#personalInfoSlice">personalInfoSlice</a></li><li><a href="global.html#skillSlice">skillSlice</a></li><li><a href="global.html#streamSkillSlice">streamSkillSlice</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.2</a> on Fri Jan 26 2024 10:22:26 GMT+0100 (Mitteleuropäische Normalzeit)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

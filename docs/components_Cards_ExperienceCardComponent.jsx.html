@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: components/Cards/ExperienceCardComponent.jsx</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: components/Cards/ExperienceCardComponent.jsx</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>import "../../styles/Card.css";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+
+import DeleteButton from "../Atoms/DeleteButton";
+import EditButton from "../Atoms/EditButton";
+
+import { deleteExperience } from "../../features/experienceSlice";
+import {
+  setJobTitle, setCompanyName, setCompanyPlace,
+  setEndDate, setStartDate, setPositionsFeatures, setIsOngoing
+} from "../../features/experienceDraftSlice";
+
+/**
+ * ExperienceCardComponent Component
+ *
+ * The ExperienceCardComponent is a card component used to display details of an individual work experience.
+ * It includes information such as job title, company name, location, start and end dates, and position features.
+ * The component provides options to delete the experience or edit its details.
+ *
+ * @component
+ * @param {Object} props - The properties of the component.
+ * @param {Object} props.data - The data representing the work experience to be displayed on the card.
+ * @param {string} props.data.jobTitle - The job title associated with the work experience.
+ * @param {string} props.data.companyName - The name of the company where the work experience took place.
+ * @param {string} props.data.companyPlace - The location (place) of the company.
+ * @param {string} props.data.startDate - The start date of the work experience.
+ * @param {string} props.data.endDate - The end date of the work experience (or "ongoing" if applicable).
+ * @param {Array} props.data.positionsFeatures - An array of position features or key responsibilities during the experience.
+ * @returns {JSX.Element} - React element
+ *
+ * @remarks
+ * The ExperienceCardComponent is used in scenarios where a user's work experiences need to be displayed:
+ * - {@link CVExperiencePage}
+ * - {@link SummaryPage}
+ *
+ * It provides options for deleting the experience or editing its details. The card includes details such as
+ * job title, company name, location, and duration. Additionally, a list of position features is displayed.
+ *
+ * @see [DeleteButton]{@link DeleteButton}
+ * @see [EditButton]{@link EditButton}
+ */
+
+
+const ExperienceCardComponent = (props) => {
+
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+
+  // handle delete event
+  const handleOnClickDelete = (event) => {
+    event.preventDefault();
+    dispatch(deleteExperience(props.data.id));
+  };
+
+
+  // handle edit event
+  const handleOnClickEdit = (event) => {
+    event.preventDefault();
+
+    dispatch(setJobTitle(props.data.jobTitle));
+    dispatch(setCompanyName(props.data.companyName));
+    dispatch(setCompanyPlace(props.data.companyPlace));
+    dispatch(setStartDate(props.data.startDate));
+
+    if (props.data.endDate === "ongoing") {
+      dispatch(setIsOngoing());
+    } else {
+      dispatch(setEndDate(props.data.endDate));
+    };
+    
+    dispatch(setPositionsFeatures(props.data.positionsFeatures));
+
+    dispatch(deleteExperience(props.data.id));
+    navigate("/experience");
+  };
+
+
+  return (
+    &lt;div className="card-container">
+      &lt;DeleteButton onClick={handleOnClickDelete} />
+      &lt;EditButton onClick={handleOnClickEdit} />
+      
+      &lt;div className="table">
+        &lt;div className="tr">
+          &lt;div className="left">{props.data.jobTitle}&lt;/div>
+          &lt;div className="center">{props.data.companyName}, {props.data.companyPlace}&lt;/div>
+          &lt;div className="right">{props.data.startDate} - {props.data.endDate}&lt;/div>
+        &lt;/div>
+      &lt;/div>
+      
+      &lt;ul>
+        {props.data.positionsFeatures.map((feature) => (
+        &lt;li key={feature.id}>
+          {feature}
+        &lt;/li>
+        ))}
+      &lt;/ul>
+    &lt;/div>
+  );
+};
+
+export default ExperienceCardComponent;</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Global</h3><ul><li><a href="global.html#App">App</a></li><li><a href="global.html#CVCard">CVCard</a></li><li><a href="global.html#CVEducationPage">CVEducationPage</a></li><li><a href="global.html#CVExperienceFormComponent">CVExperienceFormComponent</a></li><li><a href="global.html#CVExperiencePage">CVExperiencePage</a></li><li><a href="global.html#CVPersonalInfoFormComponent">CVPersonalInfoFormComponent</a></li><li><a href="global.html#CVPersonalInfoPage">CVPersonalInfoPage</a></li><li><a href="global.html#CertificateCardComponent">CertificateCardComponent</a></li><li><a href="global.html#CertificateFormComponent">CertificateFormComponent</a></li><li><a href="global.html#DraftKeyFeatureCardComponent">DraftKeyFeatureCardComponent</a></li><li><a href="global.html#EducationCardComponent">EducationCardComponent</a></li><li><a href="global.html#EducationKeyModuleComponent">EducationKeyModuleComponent</a></li><li><a href="global.html#ExperienceCardComponent">ExperienceCardComponent</a></li><li><a href="global.html#ExperienceKeySkillComponent">ExperienceKeySkillComponent</a></li><li><a href="global.html#FormInputMolecule">FormInputMolecule</a></li><li><a href="global.html#FormSelectMolecule">FormSelectMolecule</a></li><li><a href="global.html#InterestCardComponent">InterestCardComponent</a></li><li><a href="global.html#InterestFormComponent">InterestFormComponent</a></li><li><a href="global.html#LanguageCardComponent">LanguageCardComponent</a></li><li><a href="global.html#LanguageFormComponent">LanguageFormComponent</a></li><li><a href="global.html#NavSidebar">NavSidebar</a></li><li><a href="global.html#PersonalInfoCardComponent">PersonalInfoCardComponent</a></li><li><a href="global.html#ProfilePictureUploader">ProfilePictureUploader</a></li><li><a href="global.html#SkillCardComponent">SkillCardComponent</a></li><li><a href="global.html#SkillFormComponent">SkillFormComponent</a></li><li><a href="global.html#StartEndDatePicker">StartEndDatePicker</a></li><li><a href="global.html#SummaryPage">SummaryPage</a></li><li><a href="global.html#TitleHintMolecule">TitleHintMolecule</a></li><li><a href="global.html#certificateSlice">certificateSlice</a></li><li><a href="global.html#educationDraftSlice">educationDraftSlice</a></li><li><a href="global.html#educationSlice">educationSlice</a></li><li><a href="global.html#experienceDraftSlice">experienceDraftSlice</a></li><li><a href="global.html#experienceSlice">experienceSlice</a></li><li><a href="global.html#handleGetProfilePicture">handleGetProfilePicture</a></li><li><a href="global.html#idCounterSlice">idCounterSlice</a></li><li><a href="global.html#interestSlice">interestSlice</a></li><li><a href="global.html#languageSlice">languageSlice</a></li><li><a href="global.html#minMaxNumberInputSlice">minMaxNumberInputSlice</a></li><li><a href="global.html#personalInfoSlice">personalInfoSlice</a></li><li><a href="global.html#skillSlice">skillSlice</a></li><li><a href="global.html#streamSkillSlice">streamSkillSlice</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.2</a> on Fri Jan 26 2024 10:22:26 GMT+0100 (Mitteleuropäische Normalzeit)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

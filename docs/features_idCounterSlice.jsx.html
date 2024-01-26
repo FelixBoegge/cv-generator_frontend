@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: features/idCounterSlice.jsx</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: features/idCounterSlice.jsx</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>import { createSlice } from "@reduxjs/toolkit";
+
+/**
+ * ID Counter Slice
+ *
+ * The idCounterSlice is a Redux slice responsible for managing ID counters for various entities in the Redux store.
+ * It provides actions to increment ID counters for experiences, educations, skills, certificates, languages, and interests.
+ *
+ * @type {Slice}
+ */
+export const idCounterSlice = createSlice({
+  name: 'idCounter',
+  initialState: {
+    experienceIdCounter: 0,
+    educationIdCounter: 0,
+    skillIdCounter: 0,
+    certificateIdCounter: 0,
+    languageIdCounter: 0,
+    interestIdCounter: 0
+  },
+  reducers: {
+    incrementExperienceIdCounter: (state) => {
+      state.experienceIdCounter += 1;
+    },
+    incrementEducationIdCounter: (state) => {
+      state.educationIdCounter += 1;
+    },
+    incrementSkillIdCounter: (state) => {
+      state.skillIdCounter += 1;
+    },
+    incrementCertificateIdCounter: (state) => {
+      state.certificateIdCounter += 1;
+    },
+    incrementLanguageIdCounter: (state) => {
+      state.languageIdCounter += 1;
+    },
+    incrementInterestIdCounter: (state) => {
+      state.interestIdCounter += 1;
+    }
+  }
+
+})
+
+export const { 
+  incrementExperienceIdCounter,
+  incrementEducationIdCounter,
+  incrementSkillIdCounter,
+  incrementCertificateIdCounter,
+  incrementLanguageIdCounter,
+  incrementInterestIdCounter
+ } = idCounterSlice.actions;
+
+export const selectIdCounter = (state) => state.idCounter;
+
+export default idCounterSlice.reducer;</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Global</h3><ul><li><a href="global.html#App">App</a></li><li><a href="global.html#CVCard">CVCard</a></li><li><a href="global.html#CVEducationPage">CVEducationPage</a></li><li><a href="global.html#CVExperienceFormComponent">CVExperienceFormComponent</a></li><li><a href="global.html#CVExperiencePage">CVExperiencePage</a></li><li><a href="global.html#CVPersonalInfoFormComponent">CVPersonalInfoFormComponent</a></li><li><a href="global.html#CVPersonalInfoPage">CVPersonalInfoPage</a></li><li><a href="global.html#CertificateCardComponent">CertificateCardComponent</a></li><li><a href="global.html#CertificateFormComponent">CertificateFormComponent</a></li><li><a href="global.html#DraftKeyFeatureCardComponent">DraftKeyFeatureCardComponent</a></li><li><a href="global.html#EducationCardComponent">EducationCardComponent</a></li><li><a href="global.html#EducationKeyModuleComponent">EducationKeyModuleComponent</a></li><li><a href="global.html#ExperienceCardComponent">ExperienceCardComponent</a></li><li><a href="global.html#ExperienceKeySkillComponent">ExperienceKeySkillComponent</a></li><li><a href="global.html#FormInputMolecule">FormInputMolecule</a></li><li><a href="global.html#FormSelectMolecule">FormSelectMolecule</a></li><li><a href="global.html#InterestCardComponent">InterestCardComponent</a></li><li><a href="global.html#InterestFormComponent">InterestFormComponent</a></li><li><a href="global.html#LanguageCardComponent">LanguageCardComponent</a></li><li><a href="global.html#LanguageFormComponent">LanguageFormComponent</a></li><li><a href="global.html#NavSidebar">NavSidebar</a></li><li><a href="global.html#PersonalInfoCardComponent">PersonalInfoCardComponent</a></li><li><a href="global.html#ProfilePictureUploader">ProfilePictureUploader</a></li><li><a href="global.html#SkillCardComponent">SkillCardComponent</a></li><li><a href="global.html#SkillFormComponent">SkillFormComponent</a></li><li><a href="global.html#StartEndDatePicker">StartEndDatePicker</a></li><li><a href="global.html#SummaryPage">SummaryPage</a></li><li><a href="global.html#TitleHintMolecule">TitleHintMolecule</a></li><li><a href="global.html#certificateSlice">certificateSlice</a></li><li><a href="global.html#educationDraftSlice">educationDraftSlice</a></li><li><a href="global.html#educationSlice">educationSlice</a></li><li><a href="global.html#experienceDraftSlice">experienceDraftSlice</a></li><li><a href="global.html#experienceSlice">experienceSlice</a></li><li><a href="global.html#handleGetProfilePicture">handleGetProfilePicture</a></li><li><a href="global.html#idCounterSlice">idCounterSlice</a></li><li><a href="global.html#interestSlice">interestSlice</a></li><li><a href="global.html#languageSlice">languageSlice</a></li><li><a href="global.html#minMaxNumberInputSlice">minMaxNumberInputSlice</a></li><li><a href="global.html#personalInfoSlice">personalInfoSlice</a></li><li><a href="global.html#skillSlice">skillSlice</a></li><li><a href="global.html#streamSkillSlice">streamSkillSlice</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.2</a> on Fri Jan 26 2024 10:22:26 GMT+0100 (Mitteleuropäische Normalzeit)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

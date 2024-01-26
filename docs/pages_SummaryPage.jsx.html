@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: pages/SummaryPage.jsx</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: pages/SummaryPage.jsx</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>import { useState, useRef, useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router";
+import DropdownButton from "react-bootstrap/DropdownButton";
+import Dropdown from "react-bootstrap/Dropdown";
+
+import axios from "axios";
+
+import H2TitleWithLinkAtom from "../components/Atoms/H2TitleWithLinkAtom";
+import ButtonAtom from "../components/Atoms/ButtonAtom";
+import "../styles/style.css";
+
+import PersonalInfoCardComponent from "../components/Cards/PersonalInfoCardComponent";
+import ExperienceCardComponent from "../components/Cards/ExperienceCardComponent";
+import EducationCardComponent from "../components/Cards/EducationCardComponent";
+import SkillCardComponent from "../components/Cards/SkillCardComponent";
+import CertificateCardComponent from "../components/Cards/CertificateCardComponent";
+import LanguageCardComponent from "../components/Cards/LanguageCardComponent";
+import InterestCardComponent from "../components/Cards/InterestCardComponent";
+
+import {
+  selectFirstName,
+  selectLastName,
+  selectLocation,
+  selectProfilePicture,
+  selectStream,
+} from "../features/personalInfoSlice";
+import { selectExperience } from "../features/experienceSlice";
+import { selectEducation } from "../features/educationSlice";
+import { selectSkill } from "../features/skillSlice";
+import { selectCertificate } from "../features/certificateSlice";
+import { selectLanguage } from "../features/languageSlice";
+import { selectInterest } from "../features/interestSlice";
+import { selectStreamDependentSkills } from "../features/streamSkillSlice";
+
+import {
+  setFirsName,
+  setLastName,
+  setLocation,
+  setProfilePicture,
+  setStream,
+} from "../features/personalInfoSlice";
+import { setExperience } from "../features/experienceSlice";
+import { setEducation } from "../features/educationSlice";
+import { setSkill } from "../features/skillSlice";
+import { setCertificate } from "../features/certificateSlice";
+import { setLanguage } from "../features/languageSlice";
+import { setInterest } from "../features/interestSlice";
+import { clearExperienceDraft } from "../features/experienceDraftSlice";
+import { clearEducationDraft } from "../features/educationDraftSlice";
+import { setStreamDependentSkills } from "../features/streamSkillSlice";
+import {
+  selectMinCertificate,
+  selectMinCompetence,
+  selectMinEducation,
+  selectMinExperience,
+  selectMinInterest,
+  selectMinLanguage,
+} from "../features/minMaxNumberInputSlice";
+
+/**
+ * SummaryPage Component
+ *
+ * The SummaryPage component represents the page where users can review and generate their complete CV.
+ * It displays the personal information, experiences, education, skills, certificates, languages, and interests.
+ * Users can save their CV or generate it in Word or PDF format.
+ *
+ * @component
+ * @returns {JSX.Element} - React element
+ *
+ * @remarks
+ * The SummaryPage is organized into sections for personal information, experiences, education, skills, certificates,
+ * languages, and interests. Each section includes cards displaying relevant data. Users can save their CV or generate
+ * it in Word or PDF format. Error messages are displayed if required information is missing.
+ *
+ * @see {@link PersonalInfoCardComponent}
+ * @see {@link ExperienceCardComponent}
+ * @see {@link EducationCardComponent}
+ * @see {@link SkillCardComponent}
+ * @see {@link CertificateCardComponent}
+ * @see {@link LanguageCardComponent}
+ * @see {@link InterestCardComponent}
+ * @see {@link H2TitleWithLinkAtom}
+ * @see {@link ButtonAtom}
+ * @see {@link Dropdown}
+ */
+
+
+const SummaryPage = () => {
+  const apiPath = "http://localhost:8088/api/v1/cv-template";
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  // State to track the dropdown visibility
+  const [dropdownVisible, setDropdownVisible] = useState(false);
+  const [selectedFormat, setSelectedFormat] = useState("Word");
+
+  const handleFormatChange = (format) => {
+    return (event) => {
+      event.preventDefault();
+      setSelectedFormat(format);
+      setDropdownVisible(false); // Hide the dropdown after selection
+
+      // Pass the selected format to the submitCV function
+      submitCV(event, format);
+    };
+  };
+
+  const personalDataElementRef = useRef(null);
+  const experienceDataElementRef = useRef(null);
+  const educationDataElementRef = useRef(null);
+  const skillsDataElementRef = useRef(null);
+
+  // error messages for missing entire input clusters
+  const [errorMessageMissing, setErrorMessageMissing] = useState({
+    personalData: "",
+    experiences: "",
+    educations: "",
+    skills: "",
+    certificates: "",
+    languages: "",
+    interests: "",
+  });
+
+  // fetch data from store
+  const firstName = useSelector(selectFirstName);
+  const lastName = useSelector(selectLastName);
+  const location = useSelector(selectLocation);
+  const stream = useSelector(selectStream);
+  const profilePictureBase64 = useSelector(selectProfilePicture);
+
+  const experiences = useSelector(selectExperience);
+  const educations = useSelector(selectEducation);
+  const skills = useSelector(selectSkill);
+  const certificates = useSelector(selectCertificate);
+  const languages = useSelector(selectLanguage);
+  const interests = useSelector(selectInterest);
+
+  const streamDependentSkills = useSelector(selectStreamDependentSkills);
+
+  // min number of inputs
+  const minNumberExperiences = useSelector(selectMinExperience);
+  const minNumberEducations = useSelector(selectMinEducation);
+  const minNumberCompetences = useSelector(selectMinCompetence);
+  const minNumberCertifcates = useSelector(selectMinCertificate);
+  const minNumberLanguages = useSelector(selectMinLanguage);
+  const minNumberInterests = useSelector(selectMinInterest);
+
+  const experiencesWithouIDs = [];
+  const educationsWithouIDs = [];
+  const skillsWithouIDs = [];
+  const certificatesWithouIDs = [];
+  const languagesWithouIDs = [];
+  const interestsWithouIDs = [];
+  const profilePictureBase64WithouIDs = (profilePictureBase64 ? { base64: profilePictureBase64.base64, type: profilePictureBase64.type } : null);
+
+  // remove IDs from all experiences
+  useSelector(selectExperience).forEach((element) => {
+    const experienceTmp = {
+      jobTitle: element.jobTitle,
+      companyName: element.companyName,
+      companyPlace: element.companyPlace,
+      startDate: element.startDate,
+      endDate: element.endDate,
+      positionsFeatures: element.positionsFeatures,
+    };
+    experiencesWithouIDs.push(experienceTmp);
+  });
+
+  // remove IDs from all educations
+  useSelector(selectEducation).forEach((element) => {
+    const educationTmp = {
+      degree: element.degree,
+      studyTitle: element.studyTitle,
+      universityName: element.universityName,
+      universityPlace: element.universityPlace,
+      thesisTitle: element.thesisTitle,
+      startDate: element.startDate,
+      endDate: element.endDate,
+      keyModules: element.keyModules,
+    };
+    educationsWithouIDs.push(educationTmp);
+  });
+
+  // remove IDs from all competences/skills
+  useSelector(selectSkill).forEach((element) => {
+    skillsWithouIDs.push({ competenceName: element.competenceName });
+  });
+
+  // remove IDs from all certificates
+  useSelector(selectCertificate).forEach((element) => {
+    certificatesWithouIDs.push({ certificateName: element.certificateName });
+  });
+
+  // remove IDs from all languages
+  useSelector(selectLanguage).forEach((element) => {
+    const languageTmp = {
+      languageType: element.languageType,
+      languageLevel: element.languageLevel,
+    };
+    languagesWithouIDs.push(languageTmp);
+  });
+
+  // remove IDs from all interests
+  useSelector(selectInterest).forEach((element) => {
+    interestsWithouIDs.push({ interestName: element.interestName });
+  });
+
+  // scroll to top of the page when entering the page
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  // on click 'generate CV'
+  const submitCV = (event, format) => {
+    event.preventDefault();
+
+    // adding up skills given by the stream and the submitted skills
+    const streamSkills = streamDependentSkills.map((skill) => ({
+      competenceName: skill
+    }));
+
+    // request body
+    let CVData = {
+      firstName: firstName,
+      lastName: lastName,
+      location: location,
+      stream: stream,
+      profilePicture: profilePictureBase64WithouIDs,
+      experience: experiencesWithouIDs,
+      education: educationsWithouIDs,
+      competence: skillsWithouIDs,
+      certificate: certificatesWithouIDs,
+      language: languagesWithouIDs,
+      interest: interestsWithouIDs,
+    };
+
+    // set error messages, if data is not provided
+    setErrorMessageMissing((prevErrorMessageMissing) => ({
+      ...prevErrorMessageMissing,
+      personalData:
+        firstName === "" || lastName === "" || location === "" || stream === ""
+          ? "Please provide your personal data."
+          : "",
+      experiences:
+        experiencesWithouIDs.length &lt; minNumberExperiences
+          ? `Please provide at least ${minNumberExperiences} experience.`
+          : "",
+      educations:
+        educationsWithouIDs.length &lt; minNumberEducations
+          ? `Please provide at least ${minNumberEducations} education.`
+          : "",
+      skills:
+        skillsWithouIDs.length &lt; minNumberCompetences
+          ? `Please provide at least ${minNumberCompetences} competences.`
+          : "",
+      certificates:
+        certificatesWithouIDs.length &lt; minNumberCertifcates
+          ? `Please provide at least ${minNumberCertifcates} certificate.`
+          : "",
+      languages:
+        languagesWithouIDs.length &lt; minNumberLanguages
+          ? `Please provide at least ${minNumberLanguages} language.`
+          : "",
+      interests:
+        interestsWithouIDs.length &lt; minNumberInterests
+          ? `Please provide at least ${minNumberInterests} interests or hobbies.`
+          : "",
+    }));
+
+    if (
+      personalDataElementRef &amp;&amp;
+      (firstName === "" ||
+        lastName === "" ||
+        location === "" ||
+        stream === "" ||
+        (profilePictureBase64WithouIDs === null &amp;&amp; location === "GERMANY"))
+    ) {
+      personalDataElementRef.current.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+      return;
+    }
+
+    if (experienceDataElementRef &amp;&amp; experiences.length === 0) {
+      experienceDataElementRef.current.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+      return;
+    }
+
+    if (educationDataElementRef &amp;&amp; educations.length === 0) {
+      educationDataElementRef.current.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+      return;
+    }
+
+    if (
+      skillsDataElementRef &amp;&amp;
+      (skills.length === 0 ||
+        certificates.length === 0 ||
+        languages.length === 0 ||
+        interests.length === 0)
+    ) {
+      skillsDataElementRef.current.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+      return;
+    }
+
+    // make post request to backend, if all neccessary data is provided
+    if (
+      firstName !== "" &amp;&amp;
+      lastName !== "" &amp;&amp;
+      location !== "" &amp;&amp;
+      stream !== "" &amp;&amp;
+      (profilePictureBase64WithouIDs || (profilePictureBase64WithouIDs === null &amp;&amp; location !== "GERMANY")) &amp;&amp;
+      experiences.length >= minNumberExperiences &amp;&amp;
+      educations.length >= minNumberEducations &amp;&amp;
+      skills.length >= minNumberCompetences &amp;&amp;
+      certificates.length >= minNumberCertifcates &amp;&amp;
+      languages.length >= minNumberLanguages &amp;&amp;
+      interests.length >= minNumberInterests
+    ) {
+      // clear form
+      dispatch(clearExperienceDraft());
+      dispatch(clearEducationDraft());
+      dispatch(setStreamDependentSkills([]));
+      dispatch(setFirsName(""));
+      dispatch(setLastName(""));
+      dispatch(setLocation(""));
+      dispatch(setStream(""));
+      dispatch(setProfilePicture(null));
+      dispatch(setExperience([]));
+      dispatch(setEducation([]));
+      dispatch(setSkill([]));
+      dispatch(setCertificate([]));
+      dispatch(setLanguage([]));
+      dispatch(setInterest([]));
+
+      axios
+        .post(apiPath, JSON.stringify(CVData), {
+          headers: {
+            "Content-Type": "application/json",
+          },
+          params: { format },
+          responseType: "blob",
+        })
+        .then((response) => {
+          const blob = new Blob([response.data]);
+          const link = document.createElement("a");
+          link.href = window.URL.createObjectURL(blob);
+
+          if (format === "Word") {
+            link.download = `CV_${firstName}_${lastName}_${stream.toLowerCase()}_${location.toLowerCase()}.docx`;
+          } else if (format === "PDF") {
+            link.download = `CV_${firstName}_${lastName}_${stream.toLowerCase()}_${location.toLowerCase()}.pdf`;
+          }
+
+          link.click();
+          navigate("/");
+        })
+        .catch((error) => {
+          console.error("Error generating file", error);
+        });
+    }
+  };
+
+  const saveCV = (event) => {
+    event.preventDefault();
+    const CVData = {
+      firstName,
+      lastName,
+      location,
+      stream,
+      profilePicture: profilePictureBase64WithouIDs,
+      experience: experiencesWithouIDs,
+      education: educationsWithouIDs,
+      competence: skillsWithouIDs,
+      certificate: certificatesWithouIDs,
+      language: languagesWithouIDs,
+      interest: interestsWithouIDs,
+    };
+
+    axios
+      .post(apiPath, JSON.stringify(CVData), {
+        headers: {
+          "Content-Type": "application/json",
+        },
+        responseType: "blob",
+      })
+      .then((response) => {
+        console.log("CV saved successfully");
+        navigate("/");
+      })
+      .catch((error) => {
+        console.error("CV could not be saved to the database", error);
+      });
+  };
+
+  return (
+    &lt;div>
+      {/*____________________ Personal Information ____________________*/}
+      &lt;div
+        ref={personalDataElementRef}
+        className="h-100 p-5 mb-4 bg-body rounded-3"
+      >
+        &lt;div className="hint-info">
+          &lt;H2TitleWithLinkAtom
+            text="Personal Information"
+            address="/personal-info"
+          />
+        &lt;/div>
+        &lt;div>
+          {firstName !== "" &amp;&amp; (
+            &lt;PersonalInfoCardComponent profilePicture={profilePictureBase64} />
+          )}
+        &lt;/div>
+        {errorMessageMissing.personalData &amp;&amp; (
+          &lt;p className="error-message">{errorMessageMissing.personalData}&lt;/p>
+        )}
+      &lt;/div>
+
+      {/*_________________________ Experience _________________________*/}
+      &lt;div
+        ref={experienceDataElementRef}
+        className="h-100 p-5 mb-4 bg-body rounded-3"
+      >
+        &lt;div className="hint-info">
+          &lt;H2TitleWithLinkAtom text="Experience" address="/experience" />
+        &lt;/div>
+        &lt;div>
+          {experiences.map((experience) => (
+            &lt;div className="single-card-container">
+              &lt;ExperienceCardComponent data={experience} />
+            &lt;/div>
+          ))}
+        &lt;/div>
+        {errorMessageMissing.experiences &amp;&amp; (
+          &lt;p className="error-message">{errorMessageMissing.experiences}&lt;/p>
+        )}
+      &lt;/div>
+
+      {/*_________________________ Education __________________________*/}
+      &lt;div
+        ref={educationDataElementRef}
+        className="h-100 p-5 mb-4 bg-body rounded-3"
+      >
+        &lt;div className="hint-info">
+          &lt;H2TitleWithLinkAtom text="Education" address="/education" />
+        &lt;/div>
+        &lt;div>
+          {educations.map((education) => (
+            &lt;div className="single-card-container">
+              &lt;EducationCardComponent data={education} />
+            &lt;/div>
+          ))}
+        &lt;/div>
+        {errorMessageMissing.educations &amp;&amp; (
+          &lt;p className="error-message">{errorMessageMissing.educations}&lt;/p>
+        )}
+      &lt;/div>
+
+      &lt;div ref={skillsDataElementRef} className="skills-container">
+        {/*___________________________ Skills ___________________________*/}
+        &lt;div className="h-100 p-5 mb-4 bg-body rounded-3 col-skills">
+          &lt;div className="hint-info">
+            &lt;H2TitleWithLinkAtom
+              text="Competences"
+              address="/skills/competence"
+            />
+          &lt;/div>
+          &lt;div>
+            {(skills.length > 0 || streamDependentSkills.length > 0) &amp;&amp; (
+              &lt;SkillCardComponent
+                data={skills}
+                streamSkills={streamDependentSkills}
+              />
+            )}
+          &lt;/div>
+          {errorMessageMissing.skills &amp;&amp; (
+            &lt;p className="error-message">{errorMessageMissing.skills}&lt;/p>
+          )}
+        &lt;/div>
+
+        {/*________________________ Certificates ________________________*/}
+        &lt;div className="h-100 p-5 mb-4 bg-body rounded-3">
+          &lt;div className="hint-info">
+            &lt;H2TitleWithLinkAtom
+              text="Certificates"
+              address="/skills/certificate"
+            />
+          &lt;/div>
+          &lt;div>
+            {certificates.length > 0 &amp;&amp; (
+              &lt;CertificateCardComponent data={certificates} />
+            )}
+          &lt;/div>
+          {errorMessageMissing.certificates &amp;&amp; (
+            &lt;p className="error-message">{errorMessageMissing.certificates}&lt;/p>
+          )}
+        &lt;/div>
+
+        {/*_________________________ Languages __________________________*/}
+        &lt;div className="h-100 p-5 mb-4 bg-body rounded-3">
+          &lt;div className="hint-info">
+            &lt;H2TitleWithLinkAtom text="Languages" address="/skills/language" />
+          &lt;/div>
+          &lt;div>
+            {languages.length > 0 &amp;&amp; &lt;LanguageCardComponent data={languages} />}
+          &lt;/div>
+          {errorMessageMissing.languages &amp;&amp; (
+            &lt;p className="error-message">{errorMessageMissing.languages}&lt;/p>
+          )}
+        &lt;/div>
+
+        {/*_________________________ Interests __________________________*/}
+        &lt;div className="h-100 p-5 mb-4 bg-body rounded-3">
+          &lt;div className="hint-info">
+            &lt;H2TitleWithLinkAtom text="Interests" address="/skills/interest" />
+          &lt;/div>
+          &lt;div>
+            {interests.length > 0 &amp;&amp; &lt;InterestCardComponent data={interests} />}
+          &lt;/div>
+          {errorMessageMissing.interests &amp;&amp; (
+            &lt;p className="error-message">{errorMessageMissing.interests}&lt;/p>
+          )}
+        &lt;/div>
+      &lt;/div>
+
+      {/*__________________________ Submit ____________________________*/}
+      &lt;div id="generate-cv-button-container">
+        &lt;ButtonAtom
+          id="save-cv-button"
+          textOnButton="Save"
+          onClick={saveCV}
+          look="btn btn-primary"
+        />
+        
+        {/* Dropdown button for Word/PDF */}
+        &lt;DropdownButton
+          id="generate-cv-button"
+          look="btn btn-primary"
+          title="Generate CV"
+          style={{ marginTop: '10px' }} 
+        >
+          &lt;Dropdown.Item onClick={handleFormatChange("Word")}>
+            Word
+          &lt;/Dropdown.Item>
+          &lt;Dropdown.Item onClick={handleFormatChange("PDF")}>PDF&lt;/Dropdown.Item>
+        &lt;/DropdownButton>
+      &lt;/div>
+    &lt;/div>
+  );
+};
+
+export default SummaryPage;
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Global</h3><ul><li><a href="global.html#App">App</a></li><li><a href="global.html#CVCard">CVCard</a></li><li><a href="global.html#CVEducationPage">CVEducationPage</a></li><li><a href="global.html#CVExperienceFormComponent">CVExperienceFormComponent</a></li><li><a href="global.html#CVExperiencePage">CVExperiencePage</a></li><li><a href="global.html#CVPersonalInfoFormComponent">CVPersonalInfoFormComponent</a></li><li><a href="global.html#CVPersonalInfoPage">CVPersonalInfoPage</a></li><li><a href="global.html#CertificateCardComponent">CertificateCardComponent</a></li><li><a href="global.html#CertificateFormComponent">CertificateFormComponent</a></li><li><a href="global.html#DraftKeyFeatureCardComponent">DraftKeyFeatureCardComponent</a></li><li><a href="global.html#EducationCardComponent">EducationCardComponent</a></li><li><a href="global.html#EducationKeyModuleComponent">EducationKeyModuleComponent</a></li><li><a href="global.html#ExperienceCardComponent">ExperienceCardComponent</a></li><li><a href="global.html#ExperienceKeySkillComponent">ExperienceKeySkillComponent</a></li><li><a href="global.html#FormInputMolecule">FormInputMolecule</a></li><li><a href="global.html#FormSelectMolecule">FormSelectMolecule</a></li><li><a href="global.html#InterestCardComponent">InterestCardComponent</a></li><li><a href="global.html#InterestFormComponent">InterestFormComponent</a></li><li><a href="global.html#LanguageCardComponent">LanguageCardComponent</a></li><li><a href="global.html#LanguageFormComponent">LanguageFormComponent</a></li><li><a href="global.html#NavSidebar">NavSidebar</a></li><li><a href="global.html#PersonalInfoCardComponent">PersonalInfoCardComponent</a></li><li><a href="global.html#ProfilePictureUploader">ProfilePictureUploader</a></li><li><a href="global.html#SkillCardComponent">SkillCardComponent</a></li><li><a href="global.html#SkillFormComponent">SkillFormComponent</a></li><li><a href="global.html#StartEndDatePicker">StartEndDatePicker</a></li><li><a href="global.html#SummaryPage">SummaryPage</a></li><li><a href="global.html#TitleHintMolecule">TitleHintMolecule</a></li><li><a href="global.html#certificateSlice">certificateSlice</a></li><li><a href="global.html#educationDraftSlice">educationDraftSlice</a></li><li><a href="global.html#educationSlice">educationSlice</a></li><li><a href="global.html#experienceDraftSlice">experienceDraftSlice</a></li><li><a href="global.html#experienceSlice">experienceSlice</a></li><li><a href="global.html#handleGetProfilePicture">handleGetProfilePicture</a></li><li><a href="global.html#idCounterSlice">idCounterSlice</a></li><li><a href="global.html#interestSlice">interestSlice</a></li><li><a href="global.html#languageSlice">languageSlice</a></li><li><a href="global.html#minMaxNumberInputSlice">minMaxNumberInputSlice</a></li><li><a href="global.html#personalInfoSlice">personalInfoSlice</a></li><li><a href="global.html#skillSlice">skillSlice</a></li><li><a href="global.html#streamSkillSlice">streamSkillSlice</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.2</a> on Fri Jan 26 2024 10:22:26 GMT+0100 (Mitteleuropäische Normalzeit)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>
