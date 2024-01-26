@@ -2,7 +2,7 @@
   <h1 align="center">CV Generator Front-End Application</h3>
 </div>
 
-<!-- TABLE OF CONTENTS -->
+
 <details>
   <summary>Table of Contents</summary>
   <ol>
@@ -20,16 +20,13 @@
       </ul>
     </li>
     <li><a href="#usage">Usage</a></li>
-    <li><a href="#roadmap">Project Structure</a></li>
+    <li><a href="#roadmap">Documentation</a></li>
     <li><a href="#contributing">Contributing</a></li>
     <li><a href="#license">License</a></li>
     <li><a href="#contact">Contact</a></li>
   </ol>
 </details>
 
-
-
-<!-- ABOUT THE PROJECT -->
 ## About The Project
 
 The CV Generator Front-End is the user interface component of our comprehensive CV generation application. This application aims to simplify and streamline the process of creating professional resumes by providing users with an intuitive and user-friendly interface.
@@ -67,8 +64,6 @@ The front-end seamlessly communicates with the back-end to store and retrieve us
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 
-
-<!-- GETTING STARTED -->
 ## Getting Started
 
 This section will guide you through setting up the CV Generator Front-End on your local machine for development or testing purposes.
@@ -123,8 +118,6 @@ This command will launch the CV Generator Front-End in your default web browser.
 Now you have the CV Generator Front-End set up locally. Explore the user interface, create sample resumes, and see the real-time preview in action!
 
 
-
-<!-- USAGE EXAMPLES -->
 ## Usage
 
 The CV Generator Front-End provides an intuitive and user-friendly interface for creating professional resumes. Follow the steps below to use the application effectively:
@@ -165,20 +158,16 @@ Test the application's responsiveness by accessing it from desktops.
 
 
 
-<!-- ROADMAP -->
-## Project Structure
+## Documentation
 
-<b>/src</b>: Contains the source code of the front-end application.
-* <b>/components</b>: <br>React components used to build the user interface: Atoms, Cards, Forms, Molecules
-* <b>/features</b>
-* <b>/pages</b>
-* <b>/styles</b>
+The  documentation is generated using JSDoc, and the documentation is integrated into the codebase. You can find detailed documentation throughout the codebase, providing insights into functions, classes, and modules. This approach ensures that the documentation stays synchronized with the codebase and is easily accessible to developers while they work.
+
+For comprehensive information on specific functionalities, please refer to the JSDoc comments within the code files.
+
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 
-
-<!-- CONTRIBUTING -->
 ## Contributing
 
 Contributions are what make the open source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
@@ -194,18 +183,6 @@ Don't forget to give the project a star! Thanks again!
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-
-
-<!-- LICENSE -->
-## License
-
-Distributed under the MIT License. See `LICENSE.txt` for more information.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
-
-<!-- CONTACT -->
 ## Contact
 
 Project Link: [https://git.fdmgroup.com/frankfurtpods/CvGenerator/cv-generator-frontend.git](https://git.fdmgroup.com/frankfurtpods/CvGenerator/cv-generator-frontend.git)
