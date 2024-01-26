@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
-import "../styles/NavSidebar.css";
+import "../../styles/NavSidebar.css";
 
 import { selectFirstName, selectLastName, selectLocation, selectStream, selectProfilePicture } from "../../features/personalInfoSlice";
 import { selectExperience } from "../../features/experienceSlice";
