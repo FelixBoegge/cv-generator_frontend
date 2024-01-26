@@ -14,7 +14,7 @@ import {
 } from "../../features/personalInfoSlice";
 
 import FormInputMolecule from "../Molecules/FormInputMolecule";
-import ProfilePictureUploader from "../ProfilePictureUploader";
+import ProfilePictureUploader from "../Molecules/ProfilePictureUploader";
 import ButtonAtom from "../Atoms/ButtonAtom";
 import FormSelectMolecule from "../Molecules/FormSelectMolecule";
 import LinkButtonAtom from "../Atoms/LinkButtonAtom";

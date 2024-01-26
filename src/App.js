@@ -9,7 +9,7 @@ import CVExperiencePage from "./pages/CVExperiencePage";
 import CVEducationPage from "./pages/CVEducationPage";
 import CVSkillsPage from "./pages/CVSkillsPage";
 import SummaryPage from "./pages/SummaryPage";
-import NavSidebar from "./components/NavSidebar";
+import NavSidebar from "./components/Molecules/NavSidebar";
 import { useEffect } from "react";
 import { useDispatch } from "react-redux";
 import {
