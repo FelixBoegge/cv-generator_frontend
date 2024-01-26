@@ -18,6 +18,33 @@ import {
   setMinEducation, setMinExperience, setMinInterest, setMinKeyModule, setMinLanguage, setMinPositionFeature
 } from "./features/minMaxNumberInputSlice";
 
+/**
+ * Main App Component
+ *
+ * The App component serves as the main entry point for the FDM CV Generator application.
+ * It includes routing using the React Router's `Routes` and `Route` components.
+ * The application structure consists of a navigation sidebar and various pages for CV creation.
+ * Axios is used for making HTTP requests to retrieve Min/Max number input values.
+ *
+ * @component
+ * @returns {JSX.Element} - React element
+ *
+ * @remarks
+ * The App component provides the following functionality:
+ * - Sets up routing for different pages using `Routes` and `Route` components from React Router.
+ * - Fetches Min/Max number input values from the server using Axios and dispatches them to Redux store.
+ * - Includes a navigation sidebar and renders different pages based on the current route.
+ *
+ * @see {@link Homepage}
+ * @see {@link CVPersonalInfoPage}
+ * @see {@link CVExperiencePage}
+ * @see {@link CVEducationPage}
+ * @see {@link CVSkillsPage}
+ * @see {@link SummaryPage}
+ * @see {@link NavSidebar}
+ * @see {@link useDispatch}
+ * @see {@link setMinMaxNumberInput}
+ */
 
 function App() {
 

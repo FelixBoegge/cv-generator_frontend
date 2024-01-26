@@ -58,6 +58,34 @@ import {
   selectMinLanguage,
 } from "../features/minMaxNumberInputSlice";
 
+/**
+ * SummaryPage Component
+ *
+ * The SummaryPage component represents the page where users can review and generate their complete CV.
+ * It displays the personal information, experiences, education, skills, certificates, languages, and interests.
+ * Users can save their CV or generate it in Word or PDF format.
+ *
+ * @component
+ * @returns {JSX.Element} - React element
+ *
+ * @remarks
+ * The SummaryPage is organized into sections for personal information, experiences, education, skills, certificates,
+ * languages, and interests. Each section includes cards displaying relevant data. Users can save their CV or generate
+ * it in Word or PDF format. Error messages are displayed if required information is missing.
+ *
+ * @see {@link PersonalInfoCardComponent}
+ * @see {@link ExperienceCardComponent}
+ * @see {@link EducationCardComponent}
+ * @see {@link SkillCardComponent}
+ * @see {@link CertificateCardComponent}
+ * @see {@link LanguageCardComponent}
+ * @see {@link InterestCardComponent}
+ * @see {@link H2TitleWithLinkAtom}
+ * @see {@link ButtonAtom}
+ * @see {@link Dropdown}
+ */
+
+
 const SummaryPage = () => {
   const apiPath = "http://localhost:8088/api/v1/cv-template";
   const navigate = useNavigate();
