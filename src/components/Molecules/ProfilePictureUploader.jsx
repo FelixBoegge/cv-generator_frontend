@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import AvatarEditor from "react-avatar-editor";
 
-import FormInputMolecule from "./Molecules/FormInputMolecule";
+import FormInputMolecule from "./FormInputMolecule";
 
 // const FileInputAtom = ({ onChange, value, ...restProps }) => (
 //   <input type="file" onChange={onChange} value={value} {...restProps} />
