@@ -9,7 +9,30 @@ import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { selectMaxCertificate } from "../../features/minMaxNumberInputSlice";
 
-
+/**
+ * CertificateFormComponent
+ *
+ * The CertificateFormComponent allows users to input and submit certificate information.
+ * Users can add certificates, and the component provides feedback on the max limit of certificates.
+ *
+ * @component
+ * @returns {JSX.Element} - React element
+ *
+ * @remarks
+ * This component utilizes the following features:
+ * - The {@link FormInputMolecule} component for individual form input fields.
+ * - Utilizes Redux state management from the {@link certificateSlice} and {@link idCounterSlice}.
+ * - Integrates React Toastify for displaying informative messages to the user.
+ *
+ * @see {@link FormInputMolecule}
+ * @see {@link certificateSlice}
+ * @see {@link idCounterSlice}
+ * @see {@link toast}
+ *
+ * @example
+ * // Example usage of CertificateFormComponent
+ * <CertificateFormComponent />
+ */
 const CertificateFormComponent = () => {
 
   const dispatch = useDispatch();
@@ -22,7 +45,14 @@ const CertificateFormComponent = () => {
   const maxNumberCertificates = useSelector(selectMaxCertificate);
 
 
-  // update input changes
+ /**
+   * Handles input change events and updates the certificate data.
+   *
+   * @param {object} event - The input change event.
+   * @param {string} event.target.name - The name of the input field.
+   * @param {string} event.target.value - The value entered in the input field.
+   * @returns {void}
+   */
   const handleInputChange = (event) => {
     const { name, value } = event.target;
     setCertificateData({ [name]: value });
@@ -30,7 +60,12 @@ const CertificateFormComponent = () => {
   };
 
 
-  // save data to store, set error messages, reset local variables
+   /**
+   * Sends certificate data to the store, sets error messages, and resets local variables.
+   *
+   * @param {object} event - The form submission event.
+   * @returns {void}
+   */
   const sendCertificateData = (event) => {
     event.preventDefault();
 

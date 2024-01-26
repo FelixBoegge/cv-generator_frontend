@@ -9,6 +9,19 @@ import ExperienceCardComponent from "../components/Cards/ExperienceCardComponent
 import { selectExperience } from "../features/experienceSlice";
 import { useState } from "react";
 
+/**
+ * CVExperiencePage Component
+ *
+ * The CVExperiencePage features a form for adding and displaying work experience using the CVExperienceFormComponent and ExperienceCardComponent.
+ *
+ * @component
+ * @returns {JSX.Element} - React element
+ *
+ * @remarks
+ * This page includes a form component ({@link CVExperienceFormComponent}) for adding work experience details and a list of experience cards using the {@link ExperienceCardComponent}.
+ * Information about the form is provided to the user using the {@link TitleHintMolecule} component.
+ *
+ */
 
 const CVExperiencePage = () => {
 

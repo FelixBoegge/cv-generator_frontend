@@ -11,6 +11,14 @@ const compareByStartDateDesc = (date1, date2) => {
   return parseInt(month1, 10) - parseInt(month2, 10);
 };
 
+/**
+ * Education Slice
+ *
+ * The educationSlice is a Redux slice responsible for managing education data in the Redux store.
+ * It provides actions to add, set, and delete education information.
+ *
+ * @type {Slice}
+ */
 export const educationSlice = createSlice({
   name: 'education',
   initialState: [],

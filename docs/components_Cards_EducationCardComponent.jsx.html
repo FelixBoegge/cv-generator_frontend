@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: components/Cards/EducationCardComponent.jsx</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: components/Cards/EducationCardComponent.jsx</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>import "../../styles/Card.css";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+
+import DeleteButton from "../Atoms/DeleteButton";
+import EditButton from "../Atoms/EditButton";
+
+import { deleteEducation } from "../../features/educationSlice";
+import {
+  setDegree, setStudyTitle,
+  setUniversityName, setUniversityPlace,
+  setStartDate, setEndDate,
+  setThesisTitle, setKeyModules, setIsOngoing
+} from "../../features/educationDraftSlice";
+
+/**
+ * EducationCardComponent
+ *
+ * The EducationCardComponent represents an individual card displaying education details.
+ * It includes buttons for deleting and editing the education entry.
+ *
+ * @component
+ * @param {Object} props - The properties of the component.
+ * @param {Object} props.data - The education data to be displayed on the card.
+ * @param {string} props.data.degree - The academic degree.
+ * @param {string} props.data.studyTitle - The study title.
+ * @param {string} props.data.universityName - The name of the university.
+ * @param {string} props.data.universityPlace - The location of the university.
+ * @param {string} props.data.startDate - The start date of the education.
+ * @param {string} props.data.endDate - The end date of the education. Can be "ongoing".
+ * @param {string} props.data.thesisTitle - The title of the final thesis.
+ * @param {Array} props.data.keyModules - An array of key modules related to the education.
+ * @returns {JSX.Element} - React element
+ *
+ * @remarks
+ * This component utilizes the {@link DeleteButton} and {@link EditButton} atoms for the delete and edit functionality.
+ * The education details are presented in a card format with a table-like structure.
+ * Buttons trigger actions to delete the education entry or edit it, redirecting to the education form.
+ * The education details include degree, study title, university name, university place, start and end date.
+ * Additionally, it displays the title of the final thesis and a list of key modules associated with the education.
+ * The card is styled using the "Card.css" stylesheet.
+ */
+
+const EducationCardComponent = (props) => {
+
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+
+  // handle delete event
+  const handleOnClickDelete = (event) => {
+    event.preventDefault();
+    dispatch(deleteEducation(props.data.id));
+  };
+
+
+  // handle edit event
+  const handleOnClickEdit = (event) => {
+    event.preventDefault();
+
+    dispatch(setDegree(props.data.degree));
+    dispatch(setStudyTitle(props.data.studyTitle));
+    dispatch(setUniversityName(props.data.universityName));
+    dispatch(setUniversityPlace(props.data.universityPlace));
+    dispatch(setThesisTitle(props.data.thesisTitle));
+    dispatch(setStartDate(props.data.startDate));
+
+    if (props.data.endDate === "ongoing") {
+      dispatch(setIsOngoing());
+    } else {
+      dispatch(setEndDate(props.data.endDate));
+    };
+
+    dispatch(setKeyModules(props.data.keyModules));
+
+    dispatch(deleteEducation(props.data.id));
+    navigate("/education");
+  };
+
+
+  return (
+    &lt;div className="card-container">
+      &lt;DeleteButton onClick={handleOnClickDelete} />
+      &lt;EditButton onClick={handleOnClickEdit}/>
+
+      &lt;div className="table">
+        &lt;div className="tr">
+          &lt;div className="left">{props.data.degree} {props.data.studyTitle}&lt;/div>
+          &lt;div className="center">{props.data.universityName}, {props.data.universityPlace}&lt;/div>
+          &lt;div className="right">{props.data.startDate} - {props.data.endDate}&lt;/div>
+        &lt;/div>
+      &lt;/div>
+
+      &lt;div>
+        Final Thesis: {props.data.thesisTitle}
+      &lt;/div>
+
+      &lt;ul>
+        {props.data.keyModules.map((module) => (
+        &lt;li key={module.id}>
+          {module}
+        &lt;/li>
+        ))}
+      &lt;/ul>
+    &lt;/div>
+  );
+};
+
+export default EducationCardComponent;
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Global</h3><ul><li><a href="global.html#App">App</a></li><li><a href="global.html#CVCard">CVCard</a></li><li><a href="global.html#CVEducationPage">CVEducationPage</a></li><li><a href="global.html#CVExperienceFormComponent">CVExperienceFormComponent</a></li><li><a href="global.html#CVExperiencePage">CVExperiencePage</a></li><li><a href="global.html#CVPersonalInfoFormComponent">CVPersonalInfoFormComponent</a></li><li><a href="global.html#CVPersonalInfoPage">CVPersonalInfoPage</a></li><li><a href="global.html#CertificateCardComponent">CertificateCardComponent</a></li><li><a href="global.html#CertificateFormComponent">CertificateFormComponent</a></li><li><a href="global.html#DraftKeyFeatureCardComponent">DraftKeyFeatureCardComponent</a></li><li><a href="global.html#EducationCardComponent">EducationCardComponent</a></li><li><a href="global.html#EducationKeyModuleComponent">EducationKeyModuleComponent</a></li><li><a href="global.html#ExperienceCardComponent">ExperienceCardComponent</a></li><li><a href="global.html#ExperienceKeySkillComponent">ExperienceKeySkillComponent</a></li><li><a href="global.html#FormInputMolecule">FormInputMolecule</a></li><li><a href="global.html#FormSelectMolecule">FormSelectMolecule</a></li><li><a href="global.html#InterestCardComponent">InterestCardComponent</a></li><li><a href="global.html#InterestFormComponent">InterestFormComponent</a></li><li><a href="global.html#LanguageCardComponent">LanguageCardComponent</a></li><li><a href="global.html#LanguageFormComponent">LanguageFormComponent</a></li><li><a href="global.html#NavSidebar">NavSidebar</a></li><li><a href="global.html#PersonalInfoCardComponent">PersonalInfoCardComponent</a></li><li><a href="global.html#ProfilePictureUploader">ProfilePictureUploader</a></li><li><a href="global.html#SkillCardComponent">SkillCardComponent</a></li><li><a href="global.html#SkillFormComponent">SkillFormComponent</a></li><li><a href="global.html#StartEndDatePicker">StartEndDatePicker</a></li><li><a href="global.html#SummaryPage">SummaryPage</a></li><li><a href="global.html#TitleHintMolecule">TitleHintMolecule</a></li><li><a href="global.html#certificateSlice">certificateSlice</a></li><li><a href="global.html#educationDraftSlice">educationDraftSlice</a></li><li><a href="global.html#educationSlice">educationSlice</a></li><li><a href="global.html#experienceDraftSlice">experienceDraftSlice</a></li><li><a href="global.html#experienceSlice">experienceSlice</a></li><li><a href="global.html#handleGetProfilePicture">handleGetProfilePicture</a></li><li><a href="global.html#idCounterSlice">idCounterSlice</a></li><li><a href="global.html#interestSlice">interestSlice</a></li><li><a href="global.html#languageSlice">languageSlice</a></li><li><a href="global.html#minMaxNumberInputSlice">minMaxNumberInputSlice</a></li><li><a href="global.html#personalInfoSlice">personalInfoSlice</a></li><li><a href="global.html#skillSlice">skillSlice</a></li><li><a href="global.html#streamSkillSlice">streamSkillSlice</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.2</a> on Fri Jan 26 2024 11:22:24 GMT+0100 (Mitteleuropäische Normalzeit)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

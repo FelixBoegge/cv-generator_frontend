@@ -1,5 +1,13 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+/**
+ * Experience Draft Slice
+ *
+ * The experienceDraftSlice is a Redux slice responsible for managing draft experience data in the Redux store.
+ * It provides actions to set, toggle, add, delete, and clear draft experience information.
+ *
+ * @type {Slice}
+ */
 export const experienceDraftSlice = createSlice({
   name: "experienceDraft",
   initialState: {

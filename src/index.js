@@ -11,6 +11,22 @@ import { Provider } from 'react-redux';
 // we must import our Redux store!!!!!!
 import store from './app/store';
 
+/**
+ * Main entry point for the React application
+ *
+ * This file serves as the entry point for the React application, rendering the `App` component into the root HTML element.
+ * Key functionalities include setting up the Redux store using the `Provider` component and initializing the React Router with `BrowserRouter`.
+ * Additionally, the `ToastContainer` from the 'react-toastify' library is included to display notifications.
+ * The application is wrapped in `React.StrictMode` to catch potential issues during development.
+ *
+ * @file Main entry point for the React application
+ * @see {@link App}
+ * @see {@link BrowserRouter}
+ * @see {@link Provider}
+ * @see {@link ToastContainer}
+ * @see {@link reportWebVitals}
+ */
+
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>

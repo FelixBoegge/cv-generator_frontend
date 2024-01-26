@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: components/Cards/CVCard.jsx</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: components/Cards/CVCard.jsx</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>import { useDispatch } from "react-redux";
+import axios from "axios";
+import { Link } from "react-router-dom";
+import {
+  setFirsName,
+  setLastName,
+  setLocation,
+  setProfilePicture,
+  setStream,
+} from "../../features/personalInfoSlice";
+import { setExperience } from "../../features/experienceSlice";
+import { setEducation } from "../../features/educationSlice";
+import { setSkill } from "../../features/skillSlice";
+import { setCertificate } from "../../features/certificateSlice";
+import { setLanguage } from "../../features/languageSlice";
+import { setInterest } from "../../features/interestSlice";
+import { setStreamDependentSkills } from "../../features/streamSkillSlice";
+
+/**
+ * CVCard Component
+ *
+ * The CVCard component represents a card that displays a link to view a specific CV. Clicking the link triggers
+ * the retrieval of details related to the selected CV from the server and updates the Redux store with the fetched data.
+ *
+ * @component
+ * @param {Object} props - The properties of the component.
+ * @param {Object} props.data - The data associated with the CV card, including personal information, experiences, education, skills, certificates, languages, and interests.
+ * @param {Function} props.handleGetProfilePicture - A function to retrieve the profile picture for the CV.
+ * @returns {JSX.Element} - React element
+ *
+ * @remarks
+ * The CVCard component is used in the context of displaying a card for a specific CV. It provides a link to navigate to the summary page,
+ * where the detailed information of the selected CV is presented. Upon clicking the link, the component triggers the retrieval of stream-specific
+ * skills from the server and updates the Redux store with the fetched data. It also updates the Redux store with the personal information,
+ * experiences, education, skills, certificates, languages, and interests associated with the selected CV.
+ *
+ * @see {@link setStreamDependentSkills}
+ * @see {@link setFirsName}
+ * @see {@link setLastName}
+ * @see {@link setLocation}
+ * @see {@link setStream}
+ * @see {@link setProfilePicture}
+ * @see {@link setExperience}
+ * @see {@link setEducation}
+ * @see {@link setSkill}
+ * @see {@link setCertificate}
+ * @see {@link setLanguage}
+ * @see {@link setInterest}
+ *
+ */
+
+
+const CVCard = (props) => {
+
+  const apiPathStreamSpecifics = "http://localhost:8088/api/v1/stream-specifics";
+  const dispatch = useDispatch();
+
+  const handleClickSelectCV = async () => {
+    const streamKey = props.data.stream === 'TECHNICAL' ? "technical" : "business";
+    axios
+      .get(`${apiPathStreamSpecifics}/${streamKey}`)
+      .then((response) => dispatch(setStreamDependentSkills(response.data.presetCompetences)))
+      .catch((error) => console.error("Stream Specifics with " + streamKey + " could not be retrieved.", error));
+
+    let imageUrl = "";
+
+    if (props.data.profilePicture) {
+      imageUrl = await props.handleGetProfilePicture(
+        props.data.profilePicture.id
+      );
+
+      dispatch(setProfilePicture(imageUrl));
+    }
+
+    dispatch(setFirsName(props.data.firstName));
+    dispatch(setLastName(props.data.lastName));
+    dispatch(setLocation(props.data.location));
+    dispatch(setStream(props.data.stream));
+    dispatch(setProfilePicture(props.data.profilePicture));
+    dispatch(setExperience(props.data.experience));
+    dispatch(setEducation(props.data.education));
+    dispatch(setSkill(props.data.competence));
+    dispatch(setCertificate(props.data.certificate));
+    dispatch(setLanguage(props.data.language));
+    dispatch(setInterest(props.data.interest));
+  };
+
+
+  return (
+    &lt;div>
+      &lt;Link to="/summary" className="cv-link" onClick={handleClickSelectCV}>
+        &lt;span>
+          {props.data.firstName} {props.data.lastName}_
+          {props.data.stream.toLowerCase()}_{props.data.location.toLowerCase()}
+        &lt;/span>
+      &lt;/Link>
+    &lt;/div>
+  );
+};
+
+export default CVCard;
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Global</h3><ul><li><a href="global.html#App">App</a></li><li><a href="global.html#CVCard">CVCard</a></li><li><a href="global.html#CVEducationPage">CVEducationPage</a></li><li><a href="global.html#CVExperienceFormComponent">CVExperienceFormComponent</a></li><li><a href="global.html#CVExperiencePage">CVExperiencePage</a></li><li><a href="global.html#CVPersonalInfoFormComponent">CVPersonalInfoFormComponent</a></li><li><a href="global.html#CVPersonalInfoPage">CVPersonalInfoPage</a></li><li><a href="global.html#CertificateCardComponent">CertificateCardComponent</a></li><li><a href="global.html#CertificateFormComponent">CertificateFormComponent</a></li><li><a href="global.html#DraftKeyFeatureCardComponent">DraftKeyFeatureCardComponent</a></li><li><a href="global.html#EducationCardComponent">EducationCardComponent</a></li><li><a href="global.html#EducationKeyModuleComponent">EducationKeyModuleComponent</a></li><li><a href="global.html#ExperienceCardComponent">ExperienceCardComponent</a></li><li><a href="global.html#ExperienceKeySkillComponent">ExperienceKeySkillComponent</a></li><li><a href="global.html#FormInputMolecule">FormInputMolecule</a></li><li><a href="global.html#FormSelectMolecule">FormSelectMolecule</a></li><li><a href="global.html#InterestCardComponent">InterestCardComponent</a></li><li><a href="global.html#InterestFormComponent">InterestFormComponent</a></li><li><a href="global.html#LanguageCardComponent">LanguageCardComponent</a></li><li><a href="global.html#LanguageFormComponent">LanguageFormComponent</a></li><li><a href="global.html#NavSidebar">NavSidebar</a></li><li><a href="global.html#PersonalInfoCardComponent">PersonalInfoCardComponent</a></li><li><a href="global.html#ProfilePictureUploader">ProfilePictureUploader</a></li><li><a href="global.html#SkillCardComponent">SkillCardComponent</a></li><li><a href="global.html#SkillFormComponent">SkillFormComponent</a></li><li><a href="global.html#StartEndDatePicker">StartEndDatePicker</a></li><li><a href="global.html#SummaryPage">SummaryPage</a></li><li><a href="global.html#TitleHintMolecule">TitleHintMolecule</a></li><li><a href="global.html#certificateSlice">certificateSlice</a></li><li><a href="global.html#educationDraftSlice">educationDraftSlice</a></li><li><a href="global.html#educationSlice">educationSlice</a></li><li><a href="global.html#experienceDraftSlice">experienceDraftSlice</a></li><li><a href="global.html#experienceSlice">experienceSlice</a></li><li><a href="global.html#handleGetProfilePicture">handleGetProfilePicture</a></li><li><a href="global.html#idCounterSlice">idCounterSlice</a></li><li><a href="global.html#interestSlice">interestSlice</a></li><li><a href="global.html#languageSlice">languageSlice</a></li><li><a href="global.html#minMaxNumberInputSlice">minMaxNumberInputSlice</a></li><li><a href="global.html#personalInfoSlice">personalInfoSlice</a></li><li><a href="global.html#skillSlice">skillSlice</a></li><li><a href="global.html#streamSkillSlice">streamSkillSlice</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.2</a> on Fri Jan 26 2024 11:22:24 GMT+0100 (Mitteleuropäische Normalzeit)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

@@ -11,6 +11,14 @@ const compareByStartDateDesc = (date1, date2) => {
   return parseInt(month1, 10) - parseInt(month2, 10);
 };
 
+/**
+ * Experience Slice
+ *
+ * The experienceSlice is a Redux slice responsible for managing experience data in the Redux store.
+ * It provides actions to add, set, and delete experiences, ensuring they are ordered by start date descending in the store.
+ *
+ * @type {Slice}
+ */
 export const experienceSlice = createSlice({
   name: 'experience',
   initialState: [],

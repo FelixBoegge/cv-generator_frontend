@@ -2,6 +2,29 @@ import { useState } from "react";
 
 import FormInputMolecule from "../Molecules/FormInputMolecule";
 
+/**
+ * EducationKeyModuleComponent
+ *
+ * The EducationKeyModuleComponent is a React component for handling education key module input.
+ * It allows users to input key modules related to their education experience.
+ * The component provides real-time validation and triggers a callback to add the key module to a list.
+ *
+ * @component
+ * @param {Object} props - The properties passed to the component.
+ * @param {(keyModule: string) => void} props.callback - The callback function to add the key module to a list.
+ * @returns {JSX.Element} - React element
+ *
+ * @remarks
+ * This component utilizes the following features:
+ * - The {@link FormInputMolecule} component for handling form input.
+ * - Utilizes React Hooks for managing state (useState).
+ *
+ * @see {@link FormInputMolecule}
+ *
+ * @example
+ * // Example usage of EducationKeyModuleComponent
+ * <EducationKeyModuleComponent callback={handleKeyModuleCallback} />
+ */
 const EducationKeyModuleComponent = (props) => {
   const [keyModule, setKeyModule] = useState("");
   const [error, setError] = useState("")

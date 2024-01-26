@@ -1,5 +1,14 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+/**
+ * Personal Info Slice
+ *
+ * The personalInfoSlice is a Redux slice responsible for managing personal information data.
+ * It includes reducers to set the first name, last name, location, stream, and profile picture.
+ * Additionally, it provides an action to clear all personal data.
+ *
+ * @type {Slice}
+ */
 export const personalInfoSlice = createSlice({
   name: "personalInfo",
   initialState: {

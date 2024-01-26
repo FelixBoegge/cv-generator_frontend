@@ -9,6 +9,20 @@ import { selectEducation } from "../features/educationSlice";
 // import "../styles/style.css";
 import TitleHintMolecule from "../components/Molecules/TitleHintMolecule";
 
+/**
+ * CVEducationPage Component
+ *
+ * The CVEducationPage features a form for capturing education information using the CVEducationFormComponent.
+ *
+ * @component
+ * @returns {JSX.Element} - React element
+ *
+ * @remarks
+ * This page includes a form component ({@link CVEducationFormComponent}) to collect details about the user's education.
+ * Information about the form is provided to the user using the {@link TitleHintMolecule} component.
+ * The education entries are displayed using the {@link EducationCardComponent}.
+ */
+
 
 const CVEducationPage = () => {
 

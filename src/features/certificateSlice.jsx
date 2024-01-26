@@ -1,5 +1,13 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+/**
+ * Certificate Slice
+ *
+ * The certificateSlice is a Redux slice responsible for managing certificate data in the Redux store.
+ * It provides actions to set, add, and delete certificate information.
+ *
+ * @type {Slice}
+ */
 export const certificateSlice = createSlice({
   name: 'certificate',
   initialState: [],

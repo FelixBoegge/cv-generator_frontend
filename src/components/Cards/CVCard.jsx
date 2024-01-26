@@ -16,6 +16,40 @@ import { setLanguage } from "../../features/languageSlice";
 import { setInterest } from "../../features/interestSlice";
 import { setStreamDependentSkills } from "../../features/streamSkillSlice";
 
+/**
+ * CVCard Component
+ *
+ * The CVCard component represents a card that displays a link to view a specific CV. Clicking the link triggers
+ * the retrieval of details related to the selected CV from the server and updates the Redux store with the fetched data.
+ *
+ * @component
+ * @param {Object} props - The properties of the component.
+ * @param {Object} props.data - The data associated with the CV card, including personal information, experiences, education, skills, certificates, languages, and interests.
+ * @param {Function} props.handleGetProfilePicture - A function to retrieve the profile picture for the CV.
+ * @returns {JSX.Element} - React element
+ *
+ * @remarks
+ * The CVCard component is used in the context of displaying a card for a specific CV. It provides a link to navigate to the summary page,
+ * where the detailed information of the selected CV is presented. Upon clicking the link, the component triggers the retrieval of stream-specific
+ * skills from the server and updates the Redux store with the fetched data. It also updates the Redux store with the personal information,
+ * experiences, education, skills, certificates, languages, and interests associated with the selected CV.
+ *
+ * @see {@link setStreamDependentSkills}
+ * @see {@link setFirsName}
+ * @see {@link setLastName}
+ * @see {@link setLocation}
+ * @see {@link setStream}
+ * @see {@link setProfilePicture}
+ * @see {@link setExperience}
+ * @see {@link setEducation}
+ * @see {@link setSkill}
+ * @see {@link setCertificate}
+ * @see {@link setLanguage}
+ * @see {@link setInterest}
+ *
+ */
+
+
 const CVCard = (props) => {
 
   const apiPathStreamSpecifics = "http://localhost:8088/api/v1/stream-specifics";

@@ -24,6 +24,26 @@ import { clearExperienceDraft } from "../features/experienceDraftSlice";
 import { clearEducationDraft } from "../features/educationDraftSlice";
 import { setStreamDependentSkills } from "../features/streamSkillSlice";
 
+/**
+ * Homepage
+ *
+ * The Homepage serves as the entry point of the FDM CV Generator application.
+ * It displays a welcome message, allows users to create a new CV, and lists existing CVs.
+ * CVs are fetched from the server, and each CV is displayed using the CVCard component.
+ *
+ * @component
+ * @returns {JSX.Element} - React element
+ *
+ * @remarks
+ * The Homepage provides the following functionality:
+ * - Displays a welcome message and a "Create new CV" button.
+ * - Retrieves existing CVs from the server and displays them using the CVCard component.
+ * - Clicking "Create new CV" clears the form and navigates to the personal information input page.
+ *
+ * @see {@link CVCard}
+ * @see {@link ButtonAtom}
+ */
+
 const handleGetProfilePicture = async (profilePictureId) => {
   try {
     const response = await axios.get(

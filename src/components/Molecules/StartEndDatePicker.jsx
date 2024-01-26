@@ -3,6 +3,32 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import "../../styles/DatePicker.css";
 
+/**
+ * StartEndDatePicker Component
+ *
+ * The StartEndDatePicker component provides a date picker interface for selecting start and end dates,
+ * used for handling work experience durations in the {@link CVExperienceFormComponent}.
+ *
+ * @component
+ * @param {Object} props - Component properties
+ * @param {Date} props.selectedStartDate - The selected start date.
+ * @param {Date} props.selectedEndDate - The selected end date.
+ * @param {Function} props.callbackStartDateChange - Callback function for handling start date changes.
+ * @param {Function} props.callbackEndDateChange - Callback function for handling end date changes.
+ * @param {Function} props.callbackOngoingChange - Callback function for handling the ongoing checkbox change.
+ * @param {boolean} props.isOngoing - Flag indicating whether the experience is ongoing.
+ * @param {string} props.errorMessageStartDate - Error message related to the start date.
+ * @param {string} props.errorMessageEndDate - Error message related to the end date.
+ *
+ * @returns {JSX.Element} - React element
+ *
+ * @remarks
+ * This component uses the react-datepicker library to create a user-friendly date selection interface.
+ * It manages the start and end dates, including an option to mark the experience as ongoing.
+ * The UI includes labels, date input fields, and a checkbox for ongoing experiences.
+ * Error messages are displayed when there are issues with the selected dates.
+ */
+
 
 const StartEndDatePicker = (props) => {
 

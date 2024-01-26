@@ -26,6 +26,36 @@ import "react-toastify/dist/ReactToastify.css";
 import { setStreamDependentSkills } from "../../features/streamSkillSlice";
 import axios from "axios";
 
+/**
+ * CVPersonalInfoFormComponent
+ *
+ * The CVPersonalInfoFormComponent allows users to input and submit personal information.
+ * Users can provide details such as first name, last name, location, stream, and a profile picture.
+ * The component provides feedback on mandatory fields and handles the selection of location-dependent features.
+ *
+ * @component
+ * @returns {JSX.Element} - React element
+ *
+ * @remarks
+ * This component utilizes the following features:
+ * - The {@link FormInputMolecule} and {@link FormSelectMolecule} components for form inputs.
+ * - The {@link ProfilePictureUploader} component for uploading profile pictures.
+ * - Utilizes Redux state management from the {@link personalInfoSlice} and {@link streamSkillSlice}.
+ * - Integrates React Toastify for displaying informative messages to the user.
+ * - Uses Axios for making HTTP requests to retrieve stream-specific details.
+ *
+ * @see {@link FormInputMolecule}
+ * @see {@link FormSelectMolecule}
+ * @see {@link ProfilePictureUploader}
+ * @see {@link personalInfoSlice}
+ * @see {@link streamSkillSlice}
+ * @see {@link toast}
+ * @see {@link axios}
+ *
+ * @example
+ * // Example usage of CVPersonalInfoFormComponent
+ * <CVPersonalInfoFormComponent />
+ */
 const CVPersonalInfoFormComponent = () => {
 
   const apiPathStreamSpecifics = "http://localhost:8088/api/v1/stream-specifics";

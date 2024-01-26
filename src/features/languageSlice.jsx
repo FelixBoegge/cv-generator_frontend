@@ -1,5 +1,13 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+/**
+ * Language Slice
+ *
+ * The languageSlice is a Redux slice responsible for managing languages.
+ * It provides actions to set languages, add new languages, and delete existing languages.
+ *
+ * @type {Slice}
+ */
 export const languageSlice = createSlice({
   name: 'language',
   initialState: [],

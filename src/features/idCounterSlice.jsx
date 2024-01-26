@@ -1,5 +1,13 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+/**
+ * ID Counter Slice
+ *
+ * The idCounterSlice is a Redux slice responsible for managing ID counters for various entities in the Redux store.
+ * It provides actions to increment ID counters for experiences, educations, skills, certificates, languages, and interests.
+ *
+ * @type {Slice}
+ */
 export const idCounterSlice = createSlice({
   name: 'idCounter',
   initialState: {
