@@ -10,6 +10,8 @@ import CVEducationPage from "./pages/CVEducationPage";
 import CVSkillsPage from "./pages/CVSkillsPage";
 import SummaryPage from "./pages/SummaryPage";
 import NavSidebar from "./components/Molecules/NavSidebar";
+import NavTopbar from './components/Molecules/NavTopbar';
+import LoginPage from './pages/LoginPage'; 
 import { useEffect } from "react";
 import { useDispatch } from "react-redux";
 import {
@@ -85,13 +87,19 @@ function App() {
       </nav>
 
       <main className="main">
+      <NavTopbar />
         <Routes>
           <Route path="/" element={<Homepage />} />
+
+          {/* "Create new CV" pages */}
           <Route path="/personal-info" element={<CVPersonalInfoPage />} />
           <Route path="/experience" element={<CVExperiencePage />} />
           <Route path="/education" element={<CVEducationPage />} />
           <Route path="/skills/*" element={<CVSkillsPage />} />
           <Route path="/summary" element={<SummaryPage />} />
+
+          {/* TopNavbar pages */}
+          <Route path="/login" element={<LoginPage />} />
         </Routes>
       </main>
     </div>
