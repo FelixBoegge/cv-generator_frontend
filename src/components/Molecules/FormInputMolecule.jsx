@@ -73,7 +73,7 @@ const FormInputMolecule = ({
                 </div>
                 {useButton &&
                     <div className="col-sm-auto d-sm-block">
-                        <ButtonAtom textOnButton={textOnButton} onClick={onClickButton} look={lookButton} />
+                        <ButtonAtom textOnButton={textOnButton} onClick={onClickButton} look={lookButton} id={id + "AddButton"} />
                     </div>
                 }
             </div>

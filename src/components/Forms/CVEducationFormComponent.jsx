@@ -58,7 +58,7 @@ const CVEducationFormComponent = () => {
 
   const dispatch = useDispatch();
 
-  const draftDegree= useSelector(selectDraftDegree);
+  const draftDegree = useSelector(selectDraftDegree);
   const draftStudyTitle = useSelector(selectDraftStudyTitle);
   const draftUniversityName = useSelector(selectDraftUniversityName);
   const draftUniversityPlace = useSelector(selectDraftUniversityPlace);
@@ -82,12 +82,12 @@ const CVEducationFormComponent = () => {
     });
   }, [draftDegree, draftStudyTitle, draftUniversityName, draftUniversityPlace, draftStartDate, draftEndDate, draftIsOngoing, draftThesisTitle, draftKeyModules]);
 
-   /**
-   * Converts Date-Object to String (MM/yyyy).
-   *
-   * @param {Date} inputDate - The input Date object.
-   * @returns {string} - The formatted date string (MM/yyyy).
-   */
+  /**
+  * Converts Date-Object to String (MM/yyyy).
+  *
+  * @param {Date} inputDate - The input Date object.
+  * @returns {string} - The formatted date string (MM/yyyy).
+  */
   const convertDateToString = (inputDate) => {
     const DateObject = new Date(inputDate);
     const month = DateObject.getMonth() + 1;
@@ -95,18 +95,18 @@ const CVEducationFormComponent = () => {
     return `${month < 10 ? '0' : ''}${month}/${year}`;
   };
 
-   /**
-   * Converts String (MM/yyyy) to Date-Object.
-   *
-   * @param {string} inputString - The input date string (MM/yyyy).
-   * @returns {Date|null} - The converted Date object or null if the input is empty.
-   */
+  /**
+  * Converts String (MM/yyyy) to Date-Object.
+  *
+  * @param {string} inputString - The input date string (MM/yyyy).
+  * @returns {Date|null} - The converted Date object or null if the input is empty.
+  */
   const convertStringToDate = (inputString) => {
     if (inputString === "") {
       return null;
     };
     const [month, year] = inputString.split('/');
-    const convertedDate = new Date(parseInt(year, 10), parseInt(month, 10) -1);
+    const convertedDate = new Date(parseInt(year, 10), parseInt(month, 10) - 1);
     return convertedDate;
   };
 
@@ -226,7 +226,7 @@ const CVEducationFormComponent = () => {
     } else {
       setEducationData(prevState => ({
         ...prevState,
-        keyModules: [ ...prevState.keyModules, newKeyModule ]
+        keyModules: [...prevState.keyModules, newKeyModule]
       }));
       dispatch(addKeyModule(newKeyModule));
     };
@@ -242,18 +242,18 @@ const CVEducationFormComponent = () => {
     dispatch(deleteKeyModule(id));
     setEducationData(prevState => ({
       ...prevState,
-      keyModules: [ prevState.keyModules.filter((item) => item.id !== id) ]
+      keyModules: [prevState.keyModules.filter((item) => item.id !== id)]
     }));
     setErrorMaxKeyModules("");
   };
 
-   /**
-   * Clears the form by resetting Redux store and local state.
-   *
-   * @param {object} event - The form submission event.
-   * @returns {void}
-   */
-   const handleClearForm = (event) => {
+  /**
+  * Clears the form by resetting Redux store and local state.
+  *
+  * @param {object} event - The form submission event.
+  * @returns {void}
+  */
+  const handleClearForm = (event) => {
     event.preventDefault();
 
     toast.info("Cleared Form", {
@@ -295,7 +295,7 @@ const CVEducationFormComponent = () => {
    *
    * @param {object} event - The form submission event.
    * @returns {void}
-   */  
+   */
   const sendEducationData = (event) => {
     event.preventDefault();
 
@@ -481,15 +481,16 @@ const CVEducationFormComponent = () => {
             textOnButton="Experience"
             iconLeft={<FontAwesomeIcon icon={faArrowLeftLong} />}
             address="/experience"
+            id="backExperienceButton"
           />
         </div>
 
         <div className="col">
-          <ButtonAtom textOnButton="clear form" onClick={handleClearForm} look="btn btn-danger btn-lg" />
+          <ButtonAtom textOnButton="clear form" onClick={handleClearForm} look="btn btn-danger" id="educationClearButton" />
         </div>
 
         <div className="col">
-          <ButtonAtom textOnButton="Add education" onClick={sendEducationData} look="btn btn-primary btn-lg" />
+          <ButtonAtom textOnButton="Add education" onClick={sendEducationData} look="btn btn-primary" id="educationSaveButton" />
         </div>
 
         <div className="col-auto">
@@ -497,6 +498,7 @@ const CVEducationFormComponent = () => {
             textOnButton="Skills"
             iconRight={<FontAwesomeIcon icon={faArrowRightLong} />}
             address="/skills"
+            id="forwardSkillsButton"
           />
         </div>
       </div>
