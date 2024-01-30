@@ -111,6 +111,7 @@ const Homepage = () => {
           textOnButton="Create new CV"
           look="btn btn-primary btn-lg"
           onClick={ClickNewCV}
+          id="newCVButton"
         />
       </div>
 

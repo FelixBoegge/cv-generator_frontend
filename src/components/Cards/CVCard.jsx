@@ -88,13 +88,13 @@ const CVCard = (props) => {
 
   return (
     <div>
-      <Link to="/summary" className="cv-link" onClick={handleClickSelectCV}>
+      <Link id={"savedCV" + props.data.id} to="/summary" className="cv-link" onClick={handleClickSelectCV}>
         <span>
           {props.data.firstName} {props.data.lastName}_
           {props.data.stream.toLowerCase()}_{props.data.location.toLowerCase()}
         </span>
       </Link>
-    </div>
+    </div >
   );
 };
 

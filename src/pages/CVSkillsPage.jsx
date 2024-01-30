@@ -140,6 +140,7 @@ const CVSkillsPage = () => {
               textOnButton="Education"
               iconLeft={<FontAwesomeIcon icon={faArrowLeftLong} />}
               address="/education"
+              id="backEducationButton"
             />
           </div>
 
@@ -152,6 +153,7 @@ const CVSkillsPage = () => {
               textOnButton="Summary"
               iconRight={<FontAwesomeIcon icon={faArrowRightLong} />}
               address="/summary"
+              id="forwardSummaryButton"
             />
           </div>
         </div>

@@ -540,14 +540,15 @@ const SummaryPage = () => {
           textOnButton="Save"
           onClick={saveCV}
           look="btn btn-primary"
+          id="saveCVButton"
         />
-        
+
         {/* Dropdown button for Word/PDF */}
         <DropdownButton
           id="generate-cv-button"
           look="btn btn-primary"
           title="Generate CV"
-          style={{ marginTop: '10px' }} 
+          style={{ marginTop: '10px' }}
         >
           <Dropdown.Item onClick={handleFormatChange("Word")}>
             Word

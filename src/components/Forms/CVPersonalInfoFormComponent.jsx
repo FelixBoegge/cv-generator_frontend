@@ -109,8 +109,8 @@ const CVPersonalInfoFormComponent = () => {
   };
 
 
-   // clear form
-   const handleClearForm = (event) => {
+  // clear form
+  const handleClearForm = (event) => {
     event.preventDefault();
 
     toast.info("Cleared Form", {
@@ -119,7 +119,7 @@ const CVPersonalInfoFormComponent = () => {
       hideProgressBar: true,
       style: { background: '#ff9980' }
     });
-    
+
     // clear local draft object
     setPersonalInfoData((prevPersonalInfoData) => ({
       ...prevPersonalInfoData,
@@ -233,7 +233,7 @@ const CVPersonalInfoFormComponent = () => {
         onProfilePictureChange={handleInputChange}
         errorMessage={errorMessage.profilePicture}
       />
-      
+
 
       {/*________________________ Submit Personal data __________________________________*/}
       <div className="row align-items-center text-center">
@@ -242,18 +242,22 @@ const CVPersonalInfoFormComponent = () => {
             textOnButton="Homepage"
             iconLeft={<FontAwesomeIcon icon={faArrowLeftLong} />}
             address="/"
+            id="backHomepageButton"
           />
         </div>
 
         <div className="col">
-          <ButtonAtom textOnButton="clear form" onClick={handleClearForm} look="btn btn-danger btn-lg" />
+          <ButtonAtom textOnButton="clear form" onClick={handleClearForm} look="btn btn-danger" id="personalDataClearButton"
+          />
+
         </div>
 
         <div className="col">
           <ButtonAtom
             textOnButton="Save"
             onClick={sendPersonalData}
-            look="btn btn-primary btn-lg"
+            look="btn btn-primary"
+            id="personalDataSaveButton"
           />
         </div>
 
@@ -262,6 +266,7 @@ const CVPersonalInfoFormComponent = () => {
             textOnButton="Experience"
             iconRight={<FontAwesomeIcon icon={faArrowRightLong} />}
             address="/experience"
+            id="forwardExperienceButton"
           />
         </div>
       </div>

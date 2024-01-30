@@ -108,7 +108,7 @@ const CVExperienceFormComponent = () => {
       return null;
     };
     const [month, year] = inputString.split('/');
-    const convertedDate = new Date(parseInt(year, 10), parseInt(month, 10) -1);
+    const convertedDate = new Date(parseInt(year, 10), parseInt(month, 10) - 1);
     return convertedDate;
   };
 
@@ -191,7 +191,7 @@ const CVExperienceFormComponent = () => {
     } else {
       setExperienceData(prevState => ({
         ...prevState,
-        positionsFeatures: [ ...prevState.positionsFeatures, newKeySkill ]
+        positionsFeatures: [...prevState.positionsFeatures, newKeySkill]
       }));
       dispatch(addPositionFeature(newKeySkill));
     };
@@ -202,7 +202,7 @@ const CVExperienceFormComponent = () => {
     dispatch(deletePositionFeature(id));
     setExperienceData(prevState => ({
       ...prevState,
-      positionsFeatures: [ prevState.positionsFeatures.filter((item) => item.id !== id) ]
+      positionsFeatures: [prevState.positionsFeatures.filter((item) => item.id !== id)]
     }));
     setErrorMaxKeySkills("");
   };
@@ -393,15 +393,18 @@ const CVExperienceFormComponent = () => {
             textOnButton="Personal Info"
             iconLeft={<FontAwesomeIcon icon={faArrowLeftLong} />}
             address="/personal-info"
+            id="backPersonalInfoButton"
           />
         </div>
 
         <div className="col">
-          <ButtonAtom textOnButton="clear form" onClick={handleClearForm} look="btn btn-danger btn-lg" />
+          <ButtonAtom textOnButton="clear form" onClick={handleClearForm} look="btn btn-danger" id="experienceClearButton"
+          />
         </div>
 
         <div className="col">
-          <ButtonAtom textOnButton="Add experience" onClick={sendExperienceData} look="btn btn-primary btn-lg" />
+          <ButtonAtom textOnButton="Add experience" onClick={sendExperienceData} look="btn btn-primary" id="experienceSaveButton"
+          />
         </div>
 
         <div className="col-auto">
@@ -409,6 +412,7 @@ const CVExperienceFormComponent = () => {
             textOnButton="Education"
             iconRight={<FontAwesomeIcon icon={faArrowRightLong} />}
             address="/education"
+            id="forwardEducationButton"
           />
         </div>
       </div>

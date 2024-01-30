@@ -125,7 +125,7 @@ const LanguageFormComponent = () => {
         </div>
         <div className="col-md-auto d-md-block">
           <div className="mb-3">
-            <ButtonAtom textOnButton="add" onClick={sendLanguageData} look="btn btn-success btn-black" />
+            <ButtonAtom textOnButton="add" onClick={sendLanguageData} look="btn btn-success btn-black" id="languageAddButton" />
           </div>
         </div>
         {errorMaxLanguage && <p className="error-message">{errorMaxLanguage}</p>}

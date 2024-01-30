@@ -13,6 +13,7 @@ const ButtonAtom = ({
             className={look}
             onClick={onClick}
             type={type}
+            id={id}
         >
             {textOnButton}
         </button>
