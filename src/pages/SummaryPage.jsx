@@ -418,7 +418,7 @@ const SummaryPage = () => {
         </div>
         <div>
           {firstName !== "" && (
-            <PersonalInfoCardComponent profilePicture={profilePictureBase64} />
+            <PersonalInfoCardComponent />
           )}
         </div>
         {errorMessageMissing.personalData && (
@@ -540,7 +540,6 @@ const SummaryPage = () => {
           textOnButton="Save"
           onClick={saveCV}
           look="btn btn-primary"
-          id="saveCVButton"
         />
 
         {/* Dropdown button for Word/PDF */}

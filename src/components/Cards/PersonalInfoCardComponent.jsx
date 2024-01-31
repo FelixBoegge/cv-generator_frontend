@@ -42,15 +42,6 @@ const PersonalInfoCardComponent = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  // // Add <img> tag to display Base64 image
-  // const profilePictureElement = profilePictureBase64 ? (
-  //   <img
-  //     src={`data:image/png;base64, ${profilePictureBase64}`}
-  //     alt="Profile"
-  //     style={{ maxWidth: "100%", height: "auto" }}
-  //   />
-  // ) : null;
-
   const handleOnClickDelete = (event) => {
     event.preventDefault();
 
@@ -84,8 +75,8 @@ const PersonalInfoCardComponent = () => {
           <div>
             {profilePicture && (
               <img
-                src={`data:${profilePicture.type};base64,${profilePicture.base64}`}
-                alt="Profile"
+                src={`data:image/png;base64,${profilePicture.base64}`}
+                alt="Profile picture"
                 style={{
                   maxWidth: "40%",
                   height: "auto",

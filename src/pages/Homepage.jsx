@@ -44,27 +44,6 @@ import { setStreamDependentSkills } from "../features/streamSkillSlice";
  * @see {@link ButtonAtom}
  */
 
-const handleGetProfilePicture = async (profilePictureId) => {
-  try {
-    const response = await axios.get(
-      `http://localhost:8088/api/v1/profile-picture/${profilePictureId}`,
-      {
-        responseType: "arraybuffer",
-      }
-    );
-
-    const contentType = response.headers["content-type"];
-    const arrayBufferView = new Uint8Array(response.data);
-    const blob = new Blob([arrayBufferView], { type: contentType });
-    const imageUrl = URL.createObjectURL(blob);
-
-    return imageUrl;
-  } catch (error) {
-    console.error("Error fetching profile picture:", error);
-    return null;
-  }
-};
-
 const Homepage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -120,7 +99,6 @@ const Homepage = () => {
           <div className="single-cv-container" key={CV.id}>
             <CVCard
               data={CV}
-              handleGetProfilePicture={handleGetProfilePicture}
             />
           </div>
         ))}

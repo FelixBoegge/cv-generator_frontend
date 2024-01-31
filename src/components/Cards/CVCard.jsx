@@ -64,14 +64,6 @@ const CVCard = (props) => {
 
     let imageUrl = "";
 
-    if (props.data.profilePicture) {
-      imageUrl = await props.handleGetProfilePicture(
-        props.data.profilePicture.id
-      );
-
-      dispatch(setProfilePicture(imageUrl));
-    }
-
     dispatch(setFirsName(props.data.firstName));
     dispatch(setLastName(props.data.lastName));
     dispatch(setLocation(props.data.location));
