@@ -123,6 +123,7 @@ const SummaryPage = () => {
   });
 
   // fetch data from store
+  const user = {firstName: "Felix", lastName: "Bögge", email: "fb@gmail.com", password: "password", role: "ROLE_ADMIN"};
   const firstName = useSelector(selectFirstName);
   const lastName = useSelector(selectLastName);
   const location = useSelector(selectLocation);
@@ -374,6 +375,7 @@ const SummaryPage = () => {
   const saveCV = (event) => {
     event.preventDefault();
     const CVData = {
+      user,
       firstName,
       lastName,
       location,

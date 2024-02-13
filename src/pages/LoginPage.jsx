@@ -1,5 +1,9 @@
+import axios from 'axios';
 import React, { useState } from 'react';
 import { Form, Button, Container, Row, Col } from 'react-bootstrap';
+import { useDispatch } from 'react-redux';
+import { toast } from "react-toastify";
+import { setToken } from '../features/authSlice';
 
 /**
  * Login page.
@@ -9,14 +13,52 @@ import { Form, Button, Container, Row, Col } from 'react-bootstrap';
  */
 
 const LoginPage = () => {
+  
+  const loginPath = "http://localhost:8088/api/v1/auth/login";
+  const dispatch = useDispatch();
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
   const handleLogin = (event) => {
     event.preventDefault();
-    //##########################
-    // Add login logic here!!!!
-    //##################################
+    
+  //######################################################################
+  // in progress
+    const credentials = {
+      email: email,
+      password: password
+    }
+
+    axios
+      .post(
+        loginPath,
+        credentials,
+        {
+          headers: {
+            "Content-Type": "application/json",
+          }})
+      .then(response => {
+
+        dispatch(setToken(response.data.accessToken));
+        console.log(response.data);
+        /* toast.info(`You got logged in as ${response.data.firstName} ${response.data.lastName}`, {
+          position: toast.POSITION.TOP_CENTER,
+          autoClose: 2000,
+          hideProgressBar: true,
+          style: { background: 'lightgreen' }
+        }); */
+        toast.info(`Here is your JWT: ${response.data.accessToken}`, {
+          position: toast.POSITION.TOP_CENTER,
+          autoClose: 4000,
+          hideProgressBar: true,
+          style: { background: 'lightgreen' }
+        });
+      })
+      .catch((error) => {
+        console.error("Error while loggin in...", error);
+      });
+  //######################################################################
   };
 
   return (

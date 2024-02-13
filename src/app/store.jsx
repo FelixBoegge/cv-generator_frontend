@@ -12,6 +12,7 @@ import languageReducer from "../features/languageSlice";
 import interestReducer from "../features/interestSlice";
 import idCounterReducer from "../features/idCounterSlice";
 import minMaxNumberInputReducer from '../features/minMaxNumberInputSlice';
+import authSliceReducer from "../features/authSlice";
 
 
 //this is our REDUX STORE - we create it using configureStore()
@@ -29,6 +30,7 @@ export default configureStore({
                 language: languageReducer,
                 interest: interestReducer,
                 idCounter: idCounterReducer,
-                minMaxNumberInput: minMaxNumberInputReducer
+                minMaxNumberInput: minMaxNumberInputReducer,
+                accessToken: authSliceReducer
         }
 });
