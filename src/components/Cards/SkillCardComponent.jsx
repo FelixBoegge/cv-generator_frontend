@@ -33,28 +33,29 @@ const SkillCardComponent = (props) => {
 
   return (
     <div className="skill-card-container">
-        <ul>
+      <ul>
 
-          {streamSkills && streamSkills.map((streamSkill, index) => (
-            <li className="skill-list-item" key={index}>
-              {streamSkill}
-            </li>
-          ))}   
+        {streamSkills && streamSkills.map((streamSkill, index) => (
+          <li className="skill-list-item" key={index}>
+            {streamSkill}
+          </li>
+        ))}
 
-          {props.data.map((skill) => (
-            <li className="skills-list-item" key={skill.id}>
-              {skill.competenceName}
-              <DeleteButtonSmall
-                className="delete-button-small"
-                onClick={(event) => {
-                  event.preventDefault();
-                  dispatch(deleteSkill(skill.id));
-                }}
-              />
-            </li>
-          ))}
+        {props.data.map((skill) => (
+          <li className="skills-list-item" key={skill.id}>
+            {skill.competenceName}
+            <DeleteButtonSmall
+              identifier={"Skill" + skill.id}
+              className="delete-button-small"
+              onClick={(event) => {
+                event.preventDefault();
+                dispatch(deleteSkill(skill.id));
+              }}
+            />
+          </li>
+        ))}
 
-        </ul>
+      </ul>
     </div>
   )
 }

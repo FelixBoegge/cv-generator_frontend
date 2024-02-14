@@ -460,6 +460,7 @@ const CVEducationFormComponent = () => {
           {draftKeyModules ? draftKeyModules.map((keyModule) => (
             <li key={keyModule.id}>
               <DraftKeyFeatureCardComponent
+                elementType="KeyModule"
                 keyFeature={keyModule.feature}
                 id={keyModule.id}
                 deleteKeyFeature={handleDeleteKeyModule}

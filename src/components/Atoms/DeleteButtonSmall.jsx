@@ -4,7 +4,7 @@ const DeleteButtonSmall = (props) => {
 
   return (
     <div>
-      <span className={props.className} onClick={props.onClick}>
+      <span id={"smallDeleteButton" + (props.identifier)} className={props.className} onClick={props.onClick}>
         <div className="delete-button-small_stem"></div>
         <div className="delete-button-small_stem right"></div>
       </span>

@@ -211,6 +211,7 @@ const ProfilePictureUploader = ({ onProfilePictureChange, errorMessage }) => {
           <div>
             <label>Zoom: </label>
             <input
+              id="pictureZoom"
               type="range"
               min="1"
               max="2"
@@ -220,7 +221,7 @@ const ProfilePictureUploader = ({ onProfilePictureChange, errorMessage }) => {
             />
           </div>
 
-          <button onClick={handleSave}>Save</button>
+          <button id="pictureSaveButton" onClick={handleSave}>Save</button>
 
           <p>Size: {(selectedFile.size / (1024 * 1024)).toFixed(2)} MB</p>
           {croppedBase64 && (

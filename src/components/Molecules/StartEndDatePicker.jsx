@@ -34,7 +34,7 @@ const StartEndDatePicker = (props) => {
 
   const [startDate, setStartDate] = useState(props.selectedStartDate);
   const [endDate, setEndDate] = useState(props.selectedEndDate);
-  
+
   const handleStartDateChange = (date) => {
     setStartDate(date);
     props.callbackStartDateChange(date);
@@ -49,13 +49,14 @@ const StartEndDatePicker = (props) => {
     props.callbackOngoingChange();
   };
 
-  
+
   return (
     <div className="row-datepicker">
 
       <div className="col-datepicker start-date">
         <label>Start date</label>
         <DatePicker
+          id="startDate"
           className="datepicker-inputfield"
           selectsStart
           selected={props.selectedStartDate}
@@ -66,12 +67,13 @@ const StartEndDatePicker = (props) => {
           maxDate={endDate ? endDate : new Date()}
           showMonthYearPicker
         />
-        {props.errorMessageStartDate &&  <p className="error-message">{props.errorMessageStartDate}</p>}
+        {props.errorMessageStartDate && <p className="error-message">{props.errorMessageStartDate}</p>}
       </div>
 
       <div className="col-datepicker end-date">
         <label>End date</label>
         <DatePicker
+          id="endDate"
           className="datepicker-inputfield"
           selectsEnd
           selected={props.selectedEndDate}
@@ -86,14 +88,15 @@ const StartEndDatePicker = (props) => {
         />
         <div className="checkbox-container">
           <input
+            id="ongoing"
             type="checkbox"
             checked={props.isOngoing}
             onChange={handleOngoingChange}
           />
-          <label className="ongoing-label">ongoing</label>
+          <label className="ongoing-label" for="ongoing">ongoing</label>
         </div>
 
-        {props.errorMessageEndDate &&  <p className="error-message">{props.errorMessageEndDate}</p>}
+        {props.errorMessageEndDate && <p className="error-message">{props.errorMessageEndDate}</p>}
       </div>
 
     </div>

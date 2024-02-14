@@ -32,20 +32,21 @@ const CertificateCardComponent = (props) => {
 
   return (
     <div className="skill-card-container">
-        <ul>
-          {props.data.map((certificate) => (
-            <li className="skills-list-item" key={certificate.id}>
-              {certificate.certificateName}
-              <DeleteButtonSmall
-                className="delete-button-small"
-                onClick={(event) => {
-                  event.preventDefault();
-                  dispatch(deleteCertificate(certificate.id));
-                }}
-              />
-            </li>
-          ))}
-        </ul>
+      <ul>
+        {props.data.map((certificate) => (
+          <li className="skills-list-item" key={certificate.id}>
+            {certificate.certificateName}
+            <DeleteButtonSmall
+              identifier={"Certificate" + certificate.id}
+              className="delete-button-small"
+              onClick={(event) => {
+                event.preventDefault();
+                dispatch(deleteCertificate(certificate.id));
+              }}
+            />
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }

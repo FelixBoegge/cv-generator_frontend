@@ -41,9 +41,10 @@ const DraftKeyFeatureCardComponent = (props) => {
   }
 
   return (
-    <div style= {{ position: 'relative' }}>
+    <div style={{ position: 'relative' }}>
       {props.keyFeature}
       <DeleteButtonSmall
+        identifier={(props.elementType) + "" + (props.id + 1)}
         className="delete-button-small"
         onClick={deleteFeature}
       />

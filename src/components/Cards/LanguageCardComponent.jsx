@@ -33,20 +33,21 @@ const LanguageCardComponent = (props) => {
 
   return (
     <div className="skill-card-container">
-        <ul>
-          {props.data.map((language) => (
-            <li className="skills-list-item" key={language.id}>
-              {language.languageType} - {language.languageLevel}
-              <DeleteButtonSmall
-                className="delete-button-small"
-                onClick={(event) => {
-                  event.preventDefault();
-                  dispatch(deleteLanguage(language.id));
-                }}
-              />
-            </li>
-          ))}
-        </ul>
+      <ul>
+        {props.data.map((language) => (
+          <li className="skills-list-item" key={language.id}>
+            {language.languageType} - {language.languageLevel}
+            <DeleteButtonSmall
+              identifier={"Language" + language.id}
+              className="delete-button-small"
+              onClick={(event) => {
+                event.preventDefault();
+                dispatch(deleteLanguage(language.id));
+              }}
+            />
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }
