@@ -328,6 +328,7 @@ const CVExperienceFormComponent = () => {
         value={useSelector(selectDraftJobTitle)}
         label="Job title"
         errorMessage={errorMessage.jobTitle}
+        showCharCount={true}
       />
 
       {/*___________________________________ Company Name ______________________________________*/}
@@ -340,6 +341,7 @@ const CVExperienceFormComponent = () => {
         value={useSelector(selectDraftCompanyName)}
         label="Company name"
         errorMessage={errorMessage.companyName}
+        showCharCount={true}
       />
 
       {/*___________________________________ Company Place _____________________________________*/}
@@ -352,6 +354,7 @@ const CVExperienceFormComponent = () => {
         value={useSelector(selectDraftCompanyPlace)}
         label="Company place"
         errorMessage={errorMessage.companyPlace}
+        showCharCount={true}
       />
 
       {/* ____________________________ Start-/ End- Date Picker _______________________________ */}

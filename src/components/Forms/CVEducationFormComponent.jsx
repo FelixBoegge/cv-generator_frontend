@@ -392,6 +392,7 @@ const CVEducationFormComponent = () => {
         value={useSelector(selectDraftDegree)}
         label="Degree"
         errorMessage={errorMessage.degree}
+        showCharCount={true}
       />
 
       {/*______________________________________ Study Title ____________________________________*/}
@@ -404,6 +405,7 @@ const CVEducationFormComponent = () => {
         value={useSelector(selectDraftStudyTitle)}
         label="Study title"
         errorMessage={errorMessage.studyTitle}
+        showCharCount={true}
       />
 
       {/*___________________________________ University Name ___________________________________*/}
@@ -416,6 +418,7 @@ const CVEducationFormComponent = () => {
         value={useSelector(selectDraftUniversityName)}
         label="University name"
         errorMessage={errorMessage.universityName}
+        showCharCount={true}
       />
 
       {/*___________________________________ University Place __________________________________*/}
@@ -440,6 +443,7 @@ const CVEducationFormComponent = () => {
         value={useSelector(selectDraftThesisTitle)}
         label="Thesis title"
         errorMessage={errorMessage.thesisTitle}
+        showCharCount={true}
       />
 
       {/* ____________________________ Start-/ End- Date Picker _______________________________ */}

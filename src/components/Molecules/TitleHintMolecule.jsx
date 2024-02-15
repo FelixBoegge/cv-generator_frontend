@@ -26,7 +26,7 @@ import H2TitleAtom from "../Atoms/H2TitleAtom";
  * @see {@link H2TitleAtom}
  */
 
-const TitleHintMolecule = ({ title, hint, additionalHint }) => {
+const TitleHintMolecule = ({ title, hint, additionalHint, specialcharactersHint }) => {
     const [isHintShown, setIsHintShown] = useState(false);
 
     return (

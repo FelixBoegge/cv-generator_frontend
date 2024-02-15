@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import LabelAtom from "../Atoms/LabelAtom";
 import InputAtom from "../Atoms/InputAtom";
 import TextAreaAtom from "../Atoms/TextAreaAtom";
@@ -56,9 +56,35 @@ const FormInputMolecule = ({
     onClickButton,
     lookButton,
     min,
-    max
+    max,
+    showCharCount = false
 
 }) => {
+// State to manage character count
+const [charCount, setCharCount] = useState(value?.length || 0);
+const [inputError, setInputError] = useState('');
+
+const handleChange = (e) => {
+  const inputValue = e.target.value;
+  const lettersOnlyPattern = /^[A-Za-z\s]*$/;
+
+  if (["firstName", "lastName", "jobTitle", "companyName","companyPlace", "degree", "studyTitle", "universityName", "universityPlace", "thesisTitle", "competenceName", "interestName", "languageType" ,"certificate" ].includes(name)){
+
+    if (!lettersOnlyPattern.test(inputValue) && inputValue !== "") {
+        setInputError('Note: Only letters and spaces are allowed. Special characters and numbers are not permitted.');
+    } else {
+        setInputError(''); // Clear the error message if input is valid
+    }
+}
+
+// Proceed with the original onChange handler regardless of the input validation
+if (inputValue.length <= 250) {
+    onChange(e); // Update the input value and character count
+    setCharCount(inputValue.length);
+}
+};
+
+
     return (
         <div className="mb-3">
             <LabelAtom boundTo={id} label={label} />
@@ -66,10 +92,14 @@ const FormInputMolecule = ({
                 <div className={useButton && "col"}>
                     {useTextarea
                         ?
-                        <TextAreaAtom id={id} onChange={onChange} name={name} placeholder={placeholder} value={value}
+                        <TextAreaAtom id={id} onChange={handleChange} name={name} placeholder={placeholder} value={value} maxLength="250" 
                         />
                         :
-                        <InputAtom id={id} onChange={onChange} type={type} name={name} value={value} placeholder={placeholder} accept={accept} min={min} max={max} />}
+                        <InputAtom id={id} onChange={handleChange} type={type} name={name} value={value} placeholder={placeholder} accept={accept} min={min} max={max} maxLength="250"/>}
+              
+              {showCharCount && <small className="text-muted">{charCount}/250</small>}
+              
+              
                 </div>
                 {useButton &&
                     <div className="col-sm-auto d-sm-block">
@@ -77,6 +107,7 @@ const FormInputMolecule = ({
                     </div>
                 }
             </div>
+            {inputError && <div className="input-feedback">{inputError}</div>}
             {errorMessage && <p className="error-message">{errorMessage}</p>}
 
         </div>

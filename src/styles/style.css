@@ -149,3 +149,8 @@ label {
     padding: 8px 0px;
   }
 
+  .input-feedback {
+    color: #d35400; 
+    font-size: 0.875rem; 
+    margin-top: 0.25rem; 
+  }

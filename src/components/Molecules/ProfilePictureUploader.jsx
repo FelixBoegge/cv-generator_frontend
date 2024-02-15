@@ -40,10 +40,20 @@ const ProfilePictureUploader = ({ onProfilePictureChange, errorMessage }) => {
 
   const handleCvInputChange = async (e) => {
     const file = e.target.files[0];
+
+    const maxSizeInMB = 5;
+    const maxSizeInBytes = maxSizeInMB * 1024 * 1024; // Convert MB to bytes
+    if (file.size > maxSizeInBytes) {
+      alert(`The file size exceeds the maximum limit of ${maxSizeInMB}MB.`);
+      
+      e.target.value = "";
+      setSelectedFile(null); 
+      return; 
+    }
+
+
     if (file && /\.(jpg|jpeg|png)$/i.test(file.name)) {
       setSelectedFile(file);
-      // onProfilePictureChange(file);
-      //We pass the full event object (e) instead of the file itself (file)
 
       const reader = new FileReader();
       reader.onload = async () => {

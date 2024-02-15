@@ -214,6 +214,7 @@ const CVPersonalInfoFormComponent = () => {
         value={personalInfoData.firstName}
         label="First Name"
         errorMessage={errorMessage.firstName}
+        showCharCount={true}
       />
 
       {/* Last Name */}
@@ -226,6 +227,7 @@ const CVPersonalInfoFormComponent = () => {
         value={personalInfoData.lastName}
         label="Last Name"
         errorMessage={errorMessage.lastName}
+        showCharCount={true}
       />
 
       {/* Profile Picture */}
