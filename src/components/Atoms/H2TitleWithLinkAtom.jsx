@@ -5,15 +5,16 @@ import "../../styles/Texts.css";
 
 const H2TitleAtom = ({
     text,
-    address
+    address,
+    id
 }) => {
     return (
-        <Link to={address} className="title-link">
+        <Link id={id} to={address} className="title-link">
             <h2 className="m-0 p-0 lh-1 mb-3">
                 {text}
             </h2>
         </Link>
-        
+
     );
 };
 

@@ -55,8 +55,8 @@ const PersonalInfoCardComponent = () => {
 
   return (
     <div className="card-container">
-      <DeleteButton onClick={handleOnClickDelete} />
-      <EditButton onClick={handleOnClickEdit} />
+      <DeleteButton onClick={handleOnClickDelete} identifier="PersonalInfo" />
+      <EditButton onClick={handleOnClickEdit} identifier="PersonalInfo" />
 
       <div className="row-card">
         <div className="col-text">
