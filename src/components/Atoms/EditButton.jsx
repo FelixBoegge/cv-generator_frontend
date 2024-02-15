@@ -3,12 +3,12 @@ import "../../styles/Button.css";
 import { faPen } from "@fortawesome/free-solid-svg-icons";
 
 
-const EditButton = ({ onClick }) => {
+const EditButton = ({ onClick, number }) => {
 
   return (
     <div>
-       <span className="edit-button" onClick={onClick}>
-          <FontAwesomeIcon className="edit-button-pen" icon={faPen} />
+      <span id={"editButton" + (number)} className="edit-button" onClick={onClick}>
+        <FontAwesomeIcon className="edit-button-pen" icon={faPen} />
       </span>
     </div>
   );

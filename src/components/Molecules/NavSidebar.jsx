@@ -61,13 +61,13 @@ const NavSidebar = () => {
   return (
     <div id="navsidebar-container">
 
-      <Link to="/" className="link">
+      <Link id="navsidebarHomepage" to="/" className="link">
         <div className="d-flex w-100 align-items-center justify-content-between">
           Home
         </div>
       </Link>
 
-      <Link to="/personal-info" className="link">
+      <Link id="navsidebarPersonalInfo" to="/personal-info" className="link">
         <div className="d-flex w-100 align-items-center justify-content-between">
           Personal Information
           <FontAwesomeIcon
@@ -77,7 +77,7 @@ const NavSidebar = () => {
         </div>
       </Link>
 
-      <Link to="/experience" className="link">
+      <Link id="navsidebarExperience" to="/experience" className="link">
         <div className="d-flex w-100 align-items-center justify-content-between">
           Experience
           <FontAwesomeIcon
@@ -87,7 +87,7 @@ const NavSidebar = () => {
         </div>
       </Link>
 
-      <Link to="/education" className="link">
+      <Link id="navsidebarEducation" to="/education" className="link">
         <div className="d-flex w-100 align-items-center justify-content-between">
           Education
           <FontAwesomeIcon
@@ -97,7 +97,7 @@ const NavSidebar = () => {
         </div>
       </Link>
 
-      <Link to="/skills" className="link">
+      <Link id="navsidebarSkills" to="/skills" className="link">
         <div className="d-flex w-100 align-items-center justify-content-between">
           Skills
           <FontAwesomeIcon
@@ -107,23 +107,25 @@ const NavSidebar = () => {
         </div>
       </Link>
 
-      <Link to="/summary" className="link">
+      <Link id="navsidebarSummary" to="/summary" className="link">
         <div className="d-flex w-100 align-items-center justify-content-between">
           Summary
           <FontAwesomeIcon
             icon={faSquareCheck}
-            style={{ color:
-              hasFirstName &&
-              hasLastName &&
-              hasLocation &&
-              hasStream &&
-              hasProfilePicture &&
-              hasExperiences &&
-              hasEducations&&
-              hasSkills &&
-              hasCertificates &&
-              hasLanguages &&
-              hasInterests ? 'green' : '' }}
+            style={{
+              color:
+                hasFirstName &&
+                  hasLastName &&
+                  hasLocation &&
+                  hasStream &&
+                  hasProfilePicture &&
+                  hasExperiences &&
+                  hasEducations &&
+                  hasSkills &&
+                  hasCertificates &&
+                  hasLanguages &&
+                  hasInterests ? 'green' : ''
+            }}
           />
         </div>
       </Link>

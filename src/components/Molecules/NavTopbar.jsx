@@ -14,11 +14,11 @@ const NavTopbar = () => {
     <Navbar bg="light" expand="lg">
       <Container>
         {/* CV Generator Logo/Title */}
-        <Navbar.Brand as={Link} to="/">
-         FDM CV Generator
+        <Navbar.Brand id="navbarBrand" as={Link} to="/">
+          FDM CV Generator
         </Navbar.Brand>
 
-      {/* Collapse button for smaller screens */}
+        {/* Collapse button for smaller screens */}
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
 
         {/* Navbar links */}
@@ -29,10 +29,10 @@ const NavTopbar = () => {
           {/* Right-aligned dropdown menu */}
           <Nav className="ml-auto">
             <NavDropdown title="Account" id="basic-nav-dropdown">
-              <NavDropdown.Item as={Link} to="/login">
+              <NavDropdown.Item id="navbarDropdownLogin" as={Link} to="/login">
                 Login
               </NavDropdown.Item>
-              <NavDropdown.Item as={Link} to="/register">
+              <NavDropdown.Item id="navbarDropdownRegister" as={Link} to="/register">
                 Register
               </NavDropdown.Item>
             </NavDropdown>

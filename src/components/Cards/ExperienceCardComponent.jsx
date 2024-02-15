@@ -69,7 +69,7 @@ const ExperienceCardComponent = (props) => {
     } else {
       dispatch(setEndDate(props.data.endDate));
     };
-    
+
     dispatch(setPositionsFeatures(props.data.positionsFeatures));
 
     dispatch(deleteExperience(props.data.id));
@@ -79,9 +79,9 @@ const ExperienceCardComponent = (props) => {
 
   return (
     <div className="card-container">
-      <DeleteButton onClick={handleOnClickDelete} />
-      <EditButton onClick={handleOnClickEdit} />
-      
+      <DeleteButton onClick={handleOnClickDelete} number={props.data.id} />
+      <EditButton onClick={handleOnClickEdit} number={props.data.id} />
+
       <div className="table">
         <div className="tr">
           <div className="left">{props.data.jobTitle}</div>
@@ -89,12 +89,12 @@ const ExperienceCardComponent = (props) => {
           <div className="right">{props.data.startDate} - {props.data.endDate}</div>
         </div>
       </div>
-      
+
       <ul>
         {props.data.positionsFeatures.map((feature) => (
-        <li key={feature.id}>
-          {feature}
-        </li>
+          <li key={feature.id}>
+            {feature}
+          </li>
         ))}
       </ul>
     </div>

@@ -80,8 +80,8 @@ const EducationCardComponent = (props) => {
 
   return (
     <div className="card-container">
-      <DeleteButton onClick={handleOnClickDelete} />
-      <EditButton onClick={handleOnClickEdit}/>
+      <DeleteButton onClick={handleOnClickDelete} number={props.data.id} />
+      <EditButton onClick={handleOnClickEdit} number={props.data.id} />
 
       <div className="table">
         <div className="tr">
@@ -97,9 +97,9 @@ const EducationCardComponent = (props) => {
 
       <ul>
         {props.data.keyModules.map((module) => (
-        <li key={module.id}>
-          {module}
-        </li>
+          <li key={module.id}>
+            {module}
+          </li>
         ))}
       </ul>
     </div>

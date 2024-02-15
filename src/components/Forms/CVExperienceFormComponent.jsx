@@ -372,6 +372,7 @@ const CVExperienceFormComponent = () => {
           {draftPositionsFeatures ? draftPositionsFeatures.map((keySkill) => (
             <li key={keySkill.id}>
               <DraftKeyFeatureCardComponent
+                elementType="KeyPositionFeature"
                 keyFeature={keySkill.feature}
                 id={keySkill.id}
                 deleteKeyFeature={handleDeleteKeyFeature}
