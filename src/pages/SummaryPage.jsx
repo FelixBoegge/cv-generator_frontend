@@ -416,6 +416,7 @@ const SummaryPage = () => {
           <H2TitleWithLinkAtom
             text="Personal Information"
             address="/personal-info"
+            id="personalInfoLink"
           />
         </div>
         <div>
@@ -434,7 +435,7 @@ const SummaryPage = () => {
         className="h-100 p-5 mb-4 bg-body rounded-3"
       >
         <div className="hint-info">
-          <H2TitleWithLinkAtom text="Experience" address="/experience" />
+          <H2TitleWithLinkAtom text="Experience" address="/experience" id="experienceLink" />
         </div>
         <div>
           {experiences.map((experience) => (
@@ -454,7 +455,7 @@ const SummaryPage = () => {
         className="h-100 p-5 mb-4 bg-body rounded-3"
       >
         <div className="hint-info">
-          <H2TitleWithLinkAtom text="Education" address="/education" />
+          <H2TitleWithLinkAtom text="Education" address="/education" id="educationLink" />
         </div>
         <div>
           {educations.map((education) => (
@@ -475,6 +476,7 @@ const SummaryPage = () => {
             <H2TitleWithLinkAtom
               text="Competences"
               address="/skills/competence"
+              id="skillsCompetencesLink"
             />
           </div>
           <div>
@@ -496,6 +498,7 @@ const SummaryPage = () => {
             <H2TitleWithLinkAtom
               text="Certificates"
               address="/skills/certificate"
+              id="skillsCertificatesLink"
             />
           </div>
           <div>
@@ -511,7 +514,7 @@ const SummaryPage = () => {
         {/*_________________________ Languages __________________________*/}
         <div className="h-100 p-5 mb-4 bg-body rounded-3">
           <div className="hint-info">
-            <H2TitleWithLinkAtom text="Languages" address="/skills/language" />
+            <H2TitleWithLinkAtom text="Languages" address="/skills/language" id="skillsLanguagesLink" />
           </div>
           <div>
             {languages.length > 0 && <LanguageCardComponent data={languages} />}
@@ -524,7 +527,7 @@ const SummaryPage = () => {
         {/*_________________________ Interests __________________________*/}
         <div className="h-100 p-5 mb-4 bg-body rounded-3">
           <div className="hint-info">
-            <H2TitleWithLinkAtom text="Interests" address="/skills/interest" />
+            <H2TitleWithLinkAtom text="Interests" address="/skills/interest" id="skillsInterestsLink" />
           </div>
           <div>
             {interests.length > 0 && <InterestCardComponent data={interests} />}
@@ -551,10 +554,10 @@ const SummaryPage = () => {
           title="Generate CV"
           style={{ marginTop: '10px' }}
         >
-          <Dropdown.Item onClick={handleFormatChange("Word")}>
+          <Dropdown.Item onClick={handleFormatChange("Word")} id="generateWord">
             Word
           </Dropdown.Item>
-          <Dropdown.Item onClick={handleFormatChange("PDF")}>PDF</Dropdown.Item>
+          <Dropdown.Item onClick={handleFormatChange("PDF")} id="generatePDF">PDF</Dropdown.Item>
         </DropdownButton>
       </div>
     </div>

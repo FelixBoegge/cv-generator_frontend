@@ -79,8 +79,8 @@ const ExperienceCardComponent = (props) => {
 
   return (
     <div className="card-container">
-      <DeleteButton onClick={handleOnClickDelete} number={props.data.id} />
-      <EditButton onClick={handleOnClickEdit} number={props.data.id} />
+      <DeleteButton onClick={handleOnClickDelete} identifier={"Experience" + (props.data.id + 1)} />
+      <EditButton onClick={handleOnClickEdit} identifier={"Experience" + (props.data.id + 1)} />
 
       <div className="table">
         <div className="tr">
