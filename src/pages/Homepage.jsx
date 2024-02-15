@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import axios from "axios";
 
 import "../styles/Webpage.css";
@@ -23,6 +23,7 @@ import { setInterest } from "../features/interestSlice";
 import { clearExperienceDraft } from "../features/experienceDraftSlice";
 import { clearEducationDraft } from "../features/educationDraftSlice";
 import { setStreamDependentSkills } from "../features/streamSkillSlice";
+import { selectAuthToken } from "../features/authSlice";
 
 /**
  * Homepage
@@ -48,16 +49,33 @@ const Homepage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const apiPathGetCVs = "http://localhost:8088/api/v1/cv-template";
+  const apiPathGetCVs = "http://localhost:8088/api/v1/cv-template/your-cvs";
 
-  const [allCVs, setAllCVs] = useState([]);
+  const [yourCVs, setYourCVs] = useState([]);
+  const accessTokenStore = useSelector(selectAuthToken);
+  const [accessToken, setAccessToken] = useState(useSelector(selectAuthToken));
 
   useEffect(() => {
-    axios
-      .get(apiPathGetCVs)
-      .then((response) => setAllCVs(response.data))
+    setAccessToken(accessTokenStore);
+  }, [accessToken, accessTokenStore]);
+
+
+  useEffect(() => {
+    if (accessToken === "" || accessToken === null) {
+      navigate("/login");
+      console.log("redirected to login page");
+    } else {
+      axios.get(apiPathGetCVs, {
+        headers: {
+          'Authorization': `Bearer ${accessToken}`,
+          'Content-Type': 'application/json'
+        },
+      })
+      .then((response) => setYourCVs(response.data))
       .catch((error) => console.error("CVs could not be retrieved.", error));
-  }, []);
+    };
+      
+  }, [accessToken, accessTokenStore, navigate]);
 
   const ClickNewCV = (event) => {
     event.preventDefault();
@@ -95,7 +113,7 @@ const Homepage = () => {
       </div>
 
       <div className="all-cvs-container">
-        {allCVs.map((CV) => (
+        {yourCVs.map((CV) => (
           <div className="single-cv-container" key={CV.id}>
             <CVCard
               data={CV}
