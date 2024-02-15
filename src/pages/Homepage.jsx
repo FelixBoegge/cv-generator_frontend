@@ -61,7 +61,14 @@ const Homepage = () => {
 
 
   useEffect(() => {
-    if (accessToken === "" || accessToken === null) {
+    axios.get("http://localhost:8088/api/v1/cv-template", {
+      headers: {
+        'Content-Type': 'application/json'
+      },
+    })
+      .then((response) => setYourCVs(response.data))
+      .catch((error) => console.error("CVs could not be retrieved.", error));
+    /* if (accessToken === "" || accessToken === null) {
       navigate("/login");
       console.log("redirected to login page");
     } else {
@@ -73,7 +80,7 @@ const Homepage = () => {
       })
       .then((response) => setYourCVs(response.data))
       .catch((error) => console.error("CVs could not be retrieved.", error));
-    };
+    }; */
       
   }, [accessToken, accessTokenStore, navigate]);
 
