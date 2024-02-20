@@ -123,7 +123,7 @@ const SummaryPage = () => {
   });
 
   // fetch data from store
-  const user = {firstName: "Felix", lastName: "Bögge", email: "fb@gmail.com", password: "password", role: "ROLE_ADMIN"};
+  const user = { firstName: "Felix", lastName: "Bögge", email: "fb@gmail.com", password: "password", role: "ROLE_ADMIN" };
   const firstName = useSelector(selectFirstName);
   const lastName = useSelector(selectLastName);
   const location = useSelector(selectLocation);
@@ -406,159 +406,159 @@ const SummaryPage = () => {
   };
 
   return (
-    <div>
-      {/*____________________ Personal Information ____________________*/}
-      <div
-        ref={personalDataElementRef}
-        className="h-100 p-5 mb-4 bg-body rounded-3"
-      >
-        <div className="hint-info">
-          <H2TitleWithLinkAtom
-            text="Personal Information"
-            address="/personal-info"
-            id="personalInfoLink"
-          />
-        </div>
-        <div>
-          {firstName !== "" && (
-            <PersonalInfoCardComponent />
-          )}
-        </div>
-        {errorMessageMissing.personalData && (
-          <p className="error-message">{errorMessageMissing.personalData}</p>
-        )}
-      </div>
-
-      {/*_________________________ Experience _________________________*/}
-      <div
-        ref={experienceDataElementRef}
-        className="h-100 p-5 mb-4 bg-body rounded-3"
-      >
-        <div className="hint-info">
-          <H2TitleWithLinkAtom text="Experience" address="/experience" id="experienceLink" />
-        </div>
-        <div>
-          {experiences.map((experience) => (
-            <div className="single-card-container">
-              <ExperienceCardComponent data={experience} />
-            </div>
-          ))}
-        </div>
-        {errorMessageMissing.experiences && (
-          <p className="error-message">{errorMessageMissing.experiences}</p>
-        )}
-      </div>
-
-      {/*_________________________ Education __________________________*/}
-      <div
-        ref={educationDataElementRef}
-        className="h-100 p-5 mb-4 bg-body rounded-3"
-      >
-        <div className="hint-info">
-          <H2TitleWithLinkAtom text="Education" address="/education" id="educationLink" />
-        </div>
-        <div>
-          {educations.map((education) => (
-            <div className="single-card-container">
-              <EducationCardComponent data={education} />
-            </div>
-          ))}
-        </div>
-        {errorMessageMissing.educations && (
-          <p className="error-message">{errorMessageMissing.educations}</p>
-        )}
-      </div>
-
-      <div ref={skillsDataElementRef} className="skills-container">
-        {/*___________________________ Skills ___________________________*/}
-        <div className="h-100 p-5 mb-4 bg-body rounded-3 col-skills">
-          <div className="hint-info">
-            <H2TitleWithLinkAtom
-              text="Competences"
-              address="/skills/competence"
-              id="skillsCompetencesLink"
-            />
-          </div>
-          <div>
-            {(skills.length > 0 || streamDependentSkills.length > 0) && (
-              <SkillCardComponent
-                data={skills}
-                streamSkills={streamDependentSkills}
-              />
-            )}
-          </div>
-          {errorMessageMissing.skills && (
-            <p className="error-message">{errorMessageMissing.skills}</p>
-          )}
-        </div>
-
-        {/*________________________ Certificates ________________________*/}
-        <div className="h-100 p-5 mb-4 bg-body rounded-3">
-          <div className="hint-info">
-            <H2TitleWithLinkAtom
-              text="Certificates"
-              address="/skills/certificate"
-              id="skillsCertificatesLink"
-            />
-          </div>
-          <div>
-            {certificates.length > 0 && (
-              <CertificateCardComponent data={certificates} />
-            )}
-          </div>
-          {errorMessageMissing.certificates && (
-            <p className="error-message">{errorMessageMissing.certificates}</p>
-          )}
-        </div>
-
-        {/*_________________________ Languages __________________________*/}
-        <div className="h-100 p-5 mb-4 bg-body rounded-3">
-          <div className="hint-info">
-            <H2TitleWithLinkAtom text="Languages" address="/skills/language" id="skillsLanguagesLink" />
-          </div>
-          <div>
-            {languages.length > 0 && <LanguageCardComponent data={languages} />}
-          </div>
-          {errorMessageMissing.languages && (
-            <p className="error-message">{errorMessageMissing.languages}</p>
-          )}
-        </div>
-
-        {/*_________________________ Interests __________________________*/}
-        <div className="h-100 p-5 mb-4 bg-body rounded-3">
-          <div className="hint-info">
-            <H2TitleWithLinkAtom text="Interests" address="/skills/interest" id="skillsInterestsLink" />
-          </div>
-          <div>
-            {interests.length > 0 && <InterestCardComponent data={interests} />}
-          </div>
-          {errorMessageMissing.interests && (
-            <p className="error-message">{errorMessageMissing.interests}</p>
-          )}
-        </div>
-      </div>
-
-      {/*__________________________ Submit ____________________________*/}
-      <div id="generate-cv-button-container">
-        <ButtonAtom
-          id="save-cv-button"
-          textOnButton="Save"
-          onClick={saveCV}
-          look="btn btn-primary"
-        />
-
-        {/* Dropdown button for Word/PDF */}
-        <DropdownButton
-          id="generate-cv-button"
-          look="btn btn-primary"
-          title="Generate CV"
-          style={{ marginTop: '10px' }}
+    <div className="container col-xl-10 col-xxl-8 px-4 py-5 skill-container">
+      <div className="h-100 p-5 mb-4 bg-body rounded-3 col-skills">
+        {/*____________________ Personal Information ____________________*/}
+        <div
+          ref={personalDataElementRef}
+          className="mb-5"
         >
-          <Dropdown.Item onClick={handleFormatChange("Word")} id="generateWord">
-            Word
-          </Dropdown.Item>
-          <Dropdown.Item onClick={handleFormatChange("PDF")} id="generatePDF">PDF</Dropdown.Item>
-        </DropdownButton>
+          <div className="hint-info">
+            <H2TitleWithLinkAtom
+              text="Personal Information"
+              address="/personal-info"
+              id="personalInfoLink"
+            />
+          </div>
+          <div>
+            {firstName !== "" && (
+              <PersonalInfoCardComponent />
+            )}
+          </div>
+          {errorMessageMissing.personalData && (
+            <p className="error-message">{errorMessageMissing.personalData}</p>
+          )}
+        </div>
+
+        {/*_________________________ Experience _________________________*/}
+        <div
+          ref={experienceDataElementRef}
+          className="mb-5"
+        >
+          <div className="hint-info">
+            <H2TitleWithLinkAtom text="Experience" address="/experience" id="experienceLink" />
+          </div>
+          <div>
+            {experiences.map((experience) => (
+              <div className="single-card-container">
+                <ExperienceCardComponent data={experience} />
+              </div>
+            ))}
+          </div>
+          {errorMessageMissing.experiences && (
+            <p className="error-message">{errorMessageMissing.experiences}</p>
+          )}
+        </div>
+
+        {/*_________________________ Education __________________________*/}
+        <div
+          ref={educationDataElementRef}
+          className="mb-5"
+        >
+          <div className="hint-info">
+            <H2TitleWithLinkAtom text="Education" address="/education" id="educationLink" />
+          </div>
+          <div>
+            {educations.map((education) => (
+              <div className="single-card-container">
+                <EducationCardComponent data={education} />
+              </div>
+            ))}
+          </div>
+          {errorMessageMissing.educations && (
+            <p className="error-message">{errorMessageMissing.educations}</p>
+          )}
+        </div>
+
+        <div ref={skillsDataElementRef} className="skills-container">
+          {/*___________________________ Skills ___________________________*/}
+          <div className="h-100 p-5 mb-4 bg-body rounded-3 col-skills">
+            <div className="hint-info">
+              <H2TitleWithLinkAtom
+                text="Competences"
+                address="/skills/competence"
+                id="skillsCompetencesLink"
+              />
+            </div>
+            <div>
+              {(skills.length > 0 || streamDependentSkills.length > 0) && (
+                <SkillCardComponent
+                  data={skills}
+                  streamSkills={streamDependentSkills}
+                />
+              )}
+            </div>
+            {errorMessageMissing.skills && (
+              <p className="error-message">{errorMessageMissing.skills}</p>
+            )}
+          </div>
+
+          {/*________________________ Certificates ________________________*/}
+          <div className="h-100 p-5 mb-4 bg-body rounded-3">
+            <div className="hint-info">
+              <H2TitleWithLinkAtom
+                text="Certificates"
+                address="/skills/certificate"
+                id="skillsCertificatesLink"
+              />
+            </div>
+            <div>
+              {certificates.length > 0 && (
+                <CertificateCardComponent data={certificates} />
+              )}
+            </div>
+            {errorMessageMissing.certificates && (
+              <p className="error-message">{errorMessageMissing.certificates}</p>
+            )}
+          </div>
+
+          {/*_________________________ Languages __________________________*/}
+          <div className="h-100 p-5 mb-4 bg-body rounded-3">
+            <div className="hint-info">
+              <H2TitleWithLinkAtom text="Languages" address="/skills/language" id="skillsLanguagesLink" />
+            </div>
+            <div>
+              {languages.length > 0 && <LanguageCardComponent data={languages} />}
+            </div>
+            {errorMessageMissing.languages && (
+              <p className="error-message">{errorMessageMissing.languages}</p>
+            )}
+          </div>
+
+          {/*_________________________ Interests __________________________*/}
+          <div className="h-100 p-5 mb-4 bg-body rounded-3">
+            <div className="hint-info">
+              <H2TitleWithLinkAtom text="Interests" address="/skills/interest" id="skillsInterestsLink" />
+            </div>
+            <div>
+              {interests.length > 0 && <InterestCardComponent data={interests} />}
+            </div>
+            {errorMessageMissing.interests && (
+              <p className="error-message">{errorMessageMissing.interests}</p>
+            )}
+          </div>
+        </div>
+
+        {/*__________________________ Submit ____________________________*/}
+        <div className="d-grid gap-2 " id="generate-cv-button-container">
+          <ButtonAtom
+            id="save-cv-button"
+            textOnButton="Save"
+            onClick={saveCV}
+            look="btn btn-primary col-8 m-auto"
+          />
+
+          {/* Dropdown button for Word/PDF */}
+          <DropdownButton
+            id="generate-cv-button"
+            title="Generate CV"
+          >
+            <Dropdown.Item onClick={handleFormatChange("Word")} id="generateWord">
+              Word
+            </Dropdown.Item>
+            <Dropdown.Item onClick={handleFormatChange("PDF")} id="generatePDF">PDF</Dropdown.Item>
+          </DropdownButton>
+        </div>
       </div>
     </div>
   );

@@ -480,32 +480,24 @@ const CVEducationFormComponent = () => {
       {/*_______________ Back-button | Clear Form | Submit | Next-button _______________________*/}
       {errorMaxEducations && <p className="error-message">{errorMaxEducations}</p>}
 
-      <div className="row align-items-center text-center">
-        <div className="col-auto ">
-          <LinkButtonAtom
-            textOnButton="Experience"
-            iconLeft={<FontAwesomeIcon icon={faArrowLeftLong} />}
-            address="/experience"
-            id="backExperienceButton"
-          />
-        </div>
+      <div className="container d-grid gap-2 d-lg-flex  justify-content-lg-center">
+        <LinkButtonAtom
+          textOnButton="Experience"
+          iconLeft={<FontAwesomeIcon icon={faArrowLeftLong} />}
+          address="/experience"
+          id="backExperienceButton"
+        />
 
-        <div className="col">
-          <ButtonAtom textOnButton="clear form" onClick={handleClearForm} look="btn btn-danger" id="educationClearButton" />
-        </div>
+        <ButtonAtom textOnButton="clear form" onClick={handleClearForm} look="btn btn-danger col-lg-3" id="educationClearButton" />
 
-        <div className="col">
-          <ButtonAtom textOnButton="Add education" onClick={sendEducationData} look="btn btn-primary" id="educationSaveButton" />
-        </div>
+        <ButtonAtom textOnButton="Add education" onClick={sendEducationData} look="btn btn-primary col-lg-3" id="educationSaveButton" />
 
-        <div className="col-auto">
-          <LinkButtonAtom
-            textOnButton="Skills"
-            iconRight={<FontAwesomeIcon icon={faArrowRightLong} />}
-            address="/skills"
-            id="forwardSkillsButton"
-          />
-        </div>
+        <LinkButtonAtom
+          textOnButton="Skills"
+          iconRight={<FontAwesomeIcon icon={faArrowRightLong} />}
+          address="/skills"
+          id="forwardSkillsButton"
+        />
       </div>
     </div>
   );

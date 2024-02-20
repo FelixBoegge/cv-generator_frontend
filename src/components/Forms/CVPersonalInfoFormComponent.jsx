@@ -238,39 +238,31 @@ const CVPersonalInfoFormComponent = () => {
 
 
       {/*________________________ Submit Personal data __________________________________*/}
-      <div className="row align-items-center text-center">
-        <div className="col-auto ">
-          <LinkButtonAtom
-            textOnButton="Homepage"
-            iconLeft={<FontAwesomeIcon icon={faArrowLeftLong} />}
-            address="/"
-            id="backHomepageButton"
-          />
-        </div>
+      <div className="container d-grid gap-2 d-lg-flex  justify-content-lg-center">
+        <LinkButtonAtom
+          textOnButton="Homepage"
+          iconLeft={<FontAwesomeIcon icon={faArrowLeftLong} />}
+          address="/"
+          id="backHomepageButton"
+        />
 
-        <div className="col">
-          <ButtonAtom textOnButton="clear form" onClick={handleClearForm} look="btn btn-danger" id="personalDataClearButton"
-          />
+        <ButtonAtom textOnButton="clear form" onClick={handleClearForm} look="btn btn-danger col-lg-3" id="personalDataClearButton"
+        />
 
-        </div>
+        <ButtonAtom
+          textOnButton="Save"
+          onClick={sendPersonalData}
+          look="btn btn-primary col-lg-3"
+          id="personalDataSaveButton"
+        />
 
-        <div className="col">
-          <ButtonAtom
-            textOnButton="Save"
-            onClick={sendPersonalData}
-            look="btn btn-primary"
-            id="personalDataSaveButton"
-          />
-        </div>
+        <LinkButtonAtom
+          textOnButton="Experience"
+          iconRight={<FontAwesomeIcon icon={faArrowRightLong} />}
+          address="/experience"
+          id="forwardExperienceButton"
+        />
 
-        <div className="col-auto">
-          <LinkButtonAtom
-            textOnButton="Experience"
-            iconRight={<FontAwesomeIcon icon={faArrowRightLong} />}
-            address="/experience"
-            id="forwardExperienceButton"
-          />
-        </div>
       </div>
     </div>
   );

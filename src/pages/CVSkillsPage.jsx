@@ -134,28 +134,22 @@ const CVSkillsPage = () => {
         </div>
 
         {/*________________________ Submit Experience __________________________________*/}
-        <div className="row align-items-center text-center">
-          <div className="col-auto ">
-            <LinkButtonAtom
-              textOnButton="Education"
-              iconLeft={<FontAwesomeIcon icon={faArrowLeftLong} />}
-              address="/education"
-              id="backEducationButton"
-            />
-          </div>
+        <div className="container d-grid gap-2 d-lg-flex px-lg-0 justify-content-lg-between">
+          <LinkButtonAtom
+            textOnButton="Education"
+            iconLeft={<FontAwesomeIcon icon={faArrowLeftLong} />}
+            address="/education"
+            id="backEducationButton"
+          />
 
-          <div className="col" >
-            {/*  <button className="btn btn-primary btn-lg" disabled>Disabled button</button> */}
-          </div>
+          {/*  <button className="btn btn-primary btn-lg" disabled>Disabled button</button> */}
 
-          <div className="col-auto">
-            <LinkButtonAtom
-              textOnButton="Summary"
-              iconRight={<FontAwesomeIcon icon={faArrowRightLong} />}
-              address="/summary"
-              id="forwardSummaryButton"
-            />
-          </div>
+          <LinkButtonAtom
+            textOnButton="Summary"
+            iconRight={<FontAwesomeIcon icon={faArrowRightLong} />}
+            address="/summary"
+            id="forwardSummaryButton"
+          />
         </div>
       </div>
     </div>

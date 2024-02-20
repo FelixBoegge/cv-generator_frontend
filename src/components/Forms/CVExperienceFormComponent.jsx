@@ -391,34 +391,26 @@ const CVExperienceFormComponent = () => {
       {/*_______________ Back-button | Clear Form | Submit | Next-button _______________________*/}
       {errorMaxExperiences && <p className="error-message">{errorMaxExperiences}</p>}
 
-      <div className="row align-items-center text-center">
-        <div className="col-auto ">
-          <LinkButtonAtom
-            textOnButton="Personal Info"
-            iconLeft={<FontAwesomeIcon icon={faArrowLeftLong} />}
-            address="/personal-info"
-            id="backPersonalInfoButton"
-          />
-        </div>
+      <div className="container d-grid gap-2 d-lg-flex  justify-content-lg-center">
+        <LinkButtonAtom
+          textOnButton="Personal Info"
+          iconLeft={<FontAwesomeIcon icon={faArrowLeftLong} />}
+          address="/personal-info"
+          id="backPersonalInfoButton"
+        />
 
-        <div className="col">
-          <ButtonAtom textOnButton="clear form" onClick={handleClearForm} look="btn btn-danger" id="experienceClearButton"
-          />
-        </div>
+        <ButtonAtom textOnButton="clear form" onClick={handleClearForm} look="btn btn-danger col-lg-3" id="experienceClearButton"
+        />
 
-        <div className="col">
-          <ButtonAtom textOnButton="Add experience" onClick={sendExperienceData} look="btn btn-primary" id="experienceSaveButton"
-          />
-        </div>
+        <ButtonAtom textOnButton="Add experience" onClick={sendExperienceData} look="btn btn-primary col-lg-3" id="experienceSaveButton"
+        />
 
-        <div className="col-auto">
-          <LinkButtonAtom
-            textOnButton="Education"
-            iconRight={<FontAwesomeIcon icon={faArrowRightLong} />}
-            address="/education"
-            id="forwardEducationButton"
-          />
-        </div>
+        <LinkButtonAtom
+          textOnButton="Education"
+          iconRight={<FontAwesomeIcon icon={faArrowRightLong} />}
+          address="/education"
+          id="forwardEducationButton"
+        />
       </div>
     </div>
   );
