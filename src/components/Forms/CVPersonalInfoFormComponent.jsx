@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux/";
 import {
   setFirsName,
@@ -61,6 +61,9 @@ const CVPersonalInfoFormComponent = () => {
   const apiPathStreamSpecifics = "http://localhost:8088/api/v1/stream-specifics";
   const dispatch = useDispatch();
 
+  // possible locations from database
+  const [locationOptions, setLocationOptions] = useState([]);
+
   // error message
   const [errorMessage, setErrorMessage] = useState({
     firstName: "",
@@ -79,6 +82,15 @@ const CVPersonalInfoFormComponent = () => {
     profilePicture: useSelector(selectProfilePicture),
   });
 
+  useEffect(() => {
+    axios.get("http://localhost:8088/api/v1/location", {
+      headers: {
+        'Content-Type': 'application/json'
+      },
+    })
+      .then((response) => setLocationOptions(response.data))
+      .catch((error) => console.error("Possible locations could not be retrieved.", error));
+  }, []);
 
   // update input changes
   const handleInputChange = (event) => {
@@ -189,7 +201,7 @@ const CVPersonalInfoFormComponent = () => {
           /* handleShowhide(e); */
         }}
         label="Location"
-        options={["Germany", "International", "Poland"]}
+        options={locationOptions.map((student) => student.location)}
         errorMessage={errorMessage.location}
       />
 
