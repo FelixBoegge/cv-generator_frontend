@@ -26,7 +26,7 @@ import React from "react";
 };*/
 
 const SelectAtom = ({ id, onChange, name, value, options }) => {
-    
+
   return (
     <select
       id={id}
@@ -37,7 +37,7 @@ const SelectAtom = ({ id, onChange, name, value, options }) => {
     >
       <option value="">Select</option>
       {options.map((option) => (
-        <option key={option.toUpperCase()} value={option.toUpperCase()}>
+        <option key={option} value={option}>
           {option}
         </option>
       ))}

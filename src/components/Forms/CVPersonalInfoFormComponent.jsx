@@ -64,6 +64,9 @@ const CVPersonalInfoFormComponent = () => {
   // possible locations from database
   const [locationOptions, setLocationOptions] = useState([]);
 
+  // possible streams from database
+  const [streamOptions, setStreamOptions] = useState([]);
+
   // error message
   const [errorMessage, setErrorMessage] = useState({
     firstName: "",
@@ -90,6 +93,16 @@ const CVPersonalInfoFormComponent = () => {
     })
       .then((response) => setLocationOptions(response.data))
       .catch((error) => console.error("Possible locations could not be retrieved.", error));
+  }, []);
+
+  useEffect(() => {
+    axios.get("http://localhost:8088/api/v1/stream", {
+      headers: {
+        'Content-Type': 'application/json'
+      },
+    })
+      .then((response) => setStreamOptions(response.data))
+      .catch((error) => console.error("Possible streams could not be retrieved.", error));
   }, []);
 
   // update input changes
@@ -119,7 +132,6 @@ const CVPersonalInfoFormComponent = () => {
         .catch((error) => console.error("Stream Specifics with " + streamKey + " could not be retrieved.", error));
     };
   };
-
 
   // clear form
   const handleClearForm = (event) => {
@@ -201,7 +213,7 @@ const CVPersonalInfoFormComponent = () => {
           /* handleShowhide(e); */
         }}
         label="Location"
-        options={locationOptions.map((student) => student.location)}
+        options={locationOptions.map((location) => location.location)}
         errorMessage={errorMessage.location}
       />
 
@@ -212,7 +224,7 @@ const CVPersonalInfoFormComponent = () => {
         value={personalInfoData.stream}
         onChange={handleInputChange}
         label="Stream"
-        options={["Technical", "Business"]}
+        options={streamOptions.map((stream) => stream.stream)}
         errorMessage={errorMessage.stream}
       />
 
