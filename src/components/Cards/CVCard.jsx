@@ -66,8 +66,8 @@ const CVCard = (props) => {
 
     dispatch(setFirsName(props.data.firstName));
     dispatch(setLastName(props.data.lastName));
-    dispatch(setLocation(props.data.location));
-    dispatch(setStream(props.data.stream));
+    dispatch(setLocation(props.data.location.location));
+    dispatch(setStream(props.data.stream.stream));
     dispatch(setProfilePicture(props.data.profilePicture));
     dispatch(setExperience(props.data.experience));
     dispatch(setEducation(props.data.education));
@@ -77,13 +77,12 @@ const CVCard = (props) => {
     dispatch(setInterest(props.data.interest));
   };
 
-
   return (
     <div>
       <Link id={"savedCV" + props.data.id} to="/summary" className="cv-link" onClick={handleClickSelectCV}>
         <span>
           {props.data.firstName} {props.data.lastName}_
-          {props.data.stream.toLowerCase()}_{props.data.location.toLowerCase()}
+          {props.data.stream.stream.toLowerCase()}_{props.data.location.location.toLowerCase()}
         </span>
       </Link>
     </div >
