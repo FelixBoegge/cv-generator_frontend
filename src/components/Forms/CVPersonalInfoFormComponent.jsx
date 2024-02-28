@@ -13,6 +13,14 @@ import {
   selectProfilePicture,
 } from "../../features/personalInfoSlice";
 
+import {
+  setMaxCertificate, setMaxCompetence, setMaxEducation, setMaxExperience, setMaxInterest,
+  setMaxKeyModule, setMaxLanguage, setMaxPositionFeature, setMinCertificate, setMinCompetence,
+  setMinEducation, setMinExperience, setMinInterest, setMinKeyModule, setMinLanguage, setMinPositionFeature, setPictureMandatoriness
+} from "../../features/minMaxNumberInputSlice";
+
+import { selectPictureMandatoriness } from "../../features/minMaxNumberInputSlice";
+
 import FormInputMolecule from "../Molecules/FormInputMolecule";
 import ProfilePictureUploader from "../Molecules/ProfilePictureUploader";
 import ButtonAtom from "../Atoms/ButtonAtom";
@@ -122,6 +130,28 @@ const CVPersonalInfoFormComponent = () => {
 
       reader.readAsDataURL(file);
     };
+
+    if (name === "location") {
+      const locationDependentProperties = locationOptions.find((option) => option.location === value).dependentProperties;
+
+      dispatch(setMinExperience(locationDependentProperties.minExperience));
+      dispatch(setMaxExperience(locationDependentProperties.maxExperience));
+      dispatch(setMinEducation(locationDependentProperties.minEducation));
+      dispatch(setMaxEducation(locationDependentProperties.maxEducation));
+      dispatch(setMinPositionFeature(locationDependentProperties.minPositionFeature));
+      dispatch(setMaxPositionFeature(locationDependentProperties.maxPositionFeature));
+      dispatch(setMinKeyModule(locationDependentProperties.minKeyModule));
+      dispatch(setMaxKeyModule(locationDependentProperties.maxKeyModule));
+      dispatch(setMinCompetence(locationDependentProperties.minCompetence));
+      dispatch(setMaxCompetence(locationDependentProperties.maxCompetence));
+      dispatch(setMinCertificate(locationDependentProperties.minCertificate));
+      dispatch(setMaxCertificate(locationDependentProperties.maxCertificate));
+      dispatch(setMinLanguage(locationDependentProperties.minLanguage));
+      dispatch(setMaxLanguage(locationDependentProperties.maxLanguage));
+      dispatch(setMinInterest(locationDependentProperties.minInterest));
+      dispatch(setMaxInterest(locationDependentProperties.maxInterest));
+      dispatch(setPictureMandatoriness(locationDependentProperties.pictureMandatory));
+    }
 
     // set stream dependent competences when stream gets selected
     if (name === "stream") {
