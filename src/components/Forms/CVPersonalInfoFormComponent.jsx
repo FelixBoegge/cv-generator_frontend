@@ -66,7 +66,7 @@ import axios from "axios";
  */
 const CVPersonalInfoFormComponent = () => {
 
-  const apiPathStreamSpecifics = "http://localhost:8088/api/v1/stream-specifics";
+  const apiPathStreamSpecifics = "http://localhost:8088/api/v1/stream";
   const dispatch = useDispatch();
 
   // possible locations from database
@@ -155,11 +155,9 @@ const CVPersonalInfoFormComponent = () => {
 
     // set stream dependent competences when stream gets selected
     if (name === "stream") {
-      const streamKey = value === 'TECHNICAL' ? "technical" : "business";
-      axios
-        .get(`${apiPathStreamSpecifics}/${streamKey}`)
-        .then((response) => dispatch(setStreamDependentSkills(response.data.presetCompetences)))
-        .catch((error) => console.error("Stream Specifics with " + streamKey + " could not be retrieved.", error));
+      const streamDependentProperties = streamOptions.find((option) => option.stream === value);
+
+      dispatch(setStreamDependentSkills(streamDependentProperties.presetCompetences));
     };
   };
 
