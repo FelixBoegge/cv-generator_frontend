@@ -59,6 +59,12 @@ const LoginPage = () => {
       })
       .catch((error) => {
         console.error("Error while loggin in...", error);
+        toast.error("Login failed. Please check your credentials and try again.", {
+          position: toast.POSITION.TOP_CENTER,
+          autoClose: 4000,
+          hideProgressBar: true,
+          style: { background: 'lightcoral' }
+        });
       });
   //######################################################################
   };

@@ -40,15 +40,15 @@ import ButtonAtom from "../Atoms/ButtonAtom";
  */
 const LettersOnlyFields = [
     "firstName", "lastName", "jobTitle", "companyPlace", "degree", "keySkill",
-    "studyTitle", "universityName", "universityPlace", "thesisTitle", "competenceName", 
-    "interestName", "languageType" ,"certificate", "keyModule", "certificateName"
-  ];
+    "studyTitle", "universityName", "universityPlace", "thesisTitle", "competenceName",
+    "interestName", "languageType", "certificate", "keyModule", "certificateName"
+];
 
-  const obligatoryFieldsAsteriks = [
+const obligatoryFieldsAsteriks = [
     "firstName", "lastName", "jobTitle", "companyPlace", "degree", "keySkill",
     "studyTitle", "universityName", "universityPlace", "thesisTitle", "companyName", "location", "stream", "profilePicture"
-    ,"certificate", "keyModule"
-  ];
+    , "certificate", "keyModule"
+];
 const FormInputMolecule = ({
     id,
     onChange,
@@ -69,54 +69,54 @@ const FormInputMolecule = ({
     showCharCount = false
 
 }) => {
-// State to manage character count
-const [charCount, setCharCount] = useState(value?.length || 0);
-const [inputError, setInputError] = useState('');
-const isRequired = obligatoryFieldsAsteriks.includes(name);
+    // State to manage character count
+    const [charCount, setCharCount] = useState(value?.length || 0);
+    const [inputError, setInputError] = useState('');
+    const isRequired = obligatoryFieldsAsteriks.includes(name);
 
 
-const handleChange = (e) => {
-  const inputValue = e.target.value;
-  const lettersOnlyPattern = /^[A-Za-z\s]*$/;
+    const handleChange = (e) => {
+        const inputValue = e.target.value;
+        const lettersOnlyPattern = /^[A-Za-z\s]*$/;
 
-  
 
-  if (LettersOnlyFields.includes(name)){
 
-    if (!lettersOnlyPattern.test(inputValue) && inputValue !== "") {
-        setInputError('Note: Only letters and spaces are allowed. Special characters and numbers are not permitted.');
-    } else {
-        setInputError(''); // Clear the error message if input is valid
-    }
-}
+        if (LettersOnlyFields.includes(name)) {
 
-// Proceed with the original onChange handler regardless of the input validation
-if (inputValue.length <= 250) {
-    onChange(e); // Update the input value and character count
-    setCharCount(inputValue.length);
-}
-const isRequired = obligatoryFieldsAsteriks.includes(name);
+            if (!lettersOnlyPattern.test(inputValue) && inputValue !== "") {
+                setInputError('Note: Only letters and spaces are allowed. Special characters and numbers are not permitted.');
+            } else {
+                setInputError(''); // Clear the error message if input is valid
+            }
+        }
 
-};
+        // Proceed with the original onChange handler regardless of the input validation
+        if (inputValue.length <= 250) {
+            onChange(e); // Update the input value and character count
+            setCharCount(inputValue.length);
+        }
+        const isRequired = obligatoryFieldsAsteriks.includes(name);
+
+    };
 
 
     return (
         <div className="mb-3">
             <LabelAtom boundTo={id} label={label}>
-            {isRequired && <span style={{color: 'red'}}> *</span>}
+                {isRequired && <span style={{ color: 'red' }}> *</span>}
             </LabelAtom>
             <div className={useButton && "row g-3"}>
                 <div className={useButton && "col"}>
                     {useTextarea
                         ?
-                        <TextAreaAtom id={id} onChange={handleChange} name={name} placeholder={placeholder} value={value} maxLength="250" 
+                        <TextAreaAtom id={id} onChange={handleChange} name={name} placeholder={placeholder} value={value} maxLength="250"
                         />
                         :
-                        <InputAtom id={id} onChange={handleChange} type={type} name={name} value={value} placeholder={placeholder} accept={accept} min={min} max={max} maxLength="250"/>}
-              
-              {showCharCount && <small className="text-muted">{charCount}/250</small>}
-              
-              
+                        <InputAtom id={id} onChange={handleChange} type={type} name={name} value={value} placeholder={placeholder} accept={accept} min={min} max={max} maxLength="250" />}
+
+                    {showCharCount && <small className="text-muted">{charCount}/250</small>}
+
+
                 </div>
                 {useButton &&
                     <div className="col-sm-auto d-sm-block">
