@@ -38,8 +38,17 @@ import ButtonAtom from "../Atoms/ButtonAtom";
  * - Buttons can be included using the `useButton` prop, and their appearance can be customized with the `lookButton` prop.
  * - Error messages are displayed beneath the input field when the `errorMessage` prop is provided.
  */
+const LettersOnlyFields = [
+    "firstName", "lastName", "jobTitle", "companyPlace", "degree", "keySkill",
+    "studyTitle", "universityName", "universityPlace", "thesisTitle", "competenceName", 
+    "interestName", "languageType" ,"certificate", "keyModule", "certificateName"
+  ];
 
-
+  const obligatoryFieldsAsteriks = [
+    "firstName", "lastName", "jobTitle", "companyPlace", "degree", "keySkill",
+    "studyTitle", "universityName", "universityPlace", "thesisTitle", "companyName", "location", "stream", "profilePicture"
+    ,"certificate", "keyModule"
+  ];
 const FormInputMolecule = ({
     id,
     onChange,
@@ -63,12 +72,16 @@ const FormInputMolecule = ({
 // State to manage character count
 const [charCount, setCharCount] = useState(value?.length || 0);
 const [inputError, setInputError] = useState('');
+const isRequired = obligatoryFieldsAsteriks.includes(name);
+
 
 const handleChange = (e) => {
   const inputValue = e.target.value;
   const lettersOnlyPattern = /^[A-Za-z\s]*$/;
 
-  if (["firstName", "lastName", "jobTitle", "companyName","companyPlace", "degree", "studyTitle", "universityName", "universityPlace", "thesisTitle", "competenceName", "interestName", "languageType" ,"certificate" ].includes(name)){
+  
+
+  if (LettersOnlyFields.includes(name)){
 
     if (!lettersOnlyPattern.test(inputValue) && inputValue !== "") {
         setInputError('Note: Only letters and spaces are allowed. Special characters and numbers are not permitted.');
@@ -82,12 +95,16 @@ if (inputValue.length <= 250) {
     onChange(e); // Update the input value and character count
     setCharCount(inputValue.length);
 }
+const isRequired = obligatoryFields.includes(name);
+
 };
 
 
     return (
         <div className="mb-3">
-            <LabelAtom boundTo={id} label={label} />
+            <LabelAtom boundTo={id} label={label}>
+            {isRequired && <span style={{color: 'red'}}> *</span>}
+            </LabelAtom>
             <div className={useButton && "row g-3"}>
                 <div className={useButton && "col"}>
                     {useTextarea
