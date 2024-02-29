@@ -12,6 +12,7 @@ import SummaryPage from "./pages/SummaryPage";
 import NavSidebar from "./components/Molecules/NavSidebar";
 import NavTopbar from './components/Molecules/NavTopbar';
 import LoginPage from './pages/LoginPage';
+import RegistrationPage from "./pages/RegistrationPage";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -69,6 +70,7 @@ function App() {
 
           {/* TopNavbar pages */}
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegistrationPage />} />
         </Routes>
       </main>
     </div>

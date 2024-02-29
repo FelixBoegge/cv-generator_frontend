@@ -68,7 +68,7 @@ const LoginPage = () => {
       <Row className="justify-content-md-center">
         <Col xs={12} md={6}>
           <Form onSubmit={handleLogin}>
-            <Form.Group controlId="formBasicEmail">
+            <Form.Group controlId="formBasicEmail" style={{ marginBottom: '20px' }}>
               <Form.Label>Email address</Form.Label>
               <Form.Control
                 type="email"
@@ -78,7 +78,7 @@ const LoginPage = () => {
               />
             </Form.Group>
 
-            <Form.Group controlId="formBasicPassword">
+            <Form.Group controlId="formBasicPassword" style={{ marginBottom: '20px' }}>
               <Form.Label>Password</Form.Label>
               <Form.Control
                 type="password"

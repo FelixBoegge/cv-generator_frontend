@@ -95,7 +95,7 @@ if (inputValue.length <= 250) {
     onChange(e); // Update the input value and character count
     setCharCount(inputValue.length);
 }
-const isRequired = obligatoryFields.includes(name);
+const isRequired = obligatoryFieldsAsteriks.includes(name);
 
 };
 
