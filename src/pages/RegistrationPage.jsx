@@ -142,7 +142,7 @@ const handlePasswordChange = (e) => {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
               />
-                {password !== confirmPassword && (
+                {(password !== confirmPassword && confirmPassword !== '') && (
                     <Form.Text style={{ color: 'red' }}>
                       Passwords do not match.
                     </Form.Text>
