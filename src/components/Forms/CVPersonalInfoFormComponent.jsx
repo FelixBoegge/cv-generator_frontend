@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux/";
 import {
   setLocation,
@@ -8,6 +8,14 @@ import {
   selectStream,
   selectProfilePicture,
 } from "../../features/personalInfoSlice";
+
+import {
+  setMaxCertificate, setMaxCompetence, setMaxEducation, setMaxExperience, setMaxInterest,
+  setMaxKeyModule, setMaxLanguage, setMaxPositionFeature, setMinCertificate, setMinCompetence,
+  setMinEducation, setMinExperience, setMinInterest, setMinKeyModule, setMinLanguage, setMinPositionFeature, setPictureMandatoriness
+} from "../../features/minMaxNumberInputSlice";
+
+import { selectPictureMandatoriness } from "../../features/minMaxNumberInputSlice";
 
 import FormInputMolecule from "../Molecules/FormInputMolecule";
 import ProfilePictureUploader from "../Molecules/ProfilePictureUploader";
@@ -54,8 +62,14 @@ import axios from "axios";
  */
 const CVPersonalInfoFormComponent = () => {
 
-  const apiPathStreamSpecifics = "http://localhost:8088/api/v1/stream-specifics";
+  const apiPathStreamSpecifics = "http://localhost:8088/api/v1/stream";
   const dispatch = useDispatch();
+
+  // possible locations from database
+  const [locationOptions, setLocationOptions] = useState([]);
+
+  // possible streams from database
+  const [streamOptions, setStreamOptions] = useState([]);
 
   // error message
   const [errorMessage, setErrorMessage] = useState({
@@ -71,6 +85,25 @@ const CVPersonalInfoFormComponent = () => {
     profilePicture: useSelector(selectProfilePicture),
   });
 
+  useEffect(() => {
+    axios.get("http://localhost:8088/api/v1/location", {
+      headers: {
+        'Content-Type': 'application/json'
+      },
+    })
+      .then((response) => setLocationOptions(response.data))
+      .catch((error) => console.error("Possible locations could not be retrieved.", error));
+  }, []);
+
+  useEffect(() => {
+    axios.get("http://localhost:8088/api/v1/stream", {
+      headers: {
+        'Content-Type': 'application/json'
+      },
+    })
+      .then((response) => setStreamOptions(response.data))
+      .catch((error) => console.error("Possible streams could not be retrieved.", error));
+  }, []);
 
   // update input changes
   const handleInputChange = (event) => {
@@ -90,16 +123,35 @@ const CVPersonalInfoFormComponent = () => {
       reader.readAsDataURL(file);
     };
 
+    if (name === "location") {
+      const locationDependentProperties = locationOptions.find((option) => option.location === value).dependentProperties;
+
+      dispatch(setMinExperience(locationDependentProperties.minExperience));
+      dispatch(setMaxExperience(locationDependentProperties.maxExperience));
+      dispatch(setMinEducation(locationDependentProperties.minEducation));
+      dispatch(setMaxEducation(locationDependentProperties.maxEducation));
+      dispatch(setMinPositionFeature(locationDependentProperties.minPositionFeature));
+      dispatch(setMaxPositionFeature(locationDependentProperties.maxPositionFeature));
+      dispatch(setMinKeyModule(locationDependentProperties.minKeyModule));
+      dispatch(setMaxKeyModule(locationDependentProperties.maxKeyModule));
+      dispatch(setMinCompetence(locationDependentProperties.minCompetence));
+      dispatch(setMaxCompetence(locationDependentProperties.maxCompetence));
+      dispatch(setMinCertificate(locationDependentProperties.minCertificate));
+      dispatch(setMaxCertificate(locationDependentProperties.maxCertificate));
+      dispatch(setMinLanguage(locationDependentProperties.minLanguage));
+      dispatch(setMaxLanguage(locationDependentProperties.maxLanguage));
+      dispatch(setMinInterest(locationDependentProperties.minInterest));
+      dispatch(setMaxInterest(locationDependentProperties.maxInterest));
+      dispatch(setPictureMandatoriness(locationDependentProperties.pictureMandatory));
+    }
+
     // set stream dependent competences when stream gets selected
     if (name === "stream") {
-      const streamKey = value === 'TECHNICAL' ? "technical" : "business";
-      axios
-        .get(`${apiPathStreamSpecifics}/${streamKey}`)
-        .then((response) => dispatch(setStreamDependentSkills(response.data.presetCompetences)))
-        .catch((error) => console.error("Stream Specifics with " + streamKey + " could not be retrieved.", error));
+      const streamDependentProperties = streamOptions.find((option) => option.stream === value);
+
+      dispatch(setStreamDependentSkills(streamDependentProperties.presetCompetences));
     };
   };
-
 
   // clear form
   const handleClearForm = (event) => {
@@ -171,7 +223,7 @@ const CVPersonalInfoFormComponent = () => {
           /* handleShowhide(e); */
         }}
         label="Location"
-        options={["Germany", "International", "Poland"]}
+        options={locationOptions.map((location) => location.location)}
         errorMessage={errorMessage.location}
       />
 
@@ -182,7 +234,7 @@ const CVPersonalInfoFormComponent = () => {
         value={personalInfoData.stream}
         onChange={handleInputChange}
         label="Stream"
-        options={["Technical", "Business"]}
+        options={streamOptions.map((stream) => stream.stream)}
         errorMessage={errorMessage.stream}
       />
 

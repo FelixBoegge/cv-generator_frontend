@@ -62,7 +62,7 @@ const CVCard = (props) => {
 
     dispatch(setLocation(props.data.location));
     dispatch(setStream(props.data.stream));
-    dispatch(setProfilePicture(props.data.profilePicture));
+    //dispatch(setProfilePicture(props.data.profilePicture));
     dispatch(setExperience(props.data.experience));
     dispatch(setEducation(props.data.education));
     dispatch(setSkill(props.data.competence));
@@ -70,7 +70,6 @@ const CVCard = (props) => {
     dispatch(setLanguage(props.data.language));
     dispatch(setInterest(props.data.interest));
   };
-
 
   return (
     <div>

@@ -72,8 +72,8 @@ const Homepage = () => {
       .then((response) => setYourCVs(response.data))
       .catch((error) => console.error("CVs could not be retrieved.", error));
     }; */
-      
   }, []);
+
 
   const ClickNewCV = (event) => {
     event.preventDefault();

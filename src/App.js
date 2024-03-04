@@ -11,7 +11,8 @@ import CVSkillsPage from "./pages/CVSkillsPage";
 import SummaryPage from "./pages/SummaryPage";
 import NavSidebar from "./components/Molecules/NavSidebar";
 import NavTopbar from './components/Molecules/NavTopbar';
-import LoginPage from './pages/LoginPage'; 
+import LoginPage from './pages/LoginPage';
+import RegistrationPage from "./pages/RegistrationPage";
 import { useEffect } from "react";
 import { useDispatch } from "react-redux";
 import {
@@ -80,7 +81,6 @@ function App() {
     dispatch(setMaxInterest(data.maxInterest));
   };
 
-
   return (
     <div className="bg-body-secondary">
       <nav>
@@ -88,7 +88,7 @@ function App() {
       </nav>
 
       <main className="main">
-      <NavTopbar />
+        <NavTopbar />
         <Routes>
           <Route path="/" element={<Homepage />} />
 
@@ -101,6 +101,7 @@ function App() {
 
           {/* TopNavbar pages */}
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegistrationPage />} />
         </Routes>
       </main>
     </div>

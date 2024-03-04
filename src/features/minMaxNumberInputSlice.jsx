@@ -26,7 +26,8 @@ export const minMaxNumberInputSlice = createSlice({
     minLanguage: 0,
     maxLanguage: 0,
     minInterest: 0,
-    maxInterest: 0
+    maxInterest: 0,
+    isPictureMandatory: true,
   },
   reducers: {
     setMinExperience: (state, action) => {
@@ -76,16 +77,18 @@ export const minMaxNumberInputSlice = createSlice({
     },
     setMaxInterest: (state, action) => {
       state.maxInterest = action.payload;
+    },
+    setPictureMandatoriness: (state, action) => {
+      state.isPictureMandatory = action.payload;
     }
-
   }
 });
 
-export const { 
+export const {
   setMinExperience, setMaxExperience, setMinEducation, setMaxEducation,
   setMinPositionFeature, setMaxPositionFeature, setMinKeyModule, setMaxKeyModule,
   setMinCompetence, setMaxCompetence, setMinCertificate, setMaxCertificate,
-  setMinLanguage, setMaxLanguage, setMinInterest, setMaxInterest
+  setMinLanguage, setMaxLanguage, setMinInterest, setMaxInterest, setPictureMandatoriness
 } = minMaxNumberInputSlice.actions;
 
 export const selectMinExperience = (state) => state.minMaxNumberInput.minExperience;
@@ -104,5 +107,6 @@ export const selectMinLanguage = (state) => state.minMaxNumberInput.minLanguage;
 export const selectMaxLanguage = (state) => state.minMaxNumberInput.maxLanguage;
 export const selectMinInterest = (state) => state.minMaxNumberInput.minInterest;
 export const selectMaxInterest = (state) => state.minMaxNumberInput.maxInterest;
+export const selectPictureMandatoriness = (state) => state.minMaxNumberInput.PictureMandatoriness;
 
 export default minMaxNumberInputSlice.reducer;
