@@ -14,7 +14,7 @@ import NavTopbar from './components/Molecules/NavTopbar';
 import LoginPage from './pages/LoginPage';
 import RegistrationPage from "./pages/RegistrationPage";
 import { useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import {
   setMaxCertificate, setMaxCompetence, setMaxEducation, setMaxExperience, setMaxInterest,
   setMaxKeyModule, setMaxLanguage, setMaxPositionFeature, setMinCertificate, setMinCompetence,
@@ -50,6 +50,37 @@ import {
  */
 
 function App() {
+
+  const apiPathMinMaxNumberInput = "http://localhost:8088/api/v1/min-max-number-input";
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    axios
+      .get(apiPathMinMaxNumberInput)
+      .then((response) => {
+        setMinMaxNumberInput(response.data)})
+      .catch((error) => console.error("Min/ Max Number of Input Values could not be retrieved.", error));
+  }, []);
+
+  const setMinMaxNumberInput = (data) => {
+    dispatch(setMinExperience(data.minExperience));
+    dispatch(setMaxExperience(data.maxExperience));
+    dispatch(setMinEducation(data.minEducation));
+    dispatch(setMaxEducation(data.maxEducation));
+    dispatch(setMinPositionFeature(data.minPositionFeature));
+    dispatch(setMaxPositionFeature(data.maxPositionFeature));
+    dispatch(setMinKeyModule(data.minKeyModule));
+    dispatch(setMaxKeyModule(data.maxKeyModule));
+    dispatch(setMinCompetence(data.minCompetence));
+    dispatch(setMaxCompetence(data.maxCompetence));
+    dispatch(setMinCertificate(data.minCertificate));
+    dispatch(setMaxCertificate(data.maxCertificate));
+    dispatch(setMinLanguage(data.minLanguage));
+    dispatch(setMaxLanguage(data.maxLanguage));
+    dispatch(setMinInterest(data.minInterest));
+    dispatch(setMaxInterest(data.maxInterest));
+  };
+
   return (
     <div className="bg-body-secondary">
       <nav>

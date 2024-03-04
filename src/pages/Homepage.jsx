@@ -8,8 +8,6 @@ import CVCard from "../components/Cards/CVCard";
 import ButtonAtom from "../components/Atoms/ButtonAtom";
 
 import {
-  setFirsName,
-  setLastName,
   setLocation,
   setProfilePicture,
   setStream,
@@ -23,7 +21,6 @@ import { setInterest } from "../features/interestSlice";
 import { clearExperienceDraft } from "../features/experienceDraftSlice";
 import { clearEducationDraft } from "../features/educationDraftSlice";
 import { setStreamDependentSkills } from "../features/streamSkillSlice";
-import { selectAuthToken } from "../features/authSlice";
 
 /**
  * Homepage
@@ -52,12 +49,6 @@ const Homepage = () => {
   const apiPathGetCVs = "http://localhost:8088/api/v1/cv-template/your-cvs";
 
   const [yourCVs, setYourCVs] = useState([]);
-  const accessTokenStore = useSelector(selectAuthToken);
-  const [accessToken, setAccessToken] = useState(useSelector(selectAuthToken));
-
-  useEffect(() => {
-    setAccessToken(accessTokenStore);
-  }, [accessToken, accessTokenStore]);
 
 
   useEffect(() => {
@@ -81,8 +72,8 @@ const Homepage = () => {
       .then((response) => setYourCVs(response.data))
       .catch((error) => console.error("CVs could not be retrieved.", error));
     }; */
+  }, []);
 
-  }, [accessToken, accessTokenStore, navigate]);
 
   const ClickNewCV = (event) => {
     event.preventDefault();
@@ -91,8 +82,6 @@ const Homepage = () => {
     dispatch(clearExperienceDraft());
     dispatch(clearEducationDraft());
     dispatch(setStreamDependentSkills([]));
-    dispatch(setFirsName(""));
-    dispatch(setLastName(""));
     dispatch(setLocation(""));
     dispatch(setStream(""));
     dispatch(setProfilePicture(null));

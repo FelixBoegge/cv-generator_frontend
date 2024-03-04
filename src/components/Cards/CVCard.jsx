@@ -2,8 +2,6 @@ import { useDispatch } from "react-redux";
 import axios from "axios";
 import { Link } from "react-router-dom";
 import {
-  setFirsName,
-  setLastName,
   setLocation,
   setProfilePicture,
   setStream,
@@ -35,8 +33,6 @@ import { setStreamDependentSkills } from "../../features/streamSkillSlice";
  * experiences, education, skills, certificates, languages, and interests associated with the selected CV.
  *
  * @see {@link setStreamDependentSkills}
- * @see {@link setFirsName}
- * @see {@link setLastName}
  * @see {@link setLocation}
  * @see {@link setStream}
  * @see {@link setProfilePicture}
@@ -64,11 +60,9 @@ const CVCard = (props) => {
 
     let imageUrl = "";
 
-    dispatch(setFirsName(props.data.firstName));
-    dispatch(setLastName(props.data.lastName));
-    dispatch(setLocation(props.data.location.location));
-    dispatch(setStream(props.data.stream.stream));
-    dispatch(setProfilePicture(props.data.profilePicture));
+    dispatch(setLocation(props.data.location));
+    dispatch(setStream(props.data.stream));
+    //dispatch(setProfilePicture(props.data.profilePicture));
     dispatch(setExperience(props.data.experience));
     dispatch(setEducation(props.data.education));
     dispatch(setSkill(props.data.competence));
@@ -81,8 +75,7 @@ const CVCard = (props) => {
     <div>
       <Link id={"savedCV" + props.data.id} to="/summary" className="cv-link" onClick={handleClickSelectCV}>
         <span>
-          {props.data.firstName} {props.data.lastName}_
-          {props.data.stream.stream.toLowerCase()}_{props.data.location.location.toLowerCase()}
+          {props.data.stream.toLowerCase()}_{props.data.location.toLowerCase()}
         </span>
       </Link>
     </div >

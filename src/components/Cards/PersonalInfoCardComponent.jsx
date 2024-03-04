@@ -2,8 +2,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
 import {
-  selectFirstName,
-  selectLastName,
   selectLocation,
   selectProfilePicture,
   selectStream,
@@ -33,8 +31,6 @@ import "../../styles/Card.css";
  */
 
 const PersonalInfoCardComponent = () => {
-  const firstName = useSelector(selectFirstName);
-  const lastName = useSelector(selectLastName);
   const location = useSelector(selectLocation);
   const stream = useSelector(selectStream);
   const profilePicture = useSelector(selectProfilePicture);
@@ -60,10 +56,6 @@ const PersonalInfoCardComponent = () => {
 
       <div className="row-card">
         <div className="col-text">
-          <div className="key">Name:</div>
-          <div>
-            {firstName} {lastName}
-          </div>
           <div className="key">Location:</div>
           <div>{location.charAt(0) + location.substring(1).toLowerCase()}</div>
           <div className="key">Stream:</div>
