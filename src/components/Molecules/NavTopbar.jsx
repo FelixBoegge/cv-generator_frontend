@@ -24,7 +24,13 @@ const NavTopbar = () => {
         {/* Navbar links */}
         <Navbar.Collapse id="basic-navbar-nav">
           {/* Left-aligned links */}
-          <Nav className="mr-auto"></Nav>
+          <Nav className="mr-auto">hello</Nav>
+          <Nav className="mr-auto">
+            {/* Link to Users page */}
+            <Nav.Link as={Link} to="/users">
+              Users
+            </Nav.Link>
+          </Nav>
 
           {/* Right-aligned dropdown menu */}
           <Nav className="ml-auto">
