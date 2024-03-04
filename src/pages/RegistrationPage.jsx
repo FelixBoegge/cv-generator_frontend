@@ -123,11 +123,11 @@ const handlePasswordChange = (e) => {
               <Form.Label>Password</Form.Label>
               <Form.Control
                 type="password"
-                placeholder="Password"
+                placeholder="Password (8 characters, 1 small letter, 1 big letter, 1 number)"
                 value={password}
                 onChange={handlePasswordChange}
                 />
-                {!passwordRequirementsMet && (
+                {(!passwordRequirementsMet && password !== '') && (
                   <Form.Text style={{ color: 'red' }}>
                    required: 8 characters, 1 small letter, 1 big letter, 1 number.
                   </Form.Text>
