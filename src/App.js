@@ -13,7 +13,7 @@ import NavSidebar from "./components/Molecules/NavSidebar";
 import NavTopbar from './components/Molecules/NavTopbar';
 import LoginPage from './pages/LoginPage'; 
 import { useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import {
   setMaxCertificate, setMaxCompetence, setMaxEducation, setMaxExperience, setMaxInterest,
   setMaxKeyModule, setMaxLanguage, setMaxPositionFeature, setMinCertificate, setMinCompetence,
@@ -56,7 +56,8 @@ function App() {
   useEffect(() => {
     axios
       .get(apiPathMinMaxNumberInput)
-      .then((response) => setMinMaxNumberInput(response.data))
+      .then((response) => {
+        setMinMaxNumberInput(response.data)})
       .catch((error) => console.error("Min/ Max Number of Input Values could not be retrieved.", error));
   }, []);
 

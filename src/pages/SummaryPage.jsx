@@ -9,6 +9,8 @@ import axios from "axios";
 import H2TitleWithLinkAtom from "../components/Atoms/H2TitleWithLinkAtom";
 import ButtonAtom from "../components/Atoms/ButtonAtom";
 import "../styles/style.css";
+import { toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 import PersonalInfoCardComponent from "../components/Cards/PersonalInfoCardComponent";
 import ExperienceCardComponent from "../components/Cards/ExperienceCardComponent";
@@ -19,8 +21,6 @@ import LanguageCardComponent from "../components/Cards/LanguageCardComponent";
 import InterestCardComponent from "../components/Cards/InterestCardComponent";
 
 import {
-  selectFirstName,
-  selectLastName,
   selectLocation,
   selectProfilePicture,
   selectStream,
@@ -34,8 +34,6 @@ import { selectInterest } from "../features/interestSlice";
 import { selectStreamDependentSkills } from "../features/streamSkillSlice";
 
 import {
-  setFirsName,
-  setLastName,
   setLocation,
   setProfilePicture,
   setStream,
@@ -87,7 +85,8 @@ import {
 
 
 const SummaryPage = () => {
-  const apiPath = "http://localhost:8088/api/v1/cv-template";
+  const apiPathSave = "http://localhost:8088/api/v1/cv-template/save";
+  const apiPathGenerate = "http://localhost:8088/api/v1/cv-template/generate";
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
@@ -95,16 +94,10 @@ const SummaryPage = () => {
   const [dropdownVisible, setDropdownVisible] = useState(false);
   const [selectedFormat, setSelectedFormat] = useState("Word");
 
-  const handleFormatChange = (format) => {
-    return (event) => {
-      event.preventDefault();
-      setSelectedFormat(format);
-      setDropdownVisible(false); // Hide the dropdown after selection
-
-      // Pass the selected format to the submitCV function
-      submitCV(event, format);
-    };
-  };
+  // scroll to top of the page when entering the page
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const personalDataElementRef = useRef(null);
   const experienceDataElementRef = useRef(null);
@@ -123,9 +116,6 @@ const SummaryPage = () => {
   });
 
   // fetch data from store
-  const user = { firstName: "Felix", lastName: "Bögge", email: "fb@gmail.com", password: "password", role: "ROLE_ADMIN" };
-  const firstName = useSelector(selectFirstName);
-  const lastName = useSelector(selectLastName);
   const location = useSelector(selectLocation);
   const stream = useSelector(selectStream);
   const profilePictureBase64 = useSelector(selectProfilePicture);
@@ -207,13 +197,22 @@ const SummaryPage = () => {
     interestsWithouIDs.push({ interestName: element.interestName });
   });
 
-  // scroll to top of the page when entering the page
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
 
-  // on click 'generate CV'
-  const submitCV = (event, format) => {
+  // handle format change__________________________________________________________________________
+  const handleFormatChange = (format) => {
+    return (event) => {
+      event.preventDefault();
+      setSelectedFormat(format);
+      setDropdownVisible(false); // Hide the dropdown after selection
+
+      // Pass the selected format to the generateCV function
+      generateCV(event, format);
+    };
+  };
+
+
+  // check for valid inputs________________________________________________________________________
+  const checkForValidInputs = (event) => {
     event.preventDefault();
 
     // adding up skills given by the stream and the submitted skills
@@ -221,27 +220,12 @@ const SummaryPage = () => {
       competenceName: skill
     }));
 
-    // request body
-    let CVData = {
-      firstName: firstName,
-      lastName: lastName,
-      location: location,
-      stream: stream,
-      profilePicture: profilePictureBase64WithouIDs,
-      experience: experiencesWithouIDs,
-      education: educationsWithouIDs,
-      competence: skillsWithouIDs,
-      certificate: certificatesWithouIDs,
-      language: languagesWithouIDs,
-      interest: interestsWithouIDs,
-    };
-
     // set error messages, if data is not provided
     setErrorMessageMissing((prevErrorMessageMissing) => ({
       ...prevErrorMessageMissing,
       personalData:
-        firstName === "" || lastName === "" || location === "" || stream === ""
-          ? "Please provide your personal data."
+        location === "" || stream === ""
+          ? "Please provide your location and stream."
           : "",
       experiences:
         experiencesWithouIDs.length < minNumberExperiences
@@ -269,13 +253,10 @@ const SummaryPage = () => {
           : "",
     }));
 
+    // scroll to location if input is missing
     if (
       personalDataElementRef &&
-      (firstName === "" ||
-        lastName === "" ||
-        location === "" ||
-        stream === "" ||
-        (profilePictureBase64WithouIDs === null && location === "GERMANY"))
+      (location === "" || stream === "")
     ) {
       personalDataElementRef.current.scrollIntoView({
         behavior: "smooth",
@@ -314,13 +295,18 @@ const SummaryPage = () => {
       return;
     }
 
+  };
+
+  // handle Generation only CV_____________________________________________________________________
+  const generateCV = (event, format) => {
+    event.preventDefault();
+
+    checkForValidInputs(event);
+
     // make post request to backend, if all neccessary data is provided
     if (
-      firstName !== "" &&
-      lastName !== "" &&
       location !== "" &&
       stream !== "" &&
-      (profilePictureBase64WithouIDs || (profilePictureBase64WithouIDs === null && location !== "GERMANY")) &&
       experiences.length >= minNumberExperiences &&
       educations.length >= minNumberEducations &&
       skills.length >= minNumberCompetences &&
@@ -328,24 +314,21 @@ const SummaryPage = () => {
       languages.length >= minNumberLanguages &&
       interests.length >= minNumberInterests
     ) {
-      // clear form
-      dispatch(clearExperienceDraft());
-      dispatch(clearEducationDraft());
-      dispatch(setStreamDependentSkills([]));
-      dispatch(setFirsName(""));
-      dispatch(setLastName(""));
-      dispatch(setLocation(""));
-      dispatch(setStream(""));
-      dispatch(setProfilePicture(null));
-      dispatch(setExperience([]));
-      dispatch(setEducation([]));
-      dispatch(setSkill([]));
-      dispatch(setCertificate([]));
-      dispatch(setLanguage([]));
-      dispatch(setInterest([]));
 
+      // request body
+      let CVData = {
+        location: location,
+        stream: stream,
+        experience: experiencesWithouIDs,
+        education: educationsWithouIDs,
+        competence: skillsWithouIDs,
+        certificate: certificatesWithouIDs,
+        language: languagesWithouIDs,
+        interest: interestsWithouIDs,
+      };
+  
       axios
-        .post(apiPath, JSON.stringify(CVData), {
+        .post(apiPathGenerate, JSON.stringify(CVData), {
           headers: {
             "Content-Type": "application/json",
           },
@@ -358,207 +341,245 @@ const SummaryPage = () => {
           link.href = window.URL.createObjectURL(blob);
 
           if (format === "Word") {
-            link.download = `CV_${firstName}_${lastName}_${stream.toLowerCase()}_${location.toLowerCase()}.docx`;
+            link.download = `CV_FirstName_LastName_${stream.toLowerCase()}_${location.toLowerCase()}.docx`;
           } else if (format === "PDF") {
-            link.download = `CV_${firstName}_${lastName}_${stream.toLowerCase()}_${location.toLowerCase()}.pdf`;
+            link.download = `CV_FirstName_LastName_${stream.toLowerCase()}_${location.toLowerCase()}.pdf`;
           }
 
           link.click();
-          navigate("/");
+          toast.info(`Generated ${format} file`, {
+            position: toast.POSITION.TOP_CENTER,
+            autoClose: 2000,
+            hideProgressBar: true,
+            style: { background: 'lightgreen' }
+          });
         })
         .catch((error) => {
           console.error("Error generating file", error);
         });
-    }
+      };
   };
 
+
+  // handle Save only CV___________________________________________________________________________
   const saveCV = (event) => {
     event.preventDefault();
-    const CVData = {
-      user,
-      firstName,
-      lastName,
-      location,
-      stream,
-      profilePicture: profilePictureBase64WithouIDs,
-      experience: experiencesWithouIDs,
-      education: educationsWithouIDs,
-      competence: skillsWithouIDs,
-      certificate: certificatesWithouIDs,
-      language: languagesWithouIDs,
-      interest: interestsWithouIDs,
-    };
 
-    axios
-      .post(apiPath, JSON.stringify(CVData), {
-        headers: {
-          "Content-Type": "application/json",
-        },
-        responseType: "blob",
-      })
-      .then((response) => {
-        console.log("CV saved successfully");
-        navigate("/");
-      })
-      .catch((error) => {
-        console.error("CV could not be saved to the database", error);
-      });
+    checkForValidInputs(event);
+
+    // make post request to /save endpoint, if all neccessary data is provided
+    if (
+      location !== "" &&
+      stream !== "" &&
+      experiences.length >= minNumberExperiences &&
+      educations.length >= minNumberEducations &&
+      skills.length >= minNumberCompetences &&
+      certificates.length >= minNumberCertifcates &&
+      languages.length >= minNumberLanguages &&
+      interests.length >= minNumberInterests
+    ) {
+      // clear form
+      dispatch(clearExperienceDraft());
+      dispatch(clearEducationDraft());
+      dispatch(setStreamDependentSkills([]));
+      dispatch(setLocation(""));
+      dispatch(setStream(""));
+      dispatch(setProfilePicture(null));
+      dispatch(setExperience([]));
+      dispatch(setEducation([]));
+      dispatch(setSkill([]));
+      dispatch(setCertificate([]));
+      dispatch(setLanguage([]));
+      dispatch(setInterest([]));
+
+
+      const CVData = {
+        location,
+        stream,
+        experiences: experiencesWithouIDs,
+        educations: educationsWithouIDs,
+        competences: skillsWithouIDs,
+        certificates: certificatesWithouIDs,
+        languages: languagesWithouIDs,
+        interests: interestsWithouIDs,
+      };
+
+      axios
+        .post(apiPathSave, JSON.stringify(CVData), {
+          headers: {
+            "Content-Type": "application/json"
+          }
+        })
+        .then((response) => {
+          toast.info("Saved CV", {
+            position: toast.POSITION.TOP_CENTER,
+            autoClose: 2000,
+            hideProgressBar: true,
+            style: { background: 'lightgreen' }
+          });
+          navigate("/");
+        })
+        .catch((error) => {
+          console.error("CV could not be saved to the database", error);
+        });
+    };
   };
 
+
+
+
   return (
-    <div className="container col-xl-10 col-xxl-8 px-4 py-5 skill-container">
-      <div className="h-100 p-5 mb-4 bg-body rounded-3 col-skills">
-        {/*____________________ Personal Information ____________________*/}
-        <div
-          ref={personalDataElementRef}
-          className="mb-5"
-        >
+    <div>
+      {/*____________________ Personal Information ____________________*/}
+      <div
+        ref={personalDataElementRef}
+        className="h-100 p-5 mb-4 bg-body rounded-3"
+      >
+        <div className="hint-info">
+          <H2TitleWithLinkAtom
+            text="Personal Information"
+            address="/personal-info"
+            id="personalInfoLink"
+          />
+        </div>
+        <div>
+          { <PersonalInfoCardComponent /> }
+        </div>
+        {errorMessageMissing.personalData && (
+          <p className="error-message">{errorMessageMissing.personalData}</p>
+        )}
+      </div>
+
+      {/*_________________________ Experience _________________________*/}
+      <div
+        ref={experienceDataElementRef}
+        className="h-100 p-5 mb-4 bg-body rounded-3"
+      >
+        <div className="hint-info">
+          <H2TitleWithLinkAtom text="Experience" address="/experience" id="experienceLink" />
+        </div>
+        <div>
+          {experiences.map((experience) => (
+            <div className="single-card-container">
+              <ExperienceCardComponent data={experience} />
+            </div>
+          ))}
+        </div>
+        {errorMessageMissing.experiences && (
+          <p className="error-message">{errorMessageMissing.experiences}</p>
+        )}
+      </div>
+
+      {/*_________________________ Education __________________________*/}
+      <div
+        ref={educationDataElementRef}
+        className="h-100 p-5 mb-4 bg-body rounded-3"
+      >
+        <div className="hint-info">
+          <H2TitleWithLinkAtom text="Education" address="/education" id="educationLink" />
+        </div>
+        <div>
+          {educations.map((education) => (
+            <div className="single-card-container">
+              <EducationCardComponent data={education} />
+            </div>
+          ))}
+        </div>
+        {errorMessageMissing.educations && (
+          <p className="error-message">{errorMessageMissing.educations}</p>
+        )}
+      </div>
+
+      <div ref={skillsDataElementRef} className="skills-container">
+        {/*___________________________ Skills ___________________________*/}
+        <div className="h-100 p-5 mb-4 bg-body rounded-3 col-skills">
           <div className="hint-info">
             <H2TitleWithLinkAtom
-              text="Personal Information"
-              address="/personal-info"
-              id="personalInfoLink"
+              text="Competences"
+              address="/skills/competence"
+              id="skillsCompetencesLink"
             />
           </div>
           <div>
-            {firstName !== "" && (
-              <PersonalInfoCardComponent />
+            {(skills.length > 0 || streamDependentSkills.length > 0) && (
+              <SkillCardComponent
+                data={skills}
+                streamSkills={streamDependentSkills}
+              />
             )}
           </div>
-          {errorMessageMissing.personalData && (
-            <p className="error-message">{errorMessageMissing.personalData}</p>
+          {errorMessageMissing.skills && (
+            <p className="error-message">{errorMessageMissing.skills}</p>
           )}
         </div>
 
-        {/*_________________________ Experience _________________________*/}
-        <div
-          ref={experienceDataElementRef}
-          className="mb-5"
-        >
+        {/*________________________ Certificates ________________________*/}
+        <div className="h-100 p-5 mb-4 bg-body rounded-3">
           <div className="hint-info">
-            <H2TitleWithLinkAtom text="Experience" address="/experience" id="experienceLink" />
+            <H2TitleWithLinkAtom
+              text="Certificates"
+              address="/skills/certificate"
+              id="skillsCertificatesLink"
+            />
           </div>
           <div>
-            {experiences.map((experience) => (
-              <div className="single-card-container">
-                <ExperienceCardComponent data={experience} />
-              </div>
-            ))}
+            {certificates.length > 0 && (
+              <CertificateCardComponent data={certificates} />
+            )}
           </div>
-          {errorMessageMissing.experiences && (
-            <p className="error-message">{errorMessageMissing.experiences}</p>
+          {errorMessageMissing.certificates && (
+            <p className="error-message">{errorMessageMissing.certificates}</p>
           )}
         </div>
 
-        {/*_________________________ Education __________________________*/}
-        <div
-          ref={educationDataElementRef}
-          className="mb-5"
-        >
+        {/*_________________________ Languages __________________________*/}
+        <div className="h-100 p-5 mb-4 bg-body rounded-3">
           <div className="hint-info">
-            <H2TitleWithLinkAtom text="Education" address="/education" id="educationLink" />
+            <H2TitleWithLinkAtom text="Languages" address="/skills/language" id="skillsLanguagesLink" />
           </div>
           <div>
-            {educations.map((education) => (
-              <div className="single-card-container">
-                <EducationCardComponent data={education} />
-              </div>
-            ))}
+            {languages.length > 0 && <LanguageCardComponent data={languages} />}
           </div>
-          {errorMessageMissing.educations && (
-            <p className="error-message">{errorMessageMissing.educations}</p>
+          {errorMessageMissing.languages && (
+            <p className="error-message">{errorMessageMissing.languages}</p>
           )}
         </div>
 
-        <div ref={skillsDataElementRef} className="skills-container">
-          {/*___________________________ Skills ___________________________*/}
-          <div className="h-100 p-5 mb-4 bg-body rounded-3 col-skills">
-            <div className="hint-info">
-              <H2TitleWithLinkAtom
-                text="Competences"
-                address="/skills/competence"
-                id="skillsCompetencesLink"
-              />
-            </div>
-            <div>
-              {(skills.length > 0 || streamDependentSkills.length > 0) && (
-                <SkillCardComponent
-                  data={skills}
-                  streamSkills={streamDependentSkills}
-                />
-              )}
-            </div>
-            {errorMessageMissing.skills && (
-              <p className="error-message">{errorMessageMissing.skills}</p>
-            )}
+        {/*_________________________ Interests __________________________*/}
+        <div className="h-100 p-5 mb-4 bg-body rounded-3">
+          <div className="hint-info">
+            <H2TitleWithLinkAtom text="Interests" address="/skills/interest" id="skillsInterestsLink" />
           </div>
-
-          {/*________________________ Certificates ________________________*/}
-          <div className="h-100 p-5 mb-4 bg-body rounded-3">
-            <div className="hint-info">
-              <H2TitleWithLinkAtom
-                text="Certificates"
-                address="/skills/certificate"
-                id="skillsCertificatesLink"
-              />
-            </div>
-            <div>
-              {certificates.length > 0 && (
-                <CertificateCardComponent data={certificates} />
-              )}
-            </div>
-            {errorMessageMissing.certificates && (
-              <p className="error-message">{errorMessageMissing.certificates}</p>
-            )}
+          <div>
+            {interests.length > 0 && <InterestCardComponent data={interests} />}
           </div>
-
-          {/*_________________________ Languages __________________________*/}
-          <div className="h-100 p-5 mb-4 bg-body rounded-3">
-            <div className="hint-info">
-              <H2TitleWithLinkAtom text="Languages" address="/skills/language" id="skillsLanguagesLink" />
-            </div>
-            <div>
-              {languages.length > 0 && <LanguageCardComponent data={languages} />}
-            </div>
-            {errorMessageMissing.languages && (
-              <p className="error-message">{errorMessageMissing.languages}</p>
-            )}
-          </div>
-
-          {/*_________________________ Interests __________________________*/}
-          <div className="h-100 p-5 mb-4 bg-body rounded-3">
-            <div className="hint-info">
-              <H2TitleWithLinkAtom text="Interests" address="/skills/interest" id="skillsInterestsLink" />
-            </div>
-            <div>
-              {interests.length > 0 && <InterestCardComponent data={interests} />}
-            </div>
-            {errorMessageMissing.interests && (
-              <p className="error-message">{errorMessageMissing.interests}</p>
-            )}
-          </div>
+          {errorMessageMissing.interests && (
+            <p className="error-message">{errorMessageMissing.interests}</p>
+          )}
         </div>
+      </div>
 
-        {/*__________________________ Submit ____________________________*/}
-        <div className="d-grid gap-2 " id="generate-cv-button-container">
-          <ButtonAtom
-            id="save-cv-button"
-            textOnButton="Save"
-            onClick={saveCV}
-            look="btn btn-primary col-8 m-auto"
-          />
+      {/*__________________________ Submit ____________________________*/}
+      <div id="generate-cv-button-container">
+        <ButtonAtom
+          id="save-cv-button"
+          textOnButton="Save"
+          onClick={saveCV}
+          look="btn btn-primary"
+        />
 
-          {/* Dropdown button for Word/PDF */}
-          <DropdownButton
-            id="generate-cv-button"
-            title="Generate CV"
-          >
-            <Dropdown.Item onClick={handleFormatChange("Word")} id="generateWord">
-              Word
-            </Dropdown.Item>
-            <Dropdown.Item onClick={handleFormatChange("PDF")} id="generatePDF">PDF</Dropdown.Item>
-          </DropdownButton>
-        </div>
+        {/* Dropdown button for Word/PDF */}
+        <DropdownButton
+          id="generate-cv-button"
+          look="btn btn-primary"
+          title="Generate CV"
+          style={{ marginTop: '10px' }}
+        >
+          <Dropdown.Item onClick={handleFormatChange("Word")} id="generateWord">
+            Word
+          </Dropdown.Item>
+          <Dropdown.Item onClick={handleFormatChange("PDF")} id="generatePDF">PDF</Dropdown.Item>
+        </DropdownButton>
       </div>
     </div>
   );

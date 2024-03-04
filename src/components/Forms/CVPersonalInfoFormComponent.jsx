@@ -1,13 +1,9 @@
 import { useState } from "react";
 import { useSelector, useDispatch } from "react-redux/";
 import {
-  setFirsName,
-  setLastName,
   setLocation,
   setStream,
   setProfilePicture,
-  selectFirstName,
-  selectLastName,
   selectLocation,
   selectStream,
   selectProfilePicture,
@@ -63,8 +59,6 @@ const CVPersonalInfoFormComponent = () => {
 
   // error message
   const [errorMessage, setErrorMessage] = useState({
-    firstName: "",
-    lastName: "",
     location: "",
     stream: "",
     profilePicture: null,
@@ -72,8 +66,6 @@ const CVPersonalInfoFormComponent = () => {
 
   // personal data
   const [personalInfoData, setPersonalInfoData] = useState({
-    firstName: useSelector(selectFirstName),
-    lastName: useSelector(selectLastName),
     location: useSelector(selectLocation),
     stream: useSelector(selectStream),
     profilePicture: useSelector(selectProfilePicture),
@@ -123,8 +115,6 @@ const CVPersonalInfoFormComponent = () => {
     // clear local draft object
     setPersonalInfoData((prevPersonalInfoData) => ({
       ...prevPersonalInfoData,
-      firstName: "",
-      lastName: "",
       location: "",
       stream: "",
       profilePicture: null
@@ -139,10 +129,6 @@ const CVPersonalInfoFormComponent = () => {
     // set error message if corresponding field is empty
     setErrorMessage((prevErrorMessage) => ({
       ...prevErrorMessage,
-      firstName:
-        personalInfoData.firstName.trim() === "" ? "Enter first name." : "",
-      lastName:
-        personalInfoData.lastName.trim() === "" ? "Enter last name." : "",
       location:
         personalInfoData.location.trim() === "" ? "Select location." : "",
       stream: personalInfoData.stream.trim() === "" ? "Select stream." : "",
@@ -154,14 +140,10 @@ const CVPersonalInfoFormComponent = () => {
 
     // pass personal data to store
     if (
-      personalInfoData.firstName !== "" &&
-      personalInfoData.lastName !== "" &&
       personalInfoData.location !== "" &&
       personalInfoData.stream !== "" &&
       ((personalInfoData.profilePicture !== null && isPictureMandatory) || (!isPictureMandatory))
     ) {
-      dispatch(setFirsName(personalInfoData.firstName));
-      dispatch(setLastName(personalInfoData.lastName));
       dispatch(setLocation(personalInfoData.location));
       dispatch(setStream(personalInfoData.stream));
       dispatch(setProfilePicture(personalInfoData.profilePicture));
@@ -202,32 +184,6 @@ const CVPersonalInfoFormComponent = () => {
         label="Stream"
         options={["Technical", "Business"]}
         errorMessage={errorMessage.stream}
-      />
-
-      {/* First Name */}
-      <FormInputMolecule
-        id="firstName"
-        onChange={handleInputChange}
-        type="text"
-        name="firstName"
-        placeholder="first name"
-        value={personalInfoData.firstName}
-        label="First Name"
-        errorMessage={errorMessage.firstName}
-        showCharCount={true}
-      />
-
-      {/* Last Name */}
-      <FormInputMolecule
-        id="lastName"
-        onChange={handleInputChange}
-        type="text"
-        name="lastName"
-        placeholder="last name"
-        value={personalInfoData.lastName}
-        label="Last Name"
-        errorMessage={errorMessage.lastName}
-        showCharCount={true}
       />
 
       {/* Profile Picture */}

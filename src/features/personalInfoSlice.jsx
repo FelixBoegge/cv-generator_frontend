@@ -12,19 +12,11 @@ import { createSlice } from "@reduxjs/toolkit";
 export const personalInfoSlice = createSlice({
   name: "personalInfo",
   initialState: {
-    firstName: "",
-    lastName: "",
     location: "",
     stream: "",
     profilePicture: null,
   },
   reducers: {
-    setFirsName: (state, action) => {
-      state.firstName = action.payload;
-    },
-    setLastName: (state, action) => {
-      state.lastName = action.payload;
-    },
     setLocation: (state, action) => {
       state.location = action.payload;
     },
@@ -37,8 +29,6 @@ export const personalInfoSlice = createSlice({
       state.profilePicture = action.payload;
     },
     clearPersonalData: (state) => {
-      state.firstName = "";
-      state.lastName = "";
       state.location = "";
       state.stream = "";
       state.profilePicture = null;
@@ -48,16 +38,12 @@ export const personalInfoSlice = createSlice({
 });
 
 export const {
-  setFirsName,
-  setLastName,
   setLocation,
   setStream,
   setProfilePicture,
   clearPersonalData
 } = personalInfoSlice.actions;
 
-export const selectFirstName = (state) => state.personalInfo.firstName;
-export const selectLastName = (state) => state.personalInfo.lastName;
 export const selectLocation = (state) => state.personalInfo.location;
 export const selectStream = (state) => state.personalInfo.stream;
 export const selectProfilePicture = (state) => state.personalInfo.profilePicture;

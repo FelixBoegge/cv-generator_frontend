@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 import "../../styles/NavSidebar.css";
 
-import { selectFirstName, selectLastName, selectLocation, selectStream, selectProfilePicture } from "../../features/personalInfoSlice";
+import { selectLocation, selectStream, selectProfilePicture } from "../../features/personalInfoSlice";
 import { selectExperience } from "../../features/experienceSlice";
 import { selectEducation } from "../../features/educationSlice";
 import { selectSkill } from "../../features/skillSlice";
@@ -46,8 +46,6 @@ const NavSidebar = () => {
   const location = useSelector(selectLocation);
   const profilePicture = useSelector(selectProfilePicture);
 
-  const hasFirstName = useSelector(selectFirstName).length > 0;
-  const hasLastName = useSelector(selectLastName).length > 0;
   const hasLocation = useSelector(selectLocation).length > 0;
   const hasStream = useSelector(selectStream).length > 0;
   const hasProfilePicture = (location.toLowerCase() === 'germany') ? (profilePicture !== null) : true;
@@ -72,7 +70,7 @@ const NavSidebar = () => {
           Personal Information
           <FontAwesomeIcon
             icon={faSquareCheck}
-            style={{ color: hasFirstName && hasLastName && hasLocation && hasStream && hasProfilePicture ? 'green' : '' }}
+            style={{ color: hasLocation && hasStream && hasProfilePicture ? 'green' : '' }}
           />
         </div>
       </Link>
@@ -114,8 +112,6 @@ const NavSidebar = () => {
             icon={faSquareCheck}
             style={{
               color:
-                hasFirstName &&
-                  hasLastName &&
                   hasLocation &&
                   hasStream &&
                   hasProfilePicture &&
