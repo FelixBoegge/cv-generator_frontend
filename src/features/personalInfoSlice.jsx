@@ -13,8 +13,7 @@ export const personalInfoSlice = createSlice({
   name: "personalInfo",
   initialState: {
     location: "",
-    stream: "",
-    profilePicture: null,
+    stream: ""
   },
   reducers: {
     setLocation: (state, action) => {
@@ -23,15 +22,9 @@ export const personalInfoSlice = createSlice({
     setStream: (state, action) => {
       state.stream = action.payload;
     },
-    setProfilePicture: (state, action) => {
-      // Here you can update the state depending on the response from the backend
-      // e.g. assign the ID of the saved image to the state.
-      state.profilePicture = action.payload;
-    },
     clearPersonalData: (state) => {
       state.location = "";
-      state.stream = "";
-      state.profilePicture = null;
+      state.stream = ""
     }
 
   }
@@ -40,12 +33,10 @@ export const personalInfoSlice = createSlice({
 export const {
   setLocation,
   setStream,
-  setProfilePicture,
   clearPersonalData
 } = personalInfoSlice.actions;
 
 export const selectLocation = (state) => state.personalInfo.location;
 export const selectStream = (state) => state.personalInfo.stream;
-export const selectProfilePicture = (state) => state.personalInfo.profilePicture;
 
 export default personalInfoSlice.reducer;

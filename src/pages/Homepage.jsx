@@ -9,7 +9,6 @@ import ButtonAtom from "../components/Atoms/ButtonAtom";
 
 import {
   setLocation,
-  setProfilePicture,
   setStream,
 } from "../features/personalInfoSlice";
 import { setExperience } from "../features/experienceSlice";
@@ -21,6 +20,10 @@ import { setInterest } from "../features/interestSlice";
 import { clearExperienceDraft } from "../features/experienceDraftSlice";
 import { clearEducationDraft } from "../features/educationDraftSlice";
 import { setStreamDependentSkills } from "../features/streamSkillSlice";
+import { selectIsLoggedIn, selectUserData, setFirstName, setUserData } from "../features/userSlice";
+import Cookies from "js-cookie";
+import { selectLoadedCvs, setLoadedCvs } from "../features/loadedCvsSlice";
+import { isLabelWithInternallyDisabledControl } from "@testing-library/user-event/dist/utils";
 
 /**
  * Homepage
@@ -46,33 +49,91 @@ const Homepage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const apiPathGetCVs = "http://localhost:8088/api/v1/cv-template/your-cvs";
+  const yourUserInfoPath = "http://localhost:8088/api/v1/user/you";
+  const yourCvsPath = "http://localhost:8088/api/v1/cv-template/your-cvs";
 
-  const [yourCVs, setYourCVs] = useState([]);
+  const [isLoggedIn, setIsLoggedIn] = useState(useSelector(selectIsLoggedIn));
+  const [userData, setUserData] = useState(useSelector(selectUserData));
+  const [yourCVs, setYourCVs] = useState(useSelector(selectLoadedCvs));
 
 
-  useEffect(() => {
-    axios.get("http://localhost:8088/api/v1/cv-template", {
-      headers: {
-        'Content-Type': 'application/json'
-      },
-    })
-      .then((response) => setYourCVs(response.data))
-      .catch((error) => console.error("CVs could not be retrieved.", error));
-    /* if (accessToken === "" || accessToken === null) {
-      navigate("/login");
-      console.log("redirected to login page");
+  /* useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const userInfoResponse = await axios.get(yourUserInfoPath, {
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${Cookies.get('jwt')}`
+          },
+        });
+  
+        dispatch(setIsLoggedIn(true));
+        dispatch(setUserData(userInfoResponse.data));
+        
+        console.log("User Data was set");
+  
+        const yourCVsResponse = await axios.get(yourCvsPath, {
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${Cookies.get('jwt')}`
+          },
+        });
+  
+        setYourCVs(yourCVsResponse.data);
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+    };
+  
+    if (isLoggedIn === true) {
+      fetchData();
     } else {
-      axios.get(apiPathGetCVs, {
-        headers: {
-          'Authorization': `Bearer ${accessToken}`,
-          'Content-Type': 'application/json'
-        },
-      })
-      .then((response) => setYourCVs(response.data))
-      .catch((error) => console.error("CVs could not be retrieved.", error));
-    }; */
-  }, []);
+      navigate("/login");
+    }
+  }, [isLoggedIn]); */
+
+  // retrieve user's CVs
+  useEffect(() => {
+    if (isLoggedIn === true) {
+      axios
+        .get(yourCvsPath, {
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${Cookies.get('jwt')}`
+          },
+        })
+        .then((response) => {
+          dispatch(setLoadedCvs(response.data));
+          setYourCVs(response.data);
+        })
+        .catch((error) => console.error("CVs could not be retrieved.", error));
+    } else {
+      navigate("/login");
+    }
+  }, [isLoggedIn]);
+
+  // retrieve user's data
+  useEffect(() => {
+    if (isLoggedIn === true) {
+      axios
+        .get(yourUserInfoPath, {
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${Cookies.get('jwt')}`
+          },
+        })
+        .then((response) => {
+          dispatch(setIsLoggedIn(true));
+          dispatch(setUserData(response.data));
+          setUserData(response.data);
+        })
+        .catch((error) => console.error("User Info could not be retrieved", error));
+    } else {
+      navigate("/");
+    }
+  }, [isLoggedIn]);
+
+  
 
 
   const ClickNewCV = (event) => {
@@ -84,7 +145,6 @@ const Homepage = () => {
     dispatch(setStreamDependentSkills([]));
     dispatch(setLocation(""));
     dispatch(setStream(""));
-    dispatch(setProfilePicture(null));
     dispatch(setExperience([]));
     dispatch(setEducation([]));
     dispatch(setSkill([]));

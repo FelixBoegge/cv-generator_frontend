@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 
 import {
   selectLocation,
-  selectProfilePicture,
   selectStream,
   clearPersonalData,
 } from "../../features/personalInfoSlice";
@@ -33,7 +32,6 @@ import "../../styles/Card.css";
 const PersonalInfoCardComponent = () => {
   const location = useSelector(selectLocation);
   const stream = useSelector(selectStream);
-  const profilePicture = useSelector(selectProfilePicture);
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -64,7 +62,7 @@ const PersonalInfoCardComponent = () => {
 
         <div className="col-img">
           {/* Display the image instead of Base64 itself */}
-          <div>
+          {/* <div>
             {profilePicture && (
               <img
                 src={`data:image/png;base64,${profilePicture.base64}`}
@@ -77,7 +75,7 @@ const PersonalInfoCardComponent = () => {
                 }}
               />
             )}
-          </div>
+          </div> */}
         </div>
       </div>
     </div>
