@@ -35,7 +35,6 @@ import { selectStreamDependentSkills } from "../features/streamSkillSlice";
 
 import {
   setLocation,
-  setProfilePicture,
   setStream,
 } from "../features/personalInfoSlice";
 import { setExperience } from "../features/experienceSlice";
@@ -55,6 +54,7 @@ import {
   selectMinInterest,
   selectMinLanguage,
 } from "../features/minMaxNumberInputSlice";
+import Cookies from "js-cookie";
 
 /**
  * SummaryPage Component
@@ -118,7 +118,6 @@ const SummaryPage = () => {
   // fetch data from store
   const location = useSelector(selectLocation);
   const stream = useSelector(selectStream);
-  const profilePictureBase64 = useSelector(selectProfilePicture);
 
   const experiences = useSelector(selectExperience);
   const educations = useSelector(selectEducation);
@@ -143,7 +142,6 @@ const SummaryPage = () => {
   const certificatesWithouIDs = [];
   const languagesWithouIDs = [];
   const interestsWithouIDs = [];
-  const profilePictureBase64WithouIDs = (profilePictureBase64 ? { base64: profilePictureBase64.base64, type: profilePictureBase64.type } : null);
 
   // remove IDs from all experiences
   useSelector(selectExperience).forEach((element) => {
@@ -215,10 +213,10 @@ const SummaryPage = () => {
   const checkForValidInputs = (event) => {
     event.preventDefault();
 
-    // adding up skills given by the stream and the submitted skills
+    /* // adding up skills given by the stream and the submitted skills
     const streamSkills = streamDependentSkills.map((skill) => ({
       competenceName: skill
-    }));
+    })); */
 
     // set error messages, if data is not provided
     setErrorMessageMissing((prevErrorMessageMissing) => ({
@@ -331,6 +329,7 @@ const SummaryPage = () => {
         .post(apiPathGenerate, JSON.stringify(CVData), {
           headers: {
             "Content-Type": "application/json",
+            "Authorization": `Bearer ${Cookies.get('jwt')}`
           },
           params: { format },
           responseType: "blob",
@@ -384,7 +383,6 @@ const SummaryPage = () => {
       dispatch(setStreamDependentSkills([]));
       dispatch(setLocation(""));
       dispatch(setStream(""));
-      dispatch(setProfilePicture(null));
       dispatch(setExperience([]));
       dispatch(setEducation([]));
       dispatch(setSkill([]));
@@ -394,8 +392,8 @@ const SummaryPage = () => {
 
 
       const CVData = {
-        location,
-        stream,
+        location: location,
+        stream: stream,
         experiences: experiencesWithouIDs,
         educations: educationsWithouIDs,
         competences: skillsWithouIDs,
@@ -407,7 +405,8 @@ const SummaryPage = () => {
       axios
         .post(apiPathSave, JSON.stringify(CVData), {
           headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${Cookies.get('jwt')}`
           }
         })
         .then((response) => {

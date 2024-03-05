@@ -62,41 +62,38 @@ import axios from "axios";
  */
 const CVPersonalInfoFormComponent = () => {
 
-  const apiPathStreamSpecifics = "http://localhost:8088/api/v1/stream";
+  const locationPath = "http://localhost:8088/api/v1/location";
+  const streamPath = "http://localhost:8088/api/v1/stream";
+
   const dispatch = useDispatch();
 
-  // possible locations from database
+  // options for location and stream from database
   const [locationOptions, setLocationOptions] = useState([]);
-
-  // possible streams from database
   const [streamOptions, setStreamOptions] = useState([]);
 
   // error message
   const [errorMessage, setErrorMessage] = useState({
     location: "",
-    stream: "",
-    profilePicture: null,
+    stream: ""
   });
 
   // personal data
-  const [personalInfoData, setPersonalInfoData] = useState({
-    location: useSelector(selectLocation),
-    stream: useSelector(selectStream),
-    profilePicture: useSelector(selectProfilePicture),
-  });
+  const [locationDraft, setLocationDraft] = useState(useSelector(selectLocation));
+  const [streamDraft, setStreamDraft] = useState(useSelector(selectStream));
+
 
   useEffect(() => {
-    axios.get("http://localhost:8088/api/v1/location", {
+    axios.get(locationPath, {
       headers: {
         'Content-Type': 'application/json'
       },
     })
-      .then((response) => setLocationOptions(response.data))
+      .then((response) => setLocationOptions(response.data))   
       .catch((error) => console.error("Possible locations could not be retrieved.", error));
   }, []);
 
   useEffect(() => {
-    axios.get("http://localhost:8088/api/v1/stream", {
+    axios.get(streamPath, {
       headers: {
         'Content-Type': 'application/json'
       },
@@ -105,13 +102,19 @@ const CVPersonalInfoFormComponent = () => {
       .catch((error) => console.error("Possible streams could not be retrieved.", error));
   }, []);
 
+  useEffect(() => {
+    dispatch(setLocation(locationDraft));
+    dispatch(setStream(streamDraft));
+  }, [locationDraft, streamDraft]);
+
+
   // update input changes
   const handleInputChange = (event) => {
-    const { name, value, type } = event.target;
-    setPersonalInfoData({ ...personalInfoData, [name]: value });
+    const { name, value } = event.target;
     setErrorMessage({ ...errorMessage, [name]: "" });
 
-    if (type === "file" && name === "profilePicture") {
+
+    /* if (type === "file" && name === "profilePicture") {
       const file = event.target.files[0];
       const reader = new FileReader();
       reader.onload = async () => {
@@ -121,35 +124,38 @@ const CVPersonalInfoFormComponent = () => {
       };
 
       reader.readAsDataURL(file);
-    };
+    }; */
 
+    // set rules for inputs when location gets selected
     if (name === "location") {
-      const locationDependentProperties = locationOptions.find((option) => option.location === value).dependentProperties;
+      setLocationDraft(value.toLowerCase());
+      const setOfRulesLocation = locationOptions.find((option) => option.locationName === value.toLowerCase());
 
-      dispatch(setMinExperience(locationDependentProperties.minExperience));
-      dispatch(setMaxExperience(locationDependentProperties.maxExperience));
-      dispatch(setMinEducation(locationDependentProperties.minEducation));
-      dispatch(setMaxEducation(locationDependentProperties.maxEducation));
-      dispatch(setMinPositionFeature(locationDependentProperties.minPositionFeature));
-      dispatch(setMaxPositionFeature(locationDependentProperties.maxPositionFeature));
-      dispatch(setMinKeyModule(locationDependentProperties.minKeyModule));
-      dispatch(setMaxKeyModule(locationDependentProperties.maxKeyModule));
-      dispatch(setMinCompetence(locationDependentProperties.minCompetence));
-      dispatch(setMaxCompetence(locationDependentProperties.maxCompetence));
-      dispatch(setMinCertificate(locationDependentProperties.minCertificate));
-      dispatch(setMaxCertificate(locationDependentProperties.maxCertificate));
-      dispatch(setMinLanguage(locationDependentProperties.minLanguage));
-      dispatch(setMaxLanguage(locationDependentProperties.maxLanguage));
-      dispatch(setMinInterest(locationDependentProperties.minInterest));
-      dispatch(setMaxInterest(locationDependentProperties.maxInterest));
-      dispatch(setPictureMandatoriness(locationDependentProperties.pictureMandatory));
+      dispatch(setMinExperience(setOfRulesLocation.minExperience));
+      dispatch(setMaxExperience(setOfRulesLocation.maxExperience));
+      dispatch(setMinEducation(setOfRulesLocation.minEducation));
+      dispatch(setMaxEducation(setOfRulesLocation.maxEducation));
+      dispatch(setMinPositionFeature(setOfRulesLocation.minPositionFeature));
+      dispatch(setMaxPositionFeature(setOfRulesLocation.maxPositionFeature));
+      dispatch(setMinKeyModule(setOfRulesLocation.minKeyModule));
+      dispatch(setMaxKeyModule(setOfRulesLocation.maxKeyModule));
+      dispatch(setMinCompetence(setOfRulesLocation.minCompetence));
+      dispatch(setMaxCompetence(setOfRulesLocation.maxCompetence));
+      dispatch(setMinCertificate(setOfRulesLocation.minCertificate));
+      dispatch(setMaxCertificate(setOfRulesLocation.maxCertificate));
+      dispatch(setMinLanguage(setOfRulesLocation.minLanguage));
+      dispatch(setMaxLanguage(setOfRulesLocation.maxLanguage));
+      dispatch(setMinInterest(setOfRulesLocation.minInterest));
+      dispatch(setMaxInterest(setOfRulesLocation.maxInterest));
+      dispatch(setPictureMandatoriness(setOfRulesLocation.pictureMandatory));
     }
 
     // set stream dependent competences when stream gets selected
     if (name === "stream") {
-      const streamDependentProperties = streamOptions.find((option) => option.stream === value);
+      setStreamDraft(value.toLowerCase());
+      const streamDependentCompetences = streamOptions.find((option) => option.streamName === value.toLowerCase());
 
-      dispatch(setStreamDependentSkills(streamDependentProperties.presetCompetences));
+      dispatch(setStreamDependentSkills(streamDependentCompetences.presetCompetences));
     };
   };
 
@@ -165,12 +171,8 @@ const CVPersonalInfoFormComponent = () => {
     });
 
     // clear local draft object
-    setPersonalInfoData((prevPersonalInfoData) => ({
-      ...prevPersonalInfoData,
-      location: "",
-      stream: "",
-      profilePicture: null
-    }));
+    setLocationDraft("");
+    setStreamDraft("");
   };
 
 
@@ -181,24 +183,14 @@ const CVPersonalInfoFormComponent = () => {
     // set error message if corresponding field is empty
     setErrorMessage((prevErrorMessage) => ({
       ...prevErrorMessage,
-      location:
-        personalInfoData.location.trim() === "" ? "Select location." : "",
-      stream: personalInfoData.stream.trim() === "" ? "Select stream." : "",
-      profilePicture:
-        (personalInfoData.profilePicture === null && personalInfoData.location.trim() === "GERMANY") ? "Add profile picture." : "",
+      location: locationDraft.trim() === "" ? "Select location." : "",
+      stream: streamDraft.trim() === "" ? "Select stream." : ""
     }));
 
-    const isPictureMandatory = personalInfoData.location === "GERMANY" ? true : false;
-
     // pass personal data to store
-    if (
-      personalInfoData.location !== "" &&
-      personalInfoData.stream !== "" &&
-      ((personalInfoData.profilePicture !== null && isPictureMandatory) || (!isPictureMandatory))
-    ) {
-      dispatch(setLocation(personalInfoData.location));
-      dispatch(setStream(personalInfoData.stream));
-      dispatch(setProfilePicture(personalInfoData.profilePicture));
+    if (locationDraft !== "" && streamDraft !== "") {
+      dispatch(setLocation(locationDraft));
+      dispatch(setStream(streamDraft));
 
       toast.info("Added Personal Information", {
         position: toast.POSITION.TOP_CENTER,
@@ -217,13 +209,10 @@ const CVPersonalInfoFormComponent = () => {
       <FormSelectMolecule
         id="location"
         name="location"
-        value={personalInfoData.location}
-        onChange={(e) => {
-          handleInputChange(e);
-          /* handleShowhide(e); */
-        }}
+        value={locationDraft}
+        onChange={handleInputChange}
         label="Location"
-        options={locationOptions.map((location) => location.location)}
+        options={locationOptions.map((location) => location.locationName.charAt(0).toUpperCase() + location.locationName.slice(1))}
         errorMessage={errorMessage.location}
       />
 
@@ -231,18 +220,18 @@ const CVPersonalInfoFormComponent = () => {
       <FormSelectMolecule
         id="stream"
         name="stream"
-        value={personalInfoData.stream}
+        value={streamDraft}
         onChange={handleInputChange}
         label="Stream"
-        options={streamOptions.map((stream) => stream.stream)}
+        options={streamOptions.map((stream) => stream.streamName.charAt(0).toUpperCase() + stream.streamName.slice(1))}
         errorMessage={errorMessage.stream}
       />
 
       {/* Profile Picture */}
-      <ProfilePictureUploader
+      {/* <ProfilePictureUploader
         onProfilePictureChange={handleInputChange}
         errorMessage={errorMessage.profilePicture}
-      />
+      /> */}
 
 
       {/*________________________ Submit Personal data __________________________________*/}
@@ -254,7 +243,11 @@ const CVPersonalInfoFormComponent = () => {
           id="backHomepageButton"
         />
 
-        <ButtonAtom textOnButton="clear form" onClick={handleClearForm} look="btn btn-danger col-lg-3" id="personalDataClearButton"
+        <ButtonAtom
+          textOnButton="clear form"
+          onClick={handleClearForm}
+          look="btn btn-danger col-lg-3"
+          id="personalDataClearButton"
         />
 
         <ButtonAtom

@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 import "../../styles/NavSidebar.css";
 
-import { selectLocation, selectStream, selectProfilePicture } from "../../features/personalInfoSlice";
+import { selectLocation, selectStream } from "../../features/personalInfoSlice";
 import { selectExperience } from "../../features/experienceSlice";
 import { selectEducation } from "../../features/educationSlice";
 import { selectSkill } from "../../features/skillSlice";
@@ -43,12 +43,8 @@ import { selectMinCertificate, selectMinCompetence, selectMinEducation, selectMi
 
 const NavSidebar = () => {
 
-  const location = useSelector(selectLocation);
-  const profilePicture = useSelector(selectProfilePicture);
-
   const hasLocation = useSelector(selectLocation).length > 0;
   const hasStream = useSelector(selectStream).length > 0;
-  const hasProfilePicture = (location.toLowerCase() === 'germany') ? (profilePicture !== null) : true;
   const hasExperiences = useSelector(selectExperience).length >= useSelector(selectMinExperience);
   const hasEducations = useSelector(selectEducation).length >= useSelector(selectMinEducation);
   const hasSkills = useSelector(selectSkill).length >= useSelector(selectMinCompetence);
@@ -70,7 +66,7 @@ const NavSidebar = () => {
           Personal Information
           <FontAwesomeIcon
             icon={faSquareCheck}
-            style={{ color: hasLocation && hasStream && hasProfilePicture ? 'green' : '' }}
+            style={{ color: hasLocation && hasStream ? 'green' : '' }}
           />
         </div>
       </Link>
@@ -114,7 +110,6 @@ const NavSidebar = () => {
               color:
                   hasLocation &&
                   hasStream &&
-                  hasProfilePicture &&
                   hasExperiences &&
                   hasEducations &&
                   hasSkills &&

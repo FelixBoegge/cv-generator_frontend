@@ -75,7 +75,7 @@ const CVCard = (props) => {
     <div>
       <Link id={"savedCV" + props.data.id} to="/summary" className="cv-link" onClick={handleClickSelectCV}>
         <span>
-          {props.data.stream.toLowerCase()}_{props.data.location.toLowerCase()}
+          {props.data.stream && props.data.stream.toLowerCase()}_{props.data.location && props.data.location.toLowerCase()}
         </span>
       </Link>
     </div >

@@ -1,4 +1,5 @@
-import { configureStore } from '@reduxjs/toolkit';
+import thunk from "redux-thunk";
+import { configureStore, applyMiddleware } from '@reduxjs/toolkit';
 
 import personalInfoReducer from "../features/personalInfoSlice";
 import experienceReducer from "../features/experienceSlice";
@@ -13,11 +14,12 @@ import interestReducer from "../features/interestSlice";
 import idCounterReducer from "../features/idCounterSlice";
 import minMaxNumberInputReducer from '../features/minMaxNumberInputSlice';
 import userReducer from '../features/userSlice';
+import loadedCvsReducer from "../features/loadedCvsSlice";
 
 
 //this is our REDUX STORE - we create it using configureStore()
 // we need to pass reducer as argument
-export default configureStore({
+const store = configureStore({
         reducer: {
                 personalInfo: personalInfoReducer,
                 experience: experienceReducer,
@@ -31,6 +33,10 @@ export default configureStore({
                 interest: interestReducer,
                 idCounter: idCounterReducer,
                 minMaxNumberInput: minMaxNumberInputReducer,
-                user: userReducer
-        }
+                user: userReducer,
+                loadedCvs: loadedCvsReducer
+        },
+        middleware: [thunk]
 });
+
+export default store;

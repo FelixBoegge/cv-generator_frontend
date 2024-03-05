@@ -5,7 +5,7 @@ import { toast } from "react-toastify";
 import { useNavigate } from 'react-router-dom';
 import Cookies from 'js-cookie';
 import { useDispatch, useSelector } from 'react-redux';
-import { selectFirstName, selectLastName, setFirstName, setLastName, setUser } from '../features/userSlice';
+import { setFirstName, setLastName, setEmail, setRole, setIsLoggedIn } from '../features/userSlice';
 import { setProfilePicture } from '../features/personalInfoSlice';
 
 
@@ -19,54 +19,16 @@ import { setProfilePicture } from '../features/personalInfoSlice';
 const LoginPage = () => {
   
   const loginPath = "http://localhost:8088/api/v1/auth/login";
-  const yourUserInfoPath = "http://localhost:8088/api/v1/user/you";
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
-  const setUserInfo = (data) => {
-    dispatch(setFirstName(data.firstName));
-    dispatch(setLastName(data.lastName));
-    dispatch(setEmail(data.email));
-    dispatch(setProfilePicture(data.profilePicture));
-  };
-
-
-  const retrieveUserData = (event) => {
-    //event.preventDefault();
-
-    console.log("############ JWT to be used to retrieve userdata is: " + Cookies.get('jwt'));
-    //axios.withCredentials = true;
-    axios
-    .get(
-      yourUserInfoPath,
-      {
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${Cookies.get('jwt')}`
-        }
-      })
-    .then(response => {
-      setUserInfo(response.data)
-
-      toast.info(`You got logged in as ${response.data.firstName} ${response.data.lastName}`, {
-        position: toast.POSITION.TOP_CENTER,
-        autoClose: 3000,
-        hideProgressBar: true,
-        style: { background: 'lightgreen' }
-      });
-    })
-    .catch(error => console.error(error));
-  }
-
 
   const handleLogin = (event) => {
     event.preventDefault();
     
-  //######################################################################
-  // in progress
     const credentials = {
       email: email,
       password: password
@@ -81,9 +43,16 @@ const LoginPage = () => {
             "Content-Type": "application/json",
           }})
       .then(response => {
-        console.log("################## jwt gets set to " + response.data.accessToken)
         Cookies.set('jwt', response.data.accessToken, { expires: 1, secure: true });
-        retrieveUserData();
+        dispatch(setIsLoggedIn(true));
+
+        toast.info("You got logged in", {
+          position: toast.POSITION.TOP_CENTER,
+          autoClose: 3000,
+          hideProgressBar: true,
+          style: { background: 'lightgreen' }
+        });
+
         navigate("/");
       })  
       .catch((error) => {
