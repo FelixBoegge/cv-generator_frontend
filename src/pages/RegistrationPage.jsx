@@ -65,6 +65,25 @@ const RegistrationPage = () => {
     });
 };
 
+const [passwordRequirementsMet, setPasswordRequirementsMet] = useState(false);
+
+const handlePasswordChange = (e) => {
+  const newPassword = e.target.value;
+
+  // Password requirements: min 8 characters, min 1 small letter, 1 big letter, and 1 number
+  const meetsRequirements =
+    newPassword.length >= 8 &&
+    /[a-z]/.test(newPassword) && // At least 1 small letter
+    /[A-Z]/.test(newPassword) && // At least 1 big letter
+    /\d/.test(newPassword);      // At least 1 number
+
+  setPasswordRequirementsMet(meetsRequirements);
+  setPassword(newPassword);
+};
+
+
+
+
   return (
     <Container>
       <Row className="justify-content-md-center">
@@ -104,10 +123,15 @@ const RegistrationPage = () => {
               <Form.Label>Password</Form.Label>
               <Form.Control
                 type="password"
-                placeholder="Password"
+                placeholder="Password (8 characters, 1 small letter, 1 big letter, 1 number)"
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
+                onChange={handlePasswordChange}
+                />
+                {(!passwordRequirementsMet && password !== '') && (
+                  <Form.Text style={{ color: 'red' }}>
+                   required: 8 characters, 1 small letter, 1 big letter, 1 number.
+                  </Form.Text>
+                )}
             </Form.Group>
 
             <Form.Group controlId="formBasicConfirmPassword" style={{ marginBottom: '20px' }}>
@@ -118,6 +142,12 @@ const RegistrationPage = () => {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
               />
+                {(password !== confirmPassword && confirmPassword !== '') && (
+                    <Form.Text style={{ color: 'red' }}>
+                      Passwords do not match.
+                    </Form.Text>
+                  )}
+
             </Form.Group>
 
             <Button variant="primary" type="submit">
