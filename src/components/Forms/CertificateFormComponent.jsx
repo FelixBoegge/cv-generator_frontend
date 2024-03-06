@@ -7,7 +7,7 @@ import { incrementCertificateIdCounter, selectIdCounter } from "../../features/i
 
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { selectMaxCertificate } from "../../features/minMaxNumberInputSlice";
+import { selectInputRules } from "../../features/inputRulesSlice";
 
 /**
  * CertificateFormComponent
@@ -42,7 +42,7 @@ const CertificateFormComponent = () => {
   const [error, setError] = useState("");
   const [errorMaxCertificate, setErrorMaxCertificate] = useState("");
   const numberCertificates = useSelector(selectCertificate).length;
-  const maxNumberCertificates = useSelector(selectMaxCertificate);
+  const maxNumberCertificates = useSelector(selectInputRules).maxCertifcate;
 
 
  /**

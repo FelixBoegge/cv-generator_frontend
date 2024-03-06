@@ -22,7 +22,6 @@ import InterestCardComponent from "../components/Cards/InterestCardComponent";
 
 import {
   selectLocation,
-  selectProfilePicture,
   selectStream,
 } from "../features/personalInfoSlice";
 import { selectExperience } from "../features/experienceSlice";
@@ -47,13 +46,14 @@ import { clearExperienceDraft } from "../features/experienceDraftSlice";
 import { clearEducationDraft } from "../features/educationDraftSlice";
 import { setStreamDependentSkills } from "../features/streamSkillSlice";
 import {
+  selectInputRules,
   selectMinCertificate,
   selectMinCompetence,
   selectMinEducation,
   selectMinExperience,
   selectMinInterest,
   selectMinLanguage,
-} from "../features/minMaxNumberInputSlice";
+} from "../features/inputRulesSlice";
 import Cookies from "js-cookie";
 
 /**
@@ -129,12 +129,12 @@ const SummaryPage = () => {
   const streamDependentSkills = useSelector(selectStreamDependentSkills);
 
   // min number of inputs
-  const minNumberExperiences = useSelector(selectMinExperience);
-  const minNumberEducations = useSelector(selectMinEducation);
-  const minNumberCompetences = useSelector(selectMinCompetence);
-  const minNumberCertifcates = useSelector(selectMinCertificate);
-  const minNumberLanguages = useSelector(selectMinLanguage);
-  const minNumberInterests = useSelector(selectMinInterest);
+  const minNumberExperiences = useSelector(selectInputRules).minExperience;
+  const minNumberEducations = useSelector(selectInputRules).minEducation;
+  const minNumberCompetences = useSelector(selectInputRules).minCompetence;
+  const minNumberCertifcates = useSelector(selectInputRules).minCertificate;
+  const minNumberLanguages = useSelector(selectInputRules).minLanguage;
+  const minNumberInterests = useSelector(selectInputRules).minInterest;
 
   const experiencesWithouIDs = [];
   const educationsWithouIDs = [];
@@ -151,7 +151,7 @@ const SummaryPage = () => {
       companyPlace: element.companyPlace,
       startDate: element.startDate,
       endDate: element.endDate,
-      positionsFeatures: element.positionsFeatures,
+      positionFeatures: element.positionFeatures,
     };
     experiencesWithouIDs.push(experienceTmp);
   });

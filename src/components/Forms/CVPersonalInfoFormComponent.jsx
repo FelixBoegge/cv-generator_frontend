@@ -3,19 +3,16 @@ import { useSelector, useDispatch } from "react-redux/";
 import {
   setLocation,
   setStream,
-  setProfilePicture,
   selectLocation,
-  selectStream,
-  selectProfilePicture,
+  selectStream
 } from "../../features/personalInfoSlice";
 
 import {
-  setMaxCertificate, setMaxCompetence, setMaxEducation, setMaxExperience, setMaxInterest,
+  setInputRules,
+  /* setMaxCertificate, setMaxCompetence, setMaxEducation, setMaxExperience, setMaxInterest,
   setMaxKeyModule, setMaxLanguage, setMaxPositionFeature, setMinCertificate, setMinCompetence,
-  setMinEducation, setMinExperience, setMinInterest, setMinKeyModule, setMinLanguage, setMinPositionFeature, setPictureMandatoriness
-} from "../../features/minMaxNumberInputSlice";
-
-import { selectPictureMandatoriness } from "../../features/minMaxNumberInputSlice";
+  setMinEducation, setMinExperience, setMinInterest, setMinKeyModule, setMinLanguage, setMinPositionFeature, setPictureMandatoriness */
+} from "../../features/inputRulesSlice";
 
 import FormInputMolecule from "../Molecules/FormInputMolecule";
 import ProfilePictureUploader from "../Molecules/ProfilePictureUploader";
@@ -102,18 +99,18 @@ const CVPersonalInfoFormComponent = () => {
       .catch((error) => console.error("Possible streams could not be retrieved.", error));
   }, []);
 
-  useEffect(() => {
-    dispatch(setLocation(locationDraft));
-    dispatch(setStream(streamDraft));
-  }, [locationDraft, streamDraft]);
-
 
   // update input changes
   const handleInputChange = (event) => {
     const { name, value } = event.target;
     setErrorMessage({ ...errorMessage, [name]: "" });
-
-
+    if (name === "location") {
+      setLocationDraft(value);    
+    };
+    if (name === "stream") {
+      setStreamDraft(value);
+    };
+    
     /* if (type === "file" && name === "profilePicture") {
       const file = event.target.files[0];
       const reader = new FileReader();
@@ -125,38 +122,6 @@ const CVPersonalInfoFormComponent = () => {
 
       reader.readAsDataURL(file);
     }; */
-
-    // set rules for inputs when location gets selected
-    if (name === "location") {
-      setLocationDraft(value.toLowerCase());
-      const setOfRulesLocation = locationOptions.find((option) => option.locationName === value.toLowerCase());
-
-      dispatch(setMinExperience(setOfRulesLocation.minExperience));
-      dispatch(setMaxExperience(setOfRulesLocation.maxExperience));
-      dispatch(setMinEducation(setOfRulesLocation.minEducation));
-      dispatch(setMaxEducation(setOfRulesLocation.maxEducation));
-      dispatch(setMinPositionFeature(setOfRulesLocation.minPositionFeature));
-      dispatch(setMaxPositionFeature(setOfRulesLocation.maxPositionFeature));
-      dispatch(setMinKeyModule(setOfRulesLocation.minKeyModule));
-      dispatch(setMaxKeyModule(setOfRulesLocation.maxKeyModule));
-      dispatch(setMinCompetence(setOfRulesLocation.minCompetence));
-      dispatch(setMaxCompetence(setOfRulesLocation.maxCompetence));
-      dispatch(setMinCertificate(setOfRulesLocation.minCertificate));
-      dispatch(setMaxCertificate(setOfRulesLocation.maxCertificate));
-      dispatch(setMinLanguage(setOfRulesLocation.minLanguage));
-      dispatch(setMaxLanguage(setOfRulesLocation.maxLanguage));
-      dispatch(setMinInterest(setOfRulesLocation.minInterest));
-      dispatch(setMaxInterest(setOfRulesLocation.maxInterest));
-      dispatch(setPictureMandatoriness(setOfRulesLocation.pictureMandatory));
-    }
-
-    // set stream dependent competences when stream gets selected
-    if (name === "stream") {
-      setStreamDraft(value.toLowerCase());
-      const streamDependentCompetences = streamOptions.find((option) => option.streamName === value.toLowerCase());
-
-      dispatch(setStreamDependentSkills(streamDependentCompetences.presetCompetences));
-    };
   };
 
   // clear form
@@ -189,8 +154,17 @@ const CVPersonalInfoFormComponent = () => {
 
     // pass personal data to store
     if (locationDraft !== "" && streamDraft !== "") {
+      // set location and stream
       dispatch(setLocation(locationDraft));
       dispatch(setStream(streamDraft));
+
+      // set rules for inputs when location gets selected
+      const setOfRulesLocation = locationOptions.find((option) => option.locationName === locationDraft.toLowerCase());
+      dispatch(setInputRules(setOfRulesLocation));
+
+      // set stream dependent competences when stream gets selected
+      const streamDependentCompetences = streamOptions.find((option) => option.streamName === streamDraft.toLowerCase());
+      dispatch(setStreamDependentSkills(streamDependentCompetences.presetCompetences));
 
       toast.info("Added Personal Information", {
         position: toast.POSITION.TOP_CENTER,

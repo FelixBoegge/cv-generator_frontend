@@ -8,7 +8,7 @@ import EditButton from "../Atoms/EditButton";
 import { deleteExperience } from "../../features/experienceSlice";
 import {
   setJobTitle, setCompanyName, setCompanyPlace,
-  setEndDate, setStartDate, setPositionsFeatures, setIsOngoing
+  setEndDate, setStartDate, setPositionFeatures, setIsOngoing
 } from "../../features/experienceDraftSlice";
 
 /**
@@ -26,7 +26,7 @@ import {
  * @param {string} props.data.companyPlace - The location (place) of the company.
  * @param {string} props.data.startDate - The start date of the work experience.
  * @param {string} props.data.endDate - The end date of the work experience (or "ongoing" if applicable).
- * @param {Array} props.data.positionsFeatures - An array of position features or key responsibilities during the experience.
+ * @param {Array} props.data.positionFeatures - An array of position features or key responsibilities during the experience.
  * @returns {JSX.Element} - React element
  *
  * @remarks
@@ -70,7 +70,7 @@ const ExperienceCardComponent = (props) => {
       dispatch(setEndDate(props.data.endDate));
     };
 
-    dispatch(setPositionsFeatures(props.data.positionsFeatures));
+    dispatch(setPositionFeatures(props.data.positionFeatures));
 
     dispatch(deleteExperience(props.data.id));
     navigate("/experience");
@@ -91,7 +91,7 @@ const ExperienceCardComponent = (props) => {
       </div>
 
       <ul>
-        {props.data.positionsFeatures.map((feature) => (
+        {props.data.positionFeatures.map((feature) => (
           <li key={feature.id}>
             {feature}
           </li>

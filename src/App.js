@@ -16,11 +16,7 @@ import RegistrationPage from "./pages/RegistrationPage";
 import UserManagementPage from './pages/UserManagementPage';
 import { useEffect } from "react";
 import { useDispatch } from "react-redux";
-import {
-  setMaxCertificate, setMaxCompetence, setMaxEducation, setMaxExperience, setMaxInterest,
-  setMaxKeyModule, setMaxLanguage, setMaxPositionFeature, setMinCertificate, setMinCompetence,
-  setMinEducation, setMinExperience, setMinInterest, setMinKeyModule, setMinLanguage, setMinPositionFeature
-} from "./features/minMaxNumberInputSlice";
+
 
 /**
  * Main App Component

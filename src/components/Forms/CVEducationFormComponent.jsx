@@ -50,8 +50,8 @@ import { faArrowRightLong } from '@fortawesome/free-solid-svg-icons';
 import StartEndDatePicker from "../Molecules/StartEndDatePicker";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { selectMaxEducation, selectMaxKeyModule, selectMinKeyModule } from "../../features/minMaxNumberInputSlice";
 import DraftKeyFeatureCardComponent from "../Cards/DraftKeyFeatureCardComponent";
+import { selectInputRules } from "../../features/inputRulesSlice";
 
 
 const CVEducationFormComponent = () => {
@@ -145,9 +145,9 @@ const CVEducationFormComponent = () => {
   const numberEducations = educations ? educations.length : 0;
   const numberDraftKeyModules = draftKeyModules ? draftKeyModules.length : 0;
   const [educationId, setEducationId] = useState(useSelector(selectIdCounter).educationIdCounter);
-  const maxNumberEducations = useSelector(selectMaxEducation);
-  const minNumberKeyModules = useSelector(selectMinKeyModule);
-  const maxNumberKeyModules = useSelector(selectMaxKeyModule);
+  const maxNumberEducations = useSelector(selectInputRules).maxEducation;
+  const minNumberKeyModules = useSelector(selectInputRules).minKeyModule;
+  const maxNumberKeyModules = useSelector(selectInputRules).maxKeyModule;
 
   /**
    * Handles input changes for text inputs (degree, study title, university name, etc.).

@@ -13,6 +13,8 @@ import { setCertificate } from "../../features/certificateSlice";
 import { setLanguage } from "../../features/languageSlice";
 import { setInterest } from "../../features/interestSlice";
 import { setStreamDependentSkills } from "../../features/streamSkillSlice";
+import Cookies from "js-cookie";
+import { setInputRules } from "../../features/inputRulesSlice";
 
 /**
  * CVCard Component
@@ -48,34 +50,55 @@ import { setStreamDependentSkills } from "../../features/streamSkillSlice";
 
 const CVCard = (props) => {
 
-  const apiPathStreamSpecifics = "http://localhost:8088/api/v1/stream-specifics";
+  const apiPathStream = "http://localhost:8088/api/v1/stream";
+  const apiPathLocation = "http://localhost:8088/api/v1/location";
   const dispatch = useDispatch();
 
   const handleClickSelectCV = async () => {
-    const streamKey = props.data.stream === 'TECHNICAL' ? "technical" : "business";
     axios
-      .get(`${apiPathStreamSpecifics}/${streamKey}`)
-      .then((response) => dispatch(setStreamDependentSkills(response.data.presetCompetences)))
-      .catch((error) => console.error("Stream Specifics with " + streamKey + " could not be retrieved.", error));
+      .get(`${apiPathStream}/${props.data.stream}`, {
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${Cookies.get('jwt')}`
+        }
+      })
+      .then((response) => {
+        dispatch(setStreamDependentSkills(response.data.presetCompetences))
+      })
+      .catch((error) => {
+        console.error("Preset competences of " + props.data.stream + " could not be retrieved.", error)
+      });
 
-    let imageUrl = "";
+    axios
+      .get(`${apiPathLocation}/${props.data.location}`, {
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${Cookies.get('jwt')}`
+        }
+      })
+      .then((response) => {
+        dispatch(setInputRules(response.data))
+      })
+      .catch((error) => {
+        console.error("Input rules of '" + props.data.location + "' could not be retrieved", error)
+      });
+
 
     dispatch(setLocation(props.data.location));
     dispatch(setStream(props.data.stream));
-    //dispatch(setProfilePicture(props.data.profilePicture));
-    dispatch(setExperience(props.data.experience));
-    dispatch(setEducation(props.data.education));
-    dispatch(setSkill(props.data.competence));
-    dispatch(setCertificate(props.data.certificate));
-    dispatch(setLanguage(props.data.language));
-    dispatch(setInterest(props.data.interest));
+    dispatch(setExperience(props.data.experiences));
+    dispatch(setEducation(props.data.educations));
+    dispatch(setSkill(props.data.competences));
+    dispatch(setCertificate(props.data.certificates));
+    dispatch(setLanguage(props.data.languages));
+    dispatch(setInterest(props.data.interests));
   };
 
   return (
     <div>
       <Link id={"savedCV" + props.data.id} to="/summary" className="cv-link" onClick={handleClickSelectCV}>
         <span>
-          {props.data.stream && props.data.stream.toLowerCase()}_{props.data.location && props.data.location.toLowerCase()}
+          {props.data.stream.toLowerCase()}_{props.data.location.toLowerCase()}
         </span>
       </Link>
     </div >

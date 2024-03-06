@@ -5,10 +5,10 @@ import { incrementExperienceIdCounter, selectIdCounter } from "../../features/id
 import {
   setJobTitle, setCompanyName, setCompanyPlace,
   setStartDate, setEndDate,
-  addPositionFeature, clearPositionsFeatures,
+  addPositionFeature, clearPositionFeatures,
   selectDraftCompanyName, selectDraftCompanyPlace,
   selectDraftEndDate, selectDraftJobTitle,
-  selectDraftPositionsFeatures, selectDraftStartDate, selectDraftIsOngoing, toogleIsOngoing, resetIsOngoing, deletePositionFeature
+  selectDraftPositionFeatures, selectDraftStartDate, selectDraftIsOngoing, toogleIsOngoing, resetIsOngoing, deletePositionFeature
 } from "../../features/experienceDraftSlice";
 
 /**
@@ -42,8 +42,8 @@ import { faArrowRightLong } from '@fortawesome/free-solid-svg-icons';
 import StartEndDatePicker from "../Molecules/StartEndDatePicker";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { selectMaxExperience, selectMaxPositionFeature, selectMinPositionFeature } from "../../features/minMaxNumberInputSlice";
 import DraftKeyFeatureCardComponent from "../Cards/DraftKeyFeatureCardComponent";
+import { selectInputRules } from "../../features/inputRulesSlice";
 
 /**
  * CVExperienceFormComponent
@@ -79,7 +79,7 @@ const CVExperienceFormComponent = () => {
   const draftStartDate = useSelector(selectDraftStartDate);
   const draftEndDate = useSelector(selectDraftEndDate);
   const draftIsOngoing = useSelector(selectDraftIsOngoing);
-  const draftPositionsFeatures = useSelector(selectDraftPositionsFeatures);
+  const draftPositionFeatures = useSelector(selectDraftPositionFeatures);
 
 
   useEffect(() => {
@@ -90,9 +90,9 @@ const CVExperienceFormComponent = () => {
       startDate: convertStringToDate(draftStartDate),
       endDate: convertStringToDate(draftEndDate),
       isOngoing: draftIsOngoing,
-      positionsFeatures: draftPositionsFeatures
+      positionFeatures: draftPositionFeatures
     });
-  }, [draftJobTitle, draftCompanyName, draftCompanyPlace, draftStartDate, draftEndDate, draftIsOngoing, draftPositionsFeatures]);
+  }, [draftJobTitle, draftCompanyName, draftCompanyPlace, draftStartDate, draftEndDate, draftIsOngoing, draftPositionFeatures]);
 
   // convert Date-Object to String (MM/yyyy)
   const convertDateToString = (inputDate) => {
@@ -120,7 +120,7 @@ const CVExperienceFormComponent = () => {
     companyPlace: "",
     startDate: "",
     endDate: "",
-    positionsFeatures: ""
+    positionFeatures: ""
   });
 
   // error message when max limit is reached
@@ -135,16 +135,16 @@ const CVExperienceFormComponent = () => {
     startDate: convertStringToDate(useSelector(selectDraftStartDate)),
     endDate: convertStringToDate(useSelector(selectDraftEndDate)),
     isOngoing: useSelector(selectDraftIsOngoing),
-    positionsFeatures: useSelector(selectDraftPositionsFeatures)
+    positionFeatures: useSelector(selectDraftPositionFeatures)
   });
 
   const experiences = useSelector(selectExperience);
   const numberEperiences = experiences ? experiences.length : 0;
-  const numberDraftPositionFeatures = draftPositionsFeatures ? draftPositionsFeatures.length : 0;
+  const numberDraftPositionFeatures = draftPositionFeatures ? draftPositionFeatures.length : 0;
   const [experienceId, setExperienceId] = useState(useSelector(selectIdCounter).experienceIdCounter);
-  const maxNumberExperiences = useSelector(selectMaxExperience);
-  const minNumberPositionFeatures = useSelector(selectMinPositionFeature);
-  const maxNumberPositionFeatures = useSelector(selectMaxPositionFeature);
+  const maxNumberExperiences = useSelector(selectInputRules).maxExperience;
+  const minNumberPositionFeatures = useSelector(selectInputRules).minPositionFeature;
+  const maxNumberPositionFeatures = useSelector(selectInputRules).maxPositionFeature;
 
 
   // handle input changes _________________________________________________________________________
@@ -191,7 +191,7 @@ const CVExperienceFormComponent = () => {
     } else {
       setExperienceData(prevState => ({
         ...prevState,
-        positionsFeatures: [...prevState.positionsFeatures, newKeySkill]
+        positionFeatures: [...prevState.positionFeatures, newKeySkill]
       }));
       dispatch(addPositionFeature(newKeySkill));
     };
@@ -202,7 +202,7 @@ const CVExperienceFormComponent = () => {
     dispatch(deletePositionFeature(id));
     setExperienceData(prevState => ({
       ...prevState,
-      positionsFeatures: [prevState.positionsFeatures.filter((item) => item.id !== id)]
+      positionFeatures: [prevState.positionFeatures.filter((item) => item.id !== id)]
     }));
     setErrorMaxKeySkills("");
   };
@@ -225,7 +225,7 @@ const CVExperienceFormComponent = () => {
     dispatch(setStartDate(""));
     dispatch(setEndDate(""));
     dispatch(resetIsOngoing());
-    dispatch(clearPositionsFeatures());
+    dispatch(clearPositionFeatures());
 
     // clear local draft object
     setExperienceData((prevExperienceData) => ({
@@ -236,7 +236,7 @@ const CVExperienceFormComponent = () => {
       startDate: null,
       endDate: null,
       isOngoing: false,
-      positionsFeatures: []
+      positionFeatures: []
     }));
   };
 
@@ -257,7 +257,7 @@ const CVExperienceFormComponent = () => {
         companyPlace: experienceData.companyPlace.trim() === "" ? "Provide a company place." : "",
         startDate: experienceData.startDate === null ? "Provide a start date." : "",
         endDate: (experienceData.endDate === null && !experienceData.isOngoing) ? "Provide an end date." : "",
-        positionsFeatures: experienceData.positionsFeatures.length < minNumberPositionFeatures ? `Provide at least ${minNumberPositionFeatures} position feature.` : ""
+        positionFeatures: experienceData.positionFeatures.length < minNumberPositionFeatures ? `Provide at least ${minNumberPositionFeatures} position feature.` : ""
       }));
 
       // pass experience data to cv template
@@ -266,7 +266,7 @@ const CVExperienceFormComponent = () => {
         experienceData.companyPlace !== "" &&
         experienceData.startDate !== null &&
         (experienceData.endDate !== null || experienceData.isOngoing) &&
-        experienceData.positionsFeatures.length > 0) {
+        experienceData.positionFeatures.length > 0) {
 
         setExperienceId(experienceId + 1);
 
@@ -277,7 +277,7 @@ const CVExperienceFormComponent = () => {
           companyPlace: experienceData.companyPlace,
           startDate: convertDateToString(experienceData.startDate),
           endDate: experienceData.isOngoing ? "ongoing" : convertDateToString(experienceData.endDate),
-          positionsFeatures: experienceData.positionsFeatures.map((item) => item.feature)
+          positionFeatures: experienceData.positionFeatures.map((item) => item.feature)
         }));
 
         dispatch(incrementExperienceIdCounter());
@@ -296,7 +296,7 @@ const CVExperienceFormComponent = () => {
         dispatch(setStartDate(""));
         dispatch(setEndDate(""));
         dispatch(resetIsOngoing());
-        dispatch(clearPositionsFeatures());
+        dispatch(clearPositionFeatures());
 
         // clear local draft object
         setExperienceData((prevExperienceData) => ({
@@ -307,7 +307,7 @@ const CVExperienceFormComponent = () => {
           startDate: null,
           endDate: null,
           isOngoing: false,
-          positionsFeatures: []
+          positionFeatures: []
         }));
         setErrorMaxKeySkills("");
       };
@@ -372,7 +372,7 @@ const CVExperienceFormComponent = () => {
       {/*__________________________________ Key Skills _________________________________________*/}
       <div id="key-skills">
         <ul>
-          {draftPositionsFeatures ? draftPositionsFeatures.map((keySkill) => (
+          {draftPositionFeatures ? draftPositionFeatures.map((keySkill) => (
             <li key={keySkill.id}>
               <DraftKeyFeatureCardComponent
                 elementType="KeyPositionFeature"
@@ -384,7 +384,7 @@ const CVExperienceFormComponent = () => {
           )) : ""}
         </ul>
         <ExperienceKeySkillComponent callback={handleAddKeyFeature} />
-        {errorMessage.positionsFeatures && <p className="error-message">{errorMessage.positionsFeatures}</p>}
+        {errorMessage.positionFeatures && <p className="error-message">{errorMessage.positionFeatures}</p>}
         {errorMaxKeySkills && <p className="error-message">{errorMaxKeySkills}</p>}
       </div>
 

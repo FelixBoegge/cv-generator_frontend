@@ -12,7 +12,7 @@ import certificateReducer from "../features/certificateSlice";
 import languageReducer from "../features/languageSlice";
 import interestReducer from "../features/interestSlice";
 import idCounterReducer from "../features/idCounterSlice";
-import minMaxNumberInputReducer from '../features/minMaxNumberInputSlice';
+import inputRulesReducer from "../features/inputRulesSlice"
 import userReducer from '../features/userSlice';
 import loadedCvsReducer from "../features/loadedCvsSlice";
 
@@ -32,7 +32,7 @@ const store = configureStore({
                 language: languageReducer,
                 interest: interestReducer,
                 idCounter: idCounterReducer,
-                minMaxNumberInput: minMaxNumberInputReducer,
+                inputRules: inputRulesReducer,
                 user: userReducer,
                 loadedCvs: loadedCvsReducer
         },

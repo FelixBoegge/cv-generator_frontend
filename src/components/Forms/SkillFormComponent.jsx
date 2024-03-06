@@ -7,7 +7,7 @@ import { incrementSkillIdCounter, selectIdCounter } from "../../features/idCount
 
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { selectMaxCompetence } from "../../features/minMaxNumberInputSlice";
+import { selectInputRules } from "../../features/inputRulesSlice";
 
 /**
  * SkillFormComponent
@@ -42,7 +42,7 @@ const SkillFormComponent = () => {
   const [error, setError] = useState("");
   const [errorMaxSkill, setErrorMaxSkill] = useState("");
   const numberSkills = useSelector(selectSkill).length;
-  const maxNumberCompetences = useSelector(selectMaxCompetence);
+  const maxNumberCompetences = useSelector(selectInputRules).maxCompetence;
 
 
   // update input changes

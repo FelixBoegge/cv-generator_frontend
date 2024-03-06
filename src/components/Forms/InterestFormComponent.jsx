@@ -7,7 +7,7 @@ import { incrementInterestIdCounter, selectIdCounter } from "../../features/idCo
 
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { selectMaxInterest } from "../../features/minMaxNumberInputSlice";
+import { selectInputRules } from "../../features/inputRulesSlice";
 
 /**
  * InterestFormComponent
@@ -42,7 +42,7 @@ const InterestFormComponent = () => {
   const [error, setError] = useState("");
   const [errorMaxInterest, setErrorMaxInterest] = useState("");
   const numberInterests = useSelector(selectInterest).length;
-  const maxNumberInterests = useSelector(selectMaxInterest);
+  const maxNumberInterests = useSelector(selectInputRules).maxInterest;
 
 
   // update input changes

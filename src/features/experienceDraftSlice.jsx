@@ -17,7 +17,7 @@ export const experienceDraftSlice = createSlice({
     startDate: "",
     endDate: "",
     isOngoing: false,
-    positionsFeatures: [],
+    positionFeatures: [],
     featureIdCounter: 0
   },
   reducers: {
@@ -45,27 +45,27 @@ export const experienceDraftSlice = createSlice({
     resetIsOngoing: (state) => {
       state.isOngoing = false;
     },
-    setPositionsFeatures: (state, action) => {
+    setPositionFeatures: (state, action) => {
       state.featureIdCounter = 0;
       action.payload.forEach((element) => {
-        state.positionsFeatures.push({
+        state.positionFeatures.push({
           id: state.featureIdCounter, feature: element
         });
         state.featureIdCounter++;
       });
     },
     addPositionFeature: (state, action) => {
-      state.positionsFeatures.push({
+      state.positionFeatures.push({
         id: state.featureIdCounter,
         feature: action.payload
       });
       state.featureIdCounter++;
     },
     deletePositionFeature: (state, action) => {
-      state.positionsFeatures = state.positionsFeatures.filter(item => item.id !== action.payload);
+      state.positionFeatures = state.positionFeatures.filter(item => item.id !== action.payload);
     },
-    clearPositionsFeatures: (state) => {
-      state.positionsFeatures = [];
+    clearPositionFeatures: (state) => {
+      state.positionFeatures = [];
       state.featureIdCounter = 0;
     },
     clearExperienceDraft: (state) => {
@@ -74,7 +74,7 @@ export const experienceDraftSlice = createSlice({
       state.companyPlace = "";
       state.startDate = "";
       state.endDate = "";
-      state.positionsFeatures = [];
+      state.positionFeatures = [];
       state.featureIdCounter = 0;
     }
 
@@ -91,10 +91,10 @@ export const {
   toogleIsOngoing,
   setIsOngoing,
   resetIsOngoing,
-  setPositionsFeatures,
+  setPositionFeatures,
   addPositionFeature,
   deletePositionFeature,
-  clearPositionsFeatures,
+  clearPositionFeatures,
   clearExperienceDraft
 } = experienceDraftSlice.actions;
 
@@ -104,6 +104,6 @@ export const selectDraftCompanyPlace = (state) => state.experienceDraft.companyP
 export const selectDraftStartDate = (state) => state.experienceDraft.startDate;
 export const selectDraftEndDate = (state) => state.experienceDraft.endDate;
 export const selectDraftIsOngoing = (state) => state.experienceDraft.isOngoing;
-export const selectDraftPositionsFeatures = (state) => state.experienceDraft.positionsFeatures;
+export const selectDraftPositionFeatures = (state) => state.experienceDraft.positionFeatures;
 
 export default experienceDraftSlice.reducer;

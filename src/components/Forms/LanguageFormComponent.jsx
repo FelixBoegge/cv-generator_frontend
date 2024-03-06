@@ -9,7 +9,7 @@ import { incrementLanguageIdCounter, selectIdCounter } from "../../features/idCo
 
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { selectMaxLanguage } from "../../features/minMaxNumberInputSlice";
+import { selectInputRules } from "../../features/inputRulesSlice";
 
 /**
  * LanguageFormComponent
@@ -49,7 +49,7 @@ const LanguageFormComponent = () => {
   const [error, setError] = useState("");
   const [errorMaxLanguage, setErrorMaxLanguage] = useState("");
   const numberLanguages = useSelector(selectLanguage).length;
-  const maxNumberLanguages = useSelector(selectMaxLanguage);
+  const maxNumberLanguages = useSelector(selectInputRules).maxLanguage;
 
 
   // update input changes

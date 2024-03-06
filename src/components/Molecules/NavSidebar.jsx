@@ -12,7 +12,7 @@ import { selectInterest } from "../../features/interestSlice";
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSquareCheck } from '@fortawesome/free-solid-svg-icons';
-import { selectMinCertificate, selectMinCompetence, selectMinEducation, selectMinExperience, selectMinInterest, selectMinLanguage } from "../../features/minMaxNumberInputSlice";
+import { selectInputRules } from "../../features/inputRulesSlice";
 
 /**
  * NavSidebar Component
@@ -45,12 +45,12 @@ const NavSidebar = () => {
 
   const hasLocation = useSelector(selectLocation).length > 0;
   const hasStream = useSelector(selectStream).length > 0;
-  const hasExperiences = useSelector(selectExperience).length >= useSelector(selectMinExperience);
-  const hasEducations = useSelector(selectEducation).length >= useSelector(selectMinEducation);
-  const hasSkills = useSelector(selectSkill).length >= useSelector(selectMinCompetence);
-  const hasCertificates = useSelector(selectCertificate).length >= useSelector(selectMinCertificate);
-  const hasLanguages = useSelector(selectLanguage).length >= useSelector(selectMinLanguage);
-  const hasInterests = useSelector(selectInterest).length >= useSelector(selectMinInterest);
+  const hasExperiences = useSelector(selectExperience).length >= useSelector(selectInputRules).minExperience;
+  const hasEducations = useSelector(selectEducation).length >= useSelector(selectInputRules).minEducation;
+  const hasSkills = useSelector(selectSkill).length >= useSelector(selectInputRules).minCompetence;
+  const hasCertificates = useSelector(selectCertificate).length >= useSelector(selectInputRules).minCertificate;
+  const hasLanguages = useSelector(selectLanguage).length >= useSelector(selectInputRules).minLanguage;
+  const hasInterests = useSelector(selectInterest).length >= useSelector(selectInputRules).minInterest;
 
   return (
     <div id="navsidebar-container">
