@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 import "../styles/Webpage.css";
 import CVCard from "../components/Cards/CVCard";
 import ButtonAtom from "../components/Atoms/ButtonAtom";
+import LinkButtonAtom from "../components/Atoms/LinkButtonAtom";
 
 import { setLocation, setStream } from "../features/personalInfoSlice";
 import { setExperience } from "../features/experienceSlice";
@@ -45,56 +46,10 @@ const Homepage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  /* const yourUserInfoPath = "http://localhost:8088/api/v1/user/you";
-  const yourCvsPath = "http://localhost:8088/api/v1/cv-template/your-cvs"; */
-
   const isLoggedIn = useSelector(selectIsLoggedIn);
   const yourUserData = useSelector(selectUserData);
   const yourCVs = useSelector(selectLoadedCvs);
-
-
-  /* // retrieve user's CVs
-  useEffect(() => {
-    if (isLoggedIn === true) {
-      axios
-        .get(yourCvsPath, {
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${Cookies.get('jwt')}`
-          },
-        })
-        .then((response) => {
-          dispatch(setLoadedCvs(response.data));
-        })
-        .catch((error) => console.error("CVs could not be retrieved.", error));
-    } else {
-      navigate("/login");
-    }
-  }, [isLoggedIn]);
-
-
-  // retrieve user's data
-  useEffect(() => {
-    if (isLoggedIn === true) {
-      axios
-        .get(yourUserInfoPath, {
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${Cookies.get('jwt')}`
-          },
-        })
-        .then((response) => {
-          //dispatch(setIsLoggedIn(true));
-          dispatch(setUserData(response.data));
-        })
-        .catch((error) => console.error("User Info could not be retrieved", error));
-    } else {
-      navigate("/");
-    }
-  }, [isLoggedIn]); */
-
   
-
 
   const ClickNewCV = (event) => {
     event.preventDefault();
@@ -103,6 +58,7 @@ const Homepage = () => {
     dispatch(clearExperienceDraft());
     dispatch(clearEducationDraft());
   
+    // clear submitted elements
     dispatch(setLocation(""));
     dispatch(setStream(""));
     dispatch(setExperience([]));
@@ -112,6 +68,7 @@ const Homepage = () => {
     dispatch(setLanguage([]));
     dispatch(setInterest([]));
 
+    // reset stream- and location- specific data
     dispatch(setStreamDependentSkills([]));
     dispatch(resetInputRules());
 
@@ -122,6 +79,27 @@ const Homepage = () => {
     <div id="body">
       <div className="homepage-title">Welcome to the FDM CV Generator</div>
 
+      {!isLoggedIn &&
+        <div>
+          <div className="container d-grid gap-2 d-lg-flex  justify-content-lg-center">
+            <LinkButtonAtom
+              textOnButton="Login"
+              address="/login"
+              id="navigate-to-login"
+            />
+          </div>
+          <div className="col-auto start-btn">
+            <LinkButtonAtom
+              textOnButton="Register"
+              look="btn btn-primary btn-lg"
+              address="/registration"
+              id="navigate-to-registration"
+            />
+          </div>
+        </div> 
+      }
+
+      {isLoggedIn &&
       <div className="col-auto start-btn">
         <ButtonAtom
           textOnButton="Create new CV"
@@ -129,7 +107,7 @@ const Homepage = () => {
           onClick={ClickNewCV}
           id="newCVButton"
         />
-      </div>
+      </div>}
 
       <div className="all-cvs-container">
         {yourCVs && yourCVs.map((CV) => (

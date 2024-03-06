@@ -41,7 +41,7 @@ import { selectInputRules } from "../../features/inputRulesSlice";
  */
 
 
-const NavSidebar = () => {
+const NavSidebar = (props) => {
 
   const hasLocation = useSelector(selectLocation).length > 0;
   const hasStream = useSelector(selectStream).length > 0;
@@ -54,6 +54,7 @@ const NavSidebar = () => {
 
   return (
     <div id="navsidebar-container">
+      <h1>{props.username}</h1>
 
       <Link id="navsidebarHomepage" to="/" className="link">
         <div className="d-flex w-100 align-items-center justify-content-between">

@@ -399,10 +399,18 @@ const CVExperienceFormComponent = () => {
           id="backPersonalInfoButton"
         />
 
-        <ButtonAtom textOnButton="clear form" onClick={handleClearForm} look="btn btn-danger col-lg-3" id="experienceClearButton"
+        <ButtonAtom
+          textOnButton="clear form"
+          onClick={handleClearForm}
+          look="btn btn-danger col-lg-3"
+          id="experienceClearButton"
         />
 
-        <ButtonAtom textOnButton="Add experience" onClick={sendExperienceData} look="btn btn-primary col-lg-3" id="experienceSaveButton"
+        <ButtonAtom
+          textOnButton="Add experience"
+          onClick={sendExperienceData}
+          look="btn btn-primary col-lg-3"
+          id="experienceSaveButton"
         />
 
         <LinkButtonAtom

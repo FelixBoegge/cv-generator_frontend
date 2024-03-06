@@ -1,7 +1,6 @@
 import "bootstrap/dist/css/bootstrap.css";
 import "bootstrap/dist/js/bootstrap.bundle";
 import { Routes, Route } from 'react-router-dom';
-import axios from "axios";
 
 import Homepage from "./pages/Homepage";
 import CVPersonalInfoPage from "./pages/CVPersonalInfoPage";
@@ -14,8 +13,9 @@ import NavTopbar from './components/Molecules/NavTopbar';
 import LoginPage from './pages/LoginPage';
 import RegistrationPage from "./pages/RegistrationPage";
 import UserManagementPage from './pages/UserManagementPage';
-import { useEffect } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { selectIsLoggedIn } from "./features/loggedInSlice";
+import { selectUserData } from "./features/userSlice";
 
 
 /**
@@ -47,12 +47,20 @@ import { useDispatch } from "react-redux";
  */
 
 function App() {
+
+  const isLoggedIn = useSelector(selectIsLoggedIn);
+  const userData = useSelector(selectUserData);
   
   return (
     <div className="bg-body-secondary">
-      <nav>
-        <NavSidebar />
-      </nav>
+      { isLoggedIn &&
+        <nav>
+          <NavSidebar
+            username={userData.firstName + " " + userData.lastName}
+            role={userData.role}
+          />
+        </nav>
+      }
 
       <main className="main">
         <NavTopbar />
@@ -69,7 +77,7 @@ function App() {
           {/* TopNavbar pages */}
           <Route path="/users" element={<UserManagementPage />} />
           <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegistrationPage />} />
+          <Route path="/registration" element={<RegistrationPage />} />
         </Routes>
       </main>
     </div>
