@@ -6,7 +6,7 @@ export const loadedCvsSlice = createSlice({
   initialState: [],
   reducers: {
     setLoadedCvs: (state, action) => {
-      state = action.payload;
+      return action.payload;
     }
   }
 })

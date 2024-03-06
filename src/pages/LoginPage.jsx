@@ -5,8 +5,9 @@ import { toast } from "react-toastify";
 import { useNavigate } from 'react-router-dom';
 import Cookies from 'js-cookie';
 import { useDispatch, useSelector } from 'react-redux';
-import { setFirstName, setLastName, setEmail, setRole, setIsLoggedIn } from '../features/userSlice';
-import { setProfilePicture } from '../features/personalInfoSlice';
+import { setIsLoggedIn } from '../features/loggedInSlice';
+import { setUserData } from '../features/userSlice';
+import { setLoadedCvs } from '../features/loadedCvsSlice';
 
 
 /**
@@ -19,6 +20,8 @@ import { setProfilePicture } from '../features/personalInfoSlice';
 const LoginPage = () => {
   
   const loginPath = "http://localhost:8088/api/v1/auth/login";
+  const yourUserInfoPath = "http://localhost:8088/api/v1/user/you";
+  const yourCvsPath = "http://localhost:8088/api/v1/cv-template/your-cvs";
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
@@ -26,6 +29,37 @@ const LoginPage = () => {
   const [password, setPassword] = useState('');
 
 
+  // retrieve user data from database
+  const retrieveYourUserDataFromDatabase = () => {
+    axios
+        .get(yourUserInfoPath, {
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${Cookies.get('jwt')}`
+          },
+        })
+        .then((response) => {
+          dispatch(setUserData(response.data));
+        })
+        .catch((error) => console.error("User Info could not be retrieved", error));
+  };
+
+    // retrieve CVs from database
+    const retrieveYourCVsFromDatabase = () => {
+      axios
+          .get(yourCvsPath, {
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${Cookies.get('jwt')}`
+            },
+          })
+          .then((response) => {
+            dispatch(setLoadedCvs(response.data));
+          })
+          .catch((error) => console.error("CVs could not be retrieved.", error));
+    };
+
+  // handle login
   const handleLogin = (event) => {
     event.preventDefault();
     
@@ -45,6 +79,9 @@ const LoginPage = () => {
       .then(response => {
         Cookies.set('jwt', response.data.accessToken, { expires: 1, secure: true });
         dispatch(setIsLoggedIn(true));
+        retrieveYourUserDataFromDatabase();
+        retrieveYourCVsFromDatabase();
+        
 
         toast.info("You got logged in", {
           position: toast.POSITION.TOP_CENTER,
@@ -64,7 +101,6 @@ const LoginPage = () => {
           style: { background: 'lightcoral' }
         });
       });
-  //######################################################################
   };
 
 

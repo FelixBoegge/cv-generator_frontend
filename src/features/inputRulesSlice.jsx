@@ -48,11 +48,30 @@ export const inputRulesSlice = createSlice({
       state.minInterest = action.payload.minInterest;
       state.maxInterest = action.payload.maxInterest;
       state.isPictureMandatory = action.payload.pictureMandatory;
+    },
+    resetInputRules: (state) => {
+      state.minExperience = 1;
+      state.maxExperience = 1;
+      state.minEducation = 1;
+      state.maxEducation = 1;
+      state.minPositionFeature = 1;
+      state.maxPositionFeature = 1;
+      state.minKeyModule = 1;
+      state.maxKeyModule = 1;
+      state.minCompetence = 1;
+      state.maxCompetence = 1;
+      state.minCertificate = 1;
+      state.maxCertificate = 1;
+      state.minLanguage = 1;
+      state.maxLanguage = 1;
+      state.minInterest = 1;
+      state.maxInterest = 1;
+      state.isPictureMandatory = false;
     }
   }
 });
 
-export const { setInputRules } = inputRulesSlice.actions;
+export const { setInputRules, resetInputRules } = inputRulesSlice.actions;
 
 export const selectIsPictureMandatory = (state) => state.inputRuiles.isPictureMandatory;
 export const selectInputRules = (state) => state.inputRules;

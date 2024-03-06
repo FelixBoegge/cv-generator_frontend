@@ -1,16 +1,12 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import axios from "axios";
 
 import "../styles/Webpage.css";
 import CVCard from "../components/Cards/CVCard";
 import ButtonAtom from "../components/Atoms/ButtonAtom";
 
-import {
-  setLocation,
-  setStream,
-} from "../features/personalInfoSlice";
+import { setLocation, setStream } from "../features/personalInfoSlice";
 import { setExperience } from "../features/experienceSlice";
 import { setEducation } from "../features/educationSlice";
 import { setSkill } from "../features/skillSlice";
@@ -20,10 +16,10 @@ import { setInterest } from "../features/interestSlice";
 import { clearExperienceDraft } from "../features/experienceDraftSlice";
 import { clearEducationDraft } from "../features/educationDraftSlice";
 import { setStreamDependentSkills } from "../features/streamSkillSlice";
-import { selectIsLoggedIn, selectUserData, setFirstName, setUserData } from "../features/userSlice";
-import Cookies from "js-cookie";
-import { selectLoadedCvs, setLoadedCvs } from "../features/loadedCvsSlice";
-import { isLabelWithInternallyDisabledControl } from "@testing-library/user-event/dist/utils";
+import { selectIsLoggedIn } from "../features/loggedInSlice";
+import { selectUserData } from "../features/userSlice";
+import { selectLoadedCvs } from "../features/loadedCvsSlice";
+import { resetInputRules } from "../features/inputRulesSlice";
 
 /**
  * Homepage
@@ -49,50 +45,15 @@ const Homepage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const yourUserInfoPath = "http://localhost:8088/api/v1/user/you";
-  const yourCvsPath = "http://localhost:8088/api/v1/cv-template/your-cvs";
+  /* const yourUserInfoPath = "http://localhost:8088/api/v1/user/you";
+  const yourCvsPath = "http://localhost:8088/api/v1/cv-template/your-cvs"; */
 
-  const [isLoggedIn, setIsLoggedIn] = useState(useSelector(selectIsLoggedIn));
-  const [userData, setUserData] = useState(useSelector(selectUserData));
-  const [yourCVs, setYourCVs] = useState(useSelector(selectLoadedCvs));
+  const isLoggedIn = useSelector(selectIsLoggedIn);
+  const yourUserData = useSelector(selectUserData);
+  const yourCVs = useSelector(selectLoadedCvs);
 
 
-  /* useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const userInfoResponse = await axios.get(yourUserInfoPath, {
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${Cookies.get('jwt')}`
-          },
-        });
-  
-        dispatch(setIsLoggedIn(true));
-        dispatch(setUserData(userInfoResponse.data));
-        
-        console.log("User Data was set");
-  
-        const yourCVsResponse = await axios.get(yourCvsPath, {
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${Cookies.get('jwt')}`
-          },
-        });
-  
-        setYourCVs(yourCVsResponse.data);
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
-    };
-  
-    if (isLoggedIn === true) {
-      fetchData();
-    } else {
-      navigate("/login");
-    }
-  }, [isLoggedIn]); */
-
-  // retrieve user's CVs
+  /* // retrieve user's CVs
   useEffect(() => {
     if (isLoggedIn === true) {
       axios
@@ -104,13 +65,13 @@ const Homepage = () => {
         })
         .then((response) => {
           dispatch(setLoadedCvs(response.data));
-          setYourCVs(response.data);
         })
         .catch((error) => console.error("CVs could not be retrieved.", error));
     } else {
       navigate("/login");
     }
   }, [isLoggedIn]);
+
 
   // retrieve user's data
   useEffect(() => {
@@ -123,15 +84,14 @@ const Homepage = () => {
           },
         })
         .then((response) => {
-          dispatch(setIsLoggedIn(true));
+          //dispatch(setIsLoggedIn(true));
           dispatch(setUserData(response.data));
-          setUserData(response.data);
         })
         .catch((error) => console.error("User Info could not be retrieved", error));
     } else {
       navigate("/");
     }
-  }, [isLoggedIn]);
+  }, [isLoggedIn]); */
 
   
 
@@ -142,7 +102,7 @@ const Homepage = () => {
     // clear form
     dispatch(clearExperienceDraft());
     dispatch(clearEducationDraft());
-    dispatch(setStreamDependentSkills([]));
+  
     dispatch(setLocation(""));
     dispatch(setStream(""));
     dispatch(setExperience([]));
@@ -151,6 +111,9 @@ const Homepage = () => {
     dispatch(setCertificate([]));
     dispatch(setLanguage([]));
     dispatch(setInterest([]));
+
+    dispatch(setStreamDependentSkills([]));
+    dispatch(resetInputRules());
 
     navigate("/personal-info");
   };
@@ -169,7 +132,7 @@ const Homepage = () => {
       </div>
 
       <div className="all-cvs-container">
-        {yourCVs.map((CV) => (
+        {yourCVs && yourCVs.map((CV) => (
           <div className="single-cv-container" key={CV.id}>
             <CVCard
               data={CV}

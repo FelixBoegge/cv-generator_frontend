@@ -14,7 +14,9 @@ import interestReducer from "../features/interestSlice";
 import idCounterReducer from "../features/idCounterSlice";
 import inputRulesReducer from "../features/inputRulesSlice"
 import userReducer from '../features/userSlice';
+import loggedInReducer from '../features/loggedInSlice';
 import loadedCvsReducer from "../features/loadedCvsSlice";
+
 
 
 //this is our REDUX STORE - we create it using configureStore()
@@ -34,7 +36,10 @@ const store = configureStore({
                 idCounter: idCounterReducer,
                 inputRules: inputRulesReducer,
                 user: userReducer,
+                loggedIn: loggedInReducer,
                 loadedCvs: loadedCvsReducer
+
+
         },
         middleware: [thunk]
 });

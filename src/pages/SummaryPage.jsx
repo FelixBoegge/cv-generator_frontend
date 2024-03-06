@@ -317,12 +317,12 @@ const SummaryPage = () => {
       let CVData = {
         location: location,
         stream: stream,
-        experience: experiencesWithouIDs,
-        education: educationsWithouIDs,
-        competence: skillsWithouIDs,
-        certificate: certificatesWithouIDs,
-        language: languagesWithouIDs,
-        interest: interestsWithouIDs,
+        experiences: experiencesWithouIDs,
+        educations: educationsWithouIDs,
+        competences: skillsWithouIDs,
+        certificates: certificatesWithouIDs,
+        languages: languagesWithouIDs,
+        interests: interestsWithouIDs,
       };
   
       axios
