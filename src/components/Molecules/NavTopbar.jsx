@@ -27,7 +27,7 @@ const NavTopbar = () => {
           <Nav className="mr-auto">
             {/* Link to Users page */}
             <Nav.Link as={Link} to="/users">
-              Users
+              Users dashboard
             </Nav.Link>
           </Nav>
 
