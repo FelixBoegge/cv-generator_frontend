@@ -176,6 +176,11 @@ const CVPersonalInfoFormComponent = () => {
 
   };
 
+// Function to capitalize the first letter of a string
+const capitalizeFirstLetter = (str) => {
+  return str ? str.charAt(0).toUpperCase() + str.slice(1) : ''; // Check if str is defined before using charAt
+};
+
   // form document
   return (
     <div>
@@ -186,7 +191,8 @@ const CVPersonalInfoFormComponent = () => {
         value={locationDraft}
         onChange={handleInputChange}
         label="Location"
-        options={locationOptions.map((location) => location.locationName.charAt(0).toUpperCase() + location.locationName.slice(1))}
+        //options={locationOptions.map((location) => location.locationName.charAt(0).toUpperCase() + location.locationName.slice(1))}
+        options={locationOptions.map((location) => capitalizeFirstLetter(location.locationName))}  
         errorMessage={errorMessage.location}
       />
 
@@ -197,7 +203,8 @@ const CVPersonalInfoFormComponent = () => {
         value={streamDraft}
         onChange={handleInputChange}
         label="Stream"
-        options={streamOptions.map((stream) => stream.streamName.charAt(0).toUpperCase() + stream.streamName.slice(1))}
+        //options={streamOptions.map((stream) => stream.streamName.charAt(0).toUpperCase() + stream.streamName.slice(1))}
+        options={streamOptions.map((stream) => capitalizeFirstLetter(stream.streamName))}
         errorMessage={errorMessage.stream}
       />
 
