@@ -44,8 +44,8 @@ const CVEducationPage = () => {
         <CVEducationFormComponent />
 
         <div>
-          {educations.map((education) => (
-            <div className="single-card-container">
+          {educations.map((education, index) => (
+            <div className="single-card-container" key={index}>
               <EducationCardComponent data={education} />
             </div>
           ))}

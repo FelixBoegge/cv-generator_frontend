@@ -458,8 +458,8 @@ const SummaryPage = () => {
           <H2TitleWithLinkAtom text="Experience" address="/experience" id="experienceLink" />
         </div>
         <div>
-          {experiences.map((experience) => (
-            <div className="single-card-container">
+          {experiences.map((experience, index) => (
+            <div className="single-card-container" key = {index}>
               <ExperienceCardComponent data={experience} />
             </div>
           ))}
@@ -478,8 +478,8 @@ const SummaryPage = () => {
           <H2TitleWithLinkAtom text="Education" address="/education" id="educationLink" />
         </div>
         <div>
-          {educations.map((education) => (
-            <div className="single-card-container">
+          {educations.map((education, index) => (
+            <div className="single-card-container" key = {index}>
               <EducationCardComponent data={education} />
             </div>
           ))}
