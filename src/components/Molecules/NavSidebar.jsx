@@ -158,7 +158,7 @@ const NavSidebar = (props) => {
 
       <div>
         <div id="navsidebar-container">
-          <Link id="navsidebarUserpage" to="/user-page" className="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+          <Link id="navsidebarUserpage" to="/profile-page" className="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
             <svg className="bi pe-none me-2" width="40" height="32">
               <use xlinkHref="#bootstrap"></use>
             </svg>
