@@ -170,13 +170,13 @@ const NavSidebar = (props) => {
           { props.role === "consultant" &&
           <div>
             <Link id="navsidebarHomepage" to="/" className="link">
-              <div classNameName="d-flex w-100 align-items-center justify-content-between">
+              <div className="d-flex w-100 align-items-center justify-content-between">
                 Home
               </div>
             </Link>
 
             <Link id="navsidebarPersonalInfo" to="/personal-info" className="link">
-              <div classNameName="d-flex w-100 align-items-center justify-content-between">
+              <div className="d-flex w-100 align-items-center justify-content-between">
                 Personal Information
                 <FontAwesomeIcon
                   icon={faSquareCheck}
@@ -186,7 +186,7 @@ const NavSidebar = (props) => {
             </Link>
 
             <Link id="navsidebarExperience" to="/experience" className="link">
-              <div classNameName="d-flex w-100 align-items-center justify-content-between">
+              <div className="d-flex w-100 align-items-center justify-content-between">
                 Experience
                 <FontAwesomeIcon
                   icon={faSquareCheck}
@@ -196,7 +196,7 @@ const NavSidebar = (props) => {
             </Link>
 
             <Link id="navsidebarEducation" to="/education" className="link">
-              <div classNameName="d-flex w-100 align-items-center justify-content-between">
+              <div className="d-flex w-100 align-items-center justify-content-between">
                 Education
                 <FontAwesomeIcon
                   icon={faSquareCheck}
@@ -206,7 +206,7 @@ const NavSidebar = (props) => {
             </Link>
 
             <Link id="navsidebarSkills" to="/skills" className="link">
-              <div classNameName="d-flex w-100 align-items-center justify-content-between">
+              <div className="d-flex w-100 align-items-center justify-content-between">
                 Skills
                 <FontAwesomeIcon
                   icon={faSquareCheck}
@@ -216,7 +216,7 @@ const NavSidebar = (props) => {
             </Link>
 
             <Link id="navsidebarSummary" to="/summary" className="link">
-              <div classNameName="d-flex w-100 align-items-center justify-content-between">
+              <div className="d-flex w-100 align-items-center justify-content-between">
                 Summary
                 <FontAwesomeIcon
                   icon={faSquareCheck}
