@@ -47,6 +47,11 @@ const PersonalInfoCardComponent = () => {
     navigate("/personal-info");
   };
 
+  // Function to capitalize the first letter of a string
+  const capitalizeFirstLetter = (str) => {
+    return str ? str.charAt(0).toUpperCase() + str.slice(1) : ''; // Check if str is defined before using charAt
+  };
+
   return (
     <div className="card-container">
       <DeleteButton onClick={handleOnClickDelete} identifier="PersonalInfo" />
@@ -55,9 +60,9 @@ const PersonalInfoCardComponent = () => {
       <div className="row-card">
         <div className="col-text">
           <div className="key">Location:</div>
-          <div>{location.charAt(0) + location.substring(1).toLowerCase()}</div>
+          <div>{capitalizeFirstLetter(location)}</div>
           <div className="key">Stream:</div>
-          <div>{stream.charAt(0) + stream.substring(1).toLowerCase()}</div>
+          <div>{capitalizeFirstLetter(stream)}</div>
         </div>
 
         <div className="col-img">
