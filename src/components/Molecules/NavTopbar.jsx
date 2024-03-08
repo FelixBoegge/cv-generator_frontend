@@ -1,39 +1,53 @@
 import React from 'react';
 import { Navbar, Container, Nav, NavDropdown } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
+import { setUserData } from '../../features/userSlice';
+import { setIsLoggedIn } from '../../features/loggedInSlice';
+import { setLoadedCvs } from '../../features/loadedCvsSlice';
+import { toast } from 'react-toastify';
 
 const NavTopbar = () => {
+  const dispatch = useDispatch();
   const isLoggedIn = useSelector((state) => state.loggedIn);
-  const user = useSelector((state) => state.user); // Replace with the correct selector for your user object
+  const user = useSelector((state) => state.user);
 
   const handleLogout = () => {
     // Dispatch logout action to clear authentication state
-   // dispatch(logoutUser());
-  }
+    dispatch(setUserData({
+      firstName: "",
+      lastName: "",
+      email: "",
+      role: "",
+      profilePicture: null
+    }));
+    dispatch(setLoadedCvs([]));
+    dispatch(setIsLoggedIn(false));
+
+    toast.success("Successfully logged out", {
+      position: toast.POSITION.TOP_CENTER,
+      autoClose: 3000,
+      hideProgressBar: true,
+      style: { background: 'lightgreen' }
+  });
+  };
 
   return (
     <Navbar bg="light" expand="lg">
       <Container>
-        {/* CV Generator Logo/Title */}
         <Navbar.Brand id="navbarBrand" as={Link} to="/">
           FDM CV Generator
         </Navbar.Brand>
 
-        {/* Collapse button for smaller screens */}
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
-
-        {/* Navbar links */}
+        
         <Navbar.Collapse id="basic-navbar-nav">
-          {/* Left-aligned links */}
           <Nav className="mr-auto">
-            {/* Link to Users page */}
             <Nav.Link as={Link} to="/users">
               Users dashboard
             </Nav.Link>
           </Nav>
 
-          {/* Right-aligned dropdown menu */}
           <Nav className="ml-auto">
             {isLoggedIn ? (
               <NavDropdown title={user ? <strong>{`${user.firstName} ${user.lastName}`}</strong> : 'Account'} id="basic-nav-dropdown">
