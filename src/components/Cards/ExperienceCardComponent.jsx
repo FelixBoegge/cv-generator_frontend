@@ -91,8 +91,8 @@ const ExperienceCardComponent = (props) => {
       </div>
 
       <ul>
-        {props.data.positionFeatures.map((feature) => (
-          <li key={feature.id}>
+        {props.data.positionFeatures.map((feature, index) => (
+          <li key={index}>
             {feature}
           </li>
         ))}

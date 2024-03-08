@@ -110,8 +110,8 @@ const Homepage = () => {
       </div>}
 
       <div className="all-cvs-container">
-        {yourCVs && yourCVs.map((CV) => (
-          <div className="single-cv-container" key={CV.id}>
+        {yourCVs && yourCVs.map((CV, index) => (
+          <div className="single-cv-container" key={index}>
             <CVCard
               data={CV}
             />
