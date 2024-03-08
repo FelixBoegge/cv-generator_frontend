@@ -1,15 +1,17 @@
 import React from 'react';
 import { Navbar, Container, Nav, NavDropdown } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
-
-/**
- * Code for top navigation bar.
- * Provides navigation to: homepage, login, registration page
- * @component
- * @returns {JSX.Element} - React element
- */
+import { useSelector } from 'react-redux';
 
 const NavTopbar = () => {
+  const isLoggedIn = useSelector((state) => state.loggedIn);
+  const user = useSelector((state) => state.user); // Replace with the correct selector for your user object
+
+  const handleLogout = () => {
+    // Dispatch logout action to clear authentication state
+   // dispatch(logoutUser());
+  }
+
   return (
     <Navbar bg="light" expand="lg">
       <Container>
@@ -33,14 +35,22 @@ const NavTopbar = () => {
 
           {/* Right-aligned dropdown menu */}
           <Nav className="ml-auto">
-            <NavDropdown title="Account" id="basic-nav-dropdown">
-              <NavDropdown.Item id="navbarDropdownLogin" as={Link} to="/login">
-                Login
-              </NavDropdown.Item>
-              <NavDropdown.Item id="navbarDropdownRegister" as={Link} to="/register">
-                Register
-              </NavDropdown.Item>
-            </NavDropdown>
+            {isLoggedIn ? (
+              <NavDropdown title={user ? <strong>{`${user.firstName} ${user.lastName}`}</strong> : 'Account'} id="basic-nav-dropdown">
+                <NavDropdown.Item id="navbarDropdownLogout" onClick={handleLogout}>
+                  Logout
+                </NavDropdown.Item>
+              </NavDropdown>
+            ) : (
+              <NavDropdown title="Account" id="basic-nav-dropdown">
+                <NavDropdown.Item id="navbarDropdownLogin" as={Link} to="/login">
+                  Login
+                </NavDropdown.Item>
+                <NavDropdown.Item id="navbarDropdownRegister" as={Link} to="/registration">
+                  Register
+                </NavDropdown.Item>
+              </NavDropdown>
+            )}
           </Nav>
         </Navbar.Collapse>
       </Container>

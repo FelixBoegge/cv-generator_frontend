@@ -1,5 +1,5 @@
-import profilePicture from "../../assets/img/profilePictureDummy.jpg";
-
+/* import profilePicture from "../../assets/img/profilePictureDummy.jpg";
+ */
 
 const UserProfileCardComponent = (props) => {
 
