@@ -13,7 +13,7 @@ import { useNavigate } from 'react-router-dom';
  */
 
 const RegistrationPage = () => {
-  const registrationPath = "http://localhost:8088/api/v1/auth/register";
+  const registrationPath = "http://localhost:8088/api/v1/user";
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -37,6 +37,7 @@ const RegistrationPage = () => {
       firstName: firstName,
       lastName: lastName,
       password: password,
+      role: "ROLE_CONSULTANT"
     };
 
     axios
