@@ -96,8 +96,9 @@ const EducationCardComponent = (props) => {
       </div>
 
       <ul>
-        {props.data.keyModules.map((module) => (
-          <li key={module.id}>
+        {/* Changed module.id to index */}
+        {props.data.keyModules.map((module, index) => (
+          <li key={index}>
             {module}
           </li>
         ))}

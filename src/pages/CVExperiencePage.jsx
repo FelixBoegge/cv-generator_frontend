@@ -26,7 +26,6 @@ import { useState } from "react";
 const CVExperiencePage = () => {
 
   const experiences = useSelector(selectExperience);
-  const [isHintShown, setIsHintShown] = useState(false);
 
   // scroll to top of the page when entering the page
   useEffect(() => {

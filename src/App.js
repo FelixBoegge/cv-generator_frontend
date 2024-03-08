@@ -16,6 +16,7 @@ import UserManagementPage from './pages/UserManagementPage';
 import { useDispatch, useSelector } from "react-redux";
 import { selectIsLoggedIn } from "./features/loggedInSlice";
 import { selectUserData } from "./features/userSlice";
+import ProfilePage from "./pages/ProfilePage";
 
 
 /**
@@ -74,7 +75,7 @@ function App() {
 
           <Route path="/login" element={<LoginPage />} />
           <Route path="/registration" element={<RegistrationPage />} />
-          <Route path="/user-page" element={<UserManagementPage />} />
+          <Route path="/profile-page" element={<ProfilePage />} />
 
           {/* TopNavbar pages */}
           <Route path="/users" element={<UserManagementPage />} />
