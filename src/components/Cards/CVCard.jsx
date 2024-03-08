@@ -54,6 +54,12 @@ const CVCard = (props) => {
   const apiPathLocation = "http://localhost:8088/api/v1/location";
   const dispatch = useDispatch();
 
+
+  // Function to capitalize the first letter of a string
+  const capitalizeFirstLetter = (str) => {
+    return str ? str.charAt(0).toUpperCase() + str.slice(1) : ''; // Check if str is defined before using charAt
+  };
+
   const handleClickSelectCV = async () => {
     axios
       .get(`${apiPathStream}/${props.data.stream}`, {
@@ -98,7 +104,7 @@ const CVCard = (props) => {
     <div>
       <Link id={"savedCV" + props.data.id} to="/summary" className="cv-link" onClick={handleClickSelectCV}>
         <span>
-          {props.data.stream}_{props.data.location}
+          {capitalizeFirstLetter(props.data.location)}_{capitalizeFirstLetter(props.data.stream)}
         </span>
       </Link>
     </div >

@@ -53,76 +53,202 @@ const NavSidebar = (props) => {
   const hasInterests = useSelector(selectInterest).length >= useSelector(selectInputRules).minInterest;
 
   return (
-    <div id="navsidebar-container">
-      <h1>{props.username}</h1>
+    <nav>
+      {/* <div className="d-flex flex-column flex-shrink-0 p-3 text-bg-dark" style={{width: "20%"}}>
+        <Link id="navsidebarUserpage" to="/user-page" className="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+          <svg className="bi pe-none me-2" width="40" height="32">
+            <use xlinkHref="#bootstrap"></use>
+          </svg>
+          <span className="fs-4">{props.username}</span>
+        </Link>
+        <hr/>
+        <ul className="nav nav-pills flex-column mb-auto">
 
-      <Link id="navsidebarHomepage" to="/" className="link">
-        <div className="d-flex w-100 align-items-center justify-content-between">
-          Home
+          <li className="nav-item">
+            <Link id="navsidebarHomepage" to="/" className="link">
+              <div classNameName="d-flex w-100 align-items-center justify-content-between">
+                Home
+              </div>
+            </Link>
+          </li>
+
+          <li>
+            <Link id="navsidebarPersonalInfo" to="/personal-info" className="link">
+              <div classNameName="d-flex w-100 align-items-center justify-content-between">
+                Personal Information
+                <FontAwesomeIcon
+                  icon={faSquareCheck}
+                  style={{ color: hasLocation && hasStream ? 'green' : '' }}
+                />
+              </div>
+            </Link>
+          </li>
+
+          <li>
+            <Link id="navsidebarExperience" to="/experience" className="link">
+              <div classNameName="d-flex w-100 align-items-center justify-content-between">
+                Experience
+                <FontAwesomeIcon
+                  icon={faSquareCheck}
+                  style={{ color: hasExperiences ? 'green' : '' }}
+                />
+              </div>
+          </Link>
+          </li>
+
+          <li>
+            <Link id="navsidebarEducation" to="/education" className="link">
+              <div classNameName="d-flex w-100 align-items-center justify-content-between">
+                Education
+                <FontAwesomeIcon
+                  icon={faSquareCheck}
+                  style={{ color: hasEducations ? 'green' : '' }}
+                />
+              </div>
+            </Link>
+          </li>
+
+          <li>
+            <Link id="navsidebarSkills" to="/skills" className="link">
+              <div classNameName="d-flex w-100 align-items-center justify-content-between">
+                Skills
+                <FontAwesomeIcon
+                  icon={faSquareCheck}
+                  style={{ color: hasSkills && hasCertificates && hasLanguages && hasInterests ? 'green' : '' }}
+                />
+              </div>
+          </Link>
+          </li>
+
+          <li>
+            <Link id="navsidebarSummary" to="/summary" className="link">
+              <div classNameName="d-flex w-100 align-items-center justify-content-between">
+                Summary
+                <FontAwesomeIcon
+                  icon={faSquareCheck}
+                  style={{
+                    color:
+                        hasLocation &&
+                        hasStream &&
+                        hasExperiences &&
+                        hasEducations &&
+                        hasSkills &&
+                        hasCertificates &&
+                        hasLanguages &&
+                        hasInterests ? 'green' : ''
+                  }}
+                />
+              </div>
+            </Link>
+          </li>
+        </ul>
+        <div className="dropdown">
+          <a href="#" className="d-flex align-items-center text-white text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+            <img src="https://github.com/mdo.png" alt="" width="32" height="32" className="rounded-circle me-2"/>
+            <strong>mdo</strong>
+          </a>
+          <ul className="dropdown-menu dropdown-menu-dark text-small shadow">
+            <li><a className="dropdown-item" href="#">New project...</a></li>
+            <li><a className="dropdown-item" href="#">Settings</a></li>
+            <li><a className="dropdown-item" href="#">Profile</a></li>
+            <li><hr className="dropdown-divider"/></li>
+            <li><a className="dropdown-item" href="#">Sign out</a></li>
+          </ul>
+        </div> */}
+
+      <div>
+        <div id="navsidebar-container">
+          <Link id="navsidebarUserpage" to="/user-page" className="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+            <svg className="bi pe-none me-2" width="40" height="32">
+              <use xlinkHref="#bootstrap"></use>
+            </svg>
+            <span className="fs-4">{props.username}</span>
+          </Link>
+          <hr style={{color: "gray", width: "80%", marginLeft: "auto", marginRight: "auto"}}/>
+
+          {/* Elements to show in Sidebar vor CONSULTANTS */}
+          { props.role === "consultant" &&
+          <div>
+            <Link id="navsidebarHomepage" to="/" className="link">
+              <div classNameName="d-flex w-100 align-items-center justify-content-between">
+                Home
+              </div>
+            </Link>
+
+            <Link id="navsidebarPersonalInfo" to="/personal-info" className="link">
+              <div classNameName="d-flex w-100 align-items-center justify-content-between">
+                Personal Information
+                <FontAwesomeIcon
+                  icon={faSquareCheck}
+                  style={{ color: hasLocation && hasStream ? 'green' : '' }}
+                />
+              </div>
+            </Link>
+
+            <Link id="navsidebarExperience" to="/experience" className="link">
+              <div classNameName="d-flex w-100 align-items-center justify-content-between">
+                Experience
+                <FontAwesomeIcon
+                  icon={faSquareCheck}
+                  style={{ color: hasExperiences ? 'green' : '' }}
+                />
+              </div>
+            </Link>
+
+            <Link id="navsidebarEducation" to="/education" className="link">
+              <div classNameName="d-flex w-100 align-items-center justify-content-between">
+                Education
+                <FontAwesomeIcon
+                  icon={faSquareCheck}
+                  style={{ color: hasEducations ? 'green' : '' }}
+                />
+              </div>
+            </Link>
+
+            <Link id="navsidebarSkills" to="/skills" className="link">
+              <div classNameName="d-flex w-100 align-items-center justify-content-between">
+                Skills
+                <FontAwesomeIcon
+                  icon={faSquareCheck}
+                  style={{ color: hasSkills && hasCertificates && hasLanguages && hasInterests ? 'green' : '' }}
+                />
+              </div>
+            </Link>
+
+            <Link id="navsidebarSummary" to="/summary" className="link">
+              <div classNameName="d-flex w-100 align-items-center justify-content-between">
+                Summary
+                <FontAwesomeIcon
+                  icon={faSquareCheck}
+                  style={{
+                    color:
+                        hasLocation &&
+                        hasStream &&
+                        hasExperiences &&
+                        hasEducations &&
+                        hasSkills &&
+                        hasCertificates &&
+                        hasLanguages &&
+                        hasInterests ? 'green' : ''
+                  }}
+                />
+              </div>
+            </Link>
+          </div>}
+
+          {/* Elements to show in Sidebar vor ADMINS */}
+          {props.role === "admin" &&
+          <div>
+            <Link id="navsidebarHomepage" to="/" className="link">
+              <div classNameName="d-flex w-100 align-items-center justify-content-between">
+                Home
+              </div>
+            </Link>
+          </div>}
+
         </div>
-      </Link>
-
-      <Link id="navsidebarPersonalInfo" to="/personal-info" className="link">
-        <div className="d-flex w-100 align-items-center justify-content-between">
-          Personal Information
-          <FontAwesomeIcon
-            icon={faSquareCheck}
-            style={{ color: hasLocation && hasStream ? 'green' : '' }}
-          />
-        </div>
-      </Link>
-
-      <Link id="navsidebarExperience" to="/experience" className="link">
-        <div className="d-flex w-100 align-items-center justify-content-between">
-          Experience
-          <FontAwesomeIcon
-            icon={faSquareCheck}
-            style={{ color: hasExperiences ? 'green' : '' }}
-          />
-        </div>
-      </Link>
-
-      <Link id="navsidebarEducation" to="/education" className="link">
-        <div className="d-flex w-100 align-items-center justify-content-between">
-          Education
-          <FontAwesomeIcon
-            icon={faSquareCheck}
-            style={{ color: hasEducations ? 'green' : '' }}
-          />
-        </div>
-      </Link>
-
-      <Link id="navsidebarSkills" to="/skills" className="link">
-        <div className="d-flex w-100 align-items-center justify-content-between">
-          Skills
-          <FontAwesomeIcon
-            icon={faSquareCheck}
-            style={{ color: hasSkills && hasCertificates && hasLanguages && hasInterests ? 'green' : '' }}
-          />
-        </div>
-      </Link>
-
-      <Link id="navsidebarSummary" to="/summary" className="link">
-        <div className="d-flex w-100 align-items-center justify-content-between">
-          Summary
-          <FontAwesomeIcon
-            icon={faSquareCheck}
-            style={{
-              color:
-                  hasLocation &&
-                  hasStream &&
-                  hasExperiences &&
-                  hasEducations &&
-                  hasSkills &&
-                  hasCertificates &&
-                  hasLanguages &&
-                  hasInterests ? 'green' : ''
-            }}
-          />
-        </div>
-      </Link>
-
-    </div>
+      </div>
+    </nav>
   )
 }
 

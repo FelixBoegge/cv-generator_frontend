@@ -54,16 +54,13 @@ function App() {
   return (
     <div className="bg-body-secondary">
       { isLoggedIn &&
-        <nav>
-          <NavSidebar
-            username={userData.firstName + " " + userData.lastName}
-            role={userData.role}
-          />
-        </nav>
+        <NavSidebar
+          username={userData.firstName + " " + userData.lastName}
+          role={userData.role}
+        />
       }
 
-      <main className="main">
-        <NavTopbar />
+      <main id="main-container" className={isLoggedIn ? "" : "no-sidebar"}>
         <Routes>
           <Route path="/" element={<Homepage />} />
 
@@ -74,10 +71,13 @@ function App() {
           <Route path="/skills/*" element={<CVSkillsPage />} />
           <Route path="/summary" element={<SummaryPage />} />
 
-          {/* TopNavbar pages */}
-          <Route path="/users" element={<UserManagementPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/registration" element={<RegistrationPage />} />
+          <Route path="/user-page" element={<UserManagementPage />} />
+
+          {/* TopNavbar pages */}
+          <Route path="/users" element={<UserManagementPage />} />
+
         </Routes>
       </main>
     </div>

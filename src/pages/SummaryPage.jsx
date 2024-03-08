@@ -5,6 +5,7 @@ import DropdownButton from "react-bootstrap/DropdownButton";
 import Dropdown from "react-bootstrap/Dropdown";
 
 import axios from "axios";
+import Cookies from "js-cookie";
 
 import H2TitleWithLinkAtom from "../components/Atoms/H2TitleWithLinkAtom";
 import ButtonAtom from "../components/Atoms/ButtonAtom";
@@ -20,41 +21,20 @@ import CertificateCardComponent from "../components/Cards/CertificateCardCompone
 import LanguageCardComponent from "../components/Cards/LanguageCardComponent";
 import InterestCardComponent from "../components/Cards/InterestCardComponent";
 
-import {
-  selectLocation,
-  selectStream,
-} from "../features/personalInfoSlice";
-import { selectExperience } from "../features/experienceSlice";
-import { selectEducation } from "../features/educationSlice";
-import { selectSkill } from "../features/skillSlice";
-import { selectCertificate } from "../features/certificateSlice";
-import { selectLanguage } from "../features/languageSlice";
-import { selectInterest } from "../features/interestSlice";
-import { selectStreamDependentSkills } from "../features/streamSkillSlice";
+import { selectLocation, selectStream, setLocation, setStream } from "../features/personalInfoSlice";
+import { selectExperience, setExperience } from "../features/experienceSlice";
+import { selectEducation, setEducation } from "../features/educationSlice";
+import { selectSkill, setSkill } from "../features/skillSlice";
+import { selectCertificate, setCertificate } from "../features/certificateSlice";
+import { selectLanguage, setLanguage } from "../features/languageSlice";
+import { selectInterest, setInterest } from "../features/interestSlice";
+import { selectStreamDependentSkills, setStreamDependentSkills } from "../features/streamSkillSlice";
+import { selectInputRules } from "../features/inputRulesSlice";
+import { selectUserData } from "../features/userSlice";
 
-import {
-  setLocation,
-  setStream,
-} from "../features/personalInfoSlice";
-import { setExperience } from "../features/experienceSlice";
-import { setEducation } from "../features/educationSlice";
-import { setSkill } from "../features/skillSlice";
-import { setCertificate } from "../features/certificateSlice";
-import { setLanguage } from "../features/languageSlice";
-import { setInterest } from "../features/interestSlice";
+import { setLoadedCvs } from "../features/loadedCvsSlice";
 import { clearExperienceDraft } from "../features/experienceDraftSlice";
 import { clearEducationDraft } from "../features/educationDraftSlice";
-import { setStreamDependentSkills } from "../features/streamSkillSlice";
-import {
-  selectInputRules,
-  selectMinCertificate,
-  selectMinCompetence,
-  selectMinEducation,
-  selectMinExperience,
-  selectMinInterest,
-  selectMinLanguage,
-} from "../features/inputRulesSlice";
-import Cookies from "js-cookie";
 
 /**
  * SummaryPage Component
@@ -87,6 +67,7 @@ import Cookies from "js-cookie";
 const SummaryPage = () => {
   const apiPathSave = "http://localhost:8088/api/v1/cv-template/save";
   const apiPathGenerate = "http://localhost:8088/api/v1/cv-template/generate";
+  const yourCvsPath = "http://localhost:8088/api/v1/cv-template/your-cvs";
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
@@ -114,6 +95,9 @@ const SummaryPage = () => {
     languages: "",
     interests: "",
   });
+
+  // fetch user data
+  const userData = useSelector(selectUserData);
 
   // fetch data from store
   const location = useSelector(selectLocation);
@@ -195,6 +179,11 @@ const SummaryPage = () => {
     interestsWithouIDs.push({ interestName: element.interestName });
   });
 
+  // Function to capitalize the first letter of a string
+  const capitalizeFirstLetter = (str) => {
+    return str ? str.charAt(0).toUpperCase() + str.slice(1) : ''; // Check if str is defined before using charAt
+  };
+
 
   // handle format change__________________________________________________________________________
   const handleFormatChange = (format) => {
@@ -206,6 +195,22 @@ const SummaryPage = () => {
       // Pass the selected format to the generateCV function
       generateCV(event, format);
     };
+  };
+
+  // load your cvs after you saved a cv____________________________________________________________
+  const updateLoadYourCvs = () => {
+    console.log("updated your cvs")
+    axios
+      .get(yourCvsPath, {
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${Cookies.get('jwt')}`
+        },
+      })
+      .then((response) => {
+        dispatch(setLoadedCvs(response.data));
+      })
+      .catch((error) => console.error("CVs could not be retrieved.", error));
   };
 
 
@@ -340,9 +345,9 @@ const SummaryPage = () => {
           link.href = window.URL.createObjectURL(blob);
 
           if (format === "Word") {
-            link.download = `CV_FirstName_LastName_${stream.toLowerCase()}_${location.toLowerCase()}.docx`;
+            link.download = `CV_${userData.firstName}_${userData.lastName}_${capitalizeFirstLetter(stream)}_${capitalizeFirstLetter(location)}.docx`;
           } else if (format === "PDF") {
-            link.download = `CV_FirstName_LastName_${stream.toLowerCase()}_${location.toLowerCase()}.pdf`;
+            link.download = `CV_${userData.firstName}_${userData.lastName}_${capitalizeFirstLetter(stream)}_${capitalizeFirstLetter(location)}.pdf`;
           }
 
           link.click();
@@ -352,6 +357,19 @@ const SummaryPage = () => {
             hideProgressBar: true,
             style: { background: 'lightgreen' }
           });
+          // clear form
+          dispatch(clearExperienceDraft());
+          dispatch(clearEducationDraft());
+          dispatch(setStreamDependentSkills([]));
+          dispatch(setLocation(""));
+          dispatch(setStream(""));
+          dispatch(setExperience([]));
+          dispatch(setEducation([]));
+          dispatch(setSkill([]));
+          dispatch(setCertificate([]));
+          dispatch(setLanguage([]));
+          dispatch(setInterest([]));
+          navigate("/");
         })
         .catch((error) => {
           console.error("Error generating file", error);
@@ -377,20 +395,7 @@ const SummaryPage = () => {
       languages.length >= minNumberLanguages &&
       interests.length >= minNumberInterests
     ) {
-      // clear form
-      dispatch(clearExperienceDraft());
-      dispatch(clearEducationDraft());
-      dispatch(setStreamDependentSkills([]));
-      dispatch(setLocation(""));
-      dispatch(setStream(""));
-      dispatch(setExperience([]));
-      dispatch(setEducation([]));
-      dispatch(setSkill([]));
-      dispatch(setCertificate([]));
-      dispatch(setLanguage([]));
-      dispatch(setInterest([]));
-
-
+      
       const CVData = {
         location: location,
         stream: stream,
@@ -410,13 +415,15 @@ const SummaryPage = () => {
           }
         })
         .then((response) => {
+          updateLoadYourCvs();
+
           toast.info("Saved CV", {
             position: toast.POSITION.TOP_CENTER,
             autoClose: 2000,
             hideProgressBar: true,
             style: { background: 'lightgreen' }
           });
-          navigate("/");
+          
         })
         .catch((error) => {
           console.error("CV could not be saved to the database", error);
