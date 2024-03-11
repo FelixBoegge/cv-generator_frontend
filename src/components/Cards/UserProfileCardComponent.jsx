@@ -1,5 +1,10 @@
+import "../../styles/ProfilePictureUploader.css";
+
 import { useState } from "react";
 import profilePicture from "../../app/assets/img/profilePictureDummy.jpg";
+import ProfilePictureUploader from "../Molecules/ProfilePictureUploader";
+import { useDispatch } from "react-redux";
+import { setProfilePicture } from "../../features/userSlice";
 
 
 const UserProfileCardComponent = (props) => {
@@ -20,10 +25,55 @@ const UserProfileCardComponent = (props) => {
     setEditing(false);
   };
 
+  const dispatch = useDispatch();
+
+  const [isProfilePictureUploaderOpen, setIsProfilePcitureUploaderOpen] = useState(false);
+  const [profilePicture, setProfilePicture] = useState(null);
+
+
+  const handleImageClick = () => {
+    setIsProfilePcitureUploaderOpen(true);
+  };
+
+  const handleCloseProfilePictureUploader = () => {
+    setIsProfilePcitureUploaderOpen(false);
+  };
+
+  const handleProfilePictureChange = (event) => {
+    const file = event.target.files[0];
+    const reader = new FileReader();
+    reader.onload = async => {
+      const base64Data = reader.result.split(",")[1];
+      setProfilePicture(base64Data);
+      dispatch(setProfilePicture(base64Data));
+    };
+    reader.readAsDataURL(file);
+  };
+
   // Function to capitalize the first letter of a string
   const capitalizeFirstLetter = (str) => {
     return str ? str.charAt(0).toUpperCase() + str.slice(1) : ''; // Check if str is defined before using charAt
   };
+
+
+  {/* Profile Picture */}
+      /* <ProfilePictureUploader
+        onProfilePictureChange={handleInputChange}
+        errorMessage={errorMessage.profilePicture}
+      /> */
+
+
+  /* if (type === "file" && name === "profilePicture") {
+      const file = event.target.files[0];
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const base64Data = reader.result.split(",")[1];
+        setPersonalInfoData({ ...personalInfoData, [name]: base64Data });
+        dispatch(setProfilePicture(base64Data));
+      };
+
+      reader.readAsDataURL(file);
+    }; */
 
   return (
     <div className="row-card">
@@ -120,6 +170,7 @@ const UserProfileCardComponent = (props) => {
                 src={profilePicture}
                 /* src={`data:image/png;base64,${props.userData.profilePicture}`} */
                 alt="Profile picture"
+                onClick={handleImageClick}
                 style={{
                   maxWidth: "40%",
                   height: "auto",
@@ -138,6 +189,14 @@ const UserProfileCardComponent = (props) => {
           <button onClick={handleEditToggle}>Edit Profile Data</button>
         )}
       </div>
+
+        {isProfilePictureUploaderOpen && (
+          <div className="dark-background">
+            <ProfilePictureUploader 
+              onProfilePictureChange={handleProfilePictureChange}
+              onClose={handleCloseProfilePictureUploader} />
+          </div>
+        )}
       </div>
   )
 };

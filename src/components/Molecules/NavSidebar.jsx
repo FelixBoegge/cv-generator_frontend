@@ -1,25 +1,30 @@
 import { Link } from "react-router-dom";
-import { useSelector } from "react-redux";
-import "../../styles/NavSidebar.css";
-
-import { selectLocation, selectStream } from "../../features/personalInfoSlice";
-import { selectExperience } from "../../features/experienceSlice";
-import { selectEducation } from "../../features/educationSlice";
-import { selectSkill } from "../../features/skillSlice";
-import { selectCertificate } from "../../features/certificateSlice";
-import { selectLanguage } from "../../features/languageSlice";
-import { selectInterest } from "../../features/interestSlice";
+import { useSelector, useDispatch } from "react-redux";
+import { toast } from 'react-toastify';
+import Cookies from 'js-cookie';
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSquareCheck } from '@fortawesome/free-solid-svg-icons';
-import { selectInputRules } from "../../features/inputRulesSlice";
+import ButtonAtom from "../Atoms/ButtonAtom";
+import "../../styles/NavSidebar.css";
 
-import { useDispatch } from 'react-redux';
-import { setUserData } from '../../features/userSlice';
+import { selectLocation, selectStream, setLocation, setStream } from "../../features/personalInfoSlice";
+import { selectExperience, setExperience } from "../../features/experienceSlice";
+import { selectEducation, setEducation } from "../../features/educationSlice";
+import { selectSkill, setSkill } from "../../features/skillSlice";
+import { selectCertificate, setCertificate } from "../../features/certificateSlice";
+import { selectLanguage, setLanguage } from "../../features/languageSlice";
+import { selectInterest, setInterest } from "../../features/interestSlice";
+import { clearExperienceDraft } from "../../features/experienceDraftSlice";
+import { clearEducationDraft } from "../../features/educationDraftSlice";
+
+import { resetInputRules, selectInputRules } from "../../features/inputRulesSlice";
+import { setStreamDependentSkills } from "../../features/streamSkillSlice";
+
+import { resetUserData } from '../../features/userSlice';
 import { setIsLoggedIn } from '../../features/loggedInSlice';
 import { setLoadedCvs } from '../../features/loadedCvsSlice';
-import { toast } from 'react-toastify';
-import Cookies from 'js-cookie';
+
 
 /**
  * NavSidebar Component
@@ -63,16 +68,27 @@ const NavSidebar = (props) => {
   const isLoggedIn = useSelector((state) => state.loggedIn);
 
   const handleLogout = () => {
+
     // Dispatch logout action to clear authentication state
-    dispatch(setUserData({
-      firstName: "",
-      lastName: "",
-      email: "",
-      role: "",
-      profilePicture: null
-    }));
+    dispatch(resetUserData());
     dispatch(setLoadedCvs([]));
     dispatch(setIsLoggedIn(false));
+
+    dispatch(clearExperienceDraft());
+    dispatch(clearEducationDraft());
+
+    dispatch(setLocation(""));
+    dispatch(setStream(""));
+    dispatch(setExperience([]));
+    dispatch(setEducation([]));
+    dispatch(setSkill([]));
+    dispatch(setCertificate([]));
+    dispatch(setLanguage([]));
+    dispatch(setInterest([]));
+
+    dispatch(resetInputRules());
+    dispatch(setStreamDependentSkills([]));
+
     Cookies.remove('jwt');
 
     toast.success("Successfully logged out", {
@@ -278,17 +294,19 @@ const NavSidebar = (props) => {
             </Link>
           </div>}
 
-           {/* Logout button */}
-           {isLoggedIn &&
-           <Link
-              to="/"
-              className="btn btn-danger mt-auto"
+          {/* Logout button */}
+          <div style={{position: "absolute", bottom: "0", width: "100%", marginBottom: "10px"}}>
+            <hr style={{color: "gray", width: "80%", marginLeft: "auto", marginRight: "auto"}}/>
+            <ButtonAtom
+              look="btn btn-danger mt-auto"
               onClick={handleLogout}
+              textOnButton="Logout"
             >
-              <div className="d-flex w-100 align-items-center justify-content-between">
+              {/* <div className="d-flex w-100 align-items-center justify-content-between">
                 <span style={{ color: "black" }}>Logout</span>
-              </div>
-            </Link>}
+              </div> */}
+            </ButtonAtom>
+          </div>
 
 
         </div>

@@ -110,18 +110,6 @@ const CVPersonalInfoFormComponent = () => {
     if (name === "stream") {
       setStreamDraft(value);
     };
-    
-    /* if (type === "file" && name === "profilePicture") {
-      const file = event.target.files[0];
-      const reader = new FileReader();
-      reader.onload = async () => {
-        const base64Data = reader.result.split(",")[1];
-        setPersonalInfoData({ ...personalInfoData, [name]: base64Data });
-        dispatch(setProfilePicture(base64Data));
-      };
-
-      reader.readAsDataURL(file);
-    }; */
   };
 
   // clear form
@@ -178,7 +166,8 @@ const CVPersonalInfoFormComponent = () => {
 
 // Function to capitalize the first letter of a string
 const capitalizeFirstLetter = (str) => {
-  return str ? str.charAt(0).toUpperCase() + str.slice(1) : ''; // Check if str is defined before using charAt
+  // Check if str is defined before using charAt
+  return str ? str.charAt(0).toUpperCase() + str.slice(1) : '';
 };
 
   // form document
@@ -191,7 +180,6 @@ const capitalizeFirstLetter = (str) => {
         value={locationDraft}
         onChange={handleInputChange}
         label="Location"
-        //options={locationOptions.map((location) => location.locationName.charAt(0).toUpperCase() + location.locationName.slice(1))}
         options={locationOptions.map((location) => capitalizeFirstLetter(location.locationName))}  
         errorMessage={errorMessage.location}
       />
@@ -203,17 +191,9 @@ const capitalizeFirstLetter = (str) => {
         value={streamDraft}
         onChange={handleInputChange}
         label="Stream"
-        //options={streamOptions.map((stream) => stream.streamName.charAt(0).toUpperCase() + stream.streamName.slice(1))}
         options={streamOptions.map((stream) => capitalizeFirstLetter(stream.streamName))}
         errorMessage={errorMessage.stream}
       />
-
-      {/* Profile Picture */}
-      {/* <ProfilePictureUploader
-        onProfilePictureChange={handleInputChange}
-        errorMessage={errorMessage.profilePicture}
-      /> */}
-
 
       {/*________________________ Submit Personal data __________________________________*/}
       <div className="container d-grid gap-2 d-lg-flex  justify-content-lg-center">
