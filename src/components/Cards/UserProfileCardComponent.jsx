@@ -5,6 +5,7 @@ import profilePicture from "../../app/assets/img/profilePictureDummy.jpg";
 import ProfilePictureUploader from "../Molecules/ProfilePictureUploader";
 import { useDispatch } from "react-redux";
 import { setProfilePicture } from "../../features/userSlice";
+import { Link } from "react-router-dom";
 
 
 const UserProfileCardComponent = (props) => {
@@ -186,7 +187,13 @@ const UserProfileCardComponent = (props) => {
         {editing ? (
           <button onClick={handleSaveChanges}>Save Changes</button>
         ) : (
+          <>
           <button onClick={handleEditToggle}>Edit Profile Data</button>
+
+          <Link to="/change-password">
+          <button>Change Password</button>
+        </Link>
+        </>
         )}
       </div>
 
