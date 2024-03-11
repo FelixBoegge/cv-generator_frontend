@@ -31,7 +31,7 @@ import FormInputMolecule from "./FormInputMolecule";
 //   <input type="file" onChange={onChange} value={value} {...restProps} />
 // );
 
-const ProfilePictureUploader = ({ onProfilePictureChange, errorMessage }) => {
+const ProfilePictureUploader = (props) => {
   const [selectedFile, setSelectedFile] = useState(null);
   const [editor, setEditor] = useState(null);
   const [scale, setScale] = useState(1);
@@ -60,7 +60,7 @@ const ProfilePictureUploader = ({ onProfilePictureChange, errorMessage }) => {
         const base64Data = reader.result.split(",")[1]; // Reading the Base64 content itself
 
         // Passing Base64 data instead of the file object itself
-        onProfilePictureChange({
+        props.onProfilePictureChange({
           target: {
             name: "profilePicture",
             value: base64Data,
@@ -97,7 +97,7 @@ const ProfilePictureUploader = ({ onProfilePictureChange, errorMessage }) => {
         setCroppedBase64(base64Data);
 
         // Pass base64
-        onProfilePictureChange({
+        props.onProfilePictureChange({
           target: {
             name: "profilePicture",
             value: {
@@ -190,7 +190,7 @@ const ProfilePictureUploader = ({ onProfilePictureChange, errorMessage }) => {
   }; */
 
   return (
-    <div>
+    <div className="image-uploader-window">
       <FormInputMolecule
         id="profilePicture"
         onChange={handleCvInputChange}
@@ -198,7 +198,7 @@ const ProfilePictureUploader = ({ onProfilePictureChange, errorMessage }) => {
         name="profilePicture"
         label="Profile Picture"
         accept="image/*"
-        errorMessage={errorMessage}
+       /*  errorMessage={props.errorMessage} */
       />
       {/* <label>
         Profile Picture
@@ -254,6 +254,7 @@ const ProfilePictureUploader = ({ onProfilePictureChange, errorMessage }) => {
           )}
         </div>
       )}
+      <button onClick={props.onClose}>Close</button>
     </div>
   );
 };

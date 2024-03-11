@@ -62,7 +62,6 @@ function App() {
       }
 
       <main id="main-container" className={isLoggedIn ? "" : "no-sidebar"}>
-      <NavTopbar />
         <Routes>
           <Route path="/" element={<Homepage />} />
 

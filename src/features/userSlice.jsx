@@ -18,11 +18,21 @@ export const userSlice = createSlice({
   reducers: {
     setUserData: (state, action) => {
       return action.payload;
+    },
+    setProfilePicture: (state, action) => {
+      state.profilePicture = action.payload;
+    },
+    resetUserData: (state) => {
+      state.firstName = "";
+      state.lastName = "";
+      state.email = "";
+      state.role = "";
+      state.profilePicture = null;
     }
   }
 })
 
-export const { setUserData } = userSlice.actions;
+export const { setUserData, setProfilePicture, resetUserData } = userSlice.actions;
 
 export const selectUserData = (state) => state.user;
 
