@@ -6,6 +6,7 @@ import { setUserData } from '../../features/userSlice';
 import { setIsLoggedIn } from '../../features/loggedInSlice';
 import { setLoadedCvs } from '../../features/loadedCvsSlice';
 import { toast } from 'react-toastify';
+import Cookies from 'js-cookie';
 
 const NavTopbar = () => {
   const dispatch = useDispatch();
@@ -23,13 +24,14 @@ const NavTopbar = () => {
     }));
     dispatch(setLoadedCvs([]));
     dispatch(setIsLoggedIn(false));
+    Cookies.remove('jwt');
 
     toast.success("Successfully logged out", {
       position: toast.POSITION.TOP_CENTER,
       autoClose: 3000,
       hideProgressBar: true,
-      style: { background: 'lightgreen' }
-  });
+      style: { background: 'grey', color: 'white' }
+    });
   };
 
   return (

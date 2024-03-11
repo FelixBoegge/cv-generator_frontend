@@ -14,6 +14,13 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSquareCheck } from '@fortawesome/free-solid-svg-icons';
 import { selectInputRules } from "../../features/inputRulesSlice";
 
+import { useDispatch } from 'react-redux';
+import { setUserData } from '../../features/userSlice';
+import { setIsLoggedIn } from '../../features/loggedInSlice';
+import { setLoadedCvs } from '../../features/loadedCvsSlice';
+import { toast } from 'react-toastify';
+import Cookies from 'js-cookie';
+
 /**
  * NavSidebar Component
  *
@@ -51,6 +58,31 @@ const NavSidebar = (props) => {
   const hasCertificates = useSelector(selectCertificate).length >= useSelector(selectInputRules).minCertificate;
   const hasLanguages = useSelector(selectLanguage).length >= useSelector(selectInputRules).minLanguage;
   const hasInterests = useSelector(selectInterest).length >= useSelector(selectInputRules).minInterest;
+
+  const dispatch = useDispatch();
+  const isLoggedIn = useSelector((state) => state.loggedIn);
+
+  const handleLogout = () => {
+    // Dispatch logout action to clear authentication state
+    dispatch(setUserData({
+      firstName: "",
+      lastName: "",
+      email: "",
+      role: "",
+      profilePicture: null
+    }));
+    dispatch(setLoadedCvs([]));
+    dispatch(setIsLoggedIn(false));
+    Cookies.remove('jwt');
+
+    toast.success("Successfully logged out", {
+      position: toast.POSITION.TOP_CENTER,
+      autoClose: 3000,
+      hideProgressBar: true,
+      style: { background: 'grey', color: 'white' }
+    });
+  };
+
 
   return (
     <nav>
@@ -156,7 +188,7 @@ const NavSidebar = (props) => {
           </ul>
         </div> */}
 
-      <div>
+      <div className="d-flex flex-column">
         <div id="navsidebar-container">
           <Link id="navsidebarUserpage" to="/profile-page" className="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
             <svg className="bi pe-none me-2" width="40" height="32">
@@ -245,6 +277,19 @@ const NavSidebar = (props) => {
               </div>
             </Link>
           </div>}
+
+           {/* Logout button */}
+           {isLoggedIn &&
+           <Link
+              to="/"
+              className="btn btn-danger mt-auto"
+              onClick={handleLogout}
+            >
+              <div className="d-flex w-100 align-items-center justify-content-between">
+                <span style={{ color: "black" }}>Logout</span>
+              </div>
+            </Link>}
+
 
         </div>
       </div>
