@@ -1,7 +1,24 @@
+import { useState } from "react";
 import profilePicture from "../../app/assets/img/profilePictureDummy.jpg";
 
 
 const UserProfileCardComponent = (props) => {
+  const [editing, setEditing] = useState(false);
+  const [editedData, setEditedData] = useState({ ...props.userData });
+
+  const handleEditToggle = () => {
+    setEditing(!editing);
+  };
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setEditedData((prevData) => ({ ...prevData, [name]: value }));
+  };
+
+  const handleSaveChanges = () => {
+    console.log("Saving changes:", editedData);
+    setEditing(false);
+  };
 
   // Function to capitalize the first letter of a string
   const capitalizeFirstLetter = (str) => {
@@ -11,7 +28,7 @@ const UserProfileCardComponent = (props) => {
   return (
     <div className="row-card">
 
-        <div className="col-text">
+        {/* <div className="col-text">
           <div className="key">First Name:</div>
           <div>{props.userData.firstName}</div>
           <div className="key">Last Name:</div>
@@ -20,9 +37,82 @@ const UserProfileCardComponent = (props) => {
           <div>{props.userData.email}</div>
           <div className="key">Role:</div>
           <div>{capitalizeFirstLetter(props.userData.role)}</div>
-        </div>
+        </div> */}
+        <table>
+                <tbody>
+                  <tr>
+                    <th>Key</th>
+                    <th>Value</th>
+                  </tr>
+                  <tr>
+                    <td>First Name:</td>
+                    <td>
+                      
+                    {editing ? (
+                        <input
+                          type="text"
+                          name="firstName"
+                          value={editedData.firstName}
+                          onChange={handleInputChange}
+                        />
+                      ) : (
+                      props.userData.firstName)}
+                      
+                      </td>
+                  </tr>
+                  <tr>
+                    <td>Last Name:</td>
+                    <td>
+                    {editing ? (
+                    <input
+                      type="text"
+                      name="lastName"
+                      value={editedData.lastName}
+                      onChange={handleInputChange}
+                    />
+                  ) : (
+                      props.userData.lastName)}
+                      </td>
+                  </tr>
+                  <tr>
+                    <td>Email:</td>
+                    <td>
+                    {editing ? (
+                    <input
+                      type="text"
+                      name="email"
+                      value={editedData.email}
+                      onChange={handleInputChange}
+                    />
+                  ) : (
+                      props.userData.email)}
+                      </td>
+                  </tr>
+                  <tr>
+                    <td>Role:</td>
+                    <td>{capitalizeFirstLetter(props.userData.role)}</td>
+                  </tr>
+                  {/*
+                  <tr>
+                    <td colSpan="2"> 
+                      <img
+                        src={profilePicture}
+                        alt="Profile picture"
+                        style={{
+                          maxWidth: "40%",
+                          height: "auto",
+                          marginLeft: "auto",
+                          display: "block",
+                        }}
+                      />
+                    </td>
+                  </tr>
+                */}
+                </tbody>
+              </table>
 
-        <div className="col-img">
+        
+         <div className="col-img">
           {/* Display the image instead of Base64 itself */}
           <div>
             
@@ -37,9 +127,17 @@ const UserProfileCardComponent = (props) => {
                   display: "block",
                 }}
               />
-          </div>
+          </div> 
+
 
         </div>
+        <div className="col-actions">
+        {editing ? (
+          <button onClick={handleSaveChanges}>Save Changes</button>
+        ) : (
+          <button onClick={handleEditToggle}>Edit Profile Data</button>
+        )}
+      </div>
       </div>
   )
 };
