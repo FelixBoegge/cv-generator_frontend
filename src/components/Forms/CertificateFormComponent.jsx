@@ -85,11 +85,11 @@ const CertificateFormComponent = () => {
 
         dispatch(incrementCertificateIdCounter());
 
-        toast.info("Added Certificate", {
+        toast.success("Added Certificate", {
           position: toast.POSITION.TOP_CENTER,
-          autoClose: 2000,
+          autoClose: 3000,
           hideProgressBar: true,
-          style: { background: 'lightgreen' }
+          style: { background: 'grey', color: 'white' }
         });
 
         setCertificateData({
@@ -109,7 +109,6 @@ const CertificateFormComponent = () => {
         name="certificateName"
         placeholder="next certificate"
         value={certificateData.certificateName}
-        /* label="Add certificates" */
         errorMessage={error}
         useButton={true}
         textOnButton="add"
@@ -117,7 +116,6 @@ const CertificateFormComponent = () => {
         lookButton="btn btn-success btn-black"
       />
       {errorMaxCertificate && <p className="error-message">{errorMaxCertificate}</p>}
-      {/* <ButtonAtom textOnButton="Add certificate" onClick={passCertificateData} look="btn btn-primary" /> */}
     </div>
   );
 };

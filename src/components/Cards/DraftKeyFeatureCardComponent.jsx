@@ -30,11 +30,11 @@ const DraftKeyFeatureCardComponent = (props) => {
   const deleteFeature = (event) => {
     event.preventDefault();
 
-    toast.info("deleted keyFeature", {
+    toast.success("deleted Key Feature", {
       position: toast.POSITION.TOP_CENTER,
-      autoClose: 2000,
+      autoClose: 3000,
       hideProgressBar: true,
-      style: { background: 'lightgreen' }
+      style: { background: 'grey', color: 'white' }
     });
     props.deleteKeyFeature(props.id);
 

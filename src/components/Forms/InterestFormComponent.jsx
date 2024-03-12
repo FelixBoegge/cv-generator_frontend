@@ -74,11 +74,11 @@ const InterestFormComponent = () => {
 
         dispatch(incrementInterestIdCounter());
 
-        toast.info("Added Interest & Hobby", {
+        toast.success("Added Interest/ Hobby", {
           position: toast.POSITION.TOP_CENTER,
-          autoClose: 2000,
+          autoClose: 3000,
           hideProgressBar: true,
-          style: { background: 'lightgreen' }
+          style: { background: 'grey', color: 'white' }
         });
 
         setInterestData({

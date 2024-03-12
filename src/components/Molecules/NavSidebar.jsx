@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { toast } from 'react-toastify';
 import Cookies from 'js-cookie';
@@ -65,6 +65,7 @@ const NavSidebar = (props) => {
   const hasInterests = useSelector(selectInterest).length >= useSelector(selectInputRules).minInterest;
 
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const isLoggedIn = useSelector((state) => state.loggedIn);
 
   const handleLogout = () => {
@@ -97,6 +98,8 @@ const NavSidebar = (props) => {
       hideProgressBar: true,
       style: { background: 'grey', color: 'white' }
     });
+
+    navigate("/");
   };
 
 

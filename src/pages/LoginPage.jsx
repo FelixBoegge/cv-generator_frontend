@@ -4,10 +4,13 @@ import { Form, Button, Container, Row, Col } from 'react-bootstrap';
 import { toast } from "react-toastify";
 import { useNavigate } from 'react-router-dom';
 import Cookies from 'js-cookie';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { setIsLoggedIn } from '../features/loggedInSlice';
 import { setUserData } from '../features/userSlice';
 import { setLoadedCvs } from '../features/loadedCvsSlice';
+import LinkButtonAtom from "../components/Atoms/LinkButtonAtom";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowLeftLong } from "@fortawesome/free-solid-svg-icons";
 
 
 /**
@@ -92,12 +95,11 @@ const LoginPage = () => {
         navigate("/");
       })  
       .catch((error) => {
-        console.error("Error while loggin in...", error);
-        toast.error("Login failed. Please check your credentials and try again.", {
+        toast.error("Login failed. Please check your credentials and try again!", {
           position: toast.POSITION.TOP_CENTER,
           autoClose: 3000,
           hideProgressBar: true,
-          style: { background: 'lightcoral' }
+          style: { background: 'grey', color: 'white' }
         });
       });
   };
@@ -127,6 +129,14 @@ const LoginPage = () => {
                 onChange={(e) => setPassword(e.target.value)}
               />
             </Form.Group>
+
+            <LinkButtonAtom
+              textOnButton="Homepage"
+              iconLeft={<FontAwesomeIcon icon={faArrowLeftLong} />}
+              address="/"
+              id="backHomepageButton"
+              style={{marginRight: "20px"}}
+            />
 
             <Button variant="primary" type="submit">
               Login

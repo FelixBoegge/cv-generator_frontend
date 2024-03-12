@@ -260,11 +260,11 @@ const CVEducationFormComponent = () => {
   const handleClearForm = (event) => {
     event.preventDefault();
 
-    toast.info("Cleared Form", {
+    toast.success("Cleared Form", {
       position: toast.POSITION.TOP_CENTER,
-      autoClose: 2000,
+      autoClose: 3000,
       hideProgressBar: true,
-      style: { background: '#ff9980' }
+      style: { background: 'grey', color: 'white' }
     });
 
     // clear store draft object
@@ -346,11 +346,11 @@ const CVEducationFormComponent = () => {
 
         dispatch(incrementEducationIdCounter());
 
-        toast.info("Added Education", {
+        toast.success("Added Education", {
           position: toast.POSITION.TOP_CENTER,
-          autoClose: 2000,
+          autoClose: 3000,
           hideProgressBar: true,
-          style: { background: 'lightgreen' }
+          style: { background: 'grey', color: 'white' }
         });
 
         // clear store draft object

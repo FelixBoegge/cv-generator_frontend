@@ -72,11 +72,11 @@ const SkillFormComponent = () => {
 
         dispatch(incrementSkillIdCounter());
 
-        toast.info("Added Competence", {
+        toast.success("Added Compoetence", {
           position: toast.POSITION.TOP_CENTER,
-          autoClose: 2000,
+          autoClose: 3000,
           hideProgressBar: true,
-          style: { background: 'lightgreen' }
+          style: { background: 'grey', color: 'white' }
         });
 
         setSkillData({

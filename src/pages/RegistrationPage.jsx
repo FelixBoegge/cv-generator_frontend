@@ -4,6 +4,9 @@ import { Form, Button, Container, Row, Col } from 'react-bootstrap';
 import { useDispatch } from 'react-redux';
 import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
+import LinkButtonAtom from "../components/Atoms/LinkButtonAtom";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowLeftLong } from "@fortawesome/free-solid-svg-icons";
 
 /**
  * Registration page.
@@ -30,7 +33,12 @@ const RegistrationPage = () => {
 
     // Validate password match
     if (password !== confirmPassword) {
-      toast.error("Passwords do not match");
+      toast.error("Passwords do not match!", {
+        position: toast.POSITION.TOP_CENTER,
+        autoClose: 3000,
+        hideProgressBar: true,
+        style: { background: 'grey', color: 'white' }
+      });
       return;
     }
 
@@ -152,6 +160,14 @@ const handlePasswordChange = (e) => {
                   )}
 
             </Form.Group>
+
+            <LinkButtonAtom
+              textOnButton="Homepage"
+              iconLeft={<FontAwesomeIcon icon={faArrowLeftLong} />}
+              address="/"
+              id="backHomepageButton"
+              style={{marginRight: "20px"}}
+            />
 
             <Button variant="primary" type="submit">
               Register

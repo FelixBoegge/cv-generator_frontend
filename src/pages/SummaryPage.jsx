@@ -351,12 +351,13 @@ const SummaryPage = () => {
           }
 
           link.click();
-          toast.info(`Generated ${format} file`, {
+          toast.success(`Generated ${format} file`, {
             position: toast.POSITION.TOP_CENTER,
-            autoClose: 2000,
+            autoClose: 3000,
             hideProgressBar: true,
-            style: { background: 'lightgreen' }
+            style: { background: 'grey', color: 'white' }
           });
+
           // clear form
           dispatch(clearExperienceDraft());
           dispatch(clearEducationDraft());
@@ -417,11 +418,11 @@ const SummaryPage = () => {
         .then((response) => {
           updateLoadYourCvs();
 
-          toast.info("Saved CV", {
+          toast.success("Saved CV", {
             position: toast.POSITION.TOP_CENTER,
-            autoClose: 2000,
+            autoClose: 3000,
             hideProgressBar: true,
-            style: { background: 'lightgreen' }
+            style: { background: 'grey', color: 'white' }
           });
           
         })

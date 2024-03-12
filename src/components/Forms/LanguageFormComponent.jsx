@@ -80,11 +80,11 @@ const LanguageFormComponent = () => {
 
         dispatch(incrementLanguageIdCounter());
 
-        toast.info("Added Language", {
+        toast.success("Added Language", {
           position: toast.POSITION.TOP_CENTER,
-          autoClose: 2000,
+          autoClose: 3000,
           hideProgressBar: true,
-          style: { background: 'lightgreen' }
+          style: { background: 'grey', color: 'white' }
         });
 
         setLanguageData((prevLanguageData) => ({
