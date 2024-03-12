@@ -58,6 +58,8 @@ const CVEducationFormComponent = () => {
 
   const dispatch = useDispatch();
 
+  const [startEndDatePickerKey, setStartEndDatePickerKey] = useState(0);
+
   const draftDegree = useSelector(selectDraftDegree);
   const draftStudyTitle = useSelector(selectDraftStudyTitle);
   const draftUniversityName = useSelector(selectDraftUniversityName);
@@ -80,6 +82,8 @@ const CVEducationFormComponent = () => {
       thesisTitle: draftThesisTitle,
       keyModules: draftKeyModules
     });
+
+    setStartEndDatePickerKey((prevKey) => prevKey + 1);
   }, [draftDegree, draftStudyTitle, draftUniversityName, draftUniversityPlace, draftStartDate, draftEndDate, draftIsOngoing, draftThesisTitle, draftKeyModules]);
 
   /**
@@ -448,6 +452,7 @@ const CVEducationFormComponent = () => {
 
       {/* ____________________________ Start-/ End- Date Picker _______________________________ */}
       <StartEndDatePicker
+        key={startEndDatePickerKey}
         selectedStartDate={convertStringToDate(useSelector(selectDraftStartDate))}
         selectedEndDate={convertStringToDate(useSelector(selectDraftEndDate))}
         callbackStartDateChange={handleStartDateChange}
