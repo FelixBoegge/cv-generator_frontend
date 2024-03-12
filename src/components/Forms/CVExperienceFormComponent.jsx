@@ -73,6 +73,8 @@ const CVExperienceFormComponent = () => {
 
   const dispatch = useDispatch();
 
+  const [startEndDatePickerKey, setStartEndDatePickerKey] = useState(0);
+
   const draftJobTitle = useSelector(selectDraftJobTitle);
   const draftCompanyName = useSelector(selectDraftCompanyName);
   const draftCompanyPlace = useSelector(selectDraftCompanyPlace);
@@ -92,6 +94,8 @@ const CVExperienceFormComponent = () => {
       isOngoing: draftIsOngoing,
       positionFeatures: draftPositionFeatures
     });
+
+    setStartEndDatePickerKey((prevKey) => prevKey + 1);
   }, [draftJobTitle, draftCompanyName, draftCompanyPlace, draftStartDate, draftEndDate, draftIsOngoing, draftPositionFeatures]);
 
   // convert Date-Object to String (MM/yyyy)
@@ -359,6 +363,7 @@ const CVExperienceFormComponent = () => {
 
       {/* ____________________________ Start-/ End- Date Picker _______________________________ */}
       <StartEndDatePicker
+        key={startEndDatePickerKey}
         selectedStartDate={convertStringToDate(useSelector(selectDraftStartDate))}
         selectedEndDate={convertStringToDate(useSelector(selectDraftEndDate))}
         callbackStartDateChange={handleStartDateChange}

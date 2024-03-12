@@ -58,7 +58,7 @@ const RegistrationPage = () => {
         position: toast.POSITION.TOP_CENTER,
         autoClose: 3000,
         hideProgressBar: true,
-        style: { background: 'lightgreen' },
+        style: { background: 'grey', color: 'white' }
       });
 
       // Redirect to login page or show a login form
@@ -89,7 +89,7 @@ const handlePasswordChange = (e) => {
 
 
   return (
-    <Container>
+    <Container style={{paddingTop: "40px"}}>
       <Row className="justify-content-md-center">
         <Col xs={12} md={6}>
           <h2> Register</h2>

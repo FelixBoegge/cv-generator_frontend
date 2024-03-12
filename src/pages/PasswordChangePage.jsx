@@ -78,7 +78,7 @@ const ChangePasswordPage = () => {
 
 
   return (
-    <Container>
+    <Container style={{paddingTop: "100px"}}>
       <Row className="justify-content-md-center">
         <Col xs={12} md={6}>
           <h2> Please change your Password</h2>

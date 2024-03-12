@@ -125,6 +125,10 @@
   font-size: .7rem;
 }
 
+#save-cv-button {
+  width: 20%;
+}
+
 #generate-cv-button {
   width: 20%;
 }

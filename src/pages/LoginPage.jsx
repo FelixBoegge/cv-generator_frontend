@@ -81,13 +81,12 @@ const LoginPage = () => {
         dispatch(setIsLoggedIn(true));
         retrieveYourUserDataFromDatabase();
         retrieveYourCVsFromDatabase();
-        
 
-        toast.info("You got logged in", {
+        toast.success("Successfully logged in", {
           position: toast.POSITION.TOP_CENTER,
           autoClose: 3000,
           hideProgressBar: true,
-          style: { background: 'lightgreen' }
+          style: { background: 'grey', color: 'white' }
         });
 
         navigate("/");
@@ -96,7 +95,7 @@ const LoginPage = () => {
         console.error("Error while loggin in...", error);
         toast.error("Login failed. Please check your credentials and try again.", {
           position: toast.POSITION.TOP_CENTER,
-          autoClose: 4000,
+          autoClose: 3000,
           hideProgressBar: true,
           style: { background: 'lightcoral' }
         });
@@ -105,8 +104,7 @@ const LoginPage = () => {
 
 
   return (
-    <Container>
-
+    <Container style={{paddingTop: "100px"}}>
       <Row className="justify-content-md-center">
 
         <Col xs={12} md={6}>

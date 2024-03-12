@@ -208,10 +208,10 @@ const NavSidebar = (props) => {
       <div className="d-flex flex-column">
         <div id="navsidebar-container">
           <Link id="navsidebarUserpage" to="/profile-page" className="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
-            <svg className="bi pe-none me-2" width="40" height="32">
+            {/* <svg className="bi pe-none me-2" width="40" height="32">
               <use xlinkHref="#bootstrap"></use>
-            </svg>
-            <span className="fs-4">{props.username}</span>
+            </svg> */}
+            <span className="fs-3" style={{width: "100%", padding: "0 10px"}}>{props.username}</span>
           </Link>
           <hr style={{color: "gray", width: "80%", marginLeft: "auto", marginRight: "auto"}}/>
 

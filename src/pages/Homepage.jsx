@@ -47,7 +47,6 @@ const Homepage = () => {
   const navigate = useNavigate();
 
   const isLoggedIn = useSelector(selectIsLoggedIn);
-  const yourUserData = useSelector(selectUserData);
   const yourCVs = useSelector(selectLoadedCvs);
   
 
@@ -77,25 +76,24 @@ const Homepage = () => {
 
   return (
     <div id="body">
-      <div className="homepage-title">Welcome to the FDM CV Generator</div>
+      <h1 className="homepage-title">Welcome to the <br/>FDM CV Generator</h1>
 
       {!isLoggedIn &&
-        <div>
-          <div className="container d-grid gap-2 d-lg-flex  justify-content-lg-center">
+        <div className="container d-grid gap-2 d-lg-flex  justify-content-lg-center">
             <LinkButtonAtom
               textOnButton="Login"
+              look="btn btn-primary btn-lg"
               address="/login"
               id="navigate-to-login"
             />
-          </div>
-          <div className="col-auto start-btn">
+
             <LinkButtonAtom
-              textOnButton="Register"
+              textOnButton="Create new Account"
               look="btn btn-primary btn-lg"
               address="/registration"
               id="navigate-to-registration"
             />
-          </div>
+
         </div> 
       }
 
