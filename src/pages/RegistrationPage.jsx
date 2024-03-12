@@ -8,6 +8,9 @@ import LinkButtonAtom from "../components/Atoms/LinkButtonAtom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeftLong } from "@fortawesome/free-solid-svg-icons";
 
+import { Link } from 'react-router-dom';
+
+
 /**
  * Registration page.
  * Allows users to register by providing email, first name, last name, and password.
@@ -99,8 +102,9 @@ const handlePasswordChange = (e) => {
     <Container style={{paddingTop: "40px"}}>
       <Row className="justify-content-md-center">
         <Col xs={12} md={6}>
+          <h2> Register</h2>
           <Form onSubmit={handleRegistration}>
-            <Form.Group controlId="formBasicEmail" style={{ marginBottom: '20px' }}>
+            <Form.Group controlId="formBasicEmail" style={{ marginBottom: '20px', marginTop: "20px" }}>
               <Form.Label>Email address</Form.Label>
               <Form.Control
                 type="email"
@@ -173,6 +177,9 @@ const handlePasswordChange = (e) => {
               Register
             </Button>
           </Form>
+          <p style={{ marginTop: '20px' }}>
+          Already have an account? <Link to="/login">Log in instead</Link>
+        </p>
         </Col>
       </Row>
     </Container>

@@ -66,7 +66,6 @@ const NavSidebar = (props) => {
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const isLoggedIn = useSelector((state) => state.loggedIn);
 
   const handleLogout = () => {
 
@@ -91,7 +90,7 @@ const NavSidebar = (props) => {
     dispatch(setStreamDependentSkills([]));
 
     Cookies.remove('jwt');
-
+    navigate("/");
     toast.success("Successfully logged out", {
       position: toast.POSITION.TOP_CENTER,
       autoClose: 3000,
@@ -305,9 +304,6 @@ const NavSidebar = (props) => {
               onClick={handleLogout}
               textOnButton="Logout"
             >
-              {/* <div className="d-flex w-100 align-items-center justify-content-between">
-                <span style={{ color: "black" }}>Logout</span>
-              </div> */}
             </ButtonAtom>
           </div>
 

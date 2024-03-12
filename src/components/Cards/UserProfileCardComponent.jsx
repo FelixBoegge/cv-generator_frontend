@@ -6,6 +6,7 @@ import ProfilePictureUploader from "../Molecules/ProfilePictureUploader";
 import { useDispatch } from "react-redux";
 import { setProfilePicture } from "../../features/userSlice";
 import { Link } from "react-router-dom";
+import axios from "axios";
 
 
 const UserProfileCardComponent = (props) => {
@@ -21,9 +22,18 @@ const UserProfileCardComponent = (props) => {
     setEditedData((prevData) => ({ ...prevData, [name]: value }));
   };
 
-  const handleSaveChanges = () => {
-    console.log("Saving changes:", editedData);
-    setEditing(false);
+  const handleSaveChanges = async () => {
+    try {
+      const response = await axios.put(
+        `http://localhost:8088/api/v1/user/${props.userData.id}`,
+        editedData
+      );
+
+      //console.log("User updated:", response.data);
+      setEditing(false);
+    } catch (error) {
+      console.error("Error updating user:", error);
+    }
   };
 
   const dispatch = useDispatch();
@@ -53,7 +63,7 @@ const UserProfileCardComponent = (props) => {
 
   // Function to capitalize the first letter of a string
   const capitalizeFirstLetter = (str) => {
-    return str ? str.charAt(0).toUpperCase() + str.slice(1) : ''; // Check if str is defined before using charAt
+    return str ? str.charAt(0).toUpperCase() + str.slice(1) : ''; 
   };
 
 
@@ -185,12 +195,16 @@ const UserProfileCardComponent = (props) => {
         </div>
         <div className="col-actions">
         {editing ? (
-          <button onClick={handleSaveChanges}>Save Changes</button>
+          <>
+          <button onClick={handleSaveChanges} style={{ marginRight: '20px' }}>
+          Save Changes</button>
+          <button onClick={handleEditToggle}>Cancel Changes</button>
+          </>
         ) : (
           <>
-          <button onClick={handleEditToggle}>Edit Profile Data</button>
+          <button onClick={handleEditToggle} style={{ marginRight: '20px' }}>Edit Profile Data</button>
 
-          <Link to="/change-password">
+          <Link to="/password-change">
           <button>Change Password</button>
         </Link>
         </>
