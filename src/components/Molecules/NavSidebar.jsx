@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { toast } from 'react-toastify';
 import Cookies from 'js-cookie';
@@ -66,6 +66,7 @@ const NavSidebar = (props) => {
 
   const dispatch = useDispatch();
   const isLoggedIn = useSelector((state) => state.loggedIn);
+  const navigate = useNavigate();
 
   const handleLogout = () => {
 
@@ -90,7 +91,7 @@ const NavSidebar = (props) => {
     dispatch(setStreamDependentSkills([]));
 
     Cookies.remove('jwt');
-
+    navigate("/");
     toast.success("Successfully logged out", {
       position: toast.POSITION.TOP_CENTER,
       autoClose: 3000,

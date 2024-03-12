@@ -63,7 +63,7 @@ const UserProfileCardComponent = (props) => {
 
   // Function to capitalize the first letter of a string
   const capitalizeFirstLetter = (str) => {
-    return str ? str.charAt(0).toUpperCase() + str.slice(1) : ''; // Check if str is defined before using charAt
+    return str ? str.charAt(0).toUpperCase() + str.slice(1) : ''; 
   };
 
 
@@ -195,10 +195,14 @@ const UserProfileCardComponent = (props) => {
         </div>
         <div className="col-actions">
         {editing ? (
-          <button onClick={handleSaveChanges}>Save Changes</button>
+          <>
+          <button onClick={handleSaveChanges} style={{ marginRight: '20px' }}>
+          Save Changes</button>
+          <button onClick={handleEditToggle}>Cancel Changes</button>
+          </>
         ) : (
           <>
-          <button onClick={handleEditToggle}>Edit Profile Data</button>
+          <button onClick={handleEditToggle} style={{ marginRight: '20px' }}>Edit Profile Data</button>
 
           <Link to="/password-change">
           <button>Change Password</button>

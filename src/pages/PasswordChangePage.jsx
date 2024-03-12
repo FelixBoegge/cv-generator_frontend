@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { Form, Button, Container, Row, Col } from 'react-bootstrap';
 import { useDispatch } from 'react-redux';
 import { toast } from 'react-toastify';
+import { Link, useNavigate } from 'react-router-dom';
 
 const ChangePasswordPage = () => {
   const changePasswordPath = "http://localhost:8088/api/v1/user/change-password";
@@ -122,10 +123,11 @@ const ChangePasswordPage = () => {
               )}
             </Form.Group>
 
-            <Button variant="primary" type="submit">
+            <Button variant="primary" type="submit" style={{ marginBottom: '10px' }}>
               Change Password
             </Button>
           </Form>
+          <Link to="/profile-page">Go back to Profile Page</Link>
         </Col>
       </Row>
     </Container>
