@@ -2,7 +2,7 @@ import axios from 'axios';
 import React, { useState } from 'react';
 import { Form, Button, Container, Row, Col } from 'react-bootstrap';
 import { toast } from "react-toastify";
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import Cookies from 'js-cookie';
 import { useDispatch, useSelector } from 'react-redux';
 import { setIsLoggedIn } from '../features/loggedInSlice';
@@ -106,10 +106,13 @@ const LoginPage = () => {
 
   return (
     <Container>
+
       <Row className="justify-content-md-center">
+
         <Col xs={12} md={6}>
+                 <h2> Log in</h2>
           <Form onSubmit={handleLogin}>
-            <Form.Group controlId="formBasicEmail" style={{ marginBottom: '20px' }}>
+            <Form.Group controlId="formBasicEmail" style={{ marginBottom: '20px', marginTop: "20px" }}>
               <Form.Label>Email address</Form.Label>
               <Form.Control
                 type="email"
@@ -133,6 +136,9 @@ const LoginPage = () => {
               Login
             </Button>
           </Form>
+          <p style={{ marginTop: '20px' }}>
+            Don't have an account? <Link to="/registration">Register</Link> instead
+          </p>
         </Col>
       </Row>
     </Container>
