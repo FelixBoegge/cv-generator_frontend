@@ -295,7 +295,7 @@ const NavSidebar = (props) => {
           </div>}
 
           {/* Logout button */}
-          <div style={{position: "absolute", bottom: "0", width: "100%", marginBottom: "10px"}}>
+          <div style={{position: "absolute", bottom: "0", width: "100%", marginBottom: "10px", textAlign: "center"}}>
             <hr style={{color: "gray", width: "80%", marginLeft: "auto", marginRight: "auto"}}/>
             <ButtonAtom
               look="btn btn-danger mt-auto"

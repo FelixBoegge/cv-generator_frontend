@@ -449,7 +449,7 @@ const SummaryPage = () => {
           />
         </div>
         <div>
-          { <PersonalInfoCardComponent /> }
+          {(location || stream) && <PersonalInfoCardComponent /> }
         </div>
         {errorMessageMissing.personalData && (
           <p className="error-message">{errorMessageMissing.personalData}</p>

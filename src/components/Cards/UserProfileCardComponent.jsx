@@ -1,7 +1,7 @@
 import "../../styles/ProfilePictureUploader.css";
 
 import { useState } from "react";
-import profilePicture from "../../app/assets/img/profilePictureDummy.jpg";
+import profilePicturePlaceholder from "../../app/assets/img/profilePictureDummy.jpg";
 import ProfilePictureUploader from "../Molecules/ProfilePictureUploader";
 import { useDispatch } from "react-redux";
 import { setProfilePicture } from "../../features/userSlice";
@@ -29,7 +29,7 @@ const UserProfileCardComponent = (props) => {
   const dispatch = useDispatch();
 
   const [isProfilePictureUploaderOpen, setIsProfilePcitureUploaderOpen] = useState(false);
-  const [profilePicture, setProfilePicture] = useState(null);
+  const [profilePicture, setProfilePicture] = useState(profilePicturePlaceholder);
 
 
   const handleImageClick = () => {
