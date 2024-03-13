@@ -69,7 +69,7 @@ const NavSidebar = (props) => {
 
   const handleLogout = () => {
 
-    // Dispatch logout action to clear authentication state
+    // clear store
     dispatch(resetUserData());
     dispatch(setLoadedCvs([]));
     dispatch(setIsLoggedIn(false));
@@ -89,16 +89,17 @@ const NavSidebar = (props) => {
     dispatch(resetInputRules());
     dispatch(setStreamDependentSkills([]));
 
-    Cookies.remove('jwt');
+    // remove cookie with token
+    Cookies.remove('jwt', { path: '/', domain: 'localhost' });
+
     navigate("/");
+
     toast.success("Successfully logged out", {
       position: toast.POSITION.TOP_CENTER,
       autoClose: 3000,
       hideProgressBar: true,
       style: { background: 'grey', color: 'white' }
     });
-
-    navigate("/");
   };
 
 

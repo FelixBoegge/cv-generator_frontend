@@ -3,7 +3,6 @@ import React, { useState } from 'react';
 import { Form, Button, Container, Row, Col } from 'react-bootstrap';
 import { toast } from "react-toastify";
 import { useNavigate, Link } from 'react-router-dom';
-import Cookies from 'js-cookie';
 import { useDispatch } from 'react-redux';
 import { setIsLoggedIn } from '../features/loggedInSlice';
 import { setUserData } from '../features/userSlice';
@@ -11,6 +10,8 @@ import { setLoadedCvs } from '../features/loadedCvsSlice';
 import LinkButtonAtom from "../components/Atoms/LinkButtonAtom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeftLong } from "@fortawesome/free-solid-svg-icons";
+
+import Cookies from 'js-cookie';
 
 
 /**
@@ -30,7 +31,6 @@ const LoginPage = () => {
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-
 
   // retrieve user data from database
   const retrieveYourUserDataFromDatabase = () => {
