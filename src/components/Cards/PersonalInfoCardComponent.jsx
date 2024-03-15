@@ -1,14 +1,12 @@
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
-import {
-  selectLocation,
-  selectStream,
-  clearPersonalData,
-} from "../../features/personalInfoSlice";
+import { selectLocation, selectStream, clearPersonalData } from "../../features/personalInfoSlice";
+import profilePicturePlaceholder from "../../app/assets/img/profilePictureDummy.jpg";
 import DeleteButton from "../Atoms/DeleteButton";
 import EditButton from "../Atoms/EditButton";
 import "../../styles/Card.css";
+import { selectUserData } from "../../features/userSlice";
 
 /**
  * PersonalInfoCardComponent Component
@@ -32,6 +30,7 @@ import "../../styles/Card.css";
 const PersonalInfoCardComponent = () => {
   const location = useSelector(selectLocation);
   const stream = useSelector(selectStream);
+  const profilePicture = useSelector(selectUserData).profilePicture;
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -67,11 +66,11 @@ const PersonalInfoCardComponent = () => {
 
         <div className="col-img">
           {/* Display the image instead of Base64 itself */}
-          {/* <div>
+          <div>
             {profilePicture && (
               <img
                 src={`data:image/png;base64,${profilePicture.base64}`}
-                alt="Profile picture"
+                alt={profilePicturePlaceholder}
                 style={{
                   maxWidth: "40%",
                   height: "auto",
@@ -80,7 +79,7 @@ const PersonalInfoCardComponent = () => {
                 }}
               />
             )}
-          </div> */}
+          </div>
         </div>
       </div>
     </div>

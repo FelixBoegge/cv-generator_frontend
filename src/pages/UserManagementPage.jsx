@@ -60,7 +60,7 @@ const UserManagementPage = () => {
     console.log('Editing user with ID ${userId}');
   };
 
-  const handleSaveChanges = async () => {
+  /* const handleSaveChanges = async () => {
     try {
       setLoading(true);
       const response = await axios.put('http://localhost:8088/api/v1/user/${editingUserId}', editFormData);
@@ -80,10 +80,10 @@ const UserManagementPage = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }; */
 
 
-  const handleDeleteUser = async (userId, userName) => {
+  /* const handleDeleteUser = async (userId, userName) => {
   // Display confirmation dialog
   const confirmed = window.confirm('Do you really want to remove the user "${userName}"?');
 
@@ -102,7 +102,7 @@ const UserManagementPage = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }; */
 
 
   return (
@@ -162,7 +162,7 @@ const UserManagementPage = () => {
                 <td>
                 {editingUserId === user.id ? (
                     <>
-                      <Button variant="success" onClick={handleSaveChanges} className="mr-2">
+                      <Button variant="success" /* onClick={handleSaveChanges} */ className="mr-2">
                         Save Changes
                       </Button>
                       <Button variant="secondary" onClick={() => setEditingUserId(null)}>
@@ -175,7 +175,7 @@ const UserManagementPage = () => {
                   <Button variant="info" onClick={() => handleEditUser(user.id)} className="mr-2">
                     Edit
                   </Button>
-                  <Button variant="danger" onClick={() => handleDeleteUser(user.id, `${user.firstName} ${user.lastName}`)}>
+                  <Button variant="danger" /* onClick={() => handleDeleteUser(user.id, `${user.firstName} ${user.lastName}`)} */>
                      Delete
                   </Button>
                   </>
