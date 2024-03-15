@@ -17,7 +17,7 @@ const ChangePasswordPage = () => {
 
 
 
-  const handlePasswordChange = (event) => {
+  /* const handlePasswordChange = (event) => {
     event.preventDefault();
 
     // Validate password match
@@ -60,7 +60,7 @@ const ChangePasswordPage = () => {
       .catch((error) => {
         console.error("Error while changing password...", error);
       });
-  };
+  }; */
 
   const handleNewPasswordChange = (e) => {
     const newPassword = e.target.value;
@@ -82,7 +82,7 @@ const ChangePasswordPage = () => {
       <Row className="justify-content-md-center">
         <Col xs={12} md={6}>
           <h2> Please change your Password</h2>
-          <Form onSubmit={handlePasswordChange}>
+          <Form /* onSubmit={handlePasswordChange} */>
             <Form.Group controlId="formBasicOldPassword" style={{ marginBottom: '20px', marginTop: "20px" }}>
               <Form.Label>Old Password</Form.Label>
               <Form.Control
