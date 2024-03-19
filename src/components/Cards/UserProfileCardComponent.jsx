@@ -4,14 +4,16 @@ import { useState } from "react";
 import profilePicturePlaceholder from "../../app/assets/img/profilePictureDummy.jpg";
 import ProfilePictureUploader from "../Molecules/ProfilePictureUploader";
 import { useDispatch } from "react-redux";
+import { setUserData } from '../../features/userSlice';
 import { setProfilePicture } from "../../features/userSlice";
 import { Link } from "react-router-dom";
 import axios from "axios";
+import Cookies from 'js-cookie';
 
 
-const UserProfileCardComponent = (props) => {
+const UserProfileCardComponent = ({userData, setUserData }) => {
   const [editing, setEditing] = useState(false);
-  const [editedData, setEditedData] = useState({ ...props.userData });
+  const [editedData, setEditedData] = useState({ ...userData });
 
   const handleEditToggle = () => {
     setEditing(!editing);
@@ -23,17 +25,32 @@ const UserProfileCardComponent = (props) => {
   };
 
   const handleSaveChanges = async () => {
-    try {
-      const response = await axios.put(
-        `http://localhost:8088/api/v1/user/${props.userData.id}`,
-        editedData
-      );
+    const dataToSend = { ...editedData };
+    delete dataToSend.role;
+    delete dataToSend.profilePicture;
 
-      //console.log("User updated:", response.data);
+    try {
+      console.log("Header: ", Cookies.get('jwt'));
+      const response = await axios.patch(
+        'http://localhost:8088/api/v1/user/you',
+        editedData,
+        {
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${Cookies.get('jwt')}`
+          }
+        }
+      );
+      const updatedUserData = response.data;
+      setUserData(updatedUserData);
       setEditing(false);
+
     } catch (error) {
       console.error("Error updating user:", error);
+      console.log('User Data:', userData);
+      console.log('send Data:', dataToSend);
     }
+
   };
 
   const dispatch = useDispatch();
@@ -117,7 +134,7 @@ const UserProfileCardComponent = (props) => {
                           onChange={handleInputChange}
                         />
                       ) : (
-                      props.userData.firstName)}
+                      userData.firstName)}
                       
                       </td>
                   </tr>
@@ -132,7 +149,7 @@ const UserProfileCardComponent = (props) => {
                       onChange={handleInputChange}
                     />
                   ) : (
-                      props.userData.lastName)}
+                      userData.lastName)}
                       </td>
                   </tr>
                   <tr>
@@ -146,12 +163,12 @@ const UserProfileCardComponent = (props) => {
                       onChange={handleInputChange}
                     />
                   ) : (
-                      props.userData.email)}
+                      userData.email)}
                       </td>
                   </tr>
                   <tr>
                     <td>Role:</td>
-                    <td>{capitalizeFirstLetter(props.userData.role)}</td>
+                    <td>{capitalizeFirstLetter(userData.role)}</td>
                   </tr>
                   {/*
                   <tr>
@@ -179,7 +196,7 @@ const UserProfileCardComponent = (props) => {
             
               <img
                 src={profilePicture}
-                /* src={`data:image/png;base64,${props.userData.profilePicture}`} */
+                /* src={`data:image/png;base64,${userData.profilePicture}`} */
                 alt="Profile picture"
                 onClick={handleImageClick}
                 style={{

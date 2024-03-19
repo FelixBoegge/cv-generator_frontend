@@ -43,6 +43,7 @@ const LoginPage = () => {
         })
         .then((response) => {
           dispatch(setUserData(response.data));
+          console.log("User Data: ", response.data)
         })
         .catch((error) => console.error("User Info could not be retrieved", error));
   };
@@ -80,6 +81,7 @@ const LoginPage = () => {
             "Content-Type": "application/json",
           }})
       .then(response => {
+        console.log("Token:", response.data.accessToken);
         Cookies.set('jwt', response.data.accessToken, { expires: 1, secure: true });
         dispatch(setIsLoggedIn(true));
         retrieveYourUserDataFromDatabase();

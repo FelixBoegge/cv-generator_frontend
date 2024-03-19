@@ -34,6 +34,16 @@ const RegistrationPage = () => {
   const handleRegistration = (event) => {
     event.preventDefault();
 
+  // Validate empty fields
+  if (!email || !firstName || !lastName || !password) {
+    toast.error("Please fill in all required fields.", {
+      position: toast.POSITION.TOP_CENTER,
+      autoClose: 3000,
+      hideProgressBar: true,
+      style: { background: 'grey', color: 'white' }
+    });
+    return;
+  }
     // Validate password match
     if (password !== confirmPassword) {
       toast.error("Passwords do not match!", {
