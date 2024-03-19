@@ -345,9 +345,9 @@ const SummaryPage = () => {
           link.href = window.URL.createObjectURL(blob);
 
           if (format === "Word") {
-            link.download = `CV_${userData.firstName}_${userData.lastName}_${capitalizeFirstLetter(stream)}_${capitalizeFirstLetter(location)}.docx`;
+            link.download = `FDM - ${userData.firstName} ${userData.lastName} - CV ${capitalizeFirstLetter(location)} - ${capitalizeFirstLetter(stream)} Consultant.docx`;
           } else if (format === "PDF") {
-            link.download = `CV_${userData.firstName}_${userData.lastName}_${capitalizeFirstLetter(stream)}_${capitalizeFirstLetter(location)}.pdf`;
+            link.download = `FDM - ${userData.firstName} ${userData.lastName} - CV ${capitalizeFirstLetter(location)} - ${capitalizeFirstLetter(stream)} Consultant.pdf`;
           }
 
           link.click();
