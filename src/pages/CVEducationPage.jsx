@@ -8,6 +8,8 @@ import { selectEducation } from "../features/educationSlice";
 
 // import "../styles/style.css";
 import TitleHintMolecule from "../components/Molecules/TitleHintMolecule";
+import PrimaryInputComment from "../components/Atoms/PrimaryInputComment";
+import { selectInputRules } from "../features/inputRulesSlice";
 
 /**
  * CVEducationPage Component
@@ -27,6 +29,7 @@ import TitleHintMolecule from "../components/Molecules/TitleHintMolecule";
 const CVEducationPage = () => {
 
   const educations = useSelector(selectEducation);
+  const inputRules = useSelector(selectInputRules);
 
   // scroll to top of the page when entering the page
   useEffect(() => {
@@ -40,7 +43,14 @@ const CVEducationPage = () => {
         <TitleHintMolecule title='Education'
           hint='In the "Education" section, it is mandatory to complete all data. You can add more positions of your education using the button "Add education".'
           additionalHint='* In the "key modul" field, enter the specialization of your field of study. You can also add information about Erasmus, if you have one, by clicking the "Add" button.' />
-
+        <PrimaryInputComment
+          min={inputRules.minEducation}
+          max={inputRules.maxEducation}
+          minSecondary={inputRules.minKeyModule}
+          maxSecondary={inputRules.maxKeyModule}
+          inputCategory="education"
+          inputCategorySecondary="key module"
+        />
         <CVEducationFormComponent />
 
         <div>

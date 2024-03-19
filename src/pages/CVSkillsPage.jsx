@@ -21,6 +21,8 @@ import { faArrowLeftLong, faArrowRightLong } from "@fortawesome/free-solid-svg-i
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import TitleHintMolecule from "../components/Molecules/TitleHintMolecule";
+import PrimaryInputComment from "../components/Atoms/PrimaryInputComment";
+import { selectInputRules } from "../features/inputRulesSlice";
 
 
 const CVSkillsPage = () => {
@@ -38,6 +40,8 @@ const CVSkillsPage = () => {
   const interests = useSelector(selectInterest);
 
   const streamDependentSkills = useSelector(selectStreamDependentSkills);
+
+  const inputRules = useSelector(selectInputRules);
 
   // scroll to top of the page when entering the page
   useEffect(() => {
@@ -91,7 +95,7 @@ const CVSkillsPage = () => {
           {/*_____________________________________________ Skills ___________________________________________________*/}
           <TitleHintMolecule title='Competences'
             hint='In the "Skills" section, it is mandatory to fill in at least one skill. Adding more skills you will do by pressing the "Add skill" button.' />
-
+          <PrimaryInputComment min={inputRules.minCompetence} max={inputRules.maxCompetence} inputCategory="competence"/>
           <div>
             <SkillFormComponent />
             {(skills.length > 0 || streamDependentSkills.length > 0) && <SkillCardComponent data={skills} streamSkills={streamDependentSkills} />}
@@ -103,7 +107,7 @@ const CVSkillsPage = () => {
           <TitleHintMolecule title='Certificates'
             hint='In the "Certificates" section, enter the name of the certificate you have. If you want to add more certificates press the "Add certifiacte" button.'
             additionalHint='* If you do not have any certificates leave this section empty.' />
-
+          <PrimaryInputComment min={inputRules.minCertificate} max={inputRules.maxCertificate} inputCategory="certificate"/>
           <div>
             <CertificateFormComponent />
             {certificates.length > 0 && <CertificateCardComponent data={certificates} />}
@@ -115,7 +119,7 @@ const CVSkillsPage = () => {
           <TitleHintMolecule title='Languages'
             hint='In the "Languages" section, enter the name of the language you know. It is mandatory to fill in at least one language. Select the level of language proficiency from the provided list.'
             additionalHint='* You will add more elements using the "Add" button.' />
-
+          <PrimaryInputComment min={inputRules.minLanguage} max={inputRules.maxLanguage} inputCategory="language"/>
           <div>
             <LanguageFormComponent />
             {languages.length > 0 && <LanguageCardComponent data={languages} />}
@@ -126,7 +130,7 @@ const CVSkillsPage = () => {
         <div className="mb-5" ref={interestElementRef}>
           <TitleHintMolecule title='Interests & Hobbies'
             hint='In the "Interests" section, it is mandatory to fill in at least one interest. Adding more interests you will do by pressing the "Add interest" button.' />
-
+          <PrimaryInputComment min={inputRules.minInterest} max={inputRules.maxInterest} inputCategory="interests & hobbie"/>
           <div>
             <InterestFormComponent />
             {interests.length > 0 && <InterestCardComponent data={interests} />}
