@@ -4,11 +4,13 @@ import { Form, Button, Container, Row, Col } from 'react-bootstrap';
 import { useDispatch } from 'react-redux';
 import { toast } from 'react-toastify';
 import { Link, useNavigate } from 'react-router-dom';
+import Cookies from 'js-cookie';
 
 const ChangePasswordPage = () => {
-  const changePasswordPath = "http://localhost:8088/api/v1/user/change-password";
+  const changePasswordPath = "http://localhost:8088/api/v1/user/you/PasswordChange";
 
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const [oldPassword, setOldPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -17,7 +19,7 @@ const ChangePasswordPage = () => {
 
 
 
-  const handlePasswordChange = (event) => {
+  const handleNewPasswordSubmit = (event) => {
     event.preventDefault();
 
     // Validate password match
@@ -34,15 +36,17 @@ const ChangePasswordPage = () => {
     const passwordData = {
       oldPassword: oldPassword,
       newPassword: newPassword,
+      confirmNewPassword: confirmNewPassword,
     };
 
     axios
-      .post(
+      .patch(
         changePasswordPath,
         passwordData,
         {
           headers: {
             "Content-Type": "application/json",
+            'Authorization': `Bearer ${Cookies.get('jwt')}`
           },
         }
       )
@@ -53,14 +57,12 @@ const ChangePasswordPage = () => {
           hideProgressBar: true,
           style: { background: 'lightgreen' },
         });
-
-        // Redirect to profile page or any other page
-        // You can use the useNavigate hook or any other navigation method
+        navigate("/profile-page")
       })
       .catch((error) => {
         console.error("Error while changing password...", error);
       });
-  };
+  }; 
 
   const handleNewPasswordChange = (e) => {
     const newPassword = e.target.value;
@@ -82,7 +84,7 @@ const ChangePasswordPage = () => {
       <Row className="justify-content-md-center">
         <Col xs={12} md={6}>
           <h2> Please change your Password</h2>
-          <Form onSubmit={handlePasswordChange}>
+          <Form  onSubmit={handleNewPasswordSubmit}>
             <Form.Group controlId="formBasicOldPassword" style={{ marginBottom: '20px', marginTop: "20px" }}>
               <Form.Label>Old Password</Form.Label>
               <Form.Control

@@ -7,9 +7,9 @@ import { ToastContainer } from 'react-toastify';
 import "react-toastify/dist/ReactToastify.css";
  
 import { Provider } from 'react-redux';
-
-// we must import our Redux store!!!!!!
+import { PersistGate } from 'redux-persist/integration/react';
 import store from './app/store';
+import persistor from './app/store';
 
 /**
  * Main entry point for the React application
@@ -32,8 +32,10 @@ root.render(
   <React.StrictMode>
     <BrowserRouter>
       <Provider store={store}>
-        <App />
-        <ToastContainer />
+        {/* <PersistGate loading={null} persistor={persistor}> */}
+          <App />
+          <ToastContainer />
+        {/* </PersistGate> */}
       </Provider>
     </BrowserRouter>
   </React.StrictMode>

@@ -3,6 +3,8 @@ import AvatarEditor from "react-avatar-editor";
 
 import FormInputMolecule from "./FormInputMolecule";
 
+import { useDispatch } from "react-redux";
+import { setProfilePicture } from "../../features/userSlice";
 
 /**
  * ProfilePictureUploader Component
@@ -32,6 +34,7 @@ import FormInputMolecule from "./FormInputMolecule";
 // );
 
 const ProfilePictureUploader = (props) => {
+  const dispatch = useDispatch();
   const [selectedFile, setSelectedFile] = useState(null);
   const [editor, setEditor] = useState(null);
   const [scale, setScale] = useState(1);
@@ -45,30 +48,30 @@ const ProfilePictureUploader = (props) => {
     const maxSizeInBytes = maxSizeInMB * 1024 * 1024; // Convert MB to bytes
     if (file.size > maxSizeInBytes) {
       alert(`The file size exceeds the maximum limit of ${maxSizeInMB}MB.`);
-      
+
       e.target.value = "";
-      setSelectedFile(null); 
-      return; 
+      setSelectedFile(null);
+      return;
     }
 
 
     if (file && /\.(jpg|jpeg|png)$/i.test(file.name)) {
       setSelectedFile(file);
 
-      const reader = new FileReader();
-      reader.onload = async () => {
-        const base64Data = reader.result.split(",")[1]; // Reading the Base64 content itself
+      // const reader = new FileReader();
+      // reader.onload = async () => {
+      //   const base64Data = reader.result.split(",")[1]; // Reading the Base64 content itself
 
-        // Passing Base64 data instead of the file object itself
-        props.onProfilePictureChange({
-          target: {
-            name: "profilePicture",
-            value: base64Data,
-          },
-        });
-      };
+      //   // Passing Base64 data instead of the file object itself
+      //   props.onProfilePictureChange({
+      //     target: {
+      //       name: "profilePicture",
+      //       value: base64Data,
+      //     },
+      //   });
+      // };
 
-      reader.readAsDataURL(file);
+      // reader.readAsDataURL(file);
     } else {
       alert("Invalid file format. Supported formats: JPG,JPEG,PNG");
     }
@@ -94,7 +97,10 @@ const ProfilePictureUploader = (props) => {
       const reader = new FileReader();
       reader.onload = async () => {
         const base64Data = reader.result.split(",")[1];
+
         setCroppedBase64(base64Data);
+
+        dispatch(setProfilePicture(base64Data));
 
         // Pass base64
         props.onProfilePictureChange({
@@ -125,6 +131,7 @@ const ProfilePictureUploader = (props) => {
         event.preventDefault();
       }
     }
+    props.onClose();
   };
 
   const cropImageToCircle = async (imageBlob) => {
@@ -198,7 +205,7 @@ const ProfilePictureUploader = (props) => {
         name="profilePicture"
         label="Profile Picture"
         accept="image/*"
-       /*  errorMessage={props.errorMessage} */
+      /*  errorMessage={props.errorMessage} */
       />
       {/* <label>
         Profile Picture
@@ -233,6 +240,8 @@ const ProfilePictureUploader = (props) => {
 
           <button id="pictureSaveButton" onClick={handleSave}>Save</button>
 
+          {/* This part shows cropped picture and size of picture */}
+          {/*
           <p>Size: {(selectedFile.size / (1024 * 1024)).toFixed(2)} MB</p>
           {croppedBase64 && (
             <img
@@ -252,6 +261,8 @@ const ProfilePictureUploader = (props) => {
             // }}
             />
           )}
+          */}
+
         </div>
       )}
       <button onClick={props.onClose}>Close</button>

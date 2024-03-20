@@ -8,6 +8,8 @@ import ExperienceCardComponent from "../components/Cards/ExperienceCardComponent
 
 import { selectExperience } from "../features/experienceSlice";
 import { useState } from "react";
+import PrimaryInputComment from "../components/Atoms/PrimaryInputComment";
+import { selectInputRules } from "../features/inputRulesSlice";
 
 /**
  * CVExperiencePage Component
@@ -24,8 +26,8 @@ import { useState } from "react";
  */
 
 const CVExperiencePage = () => {
-
   const experiences = useSelector(selectExperience);
+  const inputRules = useSelector(selectInputRules);
 
   // scroll to top of the page when entering the page
   useEffect(() => {
@@ -38,7 +40,14 @@ const CVExperiencePage = () => {
         <TitleHintMolecule title="Experience"
           hint='In the "Experience" section, it is mandatory to complete all data. You can add more positions of your experience using the button "Add experience".'
           additionalHint='* In the "key skill" field, enter what responsibilities you had for the position. By clicking the "Add" button, you will add more items describing your work experience.' />
-
+        <PrimaryInputComment
+          min={inputRules.minExperience}
+          max={inputRules.maxExperience} 
+          minSecondary={inputRules.minPositionFeature}
+          maxSecondary={inputRules.maxPositionFeature}
+          inputCategory="experience"
+          inputCategorySecondary="position feature"
+        />
         <CVExperienceFormComponent />
 
         <div>

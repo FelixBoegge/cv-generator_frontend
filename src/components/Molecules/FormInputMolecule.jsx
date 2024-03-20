@@ -66,7 +66,8 @@ const FormInputMolecule = ({
     lookButton,
     min,
     max,
-    showCharCount = false
+    showCharCount = false,
+    usePrimaryInputComment
 
 }) => {
     // State to manage character count
