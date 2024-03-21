@@ -10,15 +10,13 @@ import axios from "axios";
 import Cookies from 'js-cookie';
 
 
-const UserProfileCardComponent = (userData, setUserData) => {
-  console.log("User Data at Beginning: ", userData);
+const UserProfileCardComponent = ({userData, setUserData}) => {
   const dispatch = useDispatch();
 
   const [editing, setEditing] = useState(false);
   const [editedData, setEditedData] = useState({ ...userData });
   const [isProfilePictureUploaderOpen, setIsProfilePcitureUploaderOpen] = useState(false);
   const [profilePicture, setProfilePicture] = useState(userData.profilePicture ? `data:image/png;base64,${userData.profilePicture}` : profilePicturePlaceholder);
-console.log("Edited Data line21: ", editedData)
   const handleEditToggle = () => {
     setEditing(!editing);
   };
@@ -95,7 +93,6 @@ console.log("Edited Data line21: ", editedData)
 
       reader.readAsDataURL(file);
     }; */
-    console.log("User Data at Ending: ", userData);
   return (
     <div className="row-card">
 
@@ -109,9 +106,6 @@ console.log("Edited Data line21: ", editedData)
           <div className="key">Role:</div>
           <div>{capitalizeFirstLetter(props.userData.role)}</div>
         </div> */}
-        +++++++++++++++++++ <br></br>
-        This is your name: {userData.firstName} <br></br>
-        +++++++++++++++++++
       <table>
         <tbody>
           <tr>
@@ -159,7 +153,7 @@ console.log("Edited Data line21: ", editedData)
                   onChange={handleInputChange}
                 />
               ) : (
-                <span>{userData.email}, this should show the email</span>)}
+                <span>{userData.email}</span>)}
             </td>
           </tr>
           <tr>
