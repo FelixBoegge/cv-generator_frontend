@@ -1,5 +1,5 @@
 import axios from 'axios';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Form, Button, Container, Row, Col } from 'react-bootstrap';
 import { useDispatch } from 'react-redux';
 import { toast } from 'react-toastify';
@@ -7,7 +7,6 @@ import { useNavigate } from 'react-router-dom';
 import LinkButtonAtom from "../components/Atoms/LinkButtonAtom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeftLong } from "@fortawesome/free-solid-svg-icons";
-
 import { Link } from 'react-router-dom';
 
 
@@ -21,6 +20,7 @@ import { Link } from 'react-router-dom';
 const RegistrationPage = () => {
   
   const registrationPath = "http://localhost:8088/api/v1/user/register";
+  //const securityQuestionsPath = "http://localhost:8088/api/v1/securityQuestions";//needs to be implemented (if we take questions from the backend)!!!!!!
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -31,11 +31,34 @@ const RegistrationPage = () => {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
 
+  //const [securityQuestions, setSecurityQuestions] = useState([]);
+  // Define security questions array
+  const securityQuestions = [
+    { id: 1, text: "What is the name of your first pet?" },
+    { id: 2, text: "What city were you born in?" },
+    { id: 3, text: "What is your favorite food?" },
+    { id: 4, text: "What is the name of your favorite teacher?" },
+    { id: 5, text: "What was the first concert you attended?" },
+    { id: 6, text: "In what city did your parents meet?" },
+    { id: 7, text: "What is the name of your favorite childhood friend?" },
+    { id: 8, text: "What is the name of the street you grew up on?" },
+    { id: 9, text: "What is your mother's maiden name?" },
+  ];
+
+  const [selectedQuestion, setSelectedQuestion] = useState('');
+  const [answer, setAnswer] = useState('');
+
+  const handleQuestionChange = (event) => {
+    setSelectedQuestion(event.target.value);
+  };
+  const handleAnswerChange = (event) => {
+    setAnswer(event.target.value);
+  };
   const handleRegistration = (event) => {
     event.preventDefault();
 
   // Validate empty fields
-  if (!email || !firstName || !lastName || !password) {
+  if (!email || !firstName || !lastName || !password || !selectedQuestion || !answer) {
     toast.error("Please fill in all required fields.", {
       position: toast.POSITION.TOP_CENTER,
       autoClose: 3000,
@@ -60,7 +83,9 @@ const RegistrationPage = () => {
       firstName: firstName,
       lastName: lastName,
       password: password,
-      role: "ROLE_CONSULTANT"
+      role: "ROLE_CONSULTANT",
+      securityQuestion: selectedQuestion,
+      securityAnswer: answer
     };
 
     axios
@@ -114,7 +139,8 @@ const handlePasswordChange = (e) => {
         <Col xs={12} md={6}>
           <h2> Register</h2>
           <Form onSubmit={handleRegistration}>
-            <Form.Group controlId="formBasicEmail" style={{ marginBottom: '20px', marginTop: "20px" }}>
+          <div style={{ border: '3px solid #ccc', padding: '10px', borderRadius: '10px', marginBottom: '20px', marginTop: "20px" }}>
+            <Form.Group controlId="formBasicEmail" style={{ marginBottom: '20px' }}>
               <Form.Label>Email address</Form.Label>
               <Form.Control
                 type="email"
@@ -159,7 +185,7 @@ const handlePasswordChange = (e) => {
                 )}
             </Form.Group>
 
-            <Form.Group controlId="formBasicConfirmPassword" style={{ marginBottom: '20px' }}>
+            <Form.Group controlId="formBasicConfirmPassword" style={{ marginBottom: '0px' }}>
               <Form.Label>Confirm Password</Form.Label>
               <Form.Control
                 type="password"
@@ -174,7 +200,34 @@ const handlePasswordChange = (e) => {
                   )}
 
             </Form.Group>
+            </div>
 
+     {/* Security question dropdown */}
+    <div style={{ border: '3px solid #ccc', padding: '10px', borderRadius: '10px', marginBottom: '20px' }}>
+     <Form.Group controlId="formBasicSecurityQuestion" style={{ marginBottom: '20px' }}>
+ 
+          <Form.Label>Select Security Question</Form.Label>
+          <Form.Control as="select" onChange={handleQuestionChange} value={selectedQuestion}>
+            <option value="">Select a security question...</option>
+            {securityQuestions.map(question => (
+              <option key={question.id} value={question.id}>{question.text}</option>
+            ))}
+          </Form.Control>
+
+        </Form.Group>
+
+        {/* Security answer input */}
+        <Form.Group controlId="formBasicSecurityAnswer">
+          <Form.Label>Security Answer</Form.Label>
+          <Form.Control
+            type="text"
+            placeholder="Enter security answer"
+            value={answer}
+            onChange={handleAnswerChange}
+          />
+        </Form.Group>
+          </div>
+      {/* Register Button */}
             <LinkButtonAtom
               textOnButton="Homepage"
               iconLeft={<FontAwesomeIcon icon={faArrowLeftLong} />}

@@ -112,7 +112,8 @@ const LoginPage = () => {
         <Col xs={12} md={6}>
                  <h2> Log in</h2>
           <Form onSubmit={handleLogin}>
-            <Form.Group controlId="formBasicEmail" style={{ marginBottom: '20px', marginTop: "20px" }}>
+          <div style={{ border: '3px solid #ccc', padding: '10px', borderRadius: '10px', marginBottom: '20px', marginTop: "20px" }}>
+            <Form.Group controlId="formBasicEmail" style={{ marginBottom: '20px', marginTop: "0px" }}>
               <Form.Label>Email address</Form.Label>
               <Form.Control
                 type="email"
@@ -122,7 +123,7 @@ const LoginPage = () => {
               />
             </Form.Group>
 
-            <Form.Group controlId="formBasicPassword" style={{ marginBottom: '20px' }}>
+            <Form.Group controlId="formBasicPassword" style={{ marginBottom: '0px' }}>
               <Form.Label>Password</Form.Label>
               <Form.Control
                 type="password"
@@ -131,7 +132,7 @@ const LoginPage = () => {
                 onChange={(e) => setPassword(e.target.value)}
               />
             </Form.Group>
-
+              </div>
             <LinkButtonAtom
               textOnButton="Homepage"
               iconLeft={<FontAwesomeIcon icon={faArrowLeftLong} />}
