@@ -6,7 +6,7 @@ import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
 import LinkButtonAtom from "../components/Atoms/LinkButtonAtom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowLeftLong } from "@fortawesome/free-solid-svg-icons";
+import { faArrowLeftLong, faArrowRightLong } from "@fortawesome/free-solid-svg-icons";
 import { Link } from 'react-router-dom';
 
 
@@ -20,7 +20,7 @@ import { Link } from 'react-router-dom';
 const RegistrationPage = () => {
   
   const registrationPath = "http://localhost:8088/api/v1/user/register";
-  //const securityQuestionsPath = "http://localhost:8088/api/v1/securityQuestions";//needs to be implemented (if we take questions from the backend)!!!!!!
+  const questionsPath = "http://localhost:8088/api/v1/user/questions";
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -31,10 +31,13 @@ const RegistrationPage = () => {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
 
-  //const [securityQuestions, setSecurityQuestions] = useState([]);
-  // Define security questions array
-  const securityQuestions = [
-    { id: 1, text: "What is the name of your first pet?" },
+  const [selectedQuestion, setSelectedQuestion] = useState('');
+  const [answer, setAnswer] = useState('');
+  const [passwordRequirementsMet, setPasswordRequirementsMet] = useState(false);
+  const [securityQuestions, setSecurityQuestions] = useState([]);
+
+  const securityQuestions2 = [//delete this later and switch to securityQuestions!!!!!!
+    { id: 1, text: "These are the hard coded question, please exchange to the ones fetched from the API later!!!" },
     { id: 2, text: "What city were you born in?" },
     { id: 3, text: "What is your favorite food?" },
     { id: 4, text: "What is the name of your favorite teacher?" },
@@ -44,9 +47,17 @@ const RegistrationPage = () => {
     { id: 8, text: "What is the name of the street you grew up on?" },
     { id: 9, text: "What is your mother's maiden name?" },
   ];
+  useEffect(() => {
+    // Fetch security questions from API
+    axios.get(questionsPath)//This is not working yet!!!!!
+      .then(response => {
+        setSecurityQuestions(response.data);
+      })
+      .catch(error => {
+        console.error("Error fetching security questions:", error);
+      });
+  }, []);
 
-  const [selectedQuestion, setSelectedQuestion] = useState('');
-  const [answer, setAnswer] = useState('');
 
   const handleQuestionChange = (event) => {
     setSelectedQuestion(event.target.value);
@@ -59,7 +70,7 @@ const RegistrationPage = () => {
 
   // Validate empty fields
   if (!email || !firstName || !lastName || !password || !selectedQuestion || !answer) {
-    toast.error("Please fill in all required fields.", {
+    toast.error("Please fill in all fields.", {
       position: toast.POSITION.TOP_CENTER,
       autoClose: 3000,
       hideProgressBar: true,
@@ -114,8 +125,6 @@ const RegistrationPage = () => {
     });
 };
 
-const [passwordRequirementsMet, setPasswordRequirementsMet] = useState(false);
-
 const handlePasswordChange = (e) => {
   const newPassword = e.target.value;
 
@@ -130,11 +139,8 @@ const handlePasswordChange = (e) => {
   setPassword(newPassword);
 };
 
-
-
-
   return (
-    <Container style={{paddingTop: "40px"}}>
+    <Container style={{paddingTop: "100px"}}>
       <Row className="justify-content-md-center">
         <Col xs={12} md={6}>
           <h2> Register</h2>
@@ -209,7 +215,7 @@ const handlePasswordChange = (e) => {
           <Form.Label>Select Security Question</Form.Label>
           <Form.Control as="select" onChange={handleQuestionChange} value={selectedQuestion}>
             <option value="">Select a security question...</option>
-            {securityQuestions.map(question => (
+            {securityQuestions2.map(question => (
               <option key={question.id} value={question.id}>{question.text}</option>
             ))}
           </Form.Control>
@@ -227,7 +233,10 @@ const handlePasswordChange = (e) => {
           />
         </Form.Group>
           </div>
-      {/* Register Button */}
+
+          {/* Buttons */}
+          <div className="justify-content-between">
+
             <LinkButtonAtom
               textOnButton="Homepage"
               iconLeft={<FontAwesomeIcon icon={faArrowLeftLong} />}
@@ -235,14 +244,48 @@ const handlePasswordChange = (e) => {
               id="backHomepageButton"
               style={{marginRight: "20px"}}
             />
+      {/* Register Button */}
+            <Button variant="primary" type="submit">
+              Register
+            </Button>
+
+{/*
 
             <Button variant="primary" type="submit">
               Register
             </Button>
+
+            <button type="button" 
+            className="btn btn-outline-secondary" 
+            style={{marginLeft: "20px", marginRight: "0px"}}
+            address="/password-reset">
+            forgot password?</button>*/}
+
+            {false &&
+              <LinkButtonAtom type="button" 
+            className="btn btn-outline-secondary" 
+            style={{marginLeft: "20px", marginRight: "0px"}}
+            address="/password-reset"
+              textOnButton="forgot password?" />
+                    } 
+
+            <LinkButtonAtom
+              textOnButton="Log in instead"
+              //iconRight={<FontAwesomeIcon icon={faArrowRightLong} />}
+              address="/login"
+              id="backHomepageButton"
+              className="btn btn-outline-primary col-lg-3"
+              style={{marginLeft: "20px"}}
+            />
+            </div>
+
+
           </Form>
+          {/*
           <p style={{ marginTop: '20px' }}>
           Already have an account? <Link to="/login">Log in instead</Link>
-        </p>
+          </p>*/}
+
         </Col>
       </Row>
     </Container>

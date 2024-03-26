@@ -1,0 +1,171 @@
+import axios from 'axios';
+import React, { useState } from 'react';
+import { Form, Button, Container, Row, Col } from 'react-bootstrap';
+import { useDispatch } from 'react-redux';
+import { toast } from 'react-toastify';
+import { Link, useNavigate } from 'react-router-dom';
+import LinkButtonAtom from "../components/Atoms/LinkButtonAtom";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowLeftLong } from "@fortawesome/free-solid-svg-icons";
+
+const PasswordChangeWithQuestionPage = () => {
+  const fetchSecurityQuestionPath = "http://localhost:8088/api/v1/user/securityQuestion";
+  const resetPasswordPath = "http://localhost:8088/api/v1/user/resetPassword";
+
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  const [email, setEmail] = useState('');
+  const [securityQuestion, setSecurityQuestion] = useState('');
+  const [securityAnswer, setSecurityAnswer] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmNewPassword, setConfirmNewPassword] = useState('');
+  const [showSecurityQuestion, setShowSecurityQuestion] = useState(false);
+  const [showPasswordFields, setShowPasswordFields] = useState(false);
+
+  const handleSendEmail = (event) => {
+    event.preventDefault();
+
+    // Fetch security question for the provided email
+    axios.get(fetchSecurityQuestionPath, { params: { email: email } })
+      .then(response => {
+        setSecurityQuestion(response.data.question);
+        setShowSecurityQuestion(true);
+      })
+      .catch(error => {
+        console.error("Error fetching security question: ", error);
+      });
+  };
+
+  const handleSecurityQuestionSubmit = (event) => {
+    event.preventDefault();
+
+    // Validate security answer
+    // For demonstration, let's assume the answer is always correct
+    const isAnswerCorrect = true;//!!!CHANGE THIS LATER!
+
+    if (isAnswerCorrect) {
+      setShowPasswordFields(true);
+    } else {
+      toast.error("Incorrect answer to security question");
+    }
+  };
+
+  const handleResetPasswordSubmit = (event) => {
+    event.preventDefault();
+
+    // Validate password match
+    if (newPassword !== confirmNewPassword) {
+      toast.error("Passwords do not match");
+      return;
+    }
+
+    // Send request to reset password
+    axios.patch(resetPasswordPath, { email: email, newPassword: newPassword })
+      .then((response) => {
+        toast.success("Password reset successfully", {
+          position: toast.POSITION.TOP_CENTER,
+          autoClose: 3000,
+          hideProgressBar: true,
+          style: { background: 'lightgreen' },
+        });
+        navigate("/profile-page");
+      })
+      .catch((error) => {
+        console.error("Error while resetting password...", error);
+      });
+  }; 
+
+  return (
+    <Container style={{paddingTop: "100px"}}>
+      <Row className="justify-content-md-center">
+        <Col xs={12} md={6}>
+          <h2> Reset Your Password</h2>
+          <Form onSubmit={showSecurityQuestion ? handleSecurityQuestionSubmit : handleSendEmail}>
+            {!showSecurityQuestion && (
+              <Form.Group controlId="formEmail" style={{ marginBottom: '20px', marginTop: "20px" }}>
+                <Form.Label>Email Address:</Form.Label>
+                <Form.Control
+                  type="email"
+                  placeholder="Enter your email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+                <Button variant="primary" type="submit" style={{ marginTop: '10px' }}>
+                  Send
+                </Button>
+              </Form.Group>
+            )}
+
+            {showSecurityQuestion && (
+              <>
+                <Form.Group controlId="formSecurityQuestion" style={{ marginBottom: '20px' }}>
+                  <Form.Label>Security Question:</Form.Label>
+                  <Form.Control
+                    type="text"
+                    value={securityQuestion}
+                    readOnly
+                  />
+                  <Form.Label>Answer:</Form.Label>
+                  <Form.Control
+                    type="text"
+                    placeholder="Enter your answer"
+                    value={securityAnswer}
+                    onChange={(e) => setSecurityAnswer(e.target.value)}
+                  />
+                </Form.Group>
+
+                <Button variant="primary" type="submit" style={{ marginBottom: '10px' }}>
+                  Submit Answer
+                </Button>
+              </>
+            )}
+
+            {showPasswordFields && (
+              <>
+                <Form.Group controlId="formBasicNewPassword" style={{ marginBottom: '20px' }}>
+                  <Form.Label>New Password</Form.Label>
+                  <Form.Control
+                    type="password"
+                    placeholder="Enter new password"
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                  />
+                </Form.Group>
+
+                <Form.Group controlId="formBasicConfirmNewPassword" style={{ marginBottom: '20px' }}>
+                  <Form.Label>Confirm New Password</Form.Label>
+                  <Form.Control
+                    type="password"
+                    placeholder="Confirm new password"
+                    value={confirmNewPassword}
+                    onChange={(e) => setConfirmNewPassword(e.target.value)}
+                  />           
+                        
+                </Form.Group>
+      
+                    <Button variant="primary" type="submit" style={{ marginBottom: '10px' }}>
+                  Reset Password
+                    </Button>
+
+              </>
+            )}
+
+                 <LinkButtonAtom
+                            textOnButton="Homepage"
+                            iconLeft={<FontAwesomeIcon icon={faArrowLeftLong} />}
+                            address="/"
+                            id="backHomepageButton"
+                            style={{marginRight: "20px"}}
+                            />
+
+
+
+          </Form>
+        </Col>
+      </Row>
+    </Container>
+  );
+};
+
+export default PasswordChangeWithQuestionPage;

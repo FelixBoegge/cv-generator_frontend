@@ -18,6 +18,7 @@ import { selectIsLoggedIn } from "./features/loggedInSlice";
 import { selectUserData } from "./features/userSlice";
 import ProfilePage from "./pages/ProfilePage";
 import PasswordChangePage from "./pages/PasswordChangePage"
+import PasswordChangeWithQuestionPage from "./pages/PasswordChangeWithQuestionPage"
 
 
 /**
@@ -77,6 +78,7 @@ function App() {
           <Route path="/registration" element={<RegistrationPage />} />
           <Route path="/profile-page" element={<ProfilePage />} />
           <Route path="/password-change" element={<PasswordChangePage />} />
+          <Route path="/password-reset" element={<PasswordChangeWithQuestionPage />} />
           {/* TopNavbar pages */}
           <Route path="/users" element={<UserManagementPage />} />
 
