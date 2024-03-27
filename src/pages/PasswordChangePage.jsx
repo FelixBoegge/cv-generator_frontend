@@ -35,7 +35,8 @@ const ChangePasswordPage = () => {
 
     let passwordData = {}
     if (passwordReset) {
-      passwordData = {
+      console.log(Cookies.get('securityQuestion'))
+      passwordData = {        
         secretQuestion: Cookies.get('securityQuestion'),
         secretAnswer: Cookies.get('securityAnswer'),        
         newPassword: newPassword,

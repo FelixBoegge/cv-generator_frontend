@@ -19,6 +19,7 @@ const PasswordChangeWithQuestionPage = () => {
 
   const [email, setEmail] = useState('');
   const [securityQuestion, setSecurityQuestion] = useState('');
+  const [securityQuestionId, setSecurityQuestionId] = useState('');
   const [securityAnswer, setSecurityAnswer] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmNewPassword, setConfirmNewPassword] = useState('');
@@ -40,8 +41,12 @@ const PasswordChangeWithQuestionPage = () => {
 
     // Fetch security question for the provided email
     axios.get(fetchSecurityQuestionPath, { params: { email: email } })
-      .then(response => {
-        setSecurityQuestion(response.data);
+      .then(response => {        
+        axios.get("http://localhost:8088/api/v1/user/questions/get?SecretQuestion="+response.data)
+        .then(questionResponse => {          
+          setSecurityQuestion(questionResponse.data);
+        })
+        setSecurityQuestionId(response.data)
         setShowSecurityQuestion(true);
       })
       .catch(error => {
@@ -67,7 +72,7 @@ const PasswordChangeWithQuestionPage = () => {
     .then(response => {
       Cookies.set('jwt', response.data.accessToken, { expires: 1, secure: true });
       Cookies.set('securityAnswer', securityAnswer, { secure: true });
-      Cookies.set('securityQuestion', securityQuestion, { secure: true });
+      Cookies.set('securityQuestion', securityQuestionId, { secure: true });
       dispatch(setIsLoggedIn(true));     
 
       toast.success("Successfully answered, logging in", {
