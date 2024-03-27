@@ -35,8 +35,7 @@ const ChangePasswordPage = () => {
       }
 
     let passwordData = {}
-    if (passwordReset) {
-      console.log(Cookies.get('securityQuestion'))
+    if (passwordReset) {      
       passwordData = {        
         secretQuestion: Cookies.get('securityQuestion'),
         secretAnswer: Cookies.get('securityAnswer'),        
@@ -50,8 +49,7 @@ const ChangePasswordPage = () => {
       oldPassword: oldPassword,
       newPassword: newPassword,
       confirmNewPassword: confirmNewPassword}
-    };
-    console.log(passwordData)
+    };    
     axios
       .patch(
         changePasswordPath,
@@ -97,8 +95,7 @@ const ChangePasswordPage = () => {
     setPasswordRequirementsMet(meetsRequirements);
     setNewPassword(newPassword);
   };
-  useEffect(()=>{
-    console.log(Cookies.get('securityAnswer'))
+  useEffect(()=>{    
     setPasswordReset(Cookies.get('securityAnswer')!=undefined)
     },[])
 

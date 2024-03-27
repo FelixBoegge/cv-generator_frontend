@@ -57,8 +57,7 @@ const RegistrationPage = () => {
         .then(respId=>{
             setSecurityQuestionsId(respId.data)
         })
-        setSecurityQuestions(response.data);
-        console.log(securityQuestions)
+        setSecurityQuestions(response.data);        
       })      
       .catch(error => {
         console.error("Error fetching security questions:", error);
@@ -66,8 +65,7 @@ const RegistrationPage = () => {
   }, []);
 
 
-  const handleQuestionChange = (event) => {
-    console.log(event.target.value)
+  const handleQuestionChange = (event) => {    
     setSelectedQuestion(event.target.value);
   };
   const handleAnswerChange = (event) => {
