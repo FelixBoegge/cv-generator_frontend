@@ -35,6 +35,7 @@ const RegistrationPage = () => {
   const [answer, setAnswer] = useState('');
   const [passwordRequirementsMet, setPasswordRequirementsMet] = useState(false);
   const [securityQuestions, setSecurityQuestions] = useState([]);
+  const [securityQuestionsId, setSecurityQuestionsId] = useState([]);
 
   const securityQuestions2 = [//delete this later and switch to securityQuestions!!!!!!
     { id: 1, text: "These are the hard coded question, please exchange to the ones fetched from the API later!!!" },
@@ -47,12 +48,18 @@ const RegistrationPage = () => {
     { id: 8, text: "What is the name of the street you grew up on?" },
     { id: 9, text: "What is your mother's maiden name?" },
   ];
+  
   useEffect(() => {
     // Fetch security questions from API
     axios.get(questionsPath)//This is not working yet!!!!!
-      .then(response => {
+      .then(response => {        
+        axios.get(questionsPath+'Id')
+        .then(respId=>{
+            setSecurityQuestionsId(respId.data)
+        })
         setSecurityQuestions(response.data);
-      })
+        console.log(securityQuestions)
+      })      
       .catch(error => {
         console.error("Error fetching security questions:", error);
       });
@@ -60,6 +67,7 @@ const RegistrationPage = () => {
 
 
   const handleQuestionChange = (event) => {
+    console.log(event.target.value)
     setSelectedQuestion(event.target.value);
   };
   const handleAnswerChange = (event) => {
@@ -215,8 +223,8 @@ const handlePasswordChange = (e) => {
           <Form.Label>Select Security Question</Form.Label>
           <Form.Control as="select" onChange={handleQuestionChange} value={selectedQuestion}>
             <option value="">Select a security question...</option>
-            {securityQuestions2.map(question => (
-              <option key={question.id} value={question.id}>{question.text}</option>
+            {securityQuestions.map((key ,value) => (
+              <option key={value} value={securityQuestionsId[value]}>{key}</option>
             ))}
           </Form.Control>
 

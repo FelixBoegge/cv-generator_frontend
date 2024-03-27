@@ -1,5 +1,5 @@
 import axios from 'axios';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Form, Button, Container, Row, Col } from 'react-bootstrap';
 import { useDispatch } from 'react-redux';
 import { toast } from 'react-toastify';
@@ -7,7 +7,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import Cookies from 'js-cookie';
 
 const ChangePasswordPage = () => {
-  const changePasswordPath = "http://localhost:8088/api/v1/user/you/PasswordChange";
+  let changePasswordPath = "http://localhost:8088/api/v1/user/you/PasswordChange";
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -16,8 +16,8 @@ const ChangePasswordPage = () => {
   const [newPassword, setNewPassword] = useState('');
   const [confirmNewPassword, setConfirmNewPassword] = useState('');
   const [passwordRequirementsMet, setPasswordRequirementsMet] = useState(false);
-
-
+  const [passwordReset, setPasswordReset] = useState(false); 
+  
 
   const handleNewPasswordSubmit = (event) => {
     event.preventDefault();
@@ -33,12 +33,23 @@ const ChangePasswordPage = () => {
         return;
       }
 
-    const passwordData = {
+    let passwordData = {}
+    if (passwordReset) {
+      passwordData = {
+        secretQuestion: Cookies.get('securityQuestion'),
+        secretAnswer: Cookies.get('securityAnswer'),        
+        newPassword: newPassword,
+        confirmNewPassword: confirmNewPassword
+      }
+      changePasswordPath='http://localhost:8088/api/v1/user/you/resetPassword'
+    }
+    else{ 
+    passwordData = {
       oldPassword: oldPassword,
       newPassword: newPassword,
-      confirmNewPassword: confirmNewPassword,
+      confirmNewPassword: confirmNewPassword}
     };
-
+    console.log(passwordData)
     axios
       .patch(
         changePasswordPath,
@@ -77,6 +88,10 @@ const ChangePasswordPage = () => {
     setPasswordRequirementsMet(meetsRequirements);
     setNewPassword(newPassword);
   };
+  useEffect(()=>{
+    console.log(Cookies.get('securityAnswer'))
+    setPasswordReset(Cookies.get('securityAnswer')!=undefined)
+    },[])
 
 
   return (
@@ -85,6 +100,7 @@ const ChangePasswordPage = () => {
         <Col xs={12} md={6}>
           <h2> Please change your Password</h2>
           <Form  onSubmit={handleNewPasswordSubmit}>
+            {!passwordReset && (
             <Form.Group controlId="formBasicOldPassword" style={{ marginBottom: '20px', marginTop: "20px" }}>
               <Form.Label>Old Password</Form.Label>
               <Form.Control
@@ -94,6 +110,8 @@ const ChangePasswordPage = () => {
                 onChange={(e) => setOldPassword(e.target.value)}
               />
             </Form.Group>
+            )}
+            
 
           <Form.Group controlId="formBasicNewPassword" style={{ marginBottom: '20px' }}>
               <Form.Label>New Password</Form.Label>
