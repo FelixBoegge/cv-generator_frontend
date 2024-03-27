@@ -1,10 +1,11 @@
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 import { Form, Button, Container, Row, Col } from 'react-bootstrap';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { toast } from 'react-toastify';
 import { Link, useNavigate } from 'react-router-dom';
 import Cookies from 'js-cookie';
+import { setIsLoggedIn } from '../features/loggedInSlice';
 
 const ChangePasswordPage = () => {
   let changePasswordPath = "http://localhost:8088/api/v1/user/you/PasswordChange";
@@ -69,7 +70,14 @@ const ChangePasswordPage = () => {
           hideProgressBar: true,
           style: { background: 'lightgreen' },
         });
-        navigate("/profile-page")
+        if (Cookies.get('passwordReset')) {
+          Cookies.set('passwordReset', false);
+          dispatch(setIsLoggedIn(false));
+          navigate ("/");
+        }
+        else {
+          navigate("/profile-page");
+        }        
       })
       .catch((error) => {
         console.error("Error while changing password...", error);

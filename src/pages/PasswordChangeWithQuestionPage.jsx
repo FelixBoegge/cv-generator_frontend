@@ -73,6 +73,7 @@ const PasswordChangeWithQuestionPage = () => {
       Cookies.set('jwt', response.data.accessToken, { expires: 1, secure: true });
       Cookies.set('securityAnswer', securityAnswer, { secure: true });
       Cookies.set('securityQuestion', securityQuestionId, { secure: true });
+      Cookies.set('passwordReset', true, {secure : true});
       dispatch(setIsLoggedIn(true));     
 
       toast.success("Successfully answered, logging in", {
@@ -84,7 +85,7 @@ const PasswordChangeWithQuestionPage = () => {
 
       navigate("/password-change");
     })
-    .catch((error) => {
+    .catch(error => {
       toast.error("Security answer does not match. Try again!", {
         position: toast.POSITION.TOP_CENTER,
         autoClose: 3000,
