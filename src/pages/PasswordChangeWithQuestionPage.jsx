@@ -11,7 +11,7 @@ import { faArrowLeftLong } from "@fortawesome/free-solid-svg-icons";
 import Cookies from 'js-cookie';
 
 const PasswordChangeWithQuestionPage = () => {
-  const fetchSecurityQuestionPath = "http://localhost:8088/api/v1/user/securityQuestion";
+  const fetchSecurityQuestionPath = "http://localhost:8088/api/v1/user/securityQuestion";//change to correct path (create it first!!!)
   const resetPasswordPath = "http://localhost:8088/api/v1/user/resetPassword";
 
   const dispatch = useDispatch();
@@ -28,6 +28,16 @@ const PasswordChangeWithQuestionPage = () => {
   const handleSendEmail = (event) => {
     event.preventDefault();
 
+    if (!email || !email.includes('@') || !email.includes('.')) {
+        toast.error("Please give a valid email.", {
+          position: toast.POSITION.TOP_CENTER,
+          autoClose: 3000,
+          hideProgressBar: true,
+          style: { background: 'grey', color: 'white' }
+        });
+        return;
+      }
+
     // Fetch security question for the provided email
     axios.get(fetchSecurityQuestionPath, { params: { email: email } })
       .then(response => {
@@ -36,6 +46,7 @@ const PasswordChangeWithQuestionPage = () => {
       })
       .catch(error => {
         console.error("Error fetching security question: ", error);
+        toast.error("email was not found.")
       });
   };
 
@@ -179,7 +190,6 @@ const PasswordChangeWithQuestionPage = () => {
                   />           
                         
                 </Form.Group>
-      
                     <Button variant="primary" type="submit" style={{ marginBottom: '10px' }}>
                   Reset Password
                     </Button>
@@ -194,6 +204,15 @@ const PasswordChangeWithQuestionPage = () => {
                             id="backHomepageButton"
                             style={{marginRight: "20px"}}
                             />
+
+                <LinkButtonAtom
+              textOnButton="Log in instead"
+              //iconRight={<FontAwesomeIcon icon={faArrowRightLong} />}
+              address="/login"
+              id="backHomepageButton"
+              className="btn btn-outline-primary col-lg-3"
+              style={{marginLeft: "20px"}}
+            />
 
 
 
