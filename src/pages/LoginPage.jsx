@@ -157,6 +157,9 @@ const LoginPage = () => {
               />
             </Form.Group>
               </div>
+
+            {/* Buttons */}
+              <div>
             <LinkButtonAtom
               textOnButton="Homepage"
               iconLeft={<FontAwesomeIcon icon={faArrowLeftLong} />}
@@ -168,10 +171,30 @@ const LoginPage = () => {
             <Button variant="primary" type="submit">
               Login
             </Button>
+
+            <LinkButtonAtom type="button" 
+            className="btn btn-outline-secondary" 
+            style={{marginLeft: "20px", marginRight: "0px"}}
+            address="/password-reset"
+              textOnButton="forgot password?" />
+
+
+            <LinkButtonAtom
+              textOnButton="register instead"
+              //iconRight={<FontAwesomeIcon icon={faArrowRightLong} />}
+              address="/registration"
+              id=""
+              className="btn btn-outline-primary col-lg-3"
+              style={{marginLeft: "20px"}}
+            />
+
+
+            </div>
           </Form>
+          {/*
           <p style={{ marginTop: '20px' }}>
             Don't have an account? <Link to="/registration">Register</Link> instead
-          </p>
+          </p>*/}
         </Col>
       </Row>
     </Container>
