@@ -30,7 +30,8 @@ import { selectUserData } from "../../features/userSlice";
 const PersonalInfoCardComponent = () => {
   const location = useSelector(selectLocation);
   const stream = useSelector(selectStream);
-  const profilePicture = useSelector(selectUserData).profilePicture;
+  const userData = useSelector(selectUserData);
+  const profilePicture = userData.profilePicture ? userData.profilePicture : profilePicturePlaceholder;
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -65,12 +66,11 @@ const PersonalInfoCardComponent = () => {
         </div>
 
         <div className="col-img">
-          {/* Display the image instead of Base64 itself */}
           <div>
             {profilePicture && (
               <img
-                src={`data:image/png;base64,${profilePicture.base64}`}
-                alt={profilePicturePlaceholder}
+                src={profilePicture}
+                alt="Profile picture"
                 style={{
                   maxWidth: "40%",
                   height: "auto",

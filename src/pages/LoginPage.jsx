@@ -5,7 +5,7 @@ import { toast } from "react-toastify";
 import { useNavigate, Link } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { setIsLoggedIn } from '../features/loggedInSlice';
-import { setUserData } from '../features/userSlice';
+import { setProfilePicture, setUserData } from '../features/userSlice';
 import { setLoadedCvs } from '../features/loadedCvsSlice';
 import LinkButtonAtom from "../components/Atoms/LinkButtonAtom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -25,6 +25,7 @@ const LoginPage = () => {
   
   const loginPath = "http://localhost:8088/api/v1/auth/login";
   const yourUserInfoPath = "http://localhost:8088/api/v1/user/you";
+  const yourProfilePicturePath = "http://localhost:8088/api/v1/profile-picture";
   const yourCvsPath = "http://localhost:8088/api/v1/cv-template/your-cvs";
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -35,16 +36,39 @@ const LoginPage = () => {
   // retrieve user data from database
   const retrieveYourUserDataFromDatabase = () => {
     axios
-        .get(yourUserInfoPath, {
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${Cookies.get('jwt')}`
-          },
-        })
-        .then((response) => {
-          dispatch(setUserData(response.data));
-        })
-        .catch((error) => console.error("User Info could not be retrieved", error));
+      .get(yourUserInfoPath, {
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${Cookies.get('jwt')}`
+        }
+      })
+      .then((response) => {
+        const loadedUserData = response.data;
+        loadedUserData.profilePicture = null;
+        dispatch(setUserData(loadedUserData));
+      })
+      .catch((error) => console.error("User Info could not be retrieved", error));
+
+    /* axios
+      .get(yourProfilePicturePath, {
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${Cookies.get('jwt')}`
+        }
+      })
+      .then((response) => {
+        if (response.data.length !== 0) {
+          // encode received profile picture to base64 for image visualization in frontend
+          const reader = new FileReader();
+          reader.onload = async () => {
+            const base64EncodedImage = reader.result.split(",")[1];
+            dispatch(setProfilePicture(`data:image/png;base64,${base64EncodedImage}`));
+          };
+          reader.readAsDataURL(response.data);
+        }
+      })
+      .catch((error) => console.error("Profile Picture could not be retrieved", error)); */
+
   };
 
     // retrieve CVs from database

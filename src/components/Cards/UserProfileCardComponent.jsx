@@ -1,6 +1,6 @@
 import "../../styles/ProfilePictureUploader.css";
 
-import { useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import profilePicturePlaceholder from "../../app/assets/img/profilePictureDummy.jpg";
 import ProfilePictureUploader from "../Molecules/ProfilePictureUploader";
 import { useDispatch, useSelector } from "react-redux";
@@ -11,18 +11,43 @@ import Cookies from 'js-cookie';
 
 
 const UserProfileCardComponent = ({userData, setUserData}) => {
+
+  const pathToUploadPicture = "http://localhost:8088/api/v1/profile-picture"
+
   const dispatch = useDispatch();
+
+  const profilePictureUploaderRef = useRef(null);
 
   const [editing, setEditing] = useState(false);
   const [editedData, setEditedData] = useState({ ...userData });
   const [isProfilePictureUploaderOpen, setIsProfilePcitureUploaderOpen] = useState(false);
-  const [profilePicture, setProfilePicture] = useState(userData.profilePicture ? `data:image/png;base64,${userData.profilePicture}` : profilePicturePlaceholder);
+  const [profilePictureLocal, setProfilePictureLocal] = useState(useSelector(selectUserData).profilePicture ? userData.profilePicture : profilePicturePlaceholder);
+
+
+  // closes profilePictureUploader when clicked outside of it
+  useEffect(() => {
+    function handleClickOutsideOfProfilePictureUploader(event) {
+      if (profilePictureUploaderRef.current && !profilePictureUploaderRef.current.contains(event.target)) {
+        setIsProfilePcitureUploaderOpen(false);
+      }
+    }
+    // Bind the event listener
+    document.addEventListener("mousedown", handleClickOutsideOfProfilePictureUploader);
+    return () => {
+      // Unbind the event listener on cleanup
+      document.removeEventListener("mousedown", handleClickOutsideOfProfilePictureUploader);
+    };
+  }, [profilePictureUploaderRef]);
+
+
+  // toggles editing mode
   const handleEditToggle = () => {
     setEditing(!editing);
   };
 
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
+  // handles changes made to user data
+  const handleInputChange = (event) => {
+    const { name, value } = event.target;
     setEditedData((prevData) => ({ ...prevData, [name]: value }));
   };
 
@@ -49,24 +74,43 @@ const UserProfileCardComponent = ({userData, setUserData}) => {
     } catch (error) {
       console.error("Error updating user:", error);
     }
-
   };
 
-
-
-
-
-
+  // open ProfilePictureUploader
   const handleImageClick = () => {
     setIsProfilePcitureUploaderOpen(true);
   };
 
+  // close ProfilePictureUploader
   const handleCloseProfilePictureUploader = () => {
     setIsProfilePcitureUploaderOpen(false);
   };
 
-  const handleProfilePictureChange = (event) => {
-    setProfilePicture(`data:image/png;base64,${event.target.value.base64}`);
+  // is passed to the ProfilePictureUploader and used in the saveProfilePicture function
+  const handleProfilePictureSave = (event) => {
+    const rawImage = event.target.rawImage;
+    const encodedImage = `data:image/png;base64,${event.target.encodedImage}`;
+
+    setProfilePictureLocal(encodedImage);
+    dispatch(setProfilePicture(encodedImage));
+
+    const imageFormData = new FormData();
+    imageFormData.append('fileData', rawImage);
+
+    axios
+      .post(
+        pathToUploadPicture,
+        imageFormData,
+        {
+          headers: {
+            'Content-Type': "multipart/form-data",
+            'Authorization': `Bearer ${Cookies.get('jwt')}`
+          }
+        })
+      .then((response) => {
+        console.log("Uploaded profile successfully", response);
+      })
+      .catch((error) => console.error("Error uplaoding profile picture", error));
   };
 
   // Function to capitalize the first letter of a string
@@ -74,38 +118,9 @@ const UserProfileCardComponent = ({userData, setUserData}) => {
     return str ? str.charAt(0).toUpperCase() + str.slice(1) : '';
   };
 
-
-  {/* Profile Picture */ }
-  /* <ProfilePictureUploader
-    onProfilePictureChange={handleInputChange}
-    errorMessage={errorMessage.profilePicture}
-  /> */
-
-
-  /* if (type === "file" && name === "profilePicture") {
-      const file = event.target.files[0];
-      const reader = new FileReader();
-      reader.onload = async () => {
-        const base64Data = reader.result.split(",")[1];
-        setPersonalInfoData({ ...personalInfoData, [name]: base64Data });
-        dispatch(setProfilePicture(base64Data));
-      };
-
-      reader.readAsDataURL(file);
-    }; */
+  //_______________________________________________________________________________________________
   return (
     <div className="row-card">
-
-      {/* <div className="col-text">
-          <div className="key">First Name:</div>
-          <div>{props.userData.firstName}</div>
-          <div className="key">Last Name:</div>
-          <div>{props.userData.lastName}</div>
-          <div className="key">Email:</div>
-          <div>{props.userData.email}</div>
-          <div className="key">Role:</div>
-          <div>{capitalizeFirstLetter(props.userData.role)}</div>
-        </div> */}
       <table>
         <tbody>
           <tr>
@@ -115,7 +130,6 @@ const UserProfileCardComponent = ({userData, setUserData}) => {
           <tr>
             <td>First Name:</td>
             <td>
-
               {editing ? (
                 <input
                   type="text"
@@ -125,7 +139,6 @@ const UserProfileCardComponent = ({userData, setUserData}) => {
                 />
               ) : (
                 <span>{userData.firstName}</span>)}
-
             </td>
           </tr>
           <tr>
@@ -160,22 +173,6 @@ const UserProfileCardComponent = ({userData, setUserData}) => {
             <td>Role:</td>
             <td>{capitalizeFirstLetter(userData.role)}</td>
           </tr>
-          {/*
-                  <tr>
-                    <td colSpan="2"> 
-                      <img
-                        src={profilePicture}
-                        alt="Profile picture"
-                        style={{
-                          maxWidth: "40%",
-                          height: "auto",
-                          marginLeft: "auto",
-                          display: "block",
-                        }}
-                      />
-                    </td>
-                  </tr>
-                */}
         </tbody>
       </table>
 
@@ -183,10 +180,8 @@ const UserProfileCardComponent = ({userData, setUserData}) => {
       <div className="col-img">
         {/* Display the image instead of Base64 itself */}
         <div>
-
           <img
-            src={profilePicture}
-            /* src={`data:image/png;base64,${userData.profilePicture}`} */
+            src={profilePictureLocal}
             alt="Profile picture"
             onClick={handleImageClick}
             style={{
@@ -199,9 +194,8 @@ const UserProfileCardComponent = ({userData, setUserData}) => {
             }}
           />
         </div>
-
-
       </div>
+
       <div className="col-actions">
         {editing ? (
           <>
@@ -212,19 +206,20 @@ const UserProfileCardComponent = ({userData, setUserData}) => {
         ) : (
           <>
             <button onClick={handleEditToggle} style={{ marginRight: '20px' }}>Edit Profile Data</button>
-
             <Link to="/password-change">
               <button>Change Password</button>
             </Link>
           </>
         )}
       </div>
-
       {isProfilePictureUploaderOpen && (
         <div className="dark-background">
-          <ProfilePictureUploader
-            onProfilePictureChange={handleProfilePictureChange}
-            onClose={handleCloseProfilePictureUploader} />
+          <div ref={profilePictureUploaderRef}>
+            <ProfilePictureUploader
+              onProfilePictureSave={handleProfilePictureSave}
+              onCloseAfterSave={handleCloseProfilePictureUploader}
+            />
+          </div>
         </div>
       )}
     </div>
